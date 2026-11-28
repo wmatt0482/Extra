@@ -678,9 +678,26 @@ html.spelling #hud, html.spelling #controls { visibility: hidden; }
 .era-tab .era-lock svg { width: 18px; height: 18px; display: block; }
 .era-tab.earth.on { background: linear-gradient(#3fd776, #1f8d4d); color: #fff; box-shadow: 0 3px 0 #0f5b30, inset 0 2px 0 rgba(255,255,255,.3); text-shadow: 0 2px 0 rgba(0,0,0,.3); }
 .era-tab.sky.on { background: linear-gradient(#5db7ff, #6a4cff); color: #fff; box-shadow: 0 3px 0 #2b1d8f, inset 0 2px 0 rgba(255,255,255,.3); text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.era-tab.moo.on { background: linear-gradient(#ffd0e6, #ff7aa8); color: #5a1030; box-shadow: 0 3px 0 #b3406e, inset 0 2px 0 rgba(255,255,255,.5); text-shadow: 0 1px 0 rgba(255,255,255,.4); }
 .era-tab.sky.locked:not(.on) { color: #aab4ee; }
+.era-track { flex-wrap: nowrap; }
+.era-track .era-tab { min-width: 92px; padding: 0 14px; }
 .era-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .era-track { align-self: center; margin: 4px auto 6px; flex: none; }
+/* ================= v4.3: the Moo Era (a third tab, the intro card) ================= */
+.moo-intro { position: absolute; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(13,18,48,.62); }
+.moo-intro[hidden] { display: none; }
+.moo-card { width: min(92vw, 380px); max-height: 92%; overflow: auto; padding: 18px 18px 16px; border-radius: 22px; text-align: center; background: linear-gradient(#fffdf5, #ffe9f2); color: #3b1630;
+  border: 3px solid #ff7aa8; box-shadow: 0 10px 0 #b3406e, 0 18px 40px rgba(0,0,0,.45); animation: moo-pop .35s cubic-bezier(.2,1.4,.4,1) both; }
+.moo-card h3 { margin: 0 0 4px; font: 400 clamp(24px, 6vw, 32px)/1.05 var(--font-display); color: #d6336c; letter-spacing: .02em; }
+.moo-card p { margin: 6px 0 12px; font: 800 17px/1.3 var(--font-body); }
+.moo-card canvas { display: block; width: 100%; height: 112px; margin: 2px 0 4px; }
+.moo-card .btn { min-width: 150px; }
+@keyframes moo-pop { from { transform: scale(.7) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.reduced-motion .moo-card { animation: none; }
+@media (prefers-reduced-motion: reduce) { .moo-card { animation: none; } }
+@media (orientation: landscape) and (max-height: 480px) { .moo-card { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; align-items: center; text-align: left; width: min(86vw, 560px); padding: 12px 16px 14px; }
+  .moo-card canvas { grid-row: 1 / span 3; height: 110px; margin: 0; } .moo-card h3 { font-size: 24px; } .moo-card p { margin: 2px 0 6px; font-size: 15px; } }
 @media (orientation: landscape) {
   #era-switch { position: absolute; z-index: 2; right: var(--pad-r); bottom: calc(var(--pad-b) + 96px); margin: 0; }
 }
@@ -1676,6 +1693,15 @@ html.era-sky #screen-title .logo span { color: #7fe8ff; }
   </div>
   <!-- ===== v3.10: the Sky Era teaser (built by src/ui/skyTeaser.js) ===== -->
   <div class="sky-teaser" id="sky-teaser" hidden></div>
+  <!-- ===== v4.3: the Moo Era intro card (first visit to the Moo tab; src/main.js showMooIntro) ===== -->
+  <div class="moo-intro" id="moo-intro" hidden>
+    <div class="moo-card" role="dialog" aria-label="The Rocket Cow is here">
+      <canvas id="moo-intro-cow" aria-hidden="true"></canvas>
+      <h3>Moo-ve over!</h3>
+      <p>The Rocket Cow is here. It is yours, free!</p>
+      <button class="btn btn-green" id="moo-intro-go" data-sfx>Moo!</button>
+    </div>
+  </div>
   <!-- ===== Parent Zone (built by src/ui/parentZone.js) ===== -->
   <div class="pz" id="pz" hidden></div>
 </div>

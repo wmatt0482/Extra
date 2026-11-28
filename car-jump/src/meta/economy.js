@@ -2,6 +2,7 @@
 // Pure functions over the save object (they mutate it and return a result); the caller persists.
 
 import { allTracks, carById, skyFirstTrackIds, trackById } from './skyData.js';
+import { mooFirstTrackIds } from './mooData.js';
 import { MAX_LEVEL, UPGRADE_BY_ID, resolveStats, upgradeCost } from '../data/upgrades.js';
 import { carLevels } from './save.js';
 import { rateRun } from '../data/rating.js';
@@ -61,7 +62,7 @@ export function nextTrackId(trackId) {
 }
 
 export function isUnlocked(save, trackId) {
-  return save.unlocked.includes(trackId) || skyFirstTrackIds().includes(trackId);   // v4.0: the first sky track is open with the era
+  return save.unlocked.includes(trackId) || skyFirstTrackIds().includes(trackId) || mooFirstTrackIds().includes(trackId);   // v4.0: the first sky track is open with the era; v4.3: moo-1 is open for everyone
 }
 
 export function earn(save, amount) {

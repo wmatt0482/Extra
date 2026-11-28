@@ -327,4 +327,10 @@ export const OBSTACLE_KINDS = {
   coral:     { w: 1.2, h: 1.6, mass: 0.1,  cash: 55,  color: '#ff6f91', label: 'Coral' },
   crystal:   { w: 0.8, h: 2.0, mass: 0.2,  cash: 130, color: '#a07cff', label: 'Crystal' },
   satellite: { w: 2.2, h: 1.2, mass: 0.4,  cash: 260, color: '#cfd8e6', label: 'Satellite' },
+  // v4.3 Moo Era: `art` names the MOO_PROPS drawing (src/game/mooArt.js); `splat` = a milk splash instead of a plain smash sound
+  moohay:    { w: 1.3, h: 1.3, mass: 0.1,  cash: 30,  color: '#e3c25a', label: 'Hay bale', art: 'hay' },
+  milkcan:   { w: 0.7, h: 1.2, mass: 0.15, cash: 40,  color: '#cfd6e4', label: 'Milk can', art: 'milkcan', splat: true },
+  cheese:    { w: 1.3, h: 1.0, mass: 0.12, cash: 55,  color: '#ffd24a', label: 'Cheese wedge', art: 'cheese' },
+  moonmilk:  { w: 0.8, h: 1.5, mass: 0.1,  cash: 70,  color: '#f4f8ff', label: 'Milk bottle', art: 'moonmilk', splat: true },
+  fence:     { w: 1.6, h: 0.9, mass: 0.05, cash: 20,  color: '#d9b27a', label: 'Fence', art: 'fence' },
 };

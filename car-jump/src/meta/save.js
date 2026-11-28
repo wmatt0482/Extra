@@ -5,7 +5,9 @@
 // single-player key `rampRage.save.v1` (LEGACY_SAVE_KEY) is only read once, to migrate it into the first player.
 
 import { allCars, allTracks, carById, skyFirstTrackIds, trackById } from './skyData.js';
+import { mooFirstTrackIds } from './mooData.js';
 import { defaultSky, normalizeSky } from './sky.js';
+import { grantMoo } from './moo.js';
 import { UPGRADES, MAX_LEVEL } from '../data/upgrades.js';
 import { localWrite } from '../sync/notify.js';
 import { defaultCosmetics, defaultCrates, defaultStreak, grantEarned, normalizeCosmetics, normalizeCrates, normalizeStreak, normalizeTrophies } from './engagement.js';
@@ -28,7 +30,7 @@ function emptyLevels() {
 }
 
 export function defaultSave() {
-  return {
+  const save = {
     v: SAVE_VERSION,
     cash: 0,
     owned: ['beater'],
@@ -55,7 +57,7 @@ export function defaultSave() {
     daily: { date: '', done: false, attempts: 0 },
     goals: { list: [], rolled: 0 },
     settings: { sound: true, music: true, reducedMotion: false, shake: 100 },
-    seen: { coach: false, ach: 0, teaser: false, skyClip: 0 },  // one-time UI hints already shown (v3.10: the Sky Era teaser, src/meta/skyRoad.js)
+    seen: { coach: false, ach: 0, teaser: false, skyClip: 0, moo: false },  // one-time UI hints already shown (v3.10: the Sky Era teaser, src/meta/skyRoad.js)
     achievements: {},        // achievement id -> earned timestamp (ms)
     // ----- v3.3 engagement (src/meta/engagement.js) -----
     xp: 0,
@@ -66,8 +68,10 @@ export function defaultSave() {
     champion: [],            // listIds of Week Champion lists
     weekBest: { week: '', distance: 0 },
     // ----- v4.0 Sky Era (src/meta/sky.js) -----
-    sky: defaultSky(),       // { unlocked, at, ceremonySeen, era }
+    sky: defaultSky(),       // { unlocked, at, ceremonySeen, era }   (era: 'earth' | 'sky' | 'moo')
   };
+  grantMoo(save);          // v4.3: the free Rocket Cow (owned + levels); every player has it
+  return save;
 }
 
 const num = (v, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
@@ -88,6 +92,7 @@ export function normalize(raw) {
 
   const owned = Array.isArray(raw.owned) ? raw.owned.filter(keepCar) : [];
   s.owned = Array.from(new Set(['beater', ...owned]));
+  grantMoo(s);                                    // v4.3: the free Rocket Cow is owned by everyone (once; never charged)
   s.selectedCar = keepCar(raw.selectedCar) && s.owned.includes(raw.selectedCar) ? raw.selectedCar : 'beater';   // main.js falls back to Rusty at run time if the ride isn't loaded
 
   s.levels = {};
@@ -102,7 +107,8 @@ export function normalize(raw) {
 
   const unl = Array.isArray(raw.unlocked) ? raw.unlocked.filter(keepTrack) : [];
   const skyFirst = skyFirstTrackIds();            // v4.0: the first sky track is open as soon as the era is (its own chain starts there)
-  s.unlocked = allTracks().map((t) => t.id).filter((id) => id === 'canyon' || skyFirst.includes(id) || unl.includes(id));
+  const mooFirst = mooFirstTrackIds();            // v4.3: moo-1 is open for everyone (the Moo Era has no gate)
+  s.unlocked = allTracks().map((t) => t.id).filter((id) => id === 'canyon' || skyFirst.includes(id) || mooFirst.includes(id) || unl.includes(id));
   for (const id of unl) if (!s.unlocked.includes(id)) s.unlocked.push(id);   // not loaded yet (sky): kept, in their saved order
   s.selectedTrack = s.unlocked.includes(raw.selectedTrack) ? raw.selectedTrack : 'canyon';
 
@@ -147,6 +153,7 @@ export function normalize(raw) {
   s.seen.ach = Math.max(0, Math.floor(num(seen.ach)));   // achievements already seen in the panel (title badge)
   s.seen.teaser = bool(seen.teaser, false);               // v3.10: the full Sky Era teaser has started once
   s.seen.skyClip = Math.max(0, Math.min(15, Math.floor(num(seen.skyClip))));   // v3.10: the highest Sky Road milestone clipped
+  s.seen.moo = bool(seen.moo, false);                     // v4.3: the Moo Era intro card has been shown once
   if (num(raw.resetAt) > 0) s.resetAt = num(raw.resetAt);  // family sync: when a parent last reset this save
   // v3.3 engagement
   s.xp = Math.max(0, Math.floor(num(raw.xp)));

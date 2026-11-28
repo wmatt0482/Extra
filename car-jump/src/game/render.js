@@ -4,6 +4,8 @@
 import { TAU, mulberry32, clamp, mix, shade, withAlpha, luminance } from './util.js';
 import { drawChassis, drawWheel } from './car.js';
 import { createSkyBackdrop } from './skyRender.js';
+import { createMooBackdrop } from './mooRender.js';
+import { MOO_PROPS } from './mooArt.js';
 
 export const OUT = '#1d1b26';
 const FONT = '900 {S}px "Arial Black", "Helvetica Neue", system-ui, -apple-system, sans-serif';
@@ -62,6 +64,7 @@ const STYLE_BY_TRACK = { canyon: 'mesa', city: 'city', desert: 'dunes', arctic: 
 // ---------- backdrop (parallax layers), generated once per run ----------
 export function createBackdrop(track, seed) {
   if (track.era === 'sky') return createSkyBackdrop(track, seed); // v4.0 Sky Era (src/game/skyRender.js)
+  if (track.era === 'moo') return createMooBackdrop(track, seed); // v4.3 Moo Era (src/game/mooRender.js)
   const rand = mulberry32((seed * 31 + 7) >>> 0);
   const theme = track.theme;
   const style = track.style || STYLE_BY_TRACK[track.id] || 'hills';
@@ -760,6 +763,8 @@ function rr(ctx, x, y, w, h, r) {
 
 // Draw one prop piece centred at origin (y up). seg / segs for stacked kinds.
 export function drawPropPiece(ctx, kind, def, w, h, seg, segs, lw, role) {
+  const mp = def.art && MOO_PROPS ? MOO_PROPS[def.art] : null; // v4.3: the Moo props (src/game/mooArt.js MOO_PROPS) draw themselves
+  if (mp && typeof mp.draw === 'function') { mp.draw(ctx, def.art, def, w, h, seg, segs, lw, role); return; }
   const c = def.color;
   ctx.lineJoin = 'round';
   ctx.lineWidth = lw;

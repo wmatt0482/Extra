@@ -4,6 +4,8 @@ import { TRACKS } from '../data/tracks.js';
 import { isUnlocked } from '../meta/economy.js';
 import { skyAvailable, skyTracks, trackById } from '../meta/skyData.js';
 import { currentEra, skyUnlocked } from '../meta/sky.js';
+import { mooTracks } from '../meta/mooData.js';
+import { mooIntroDue } from '../meta/moo.js';
 import { SKY_ROAD_STEPS, skyRoadSteps } from '../meta/skyRoad.js';
 import { miniRoadSvg } from './skyRoadSvg.js';
 import { luminance } from '../game/util.js';
@@ -48,16 +50,15 @@ export function trackTag(t) {
 export function createTracks(app) {
   const grid = $('#track-grid');
   const eraBox = $('#track-era');
-  let view = 'earth';             // the tab being looked at: the saved era, or a peek at the locked Sky gate (never saved)
+  let view = 'earth';             // the tab being looked at: the saved era ('earth' | 'sky' | 'moo'), or a peek at the locked Sky gate (never saved)
 
-  // v4.0: the Earth / Sky tabs (only when the Sky Era has tracks on this device); a locked Sky tab shows the gate + the Sky Road
+  // v4.0: the Earth / Sky tabs (Sky only when the Sky Era has tracks on this device); a locked Sky tab shows the gate + the Sky Road.
+  // v4.3: a third tab, Moo, always open (no gate); the tab is remembered like the others
   function renderEra() {
-    const has = skyAvailable();
-    eraBox.hidden = !has;
+    eraBox.hidden = false;
     eraBox.replaceChildren();
-    if (!has) return;
     const locked = !skyUnlocked(app.save);
-    for (const [era, text] of [['earth', 'Earth'], ['sky', 'Sky']]) {
+    for (const [era, text] of [['earth', 'Earth'], ...(skyAvailable() ? [['sky', 'Sky']] : []), ['moo', 'Moo']]) {
       const on = view === era;
       const b = h('button', { class: `era-tab ${era}${on ? ' on' : ''}${era === 'sky' && locked ? ' locked' : ''}`, role: 'tab', 'aria-selected': String(on), 'data-era': era, 'data-sfx': '' },
         era === 'sky' && locked ? h('span', { class: 'era-lock', html: icon('lock') }) : null, text);
@@ -83,12 +84,12 @@ export function createTracks(app) {
 
   function render() {
     const s = app.save;
-    if (!skyAvailable()) view = 'earth';
+    if (!skyAvailable() && view === 'sky') view = 'earth';
     renderEra();
     grid.innerHTML = '';
     grid.dataset.era = view;
     if (view === 'sky' && !skyUnlocked(s)) { renderGate(); app.refreshCash(); return; }
-    const list = view === 'sky' ? skyTracks() : TRACKS;
+    const list = view === 'sky' ? skyTracks() : view === 'moo' ? mooTracks() : TRACKS;
     let newest = null;
     list.forEach((t, i) => {
       const unlocked = isUnlocked(s, t.id);
@@ -98,7 +99,7 @@ export function createTracks(app) {
       const card = h('button', { class: 'card track-card' + (unlocked ? '' : ' locked'), 'data-track': t.id, 'aria-label': `${t.name}${unlocked ? '' : ' (locked)'}` },
         h('div', { class: 'track-art', html: trackArt(t) + (unlocked ? '' : `<div class="lock">${icon('lock')}<span>Finish ${trackById(t.unlockedBy).name}</span></div>`) }),
         h('div', { class: 'track-info' },
-          h('div', { class: 'track-num' }, `${view === 'sky' ? 'Sky' : 'Stage'} ${String(i + 1).padStart(2, '0')}${tag ? ` · ${tag}` : ''}`),
+          h('div', { class: 'track-num' }, `${view === 'sky' ? 'Sky' : view === 'moo' ? 'Moo' : 'Stage'} ${String(i + 1).padStart(2, '0')}${tag ? ` · ${tag}` : ''}`),
           h('div', { class: 'track-name' }, t.name),
           h('div', { class: 'track-stat' }, h('span', {}, 'Finish'), h('b', {}, `${money(t.finish)} m`)),
           h('div', { class: 'track-stat' }, h('span', {}, 'Best'), h('b', {}, best ? `${money(best)} m` : '—')),
@@ -115,6 +116,7 @@ export function createTracks(app) {
       if (unlocked && t.id === s.selectedTrack) newest = card;
     });
     app.refreshCash();
+    if (view === 'moo' && mooIntroDue(s) && app.showMooIntro) app.showMooIntro();      // v4.3: the silly intro card, once per child
     // the stage the player is working on comes into view (the grid scrolls once it is longer than the screen)
     if (newest && typeof newest.scrollIntoView === 'function') {
       try { newest.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) { /* older engines */ }

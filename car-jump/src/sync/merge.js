@@ -194,7 +194,7 @@ export function mergeSave(local, remote) {
   for (const [id, t] of Object.entries(o.achievements || {})) if (num(t) > 0) s.achievements[id] = s.achievements[id] ? Math.min(num(s.achievements[id]), num(t)) : num(t);
   mergeEngagement(s, o);
   const sa = obj(s.seen), sb = obj(o.seen);
-  s.seen = { ...sa, teaser: !!(sa.teaser || sb.teaser), skyClip: Math.max(num(sa.skyClip), num(sb.skyClip)) };
+  s.seen = { ...sa, teaser: !!(sa.teaser || sb.teaser), skyClip: Math.max(num(sa.skyClip), num(sb.skyClip)), moo: !!(sa.moo || sb.moo) };   // v4.3: moo intro seen = OR
   s.sky = mergeSky(s.sky, o.sky);
   return normalizeSave(s);
 }
