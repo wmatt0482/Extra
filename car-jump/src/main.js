@@ -32,6 +32,8 @@ import { createControls } from './ui/controls.js';
 import { createHud } from './ui/hud.js';
 import { createGarage } from './ui/garage.js';
 import { createTracks } from './ui/tracks.js';
+import { OBSTACLE_KINDS } from './data/tracks.js';
+import { drawCar } from './ui/carPreview.js';
 import { createResults } from './ui/results.js';
 import { createPanels } from './ui/panels.js';
 import { createTitleHero } from './ui/titleHero.js';
@@ -52,8 +54,10 @@ import { miniRoadSvg } from './ui/skyRoadSvg.js';
 import { SKY_ROAD_STEPS, markTeaserSeen, skyName, skyRoadSteps, teaserDue, teaserTexts } from './meta/skyRoad.js';
 import { carById, ceremonyRides, loadSkyData, skyAvailable, skyTracks, trackById } from './meta/skyData.js';
 import { autoUnlock, ceremonyDue, currentEra, markCeremonySeen, setEra, skyTracksText, skyUnlocked, unlockSky } from './meta/sky.js';
+import { markMooSeen, mooIntroDue, mooTracksText } from './meta/moo.js';
+import { mooTracks } from './meta/mooData.js';
 
-const VERSION = '4.2.0';
+const VERSION = '4.3.0';
 const params = new URLSearchParams(location.search);
 // v3.6 levels: cross a level's finish line and the car launches again (new word set, longer finish, more cash)
 const LEVEL_FINISH = [1, 1.2, 1.4];     // finish line of level k as a multiple of the track's
@@ -531,9 +535,10 @@ async function boot() {
       const m = WS.missionState(words, Date.now());
       const mastered = WS.masteredCount(words);
       const skyLine = skyUnlocked(save) && skyAvailable() ? ` · ${skyTracksText(save, skyTracks())}` : '';     // v4.0: "Sky Era · 2 / 5 tracks"
+      const mooLine = save.seen && save.seen.moo ? ` · ${mooTracksText(save, mooTracks())}` : '';     // v4.3: "Moo Era · 2 / 4 tracks" once the child has visited the Moo tab
       labBridge.summary({
         level: `Speller LV ${levelFor(save.xp || 0)}`,
-        line: `${mastered} word${mastered === 1 ? '' : 's'} mastered${skyLine}`,
+        line: `${mastered} word${mastered === 1 ? '' : 's'} mastered${skyLine}${mooLine}`,
         today: `Today: ${m.count} / ${m.size} words`,
         lastPlayed: Date.now(),
       });
@@ -586,7 +591,7 @@ async function boot() {
   }
   // the Earth / Sky tabs (title + track screen): the choice is saved (save.sky.era) and the garage / track list follow it
   function chooseEra(era) {
-    if (!skyUnlocked(save) || !skyAvailable()) era = 'earth';
+    if (era !== 'moo' && (!skyUnlocked(save) || !skyAvailable())) era = 'earth';      // v4.3: Moo is always open
     if (currentEra(save) === era) return era;
     setEra(save, era);
     app.persist();
@@ -596,6 +601,22 @@ async function boot() {
     return currentEra(save);
   }
   for (const t of $$('#era-switch [data-era]')) t.addEventListener('click', () => chooseEra(t.dataset.era));
+  // v4.3: the Moo Era's intro card (first visit to the Moo tab, once per child): the cow, a silly line, one button. No timer, no ceremony.
+  let mooIntroOpen = false;
+  app.showMooIntro = function showMooIntro() {
+    if (mooIntroOpen || !mooIntroDue(save)) return;
+    const box = $('#moo-intro');
+    if (!box) return;
+    mooIntroOpen = true;
+    markMooSeen(save);
+    app.persist();
+    box.hidden = false;
+    try { const c = carById('rocketcow'); if (c) drawCar($('#moo-intro-cow'), c, { spin: 0, bob: 0, floor: false }); } catch (_) { /* the card still reads without the picture */ }
+    try { if (Audio.moo) Audio.moo('start'); } catch (_) { /* silent is fine */ }
+    const done = () => { box.hidden = true; mooIntroOpen = false; labSummary(); };
+    $('#moo-intro-go').onclick = () => { try { if (Audio.moo) Audio.moo('select'); } catch (_) { /* ignore */ } done(); };
+    try { $('#moo-intro-go').focus({ preventScroll: true }); } catch (_) { /* ignore */ }
+  };
   const reducedNow = () => !!save.settings.reducedMotion || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Play once when due: never over a panel, a crate, the Parent Zone, the Lab, a toast (e.g. a new class list) or the coach,
   // never during a run or a test; it waits until the title is clear. Marked seen when it STARTS (a closed tab does not loop it).
@@ -903,6 +924,14 @@ async function boot() {
   }
   let lastTest = null;
 
+  // ---------- v4.3 the Moo Era's sounds ----------
+  // Odd cow sounds (synthesized in src/mooSounds.js, played by Audio.moo on the effects bus: the Sound switch mutes them) ONLY while
+  // riding the Rocket Cow; every other car keeps its normal sounds. Guarded: a build without Audio.moo is just silent here.
+  function moo(kind) {
+    if (!run || !run.cow || run.ended) return;
+    try { if (Audio.moo) Audio.moo(kind); } catch (_) { /* a sound must never stop a run */ }
+  }
+
   // ---------- run lifecycle ----------
   function startRun({ trackId, daily = false, mega = null }) {
     if (!game) { toast('Engine failed to load'); return; }
@@ -941,7 +970,7 @@ async function boot() {
     // the Mega Run is the Friday Test's own power, so it has none)
     const spellBoost = track.era === 'sky' && !daily && !mega && opts().skyBoost !== false;
     run = {
-      trackId, daily, def, carId: car.id, sky: track.era === 'sky', boostOn: spellBoost, boosts: [], boosting: false, boostUsed: false, stats, ended: false, goalToasts: [], earned: runEarned, flight: false, bigAir: false, rampage: false, rings: 0,
+      trackId, daily, def, carId: car.id, cow: car.art === 'cow', idleAt: 0, nitroWas: false, sky: track.era === 'sky', boostOn: spellBoost, boosts: [], boosting: false, boostUsed: false, stats, ended: false, goalToasts: [], earned: runEarned, flight: false, bigAir: false, rampage: false, rings: 0,
       spelling: !!pick, pick, letters: letters || [], spell: null, mega, missionReward: 0, setSize, startCfg: null,
       eng: mega && mega.eng ? mega.eng : newEng(),
       level: 1, levels, levelDone: [], levelTimer: 0, pendingLevel: false, quitting: false,
@@ -966,6 +995,7 @@ async function boot() {
       };
       game.start(run.startCfg);
       game.setInput({ gas: false, brake: false, nitro: false });
+      moo('start');
     } catch (e) {
       console.error('[SpellJump] game.start threw', e);
       run = null; controls.enable(false); go('tracks'); toast('Could not start the run');
@@ -1276,12 +1306,22 @@ async function boot() {
     // BIG AIR: once per flight, when the current flight passes 3 s
     if (s.phase === 'air') {
       if (!run.flight) { run.flight = true; run.bigAir = false; }
-      if (!run.bigAir && (s.airTime || 0) >= 3) { run.bigAir = true; hud.banner('bigair', 'Big air!'); }
+      if (!run.bigAir && (s.airTime || 0) >= 3) { run.bigAir = true; hud.banner('bigair', 'Big air!'); moo('air'); }
     } else run.flight = false;
     achievements.state(s);
     if (!paused && !run.spelling) {
       Audio.engine(s.phase === 'done' ? -1 : Math.min(1, (s.speedKmh || 0) / 180));
-      Audio.nitro(!!(input.nitro && s.nitro > 0.01 && s.phase !== 'done'));
+      const nitroNow = !!(input.nitro && s.nitro > 0.01 && s.phase !== 'done');
+      Audio.nitro(nitroNow);
+      if (run.cow) {
+        if (nitroNow && !run.nitroWas) moo('boost');          // v4.3: the rocket roars (a rising moo) each time NITRO goes on
+        run.nitroWas = nitroNow;
+        // an odd moo (burp, yodel, sneeze, baby, opera ...) every 6-12 s while riding; nothing is timed for the child, it is only a sound
+        const now = performance.now();
+        if (s.phase === 'done') run.idleAt = 0;
+        else if (!run.idleAt) run.idleAt = now + 6000 + Math.random() * 6000;
+        else if (now >= run.idleAt) { moo('idle'); run.idleAt = now + 6000 + Math.random() * 6000; }
+      }
     }
   }
 
@@ -1300,18 +1340,22 @@ async function boot() {
     switch (evt.type) {
       case 'launch':
         Audio.whoosh(); hud.banner('launch', `Launch! ${Math.round(evt.speedKmh || 0)} km/h`);
+        moo('jump');
         if (run.labMoment) perfectLaunch(run);
         if (run.letters.length && !run.lettersShown) { run.lettersShown = true; hud.word(run.letters); }
         break;
-      case 'flip': Audio.flip(); break;
+      case 'flip': Audio.flip(); moo('flip'); break;
       case 'land':
         Audio.land(evt.quality);
+        moo(evt.quality === 'perfect' || evt.quality === 'good' ? 'land' : 'bigLand');
+        if (evt.quality === 'perfect') { setTimeout(() => moo('bell'), 180); }
         if (evt.quality === 'perfect') { setTimeout(() => Audio.cheer(0.6), 120); labBridge.report({ event: 'perfect', n: 1 }); }
         break;
-      case 'smash': Audio.smash(); setTimeout(() => Audio.coin(), 60); break;
+      case 'smash': Audio.smash(); setTimeout(() => Audio.coin(), 60); moo(OBSTACLE_KINDS[evt.kind] && OBSTACLE_KINDS[evt.kind].splat ? 'splat' : 'smash'); break;
       case 'finishLine':
         // the engine draws FINISH LINE! itself; the HUD only adds what is new (an unlock)
         Audio.cheer(1.2); Audio.fireworks();
+        moo('finish');
         if (!run.daily) {
           const n = nextTrackId(run.trackId);
           if (n && !isUnlocked(save, n)) hud.note(`Unlocked: ${trackById(n).name}`);
@@ -1329,7 +1373,7 @@ async function boot() {
       case 'finale': Audio.explosion(0); hud.banner('finale', 'Grand Finale!'); break;  // ... KABOOM (+cash into stunts)
       case 'airTarget':
         if (evt.kind === 'ring') { Audio.ring(); run.rings += 1; }
-        else if (evt.kind === 'coin') Audio.coin();
+        else if (evt.kind === 'coin') { Audio.coin(); moo('coin'); }
         else Audio.pop();                            // balloon / blimp
         break;
       case 'orbit': Audio.orbit(); hud.banner('orbit', 'Orbit!'); break;

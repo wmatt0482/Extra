@@ -2809,7 +2809,7 @@ async function skyEraTest(browser, layout) {
     await page.waitForTimeout(300);
     const g1 = await J(page, () => ({ name: document.querySelector('#car-name').textContent, row: !document.querySelector('#sky-rides').hidden, chips: [...document.querySelectorAll('#sky-rides .sr-chip')].map((c) => c.dataset.ride), label: (document.querySelector('#sky-rides .sr-label') || {}).textContent,
       dots: document.querySelectorAll('#car-dots i').length }));
-    check(g1.row && g1.chips.join() === 'hoverbike' && g1.label === 'Sky rides' && g1.name === 'Hover Bike' && g1.dots === 12, `B: Sky era: the garage opens on the sky rides first with a "Sky rides" row (${JSON.stringify(g1)})`);
+    check(g1.row && g1.chips.join() === 'hoverbike' && g1.label === 'Sky rides' && g1.name === 'Hover Bike' && g1.dots === 13, `B: Sky era: the garage opens on the sky rides first with a "Sky rides" row (${JSON.stringify(g1)})`);
     await shot(page, layout, 'skyera-08-garage-sky-rides', 120);
     await layoutAudit(page, layout.insets, 'B garage (Sky rides row)');
     const before = await sv(page);
@@ -2839,7 +2839,7 @@ async function skyEraTest(browser, layout) {
     await page.waitForSelector(visibleSel('#screen-garage'));
     await page.waitForTimeout(250);
     const g2 = await J(page, () => ({ row: !document.querySelector('#sky-rides').hidden, name: document.querySelector('#car-name').textContent, dots: document.querySelectorAll('#car-dots i').length }));
-    check(!g2.row && g2.dots === 12, `B: Earth era: no Sky rides row, the 11 cars then the ride in the carousel (${JSON.stringify(g2)})`);
+    check(!g2.row && g2.dots === 13, `B: Earth era: no Sky rides row, the 11 cars, the ride, then the Rocket Cow in the carousel (${JSON.stringify(g2)})`);
     await page.click('#car-prev'); await page.click('#car-prev');
     await page.waitForTimeout(150);
     const lastName = await J(page, () => document.querySelector('#car-name').textContent);
@@ -2857,7 +2857,7 @@ async function skyEraTest(browser, layout) {
     const e0 = await eraState(page);
     check(e0.card && !e0.switchOn && e0.era === 'earth', `C: locked: the Sky Road card is on the title, no era tabs (${JSON.stringify(e0)})`);
     await page.click('#btn-play'); await page.waitForSelector(visibleSel('#screen-garage'));
-    check(await J(page, () => document.querySelector('#sky-rides').hidden && document.querySelectorAll('#car-dots i').length === 11), 'C: the garage has no sky rides yet (11 cars)');
+    check(await J(page, () => document.querySelector('#sky-rides').hidden && document.querySelectorAll('#car-dots i').length === 12), 'C: the garage has no sky rides yet (11 cars + the free Rocket Cow)');
     await page.click('#btn-race'); await page.waitForSelector(visibleSel('#screen-tracks'));
     check((await J(page, () => !document.querySelector('#track-era').hidden)) && (await names(page)).length === 20, 'C: the track screen shows the tabs and Earth first');
     await page.click('#track-era [data-era="sky"]');
@@ -3179,8 +3179,101 @@ async function musicOffTest(browser, layout) {
   await ctx.close();
 }
 
+// ---------- v4.3: the Moo Era (ONLY=moo runs just this, at both sizes) ----------
+// The app side of the Moo Era on the mock engine (the real engine plays every Moo track in tools/moo-play.mjs):
+//   the Earth · Sky · Moo tabs (Moo is open with nothing earned, the Sky stays gated), the free Rocket Cow (owned, not equipped, no cash spent),
+//   the silly intro card once, the Moo track list with its own chain, the tab remembered across a reload, the Garage's "Moo rides" row,
+//   choosing the cow, a Moo run, and cow sounds (Audio.moo) only while the Rocket Cow is the ride. No console errors.
+async function mooTest(browser, layout) {
+  console.log(`\n--- Moo Era (${layout.name}) ---`);
+  const sv = (page) => J(page, () => JSON.parse(localStorage.getItem('spellJump.pmia.save')));
+  const names = (page) => J(page, () => [...document.querySelectorAll('#track-grid .track-card')].map((c) => `${c.dataset.track}${c.classList.contains('locked') ? ':locked' : ''}`));
+  const { ctx, page, errors, go } = await skyEraPage(browser, layout, { days: 3, cash: 1234, fixture: false, noTeaser: true });
+  await go();
+  await J(page, () => { window.__moo = []; window.__spellJump.app.audio.moo = (k) => { window.__moo.push(k); }; });
+  await page.click('#btn-play'); await page.waitForSelector(visibleSel('#screen-garage'));
+  await page.waitForTimeout(250);
+  const s0 = await sv(page);
+  const g0 = await J(page, () => ({ dots: document.querySelectorAll('#car-dots i').length, row: document.querySelector('#sky-rides').hidden }));
+  check(g0.dots === 12 && g0.row === true, `Moo: the Garage carousel holds the 11 cars and the free Rocket Cow (no Sky ride yet) (${JSON.stringify(g0)})`);
+  await page.click('#btn-race'); await page.waitForSelector(visibleSel('#screen-tracks'));
+  await page.waitForTimeout(200);
+  const tabs = await J(page, () => [...document.querySelectorAll('#track-era .era-tab')].map((t) => `${t.dataset.era}${t.classList.contains('locked') ? ':locked' : ''}`));
+  check(tabs.join() === 'earth,sky:locked,moo', `Moo: the tabs read Earth · Sky · Moo, Sky still gated, Moo open (${tabs.join(' ')})`);
+  check(!(await J(page, () => document.querySelector('#moo-intro').hidden === false)), 'Moo: no intro card on the Earth tab');
+  await page.click('#track-era [data-era="moo"]');
+  await page.waitForTimeout(250);
+  const intro = await J(page, () => ({ open: !document.querySelector('#moo-intro').hidden, text: document.querySelector('#moo-intro .moo-card').textContent }));
+  check(intro.open && /Moo-ve over!/.test(intro.text) && /Rocket Cow/.test(intro.text), `Moo: first visit shows the silly intro card (${intro.text.replace(/\s+/g, ' ').trim()})`);
+  check((await J(page, () => window.__moo)).includes('start'), 'Moo: the card moos (Audio.moo is called)');
+  await shot(page, layout, 'moo-01-intro', 150);
+  await layoutAudit(page, layout.insets, 'Moo intro card');
+  await page.click('#moo-intro-go');
+  await page.waitForTimeout(200);
+  check(await J(page, () => document.querySelector('#moo-intro').hidden), 'Moo: one tap closes the card');
+  const t1 = await names(page);
+  const tab1 = await J(page, () => ({ on: (document.querySelector('#track-era .era-tab.on') || {}).dataset?.era, nums: [...document.querySelectorAll('#track-grid .track-num')].map((x) => x.textContent), locks: [...document.querySelectorAll('#track-grid .lock span')].map((x) => x.textContent) }));
+  check(t1.join() === 'moo-1,moo-2:locked,moo-3:locked,moo-4:locked' && tab1.on === 'moo' && /^Moo 01/.test(tab1.nums[0]) && tab1.locks[0] === 'Finish Pasture Panic', `Moo: the four tracks, one chain, moo-1 open (${t1.join(', ')})`);
+  await shot(page, layout, 'moo-02-tracks', 150);
+  await layoutAudit(page, layout.insets, 'Moo track screen');
+  const s1 = await sv(page);
+  check(s1.sky.era === 'moo' && s1.seen.moo === true && s1.owned.includes('rocketcow') && s1.cash === s0.cash && s1.selectedCar === 'beater', `Moo: the tab and the card are remembered; the cow is owned for free and not equipped (cash ${s1.cash}, car ${s1.selectedCar})`);
+  await page.click('#track-era [data-era="earth"]'); await page.waitForTimeout(150);
+  check((await names(page)).length === 20 && (await sv(page)).sky.era === 'earth', 'Moo: Earth still lists its 20 stages');
+  await page.click('#track-era [data-era="moo"]'); await page.waitForTimeout(150);
+  check(await J(page, () => document.querySelector('#moo-intro').hidden), 'Moo: the intro card does not come back');
+  // the tab survives a reload; the Garage row and the cow
+  await go();
+  check(await J(page, () => window.__spellJump.app.era) === 'moo', 'Moo: the Moo tab is remembered after a reload');
+  await J(page, () => { window.__moo = []; window.__spellJump.app.audio.moo = (k) => { window.__moo.push(k); }; });
+  await page.click('#btn-play'); await page.waitForSelector(visibleSel('#screen-garage'));
+  await page.waitForTimeout(250);
+  const g1 = await J(page, () => ({ row: !document.querySelector('#sky-rides').hidden, label: (document.querySelector('#sky-rides .sr-label') || {}).textContent, chips: [...document.querySelectorAll('#sky-rides .sr-chip')].map((c) => c.dataset.ride + (c.classList.contains('owned') ? ':owned' : '')) }));
+  check(g1.row && g1.label === 'Moo rides' && g1.chips.join() === 'rocketcow:owned', `Moo: the Garage shows a "Moo rides" row with the owned cow (${JSON.stringify(g1)})`);
+  await page.click('#sky-rides [data-ride="rocketcow"]'); await page.waitForTimeout(250);
+  const g2 = await J(page, () => ({ name: document.querySelector('#car-name').textContent, action: document.querySelector('#car-action').textContent.trim() }));
+  check(g2.name === 'Rocket Cow' && /^Select/.test(g2.action) && !/\$|\d/.test(g2.action), `Moo: the Rocket Cow card says Select, never a price (${JSON.stringify(g2)})`);
+  await shot(page, layout, 'moo-03-garage-cow', 200);
+  await layoutAudit(page, layout.insets, 'Moo garage');
+  await page.click('#car-action'); await page.waitForTimeout(200);
+  check((await sv(page)).selectedCar === 'rocketcow' && (await J(page, () => window.__moo)).includes('select'), 'Moo: choosing the cow equips it and the cow says hi (select)');
+  // a Moo run with the cow
+  await page.click('#btn-race'); await page.waitForSelector(visibleSel('#screen-tracks'));
+  await page.click('[data-track="moo-1"]');
+  await page.waitForFunction(() => window.__spellJump.spellPanel.isOpen, null, { timeout: 5000 });
+  if (await panelMode(page) === 'look') await waitMode(page, 'write', 9000);
+  const w = await J(page, () => window.__spellJump.spellPanel.word);
+  await tapKeys(page, '#sp-keyboard', w); await page.tap('#sp-keyboard [data-key="enter"]');
+  await page.waitForFunction(() => !window.__spellJump.spellPanel.isOpen, null, { timeout: 9000 });
+  await page.waitForTimeout(300);
+  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(900);
+  await shot(page, layout, 'moo-04-run', 100);
+  await layoutAudit(page, layout.insets, 'Moo run');
+  await page.waitForSelector(visibleSel('#screen-results'), { timeout: 30000 });
+  await page.keyboard.up('ArrowRight');
+  const calls = await J(page, () => window.__moo);
+  check(calls.includes('start') && calls.includes('jump'), `Moo: riding the Rocket Cow plays cow sounds (${calls.join(',')})`);
+  // another car on a Moo track: no cow sounds
+  await page.click('#res-garage'); await page.waitForSelector(visibleSel('#screen-garage'));
+  await J(page, () => { const a = window.__spellJump.app; a.save.selectedCar = 'beater'; a.persist(); window.__moo.length = 0; a.go('tracks'); });
+  await page.waitForSelector(visibleSel('#screen-tracks'));
+  await page.click('[data-track="moo-1"]');
+  await page.waitForFunction(() => window.__spellJump.spellPanel.isOpen, null, { timeout: 5000 });
+  if (await panelMode(page) === 'look') await waitMode(page, 'write', 9000);
+  const w2 = await J(page, () => window.__spellJump.spellPanel.word);
+  await tapKeys(page, '#sp-keyboard', w2); await page.tap('#sp-keyboard [data-key="enter"]');
+  await page.waitForFunction(() => !window.__spellJump.spellPanel.isOpen, null, { timeout: 9000 });
+  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(700);
+  const other = await J(page, () => ({ calls: window.__moo, car: window.__spellJump.app.save.selectedCar }));
+  check(other.calls.length === 0, 'Moo: another car on a Moo track makes no cow sounds (' + JSON.stringify(other) + ')');
+  await page.keyboard.up('ArrowRight');
+  check(errors.length === 0, `Moo: no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 const only = process.env.ONLY;
 try {
+  for (const l of LAYOUTS) if (!only || only === 'moo' || only === l.name) await mooTest(browser, l);
   for (const l of LAYOUTS) if (!only || only === l.name) await runLayout(browser, l);
   for (const l of LAYOUTS) if (!only || only === 'engage' || only === l.name) await engagement(browser, l);
   if (!only || only === 'keys') await coachKeys(browser);

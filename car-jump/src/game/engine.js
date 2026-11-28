@@ -7,6 +7,7 @@ import { carGeometry, resolveLook, carPieces } from './car.js';
 import * as CAR from './car.js';
 import * as R from './render.js';
 import * as SR from './skyRender.js';
+import { drawMooBackground } from './mooRender.js';
 import { OBSTACLE_KINDS } from '../data/tracks.js';
 import { ratingLetter, ratingScore } from '../data/rating.js';
 import { TAU, clamp, shade, luminance, mulberry32, smoothstep } from './util.js';
@@ -2239,6 +2240,7 @@ export function createGame(canvas, opts = {}) {
     const sky = !!course.sky;
     const prog = run ? run.skyT : 0;
     if (sky) SR.drawSkyBackground(ctx, view, cam, bd, t, prog, run ? run.spaceK : 0);
+    else if (course.era === 'moo') drawMooBackground(ctx, view, cam, bd, t, run ? clamp(run.com.x / Math.max(1, course.finish), 0, 1) : 0);   // v4.3 Moo Era (src/game/mooRender.js)
     else R.drawBackground(ctx, view, cam, bd, t, run ? run.spaceK : 0);
     R.worldTransform(ctx, view, cam);
     const z = cam.z;
@@ -2453,7 +2455,7 @@ export function createGame(canvas, opts = {}) {
     const spoke = luminance(g.accent) > 0.7 ? '#8a8f9c' : g.accent;
     for (let i = 0; i < r.wheels.length; i++) {
       const w = r.wheels[i];
-      if (g.legs) continue; // feet are part of the legs
+      if (g.legs || g.art === 'cow') continue; // feet are part of the legs; the Rocket Cow's skis are part of its art
       ctx.save();
       ctx.translate(w.position.x / S, -w.position.y / S);
       if (g.art === 'bike') { ctx.rotate(-ch.angle); CAR.drawHoverPad(ctx, r.wheelR[i], r.realT, lw); ctx.restore(); continue; }

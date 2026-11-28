@@ -28,6 +28,7 @@ const MAX_RUNS = Number(arg('runs', 320));
 const VERBOSE = args.includes('--verbose');
 const JITTER = Number(arg('seed-jitter', 0)); // seconds of random delay before GAS (human variance)
 const POLICY = arg('policy', 'flip'); // 'flip' (default, described above) or 'hold' (GAS held all run + nitro on the ground)
+const MOO = args.includes('--moo'); // v4.3: the Moo Era: reach of a stock Rusty and of the Rocket Cow (levels 0 / 3 / 6), see mainMoo()
 const SKY = args.includes('--sky'); // v4.0: the Sky Era economy (a Rhino player arriving from Earth), see simulateSky()
 const SKY_RHINO = Number(arg('rhino-level', 6)); // upgrade level (all four) of the Rhino on arrival
 const SPELLER = args.includes('--speller') ? Number(arg('speller', 0.75)) : null; // first-try rate, or null = v2 runs
@@ -52,6 +53,8 @@ const { CARS, CAR_BY_ID } = await import('../src/data/cars.js');
 const { TRACKS, TRACK_BY_ID } = await import('../src/data/tracks.js');
 const { SKY_TRACKS, SKY_TRACK_BY_ID } = await import('../src/data/skyTracks.js');
 const { SKY_RIDES, SKY_RIDE_BY_ID } = await import('../src/data/skyRides.js');
+const { MOO_TRACKS, MOO_TRACK_BY_ID } = await import('../src/data/mooTracks.js');
+const { MOO_RIDE_BY_ID } = await import('../src/data/mooRides.js');
 const { resolveStats, upgradeCost, MAX_LEVEL } = await import('../src/data/upgrades.js');
 const { UPGRADES } = await import('../src/data/upgrades.js');
 const { defaultSave } = await import('../src/meta/save.js');
@@ -78,7 +81,7 @@ function flightLeft(course, info, g) {
 }
 
 export function playRun({ carId, stats, trackId, onEvent, letters = null, powerScale = 1, nitroScale = 1, boostPower = 1, boostWord = 'friend', spellBoost = true }) {
-  const car = CAR_BY_ID[carId] || SKY_RIDE_BY_ID[carId], track = TRACK_BY_ID[trackId] || SKY_TRACK_BY_ID[trackId];
+  const car = CAR_BY_ID[carId] || SKY_RIDE_BY_ID[carId] || MOO_RIDE_BY_ID[carId], track = TRACK_BY_ID[trackId] || SKY_TRACK_BY_ID[trackId] || MOO_TRACK_BY_ID[trackId];
   const seed = hashString('track:' + trackId);
   const course = createCourse(track, seed);
   let summary = null;
@@ -235,7 +238,23 @@ function mainSky() {
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
-if (isMain) (SKY ? mainSky : main)();
+// ---- v4.3 Moo Era: the scripted player with a stock Rusty and with the Rocket Cow at upgrade level 0 / 3 / 6 (all four), on every Moo track
+// (no spelling bonus: launch power 100 %, nitro 100 %; a child who spells first try launches at least this hard). Reports distance and finish.
+function mainMoo() {
+  const rides = [['beater', 0], ['rocketcow', 0], ['rocketcow', 3], ['rocketcow', 6]];
+  console.log('Moo Era reach (the scripted player, distance / finish / run cash):');
+  console.log('track                        finish  grav  ' + rides.map(([c, l]) => (c + '@' + l).padEnd(20)).join(''));
+  for (const t of MOO_TRACKS) {
+    const cells = rides.map(([c, l]) => {
+      const car = CAR_BY_ID[c] || MOO_RIDE_BY_ID[c];
+      const stats = resolveStats(car, { engine: l, nitro: l, suspension: l, bonus: l });
+      const s = playRun({ carId: c, stats, trackId: t.id });
+      return (Math.round(s.distance) + 'm ' + (s.finishCrossed ? 'FIN' : '   ') + ' $' + s.cash.total).padEnd(20);
+    });
+    console.log((t.id + ' ' + t.name).padEnd(28) + ' ' + String(t.finish).padStart(5) + '  ' + String(t.gravity).padStart(4) + '  ' + cells.join(''));
+  }
+}
+if (isMain) (MOO ? mainMoo : SKY ? mainSky : main)();
 function main() {
 const t0 = Date.now();
 const res = simulate();

@@ -4,11 +4,13 @@
 // Champion"). Equipping is per car (owned cars only); the preview, the title hero and the run use the equipped look.
 // v4.0 (Sky Era): once it is open the carousel also holds the sky rides; in the Sky era they come first (and a "Sky rides" row jumps
 // to each), in the Earth era the cars come first and the rides follow. Every car and ride stays owned in both.
+// v4.3 (Moo Era): the free Rocket Cow is always in the carousel (first in the Moo era, last otherwise) and the same row shows "Moo rides".
 // v3.6: the row has two tabs, Paint and Stickers (13 paint chips used to push the stickers off the screen, so nobody
 // found them); owned chips come first, and the Stickers tab shows how many are owned.
 import { CARS, MAX_TIER } from '../data/cars.js';
 import { skyAvailable, skyRides } from '../meta/skyData.js';
 import { currentEra, skyUnlocked } from '../meta/sky.js';
+import { mooRides } from '../meta/mooData.js';
 import { SKINS, STICKERS } from '../data/cosmetics.js';
 import { earnHint, equip, equippedFor, lookFor, owns } from '../meta/engagement.js';
 import { UPGRADES, MAX_LEVEL } from '../data/upgrades.js';
@@ -32,8 +34,11 @@ export function createGarage(app) {
   let CARS_NOW = CARS;
   function carList() {
     const open = skyUnlocked(app.save) && skyAvailable() && skyRides().length > 0;
-    if (!open) return CARS;
-    return currentEra(app.save) === 'sky' ? [...skyRides(), ...CARS] : [...CARS, ...skyRides()];
+    const era = currentEra(app.save);
+    const sky = open ? skyRides() : [];
+    if (era === 'moo') return [...mooRides(), ...CARS, ...sky];
+    if (era === 'sky' && open) return [...sky, ...CARS, ...mooRides()];
+    return [...CARS, ...sky, ...mooRides()];
   }
   function syncList() {
     CARS_NOW = carList();
@@ -70,6 +75,7 @@ export function createGarage(app) {
       else { app.audio.error(); app.toast(`Need $${money(car.price - s.cash)} more`); }
     } else if (s.selectedCar !== car.id) {
       selectCar(s, car.id); app.persist();
+      if (car.art === 'cow' && app.audio.moo) app.audio.moo('select');      // v4.3: the cow says hi
     }
     render();
   });
@@ -151,14 +157,17 @@ export function createGarage(app) {
     canvas.dataset.lookSkin = eq.skin; canvas.dataset.lookSticker = eq.sticker;
   }
 
-  // the "Sky rides" row (Sky era only): one chip per ride, owned ones ticked
+  // the "Sky rides" row (Sky era only; v4.3: "Moo rides" in the Moo era): one chip per ride, owned ones ticked
   function renderRides() {
-    const sky = currentEra(app.save) === 'sky' && skyUnlocked(app.save) && skyRides().length > 0;
-    ui.rides.hidden = !sky;
+    const era = currentEra(app.save);
+    const sky = era === 'sky' && skyUnlocked(app.save) && skyRides().length > 0;
+    const moo = era === 'moo';
+    ui.rides.hidden = !(sky || moo);
+    ui.rides.setAttribute('aria-label', moo ? 'Moo rides' : 'Sky rides');
     ui.rides.replaceChildren();
-    if (!sky) return;
-    ui.rides.append(h('span', { class: 'sr-label' }, 'Sky rides'));
-    for (const r of skyRides()) {
+    if (!sky && !moo) return;
+    ui.rides.append(h('span', { class: 'sr-label' }, moo ? 'Moo rides' : 'Sky rides'));
+    for (const r of moo ? mooRides() : skyRides()) {
       const own = isOwned(app.save, r.id), on = CARS_NOW[index] && CARS_NOW[index].id === r.id;
       const b = h('button', { class: 'sr-chip' + (own ? ' owned' : '') + (on ? ' on' : ''), 'data-ride': r.id, 'data-sfx': '', 'aria-pressed': String(!!on),
         'aria-label': `${r.name}${own ? ', yours' : ', $' + money(r.price)}` }, own ? h('span', { html: icon('check') }) : null, r.name);

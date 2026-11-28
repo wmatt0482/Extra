@@ -1297,7 +1297,7 @@ test('the later save wins whole, except cash = max and cars / tracks = union (bo
   const laptop = S(day(1), (s) => { s.cash = 9000; s.owned = ['beater', 'rally']; s.selectedCar = 'rally'; s.unlocked = ['canyon', 'city']; s.settings.music = false; });
   const ipad = S(day(2), (s) => { s.cash = 4000; s.owned = ['beater']; s.unlocked = ['canyon', 'desert']; s.records.runs = 12; s.settings.music = true; });
   const m = mergeSave(laptop, ipad);
-  assert.equal(m.cash, 9000); assert.deepEqual([...m.owned].sort(), ['beater', 'rally']);
+  assert.equal(m.cash, 9000); assert.deepEqual([...m.owned].sort(), ['beater', 'rally', 'rocketcow']);
   assert.ok(m.unlocked.includes('city') && m.unlocked.includes('desert'));
   assert.equal(m.settings.music, true, 'settings from the later save'); assert.equal(m.records.runs, 12);
   assert.deepEqual(mergeSave(ipad, laptop), m, 'symmetric');
@@ -1306,7 +1306,7 @@ test('a "Reset game save" (resetAt) wins whole over older progress', () => {
   const reset = S(day(3), (s) => { s.resetAt = day(3); });
   const old = S(day(4), (s) => { s.cash = 50000; s.owned = ['beater', 'rally']; });
   const m = mergeSave(old, reset);
-  assert.equal(m.cash, 0); assert.deepEqual(m.owned, ['beater']); assert.equal(m.resetAt, day(3));
+  assert.equal(m.cash, 0); assert.deepEqual(m.owned, ['beater', 'rocketcow']); assert.equal(m.resetAt, day(3));
 });
 
 test('v3.3 save fields: xp max, streak by the later lastDay (best max, shield days union), cosmetics union + equipped from the later doc', () => {
@@ -1474,7 +1474,7 @@ await atest('encode → decode round trip, gzip (CompressionStream) and plain (n
   for (const c of [gz, plain, plain.replace(/(.{40})/g, '$1\n ')]) {
     const d = await decodeTransfer(c);
     assert.equal(d.ok, true, d.error); assert.equal(d.data.player.name, 'Nathan'); assert.equal(d.data.save.cash, 4321); assert.equal(d.data.save.xp, 777);
-    assert.deepEqual(d.data.save.owned, ['beater', 'rally']); assert.equal(d.data.words.records.enough.firstTry, 1); assert.equal(d.data.exportedAt, day(2));
+    assert.deepEqual(d.data.save.owned, ['beater', 'rally', 'rocketcow']); assert.equal(d.data.words.records.enough.firstTry, 1); assert.equal(d.data.exportedAt, day(2));
   }
   const noDS = await decodeTransfer(gz, { DecompressionStream: null });
   assert.equal(noDS.ok, false); assert.match(noDS.error, /browser/);
@@ -1502,9 +1502,9 @@ await atest('import: same name (any case) → merged with the sync rules; a new 
   const d = (await decodeTransfer(await encodeTransfer({ player: { name: 'NATHAN' }, save: s, words: w }, { now: day(2) }))).data;
   const m = applyImport(fam, d, deps, day(3));
   assert.equal(m.mode, 'merge'); assert.equal(fam.players.length, 1);
-  assert.equal(store['pnat.save'].cash, 9000); assert.deepEqual([...store['pnat.save'].owned].sort(), ['beater', 'muscle', 'rally']); assert.equal(store['pnat.save'].xp, 900);
+  assert.equal(store['pnat.save'].cash, 9000); assert.deepEqual([...store['pnat.save'].owned].sort(), ['beater', 'muscle', 'rally', 'rocketcow']); assert.equal(store['pnat.save'].xp, 900);
   assert.equal(store['pnat.words'].records.enough.firstTry, 1); assert.equal(store['pnat.words'].records.through.firstTry, 1, 'both sides\' practice kept');
-  assert.equal(m.message, 'Merged into Nathan: $9,000, 3 cars, 2 words');
+  assert.equal(m.message, 'Merged into Nathan: $9,000, 4 cars, 2 words');
   const d2 = (await decodeTransfer(await encodeTransfer({ player: { name: 'Mia', color: '#ff3b5c' }, save: s, words: w }))).data;
   const a = applyImport(fam, d2, deps, day(3));
   assert.equal(a.mode, 'add'); assert.equal(a.message, 'Added Mia'); assert.equal(store['pmia.save'].cash, 4000); assert.equal(fam.players.length, 2);
@@ -2510,18 +2510,18 @@ console.log('the Sky Era (v4.0)');
       const raw = { ...defaultSave(), cash: 5, owned: ['beater', 'hoverbike'], selectedCar: 'hoverbike', levels: { hoverbike: { engine: 4 } },
         unlocked: ['canyon', 'sky-1', 'sky-2'], selectedTrack: 'sky-2', best: { canyon: 300, 'sky-1': 1600 } };
       const n = normSave(JSON.parse(JSON.stringify(raw)));
-      assert.deepEqual(n.owned, ['beater', 'hoverbike']); assert.equal(n.selectedCar, 'hoverbike');
+      assert.deepEqual(n.owned, ['beater', 'hoverbike', 'rocketcow']); assert.equal(n.selectedCar, 'hoverbike');
       assert.ok(n.unlocked.includes('sky-1') && n.unlocked.includes('sky-2')); assert.equal(n.selectedTrack, 'sky-2');
       assert.equal(n.best['sky-1'], 1600); assert.ok(n.levels.hoverbike);
       const junk = normSave({ ...defaultSave(), owned: ['beater', '<b>', 'X Y'], unlocked: ['canyon', '../x'], best: { 'bad id!': 9 } });
-      assert.deepEqual(junk.owned, ['beater']); assert.deepEqual(junk.unlocked, ['canyon']); assert.deepEqual(junk.best, {});
+      assert.deepEqual(junk.owned, ['beater', 'rocketcow']); assert.deepEqual(junk.unlocked, ['canyon', 'moo-1']); assert.deepEqual(junk.best, {});
     } finally { SD.setSkyData({ tracks: FIX_TRACKS, rides: FIX_RIDES, source: 'fixture' }); }
   });
   test('the stand-in data loads (2 tracks, 1 ride) and the registry answers for sky ids; Earth ids are untouched', () => {
     assert.equal(loaded.source, 'fixture'); assert.deepEqual(FIX_TRACKS.map((t) => t.id), ['sky-1', 'sky-2']); assert.deepEqual(FIX_RIDES.map((r) => r.id), ['hoverbike']);
     assert.equal(SD.trackById('sky-1').era, 'sky'); assert.equal(SD.carById('hoverbike').era, 'sky'); assert.equal(SD.trackById('canyon').id, 'canyon'); assert.equal(SD.carById('beater').id, 'beater');
     assert.equal(SD.carById('nope'), null); assert.equal(SD.skyAvailable(), true);
-    assert.equal(SD.allTracks().length, 22, '20 Earth + 2 sky'); assert.equal(SD.allCars().length > 11, true);
+    assert.equal(SD.allTracks().length, 26, '20 Earth + 2 sky + 4 moo'); assert.equal(SD.allCars().length > 11, true);
     assert.deepEqual(SD.skyFirstTrackIds(), ['sky-1']);
   });
   test('bad entries are dropped (an Earth id, a missing theme) so a broken data file cannot shadow Era 1', () => {
@@ -2607,12 +2607,12 @@ console.log('the Sky Era (v4.0)');
     const raw = { v: 2, cash: 9, owned: ['beater', 'hoverbike'], selectedCar: 'hoverbike', levels: { hoverbike: { engine: 3 } }, unlocked: ['canyon', 'sky-2'], selectedTrack: 'sky-2', best: { 'sky-1': 410, canyon: 12 },
       cosmetics: { skins: [], stickers: [], equipped: { hoverbike: { skin: 'gold', sticker: 'none' } } } };
     const s = normSave(raw);
-    assert.deepEqual(s.owned, ['beater', 'hoverbike']); assert.equal(s.selectedCar, 'hoverbike'); assert.equal(s.levels.hoverbike.engine, 3);
-    assert.deepEqual(s.unlocked, ['canyon', 'sky-1', 'sky-2']); assert.equal(s.selectedTrack, 'sky-2'); assert.equal(s.best['sky-1'], 410);
+    assert.deepEqual(s.owned, ['beater', 'hoverbike', 'rocketcow']); assert.equal(s.selectedCar, 'hoverbike'); assert.equal(s.levels.hoverbike.engine, 3);
+    assert.deepEqual(s.unlocked, ['canyon', 'sky-1', 'sky-2', 'moo-1']); assert.equal(s.selectedTrack, 'sky-2'); assert.equal(s.best['sky-1'], 410);
     assert.equal(ECO.isUnlocked(s, 'sky-1'), true);
     SD.setSkyData({});
     const kept = normSave(raw);                                   // v4.0.2: before the sky data loads (or in another game's sync) the sky ids are KEPT, never erased
-    assert.deepEqual(kept.owned, ['beater', 'hoverbike']); assert.equal(kept.selectedCar, 'hoverbike'); assert.ok(kept.unlocked.includes('sky-2')); assert.equal(kept.selectedTrack, 'sky-2');
+    assert.deepEqual(kept.owned, ['beater', 'hoverbike', 'rocketcow']); assert.equal(kept.selectedCar, 'hoverbike'); assert.ok(kept.unlocked.includes('sky-2')); assert.equal(kept.selectedTrack, 'sky-2');
     SD.setSkyData({ tracks: FIX_TRACKS, rides: FIX_RIDES });
   });
   test('economy: buy a sky ride with Garage cash; upgrades work on it; finishing sky-1 opens sky-2 (their own chain); Earth stays as it was', () => {
@@ -2645,7 +2645,7 @@ console.log('the Sky Era (v4.0)');
     const a = S(day(1), (s) => { s.owned = ['beater', 'hoverbike']; s.levels.hoverbike = { engine: 2 }; s.unlocked = ['canyon', 'sky-1', 'sky-2']; s.best = { 'sky-1': 300 }; });
     const b = S(day(2), (s) => { s.owned = ['beater', 'rally']; s.levels.hoverbike = { engine: 4, nitro: 1 }; s.unlocked = ['canyon', 'city']; s.best = { 'sky-1': 500, canyon: 80 }; });
     const m = mergeSave(a, b);
-    assert.deepEqual([...m.owned].sort(), ['beater', 'hoverbike', 'rally']); assert.deepEqual(m.unlocked, ['canyon', 'city', 'sky-1', 'sky-2']);
+    assert.deepEqual([...m.owned].sort(), ['beater', 'hoverbike', 'rally', 'rocketcow']); assert.deepEqual(m.unlocked, ['canyon', 'city', 'sky-1', 'sky-2', 'moo-1']);
     assert.equal(m.levels.hoverbike.engine, 4); assert.equal(m.levels.hoverbike.nitro, 1); assert.equal(m.best['sky-1'], 500); assert.equal(m.best.canyon, 80);
   });
 
@@ -2687,6 +2687,84 @@ console.log('the Sky Era (v4.0)');
     assert.equal(SK.skyTracksText({ unlocked: [] }, tracks), 'Sky Era · 1 / 5 tracks');
   });
   SD.setSkyData({});
+}
+
+// ---------- v4.3: the Moo Era (src/meta/moo.js, mooData.js, src/data/mooTracks.js, mooRides.js) ----------
+console.log('the Moo Era (v4.3)');
+{
+  const MO = await import('../src/meta/moo.js');
+  const MD = await import('../src/meta/mooData.js');
+  const SK = await import('../src/meta/sky.js');
+  const SD = await import('../src/meta/skyData.js');
+  const ECO = await import('../src/meta/economy.js');
+  const { normalize: normSave } = await import('../src/meta/save.js');
+  const { MOO_TRACKS } = await import('../src/data/mooTracks.js');
+  const { MOO_RIDES } = await import('../src/data/mooRides.js');
+  const { OBSTACLE_KINDS } = await import('../src/data/tracks.js');
+  const doc = (t, fn) => { const s = defaultSave(); fn(s); return { updatedAt: t, data: JSON.parse(JSON.stringify(s)) }; };
+
+  test('data: four Moo tracks in their own chain (the first is open), moo-4 is low gravity, every obstacle kind exists and none explodes; one free Rocket Cow', () => {
+    assert.deepEqual(MOO_TRACKS.map((t) => t.id), ['moo-1', 'moo-2', 'moo-3', 'moo-4']);
+    assert.deepEqual(MOO_TRACKS.map((t) => t.unlockedBy), [null, 'moo-1', 'moo-2', 'moo-3']);
+    assert.ok(MOO_TRACKS.every((t) => t.era === 'moo' && t.style === 'moo' && t.theme && t.theme.moo));
+    assert.ok(MOO_TRACKS[3].gravity < 0.6 && MOO_TRACKS.slice(0, 3).every((t) => t.gravity === 1));
+    for (const t of MOO_TRACKS) for (const k of t.obstacles.kinds) { assert.ok(OBSTACLE_KINDS[k], k); assert.ok(!OBSTACLE_KINDS[k].explosive, k); }
+    assert.equal(MOO_RIDES.length, 1); assert.equal(MOO_RIDES[0].id, 'rocketcow'); assert.equal(MOO_RIDES[0].price, 0); assert.equal(MOO_RIDES[0].art, 'cow');
+    assert.deepEqual(MD.mooFirstTrackIds(), ['moo-1']);
+    assert.equal(SD.trackById('moo-3').name, 'Cheese Mountain'); assert.equal(SD.carById('rocketcow').name, 'Rocket Cow');
+  });
+  test('the grant: every new save owns the Rocket Cow once, with levels, not equipped; granting twice changes nothing; nothing is charged', () => {
+    const s = defaultSave();
+    assert.ok(s.owned.includes('rocketcow')); assert.equal(s.selectedCar, 'beater'); assert.ok(s.levels.rocketcow && s.levels.rocketcow.engine === 0);
+    assert.equal(MO.grantMoo(s), false, 'already owned: nothing added');
+    assert.equal(s.owned.filter((x) => x === 'rocketcow').length, 1);
+    const old = normSave({ cash: 77, owned: ['beater', 'rally'], selectedCar: 'rally', levels: { rally: { engine: 2 } } });   // a save from before v4.3
+    assert.ok(old.owned.includes('rocketcow')); assert.equal(old.cash, 77, 'never charged'); assert.equal(old.selectedCar, 'rally', 'never auto-equipped'); assert.equal(old.levels.rally.engine, 2);
+    assert.equal(ECO.buyCar(old, 'rocketcow').reason, 'owned');
+    assert.equal(ECO.buyUpgrade(old, 'rocketcow', 'engine').ok, false, 'no cash yet, but the upgrade path exists');
+    old.cash = 1e6; assert.equal(ECO.buyUpgrade(old, 'rocketcow', 'engine').ok, true);
+  });
+  test('tracks: moo-1 is open for everyone; crossing a finish opens the next (own chain); Earth and Sky chains are untouched', () => {
+    const s = defaultSave();
+    assert.equal(ECO.isUnlocked(s, 'moo-1'), true); assert.equal(ECO.isUnlocked(s, 'moo-2'), false);
+    assert.equal(ECO.nextTrackId('moo-1'), 'moo-2'); assert.equal(ECO.nextTrackId('moo-4'), null);
+    const r = ECO.bankRun(s, 'moo-1', { distance: 410, finishCrossed: true, cash: { total: 100 } });
+    assert.equal(r.unlocked, 'moo-2'); assert.ok(s.unlocked.includes('moo-2')); assert.equal(s.best['moo-1'], 410);
+    assert.ok(s.unlocked.includes('canyon') && !s.unlocked.includes('city'));
+    const n = normSave(JSON.parse(JSON.stringify(s)));
+    assert.ok(n.unlocked.includes('moo-1') && n.unlocked.includes('moo-2') && n.best['moo-1'] === 410, 'Moo ids survive normalize');
+    // normalized before any data could load (another game's family sync): an unknown but id-like Moo track id is still kept
+    assert.ok(normSave({ unlocked: ['canyon', 'moo-9'], best: { 'moo-9': 5 } }).best['moo-9'] === 5);
+  });
+  test('era: Moo is always open and remembered (also with the Sky locked); a locked Sky is still never chosen; old saves load as Earth', () => {
+    const s = defaultSave();
+    assert.equal(SK.setEra(s, 'moo'), 'moo'); assert.equal(SK.currentEra(s), 'moo'); assert.equal(s.sky.unlocked, false);
+    assert.equal(SK.setEra(s, 'sky'), 'earth', 'the Sky gate is untouched'); assert.equal(SK.currentEra(s), 'earth');
+    SK.setEra(s, 'moo'); assert.equal(normSave(JSON.parse(JSON.stringify(s))).sky.era, 'moo', 'the tab survives a round trip');
+    assert.equal(normSave({ cash: 5 }).sky.era, 'earth'); assert.equal(normSave({ sky: { era: 'banana' } }).sky.era, 'earth');
+    assert.ok(SK.ERAS.includes('moo'));
+  });
+  test('merge: the cow, Moo unlocks, bests and levels are unions / maxes; the intro card is seen once per child (OR); the era tab comes from the later doc', () => {
+    const a = doc(1000, (s) => { s.unlocked = ['canyon', 'moo-1', 'moo-2']; s.best = { 'moo-1': 400, 'moo-2': 100 }; s.levels.rocketcow.engine = 3; s.seen.moo = true; s.sky.era = 'moo'; });
+    const b = doc(2000, (s) => { s.unlocked = ['canyon', 'moo-1']; s.best = { 'moo-1': 450 }; s.levels.rocketcow.nitro = 2; s.sky.era = 'earth'; });
+    const m = mergeSave(a, b);
+    assert.ok(m.owned.includes('rocketcow')); assert.deepEqual(m.unlocked.filter((x) => x.startsWith('moo')), ['moo-1', 'moo-2']);
+    assert.equal(m.best['moo-1'], 450); assert.equal(m.best['moo-2'], 100); assert.equal(m.levels.rocketcow.engine, 3); assert.equal(m.levels.rocketcow.nitro, 2);
+    assert.equal(m.seen.moo, true); assert.equal(m.sky.era, 'earth', 'the later doc (b) chose Earth');
+    const m2 = mergeSave(b, a); assert.deepEqual(m2.unlocked, m.unlocked); assert.equal(m2.seen.moo, true);
+    const c = doc(3000, (s) => { s.sky.era = 'moo'; });
+    assert.equal(mergeSave(a, c).sky.era, 'moo');
+    // a remote doc from an app without the cow still ends up with it
+    const old = { updatedAt: 4000, data: { cash: 5, owned: ['beater'], levels: { beater: {} }, unlocked: ['canyon'], best: {} } };
+    assert.ok(mergeSave(a, old).owned.includes('rocketcow')); assert.ok(mergeSave(old, a).owned.includes('rocketcow'));
+  });
+  test('intro card + Lab line: due once, then seen; "Moo Era · 2 / 4 tracks" counts the open tracks', () => {
+    const s = defaultSave();
+    assert.equal(MO.mooIntroDue(s), true); MO.markMooSeen(s); assert.equal(MO.mooIntroDue(s), false);
+    assert.equal(normSave(JSON.parse(JSON.stringify(s))).seen.moo, true);
+    assert.equal(MO.mooTracksText({ unlocked: ['canyon'] }, MOO_TRACKS), 'Moo Era · 1 / 4 tracks');
+    assert.equal(MO.mooTracksText({ unlocked: ['canyon', 'moo-2'] }, MOO_TRACKS), 'Moo Era · 2 / 4 tracks');
+  });
 }
 
 console.log(`\n${passed} passed, ${failures.length} failed`);

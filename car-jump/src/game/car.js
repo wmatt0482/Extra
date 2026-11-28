@@ -3,6 +3,7 @@
 
 import { shade, luminance, mix, withAlpha, mulberry32 } from './util.js';
 import { SKIN_BY_ID, STICKER_BY_ID } from '../data/cosmetics.js';
+import * as MOOART from './mooArt.js';   // v4.3 Moo Era: the Rocket Cow (drawMooRide / paintMooRide)
 
 function polyCentroid(pts) {
   let a = 0, cx = 0, cy = 0;
@@ -193,6 +194,8 @@ function pathPoly(ctx, pts) {
 // Draw the chassis in its local frame. Caller sets transform so that data coords map to world.
 // lw = outline width in world units.
 export function drawChassis(ctx, g, lw, t, nitroOn, lost = null) {
+  // v4.3 Moo Era: the Rocket Cow is one piece of art (cow, rider, rocket, skis); the engine draws no wheels for it
+  if (g.art === 'cow' && typeof MOOART.drawMooRide === 'function') { MOOART.drawMooRide(ctx, g, lw, t, nitroOn, {}); return; }
   // nitro flame (behind body)
   if (nitroOn) {
     const [ex, ey] = g.exhaust;
@@ -441,6 +444,7 @@ const rideGeoms = new WeakMap();
 export function paintRide(ctx, car, lw, t = 0, look = null) {
   let g = rideGeoms.get(car);
   if (!g || look) { g = carGeometry(car, look || {}); if (!look) rideGeoms.set(car, g); }
+  if (car.art === 'cow' && typeof MOOART.paintMooRide === 'function') { ctx.save(); MOOART.paintMooRide(ctx, car, lw, t); ctx.restore(); return; }   // v4.3
   ctx.save();
   const legs = car.legs;
   if (legs) car.wheels.forEach((w, i) => { const hip = legs.hips[Math.min(i, legs.hips.length - 1)]; drawMechLeg(ctx, hip[0], hip[1], w.x, w.y, legs.thigh, legs.shin, lw, g.colorDark, g.accent, 0); });

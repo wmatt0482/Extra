@@ -559,6 +559,7 @@ export function createCourse(track, seed) {
   return {
     track, seed, H, L, plateau, lipY, topY, bottomY, rampStart, dropStart, dropEnd, kickLen, xL,
     finish: track.finish,
+    era: track.era || 'earth',   // v4.3: the Moo Era's backdrop is chosen by it
     rampY, rampSlope, groundY, groundSlope, surfaceY, rampPts, propsInChunk,
     startX: rampStart + 3.2,
     // v2

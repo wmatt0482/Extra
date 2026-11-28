@@ -6,6 +6,7 @@
 // Tests and screenshots can seed it by hand (setSkyData) or load the stand-in files in tools/fixtures/sky/ (loadSkyData({ fixtures: true })).
 import { CARS, CAR_BY_ID } from '../data/cars.js';
 import { TRACKS, TRACK_BY_ID } from '../data/tracks.js';
+import { mooRideById, mooRides, mooTrackById, mooTracks } from './mooData.js';   // v4.3: the Moo Era (always open, static data)
 
 const reg = { tracks: [], rides: [], trackById: {}, rideById: {}, source: 'none' };
 
@@ -25,13 +26,13 @@ export const skySource = () => reg.source;
 /** The Sky Era has something to open: at least one track (rides alone are not an era). */
 export const skyAvailable = () => reg.tracks.length > 0;
 
-export const carById = (id) => CAR_BY_ID[id] || reg.rideById[id] || null;
-export const trackById = (id) => TRACK_BY_ID[id] || reg.trackById[id] || null;
+export const carById = (id) => CAR_BY_ID[id] || reg.rideById[id] || mooRideById(id);
+export const trackById = (id) => TRACK_BY_ID[id] || reg.trackById[id] || mooTrackById(id);
 export const isSkyTrack = (id) => !!reg.trackById[id];
 export const isSkyRide = (id) => !!reg.rideById[id];
-/** Earth tracks first, then the sky's, each in its own order (the unlock chains are separate). */
-export const allTracks = () => (reg.tracks.length ? [...TRACKS, ...reg.tracks] : TRACKS);
-export const allCars = () => (reg.rides.length ? [...CARS, ...reg.rides] : CARS);
+/** Earth tracks first, then the sky's, then the Moo Era's, each in its own order (the unlock chains are separate). */
+export const allTracks = () => [...TRACKS, ...reg.tracks, ...mooTracks()];
+export const allCars = () => [...CARS, ...reg.rides, ...mooRides()];
 /** The first sky track has no unlockedBy: it is open as soon as the era is. */
 export const skyFirstTrackIds = () => reg.tracks.filter((t) => !t.unlockedBy).map((t) => t.id);
 

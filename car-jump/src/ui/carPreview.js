@@ -1,6 +1,6 @@
 // Procedural car drawing for the garage / daily preview. Uses car.body (+y up) and car.wheels only.
 // v3.3 cosmetics: pass { skin, sticker } (ids like 'flames' / 'star', or cosmetics.js entries; null = stock).
-import { carGeometry, resolveLook, drawDecal, drawSticker, drawRoofEmblem } from '../game/car.js';
+import { carGeometry, resolveLook, drawDecal, drawSticker, drawRoofEmblem, paintRide } from '../game/car.js';
 
 export function drawCar(canvas, car, { spin = 0, bob = 0, floor = true, dx = 0, alpha = 1, skin = null, sticker = null } = {}) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -57,6 +57,7 @@ function lookGeom(car, look) {
 
 // Paint a car in car space (meters, +y up) on an already-transformed context. lw = 1 px in car units.
 export function paintCar(ctx, car, lw, spin = 0, look = null) {
+  if (car.art === 'cow') { paintRide(ctx, car, lw, spin / 6); return; }   // v4.3 Moo Era: the Rocket Cow is drawn by its own art (src/game/mooArt.js)
   const lg = look ? lookGeom(car, look) : null;
   if (lg) car = { ...car, color: lg.color, accent: lg.accent };
   let maxY = -Infinity;

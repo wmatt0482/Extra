@@ -761,6 +761,25 @@ Simulated 480 runs in 177.0 s; lifetime sky earnings $36,534,043.
   the engine's sim speed via `?sim=3`, a test knob), `ONLY=skyreal node tools/ui-smoke.mjs` (the Sky part on the real data files). The fixtures in `tools/fixtures/sky/`
   remain only for the fast ui-smoke paths (`?mock=1&skyfixture=1`); the mock engine mirrors the real events and `summary.boost` / `summary.sky`.
 
+## v4.3.0: the Moo Era (changelog)
+
+A silly bonus third era, open to everyone from the day it ships (no gate, no road, no parent switch). Build contract: `docs/V4.3-MOO.md`.
+
+- **The Rocket Cow**: a round spotted cow on skis with a rocket booster (NITRO is the rocket). Free: granted once to every player (owned, never charged,
+  never auto-equipped; `save.normalize()` re-grants it, so a save from an older app or a merge always has it). Any car can drive Moo tracks and the cow can drive Earth.
+  Data in `src/data/mooRides.js` (`art: 'cow'`), art in `src/game/mooArt.js`.
+- **Four tracks** in their own unlock chain (`src/data/mooTracks.js`, Earth-style ground courses, no explosives, a tumble is a silly bounce):
+  `moo-1` Pasture Panic (finish 400 m), `moo-2` Dairy Dash (650 m), `moo-3` Cheese Mountain (800 m), `moo-4` Milky Way (1,500 m, 0.45 g). Moo props (hay, milk can, cheese,
+  moon-milk bottle, fence) are `OBSTACLE_KINDS` entries with `art` naming their `MOO_PROPS` drawing; milk props splat. `tools/economy-sim.mjs --moo` reports the reach of a stock Rusty and the cow at
+  upgrade level 0 / 3 / 6: Rusty finishes moo-1 after a couple of upgrades like Climb Canyon, the cow at level 6 finishes all four.
+- **Eras are `earth | sky | moo`**: the Tracks screen has an Earth · Sky · Moo tab (Moo always open, Sky keeps its gate); the tab is remembered in `save.sky.era`
+  (old saves load as Earth; the sync merge takes the later doc's choice). The Garage carousel holds the cow (first in the Moo era, last otherwise) and a "Moo rides" row.
+  The first visit to the Moo tab shows a short silly card ("Moo-ve over!", `save.seen.moo`, merged OR) with a moo. The Lab card line says "Moo Era · 2 / 4 tracks" once the Moo tab was visited.
+- **Cow sounds** (synthesized, no speech; `Audio.moo(kind)`, src/mooSounds.js) only while riding the Rocket Cow: start, jump, big air, land / big land, flip, nitro on, coin, smash, splat, finish, an idle moo every 6-12 s, bell, and `select` in the Garage.
+  Every call is guarded (`Audio.moo && Audio.moo(kind)`); other cars keep their normal sounds; the Sound switch mutes them.
+- **Tests**: spelling-tests (data, grant, era, merge, intro), `ONLY=moo node tools/ui-smoke.mjs` (tabs, free cow, intro card, Garage row, a Moo run, sounds only with the cow), and
+  `node tools/moo-play.mjs` (the real engine drives the cow to every Moo finish line at both phone sizes). sw.js precaches the Moo files.
+
 ## v4.2.0: two ways into the Sky Era (changelog)
 
 - Beating every Earth track now opens the Sky Era too, whatever the Sky Road says (a child who raced through Earth was told nothing and waited for the road). The road's 15 mission days still open it as before, and so does the parent's "Open the Sky Era now".

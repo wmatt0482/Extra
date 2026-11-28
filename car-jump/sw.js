@@ -11,7 +11,7 @@
 // v3.9: certificate.html (the printable Friday Test certificate) is its own network-first page, never answered with index.html; the
 // Lab (/lab/src/index.js, one folder up) is OPTIONAL: the game starts and plays without it, and the modules the page loaded are cached
 // by the 'cache-urls' message like any other.
-const VERSION = 'spell-jump-v4.2.0';
+const VERSION = 'spell-jump-v4.3.0';
 const TTS_CACHE = 'spell-jump-tts-v1';
 const NETWORK_TIMEOUT_MS = 3000;
 const SHELL = [
@@ -34,6 +34,12 @@ const SHELL = [
   'src/data/classLists.js',
   'src/data/skyTracks.js',
   'src/data/skyRides.js',
+  'src/data/mooTracks.js',
+  'src/data/mooRides.js',
+  'src/meta/moo.js',
+  'src/meta/mooData.js',
+  'src/game/mooArt.js',
+  'src/game/mooRender.js',
   'src/meta/save.js',
   'src/meta/economy.js',
   'src/meta/goals.js',

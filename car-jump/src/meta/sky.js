@@ -5,7 +5,8 @@
 //                 "Open the Sky Era now" (unlockSky 'parent')
 //   at            when it opened (ms; 0 while locked); merged across devices as the earliest
 //   ceremonySeen  the one-time unlock ceremony has started on some device (merged OR, so it plays once per child, not once per device)
-//   era           'earth' | 'sky': the tab the child last chose (merged from the later doc); a locked era is always 'earth'
+//   era           'earth' | 'sky' | 'moo': the tab the child last chose (merged from the later doc); a locked Sky is always 'earth'.
+//                 v4.3: the Moo Era has no gate, so 'moo' is always allowed (older apps read an unknown era as 'earth': harmless)
 //
 // Nothing here ever takes anything away: no save ever goes back to locked, and Earth is never blocked.
 import { SKY_ROAD_STEPS, milestoneFor, skyRoadSteps } from './skyRoad.js';
@@ -20,7 +21,7 @@ export function earthComplete(save) {
   return TRACKS.every((t) => (save.best[t.id] || 0) >= t.finish || TRACKS.some((x) => x.unlockedBy === t.id && open.includes(x.id)));
 }
 
-export const ERAS = ['earth', 'sky'];
+export const ERAS = ['earth', 'sky', 'moo'];
 export const defaultSky = () => ({ unlocked: false, at: 0, ceremonySeen: false, era: 'earth' });
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
@@ -32,7 +33,7 @@ export function normalizeSky(raw) {
   d.unlocked = raw.unlocked === true;
   d.at = d.unlocked ? Math.max(0, Math.floor(num(raw.at))) : 0;
   d.ceremonySeen = d.unlocked && raw.ceremonySeen === true;
-  d.era = d.unlocked && raw.era === 'sky' ? 'sky' : 'earth';
+  d.era = raw.era === 'moo' ? 'moo' : d.unlocked && raw.era === 'sky' ? 'sky' : 'earth';
   return d;
 }
 
@@ -46,13 +47,13 @@ export function mergeSky(later, other) {
     at: ats.length ? Math.min(...ats) : 0,
     ceremonySeen: a.ceremonySeen || b.ceremonySeen,
     // the later doc's choice, unless that doc has not unlocked the era (then the other's)
-    era: a.unlocked ? a.era : b.era,
+    era: a.unlocked || a.era === 'moo' || !b.unlocked ? a.era : b.era,
   });
 }
 
 export const skyUnlocked = (save) => !!(save && save.sky && save.sky.unlocked);
-/** The era the app shows now: the saved choice, but 'earth' whenever the sky is locked or has no data. */
-export const currentEra = (save) => (skyUnlocked(save) && skyAvailable() && save.sky.era === 'sky' ? 'sky' : 'earth');
+/** The era the app shows now: the saved choice, but 'earth' whenever the sky is locked or has no data (the Moo Era is always open). */
+export const currentEra = (save) => (save && save.sky && save.sky.era === 'moo' ? 'moo' : skyUnlocked(save) && skyAvailable() && save.sky.era === 'sky' ? 'sky' : 'earth');
 
 /** Open the era (a parent's "Open the Sky Era now" and the road's 15 / 15 do the same thing). Returns true when this call opened it. */
 export function unlockSky(save, now = Date.now()) {
@@ -71,11 +72,11 @@ export function autoUnlock(save, now = Date.now()) {
   return unlockSky(save, now);
 }
 
-/** Remember the child's tab. A locked sky cannot be chosen. Returns the era now saved. */
+/** Remember the child's tab. A locked sky cannot be chosen; Moo always can. Returns the era now saved. */
 export function setEra(save, era) {
   if (!save) return 'earth';
   if (!save.sky || typeof save.sky !== 'object') save.sky = defaultSky();
-  save.sky.era = save.sky.unlocked && era === 'sky' ? 'sky' : 'earth';
+  save.sky.era = era === 'moo' ? 'moo' : save.sky.unlocked && era === 'sky' ? 'sky' : 'earth';
   return save.sky.era;
 }
 
