@@ -3,6 +3,8 @@
 // under them exactly like under the device voice). The AudioContext is created and resumed inside the first user
 // gesture (iOS requirement). All calls are safe before unlock (no-ops).
 
+import { playMoo } from './mooSounds.js';
+
 const AC = typeof window !== 'undefined' ? (window.AudioContext || window.webkitAudioContext) : null;
 
 function createAudio() {
@@ -483,6 +485,12 @@ function createAudio() {
       let session = null;
       try { const as = typeof navigator !== 'undefined' ? navigator.audioSession : null; if (as) session = { type: as.type, state: as.state }; } catch (_) { /* ignore */ }
       return { state: ctx.state, sampleRate: ctx.sampleRate, currentTime: ctx.currentTime, baseLatency: ctx.baseLatency, outputLatency: ctx.outputLatency, session, stalls: voiceStalls, unlocked };
+    },
+    /** v4.3 Moo Era: a synthesized cow sound on the effects bus (the Sound switch mutes it, the music switch does not).
+     *  kinds: start jump air land bigLand flip boost coin smash splat finish idle select bell. opts: { variation, pitch, vol, at }. */
+    moo(kind, opts) {
+      if (!ready()) return null;
+      try { return playMoo(ctx, sfxBus, kind, opts); } catch (_) { return null; }
     },
     suspend() { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); },
     resume() { if (ctx && unlocked && ctx.state !== 'running') ctx.resume().catch(() => {}); },
