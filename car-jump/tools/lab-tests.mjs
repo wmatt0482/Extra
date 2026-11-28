@@ -25,9 +25,11 @@ const src = (p) => pathToFileURL(path.join(ROOT, 'src', p)).href;
 // ---------- 1. the economy snapshot ----------
 console.log('economy snapshot (the Lab never changes a number the game computes)');
 // v4.0: meta/economy.js was re-hashed once: it resolves cars / tracks through the Sky Era registry (src/meta/skyData.js) so a sky ride or track id works; the numbers it computes are unchanged.
+// v4.3: re-hashed once more for the Moo Era: data/tracks gained five new obstacle kinds (moohay, milkcan, cheese, moonmilk, fence; no existing kind
+// or track changed) and meta/economy's isUnlocked also opens moo-1 (no price, reward or upgrade cost changed).
 const SNAPSHOT = {
-  'data/cars': 'db27005de5bc4792', 'data/tracks': '080fb267650438fd', 'data/upgrades': 'dce2100d50d6c58b', 'data/rating': '0f0bc028f39fa8af',
-  'data/cosmetics': 'dee1cd6f13ea07ee', 'meta/economy': '42bc9e2e58f4d900', 'meta/goals': '9d0b88caaecb954d', 'meta/daily': '97174e039177deab',
+  'data/cars': 'db27005de5bc4792', 'data/tracks': '707da704e9153d7c', 'data/upgrades': 'dce2100d50d6c58b', 'data/rating': '0f0bc028f39fa8af',
+  'data/cosmetics': 'dee1cd6f13ea07ee', 'meta/economy': 'cecd40b23060dccf', 'meta/goals': '9d0b88caaecb954d', 'meta/daily': '97174e039177deab',
 };
 const canon = (v) => (typeof v === 'function' ? 'fn:' + v.toString() : JSON.stringify(v));
 for (const [m, want] of Object.entries(SNAPSHOT)) {
