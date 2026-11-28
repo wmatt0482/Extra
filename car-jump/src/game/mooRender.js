@@ -104,7 +104,7 @@ export function createMooBackdrop(track, seed) {
     bd.mid.push(...place(3, () => ({ t: 'mouse', s: 1 })));
   } else {
     bd.far = place(8, () => ({ t: 'crater', w: 240 + rand() * 260, h: 40 + rand() * 50 }));
-    bd.bottles = place(9, () => ({ y: 0.12 + rand() * 0.5, s: 0.7 + rand() * 0.8, p: rand() * TAU, k: 0.02 + rand() * 0.05 }));
+    bd.bottles = place(5, () => ({ y: 0.08 + rand() * 0.3, s: 0.7 + rand() * 0.8, p: rand() * TAU, k: 0.02 + rand() * 0.05 }));
     bd.mid = place(9, () => ({ t: 'rock', w: 50 + rand() * 70, h: 20 + rand() * 30 }));
   }
   return bd;
@@ -329,7 +329,7 @@ export function drawMooBackground(ctx, view, cam, bd, t, prog = 0) {
       for (let k = start - per; k < W + 60; k += per) {
         const x = k + (b.x % per) * 1;
         if (x < -40 || x > W + 40) continue;
-        drawBottle(ctx, x, b.y * H + Math.sin(t * 0.9 + b.p) * 8, (1.2 + 0.8 * b.s) * clamp(su / 420, 0.8, 1.5), Math.sin(t * 0.5 + b.p) * 0.7 + b.p);
+        drawBottle(ctx, x, b.y * H + Math.sin(t * 0.9 + b.p) * 8, (0.45 + 0.3 * b.s) * clamp(su / 420, 0.8, 1.3), Math.sin(t * 0.5 + b.p) * 0.7 + b.p);
       }
     }
   } else {

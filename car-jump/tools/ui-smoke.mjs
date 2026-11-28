@@ -1602,7 +1602,7 @@ async function levelsTest(browser, layout) {
   await page.waitForSelector(visibleSel('#screen-title'));
   await instrument(page);
   const save0 = await readSave(page);
-  const earthUnlocked = save0.unlocked.filter((id) => !id.startsWith('sky-'));   // v4.0: the first sky track is open with the era (real data files)
+  const earthUnlocked = save0.unlocked.filter((id) => !id.startsWith('sky-') && !id.startsWith('moo-'));   // v4.0: the first sky track is open with the era (real data files); v4.3: moo-1 is open for everyone
   check(save0.selectedCar === 'super' && earthUnlocked.length === 1, `start: Vantablack GT selected, ${earthUnlocked.length} track unlocked`);
   await page.click('#btn-play');
   await page.waitForSelector(visibleSel('#screen-garage'));
