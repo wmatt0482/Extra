@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moo Era gallery</title>
+<style>
+  body { margin: 0; padding: 12px 16px 40px; background: #1b1830; color: #f4f0ff; font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 4px 0 2px; }
+  h2 { font-size: 15px; margin: 22px 0 6px; color: #ffd23f; }
+  p.n { margin: 0 0 8px; opacity: .7; font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { font-size: 11px; opacity: .65; margin-top: 2px; }
+  canvas { display: block; max-width: 100%; height: auto; border-radius: 10px; background: #fff; }
+</style>
+</head>
+<body>
+<h1>Spell Jump: the Moo Era gallery</h1>
+<p class="n">Add <code>?still</code> to freeze time (<code>?t=2.5</code> sets it). Cow tiles, the Garage card, four backdrops at phone (390 wide) and tablet (820 wide), five props.</p>
+<div id="root"></div>
+<script type="module">
+import { drawMooRide, paintMooRide } from '../src/game/mooArt.js';
+import { createMooBackdrop, drawMooBackground, MOO_PROPS, MOO_SPLAT } from '../src/game/mooRender.js';
+
+const q = new URLSearchParams(location.search);
+const STILL = q.has('still') || q.has('t');
+const T0 = q.has('t') ? parseFloat(q.get('t')) : 1.3;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const root = document.getElementById('root');
+const jobs = [];
+
+function section(title) {
+  const h = document.createElement('h2'); h.textContent = title; root.appendChild(h);
+  const row = document.createElement('div'); row.className = 'row'; root.appendChild(row);
+  return row;
+}
+function tile(row, w, h, cap, draw) {
+  const f = document.createElement('figure'), c = document.createElement('canvas');
+  c.width = w * DPR; c.height = h * DPR; c.style.width = w + 'px';
+  const fc = document.createElement('figcaption'); fc.textContent = cap;
+  f.append(c, fc); row.appendChild(f);
+  jobs.push({ ctx: c.getContext('2d'), w, h, draw });
+}
+
+// a car-like geometry for the Rocket Cow (what mooRides.js is expected to provide)
+const G = { minX: -1.7, maxX: 1.7, minY: -0.25, maxY: 1.0, color: '#e8483c', accent: '#3aa0ff', outline: '#1d1b26',
+  wheels: [{ x: -1.0, y: -0.55, r: 0.4 }, { x: 1.05, y: -0.55, r: 0.4 }] };
+const COW = { id: 'rocketcow', art: 'cow', color: G.color, accent: G.accent, body: [[-1.7, -0.25], [1.7, 1.0]], wheels: G.wheels };
+
+// world transform: y up, `z` px per metre, origin at (ox, oy) px
+function world(ctx, ox, oy, z) { ctx.setTransform(DPR * z, 0, 0, -DPR * z, DPR * ox, DPR * oy); }
+
+const bgs = {};
+for (const [id, k] of [['moo-1', 'pasture'], ['moo-2', 'farm'], ['moo-3', 'cheese'], ['moo-4', 'space']]) bgs[k] = createMooBackdrop({ id, theme: {} }, 3);
+
+function cowTile(row, label, opts, nitro, tilt, bgKind) {
+  tile(row, 390, 250, label, (ctx, w, h, t) => {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const bd = bgs[bgKind];
+    drawMooBackground(ctx, { W: w, H: h, dpr: DPR }, { x: 0, y: 0, z: 16 }, bd, t, 0.3);
+    ctx.fillStyle = bd.pal.near; ctx.fillRect(0, h * 0.84, w, h);
+    world(ctx, w * 0.5, h * 0.84, 62);
+    ctx.translate(0, 0.95 + (opts.air ? 0.9 : 0));
+    ctx.rotate(tilt);
+    drawMooRide(ctx, G, 0.06, t, nitro, { ...opts, still: STILL });
+  });
+}
+
+let row = section('Rocket Cow');
+cowTile(row, 'still (on the ground, speed 4)', { speed: 4, air: 0 }, false, 0, 'pasture');
+cowTile(row, 'nitro on (speed 22)', { speed: 22, air: 0 }, true, 0, 'farm');
+cowTile(row, 'mid-air (nitro, tilted up)', { speed: 18, air: 1 }, true, 0.28, 'space');
+cowTile(row, 'mid-air, no nitro, nose down', { speed: 14, air: 1 }, false, -0.3, 'cheese');
+row = section('Garage card (paintMooRide)');
+tile(row, 390, 220, 'paintMooRide', (ctx, w, h, t) => {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2b2650'); g.addColorStop(1, '#4a3b86'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  world(ctx, w / 2, h * 0.62, 72);
+  paintMooRide(ctx, COW, 0.05, t);
+});
+
+const NAMES = { pasture: 'moo-1 Pasture Panic', farm: 'moo-2 Dairy Dash', cheese: 'moo-3 Cheese Mountain', space: 'moo-4 Milky Way' };
+for (const [kind, name] of Object.entries(NAMES)) {
+  row = section('Backdrop: ' + name);
+  for (const [w, h, cap] of [[390, 300, 'phone (390 x 300)'], [820, 320, 'tablet (820 x 320)']]) {
+    tile(row, w, h, cap, (ctx, W, H, t) => {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const bd = bgs[kind];
+      const camx = STILL ? 400 : 400 + t * 10;
+      drawMooBackground(ctx, { W, H, dpr: DPR }, { x: camx, y: 0, z: 16 }, bd, t, 0.4);
+      ctx.fillStyle = bd.pal.near; ctx.fillRect(0, H * 0.82, W, H);
+      ctx.strokeStyle = '#1d1b26'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, H * 0.82); ctx.lineTo(W, H * 0.82); ctx.stroke();
+      world(ctx, W * 0.3, H * 0.82, 56); ctx.translate(0, 0.95);
+      drawMooRide(ctx, G, 0.06, t, false, { speed: 12, still: STILL });
+    });
+  }
+}
+
+row = section('Props (smash colours as dots)');
+for (const [kind, def] of Object.entries(MOO_PROPS)) {
+  tile(row, 180, 190, `${kind}  ${def.w} x ${def.h} m`, (ctx, w, h, t) => {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#9fdcff'); g.addColorStop(1, '#e6f6ff'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#66c45a'; ctx.fillRect(0, h - 40, w, 40);
+    world(ctx, w / 2, h - 40, 78); ctx.translate(0, def.h / 2);
+    def.draw(ctx, kind, def, def.w, def.h, 0, 1, 0.045, 'single');
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    (MOO_SPLAT[kind] || []).forEach((c, i) => { ctx.fillStyle = c; ctx.strokeStyle = '#1d1b26'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(14 + i * 20, 14, 7, 0, 7); ctx.fill(); ctx.stroke(); });
+  });
+}
+
+function frame(now) {
+  const t = STILL ? T0 : now / 1000;
+  for (const j of jobs) { j.ctx.save(); j.draw(j.ctx, j.w, j.h, t); j.ctx.restore(); }
+  if (!STILL) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__done = true;
+</script>
+</body>
+</html>

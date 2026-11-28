@@ -5,7 +5,7 @@ import { TAU, mulberry32, clamp, mix, shade, withAlpha, luminance } from './util
 import { drawChassis, drawWheel } from './car.js';
 import { createSkyBackdrop } from './skyRender.js';
 import { createMooBackdrop } from './mooRender.js';
-import { MOO_PROPS } from './mooArt.js';
+import { MOO_PROPS } from './mooRender.js';
 
 export const OUT = '#1d1b26';
 const FONT = '900 {S}px "Arial Black", "Helvetica Neue", system-ui, -apple-system, sans-serif';
