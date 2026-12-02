@@ -1,0 +1,239 @@
+// Laundry Ping: one ESP32-C3, two MPU6050 accelerometers (one stuck to the
+// washer, one to the dryer), and a push notification through ntfy when a
+// cycle finishes. Settings are in config.h.
+
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <HTTPClient.h>
+#include <Wire.h>
+#include <math.h>
+#include "config.h"
+#include "cycle_detector.h"
+
+static const uint32_t SAMPLE_INTERVAL_MS = 10;   // 100 Hz
+static const uint16_t SAMPLES_PER_WINDOW = 100;  // one-second windows
+
+struct Machine {
+  const char *name;
+  uint8_t addr;
+  float thresholdMg;
+  const char *doneTitle;
+  const char *remindTitle;
+  const char *tag;  // ntfy emoji shortcode
+  CycleDetector detector;
+  bool sensorOk;
+  double sum;
+  double sumSq;
+  uint16_t samples;
+};
+
+static Machine machines[] = {
+  {"Washer", WASHER_ADDR, WASHER_THRESHOLD_MG, WASHER_DONE_TITLE,
+   WASHER_REMIND_TITLE, "basket", CycleDetector(WASHER_CYCLE), false, 0, 0, 0},
+  {"Dryer", DRYER_ADDR, DRYER_THRESHOLD_MG, DRYER_DONE_TITLE,
+   DRYER_REMIND_TITLE, "shirt", CycleDetector(DRYER_CYCLE), false, 0, 0, 0},
+};
+static const size_t MACHINE_COUNT = sizeof(machines) / sizeof(machines[0]);
+
+// ---- Outgoing notifications -------------------------------------------
+// A small queue so a WiFi hiccup at the end of a cycle doesn't lose the push.
+struct Push {
+  String title;
+  String body;
+  String tag;
+  uint8_t attempts;
+};
+static const size_t QUEUE_SIZE = 6;
+static const uint8_t MAX_ATTEMPTS = 20;  // ~10 minutes at 30 s spacing
+static Push queue[QUEUE_SIZE];
+static size_t queueLen = 0;
+static uint32_t nextSendMs = 0;
+
+static void enqueue(const String &title, const String &body, const char *tag) {
+  if (queueLen == QUEUE_SIZE) {  // drop the oldest
+    for (size_t i = 1; i < QUEUE_SIZE; i++) queue[i - 1] = queue[i];
+    queueLen--;
+  }
+  queue[queueLen++] = {title, body, String(tag), 0};
+  nextSendMs = millis();
+}
+
+static bool sendPush(const Push &p) {
+  if (WiFi.status() != WL_CONNECTED) return false;
+  WiFiClientSecure client;
+  // The connection is encrypted but the server certificate is not checked.
+  // That keeps the sketch free of a pinned certificate that would expire;
+  // the cost is that someone on your network could impersonate ntfy and
+  // learn the topic name. Acceptable for laundry.
+  client.setInsecure();
+  HTTPClient http;
+  http.setTimeout(8000);
+  String url = String("https://") + NTFY_HOST + "/" + NTFY_TOPIC;
+  if (!http.begin(client, url)) return false;
+  http.addHeader("Title", p.title);
+  http.addHeader("Tags", p.tag);
+  int code = http.POST(p.body);
+  http.end();
+  Serial.printf("[push] \"%s\" -> HTTP %d\n", p.title.c_str(), code);
+  return code >= 200 && code < 300;
+}
+
+static void serviceQueue() {
+  if (queueLen == 0 || (int32_t)(millis() - nextSendMs) < 0) return;
+  Push &p = queue[0];
+  if (sendPush(p) || ++p.attempts >= MAX_ATTEMPTS) {
+    for (size_t i = 1; i < queueLen; i++) queue[i - 1] = queue[i];
+    queueLen--;
+    nextSendMs = millis() + 500;
+  } else {
+    nextSendMs = millis() + 30000;
+  }
+}
+
+// ---- MPU6050 ------------------------------------------------------------
+static bool writeReg(uint8_t addr, uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(addr);
+  Wire.write(reg);
+  Wire.write(value);
+  return Wire.endTransmission() == 0;
+}
+
+static bool initSensor(uint8_t addr) {
+  // Wake from sleep, then set the low-pass filter to ~44 Hz so one-second
+  // windows see drum and motor vibration without high-frequency noise.
+  return writeReg(addr, 0x6B, 0x00) && writeReg(addr, 0x1A, 0x03) &&
+         writeReg(addr, 0x1C, 0x00);  // +/- 2 g
+}
+
+// Returns acceleration magnitude in milli-g, or a negative number on failure.
+static float readMagnitudeMg(uint8_t addr) {
+  Wire.beginTransmission(addr);
+  Wire.write(0x3B);
+  if (Wire.endTransmission(false) != 0) return -1;
+  if (Wire.requestFrom((int)addr, 6) != 6) return -1;
+  int16_t v[3];
+  for (int i = 0; i < 3; i++) {
+    int hi = Wire.read();
+    int lo = Wire.read();
+    v[i] = (int16_t)((hi << 8) | lo);
+  }
+  const float mgPerCount = 1000.0f / 16384.0f;  // +/- 2 g range
+  float x = v[0] * mgPerCount, y = v[1] * mgPerCount, z = v[2] * mgPerCount;
+  return sqrtf(x * x + y * y + z * z);
+}
+
+// ---- Helpers --------------------------------------------------------------
+static String minutesText(uint32_t seconds) {
+  uint32_t minutes = (seconds + 30) / 60;
+  return String(minutes) + " min";
+}
+
+static void handleEvent(Machine &m, CycleEvent ev) {
+  switch (ev) {
+    case CycleEvent::Started:
+      Serial.printf("[%s] cycle started\n", m.name);
+      break;
+    case CycleEvent::Done:
+      Serial.printf("[%s] cycle done\n", m.name);
+      enqueue(m.doneTitle,
+              "Ran for about " + minutesText(m.detector.lastRunSeconds()) + ".",
+              m.tag);
+      break;
+    case CycleEvent::Reminder:
+      Serial.printf("[%s] reminder\n", m.name);
+      enqueue(m.remindTitle, "This is the only reminder you'll get.", m.tag);
+      break;
+    case CycleEvent::None:
+      break;
+  }
+}
+
+static void closeWindow() {
+  for (size_t i = 0; i < MACHINE_COUNT; i++) {
+    Machine &m = machines[i];
+    float level = 0;
+    // Need most of a window's samples to trust it; otherwise treat as quiet.
+    if (m.samples >= SAMPLES_PER_WINDOW / 2) {
+      double mean = m.sum / m.samples;
+      double var = m.sumSq / m.samples - mean * mean;
+      level = var > 0 ? (float)sqrt(var) : 0;
+    } else {
+      m.sensorOk = initSensor(m.addr);  // unplugged or glitched: try again
+    }
+    m.sum = m.sumSq = 0;
+    m.samples = 0;
+
+    bool active = level > m.thresholdMg;
+    handleEvent(m, m.detector.tick(active));
+
+    Serial.printf("%s %5.1f mg %s%s   ", m.name, level,
+                  m.detector.running() ? "RUNNING" : "idle",
+                  m.sensorOk ? "" : " (no sensor)");
+  }
+  Serial.println();
+}
+
+// ---- Arduino entry points -----------------------------------------------
+void setup() {
+  Serial.begin(115200);
+  delay(300);
+  Serial.println("\nLaundry Ping starting");
+
+  Wire.begin(PIN_SDA, PIN_SCL);
+  Wire.setClock(100000);  // slow and steady for long sensor leads
+  Wire.setTimeOut(20);
+  for (size_t i = 0; i < MACHINE_COUNT; i++) {
+    machines[i].sensorOk = initSensor(machines[i].addr);
+    Serial.printf("%s sensor at 0x%02X: %s\n", machines[i].name,
+                  machines[i].addr, machines[i].sensorOk ? "found" : "MISSING");
+  }
+
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  if (NOTIFY_ON_BOOT) {
+    String body;
+    for (size_t i = 0; i < MACHINE_COUNT; i++) {
+      body += String(machines[i].name) + " sensor " +
+              (machines[i].sensorOk ? "found" : "MISSING") + ". ";
+    }
+    enqueue("Laundry Ping is online", body, "electric_plug");
+  }
+}
+
+void loop() {
+  static uint32_t nextSampleMs = 0;
+  static uint16_t windowSamples = 0;
+  static uint32_t lastWifiKickMs = 0;
+
+  uint32_t now = millis();
+  if ((int32_t)(now - nextSampleMs) >= 0) {
+    nextSampleMs += SAMPLE_INTERVAL_MS;
+    // If something blocked for a while (an HTTPS request), don't try to
+    // catch up on the samples that were missed.
+    if ((int32_t)(now - nextSampleMs) > 200) nextSampleMs = now + SAMPLE_INTERVAL_MS;
+
+    for (size_t i = 0; i < MACHINE_COUNT; i++) {
+      Machine &m = machines[i];
+      float mg = readMagnitudeMg(m.addr);
+      if (mg >= 0) {
+        m.sum += mg;
+        m.sumSq += (double)mg * mg;
+        m.samples++;
+      }
+    }
+    if (++windowSamples >= SAMPLES_PER_WINDOW) {
+      windowSamples = 0;
+      closeWindow();
+    }
+  }
+
+  // Belt and braces on top of auto-reconnect.
+  if (WiFi.status() != WL_CONNECTED && now - lastWifiKickMs > 30000) {
+    lastWifiKickMs = now;
+    WiFi.reconnect();
+  }
+
+  serviceQueue();
+}
