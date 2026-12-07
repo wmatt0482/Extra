@@ -57,7 +57,7 @@ import { autoUnlock, ceremonyDue, currentEra, markCeremonySeen, setEra, skyTrack
 import { markMooSeen, mooIntroDue, mooTracksText } from './meta/moo.js';
 import { mooTracks } from './meta/mooData.js';
 
-const VERSION = '4.3.0';
+const VERSION = '4.3.1';
 const params = new URLSearchParams(location.search);
 // v3.6 levels: cross a level's finish line and the car launches again (new word set, longer finish, more cash)
 const LEVEL_FINISH = [1, 1.2, 1.4];     // finish line of level k as a multiple of the track's

@@ -761,6 +761,11 @@ Simulated 480 runs in 177.0 s; lifetime sky earnings $36,534,043.
   the engine's sim speed via `?sim=3`, a test knob), `ONLY=skyreal node tools/ui-smoke.mjs` (the Sky part on the real data files). The fixtures in `tools/fixtures/sky/`
   remain only for the fast ui-smoke paths (`?mock=1&skyfixture=1`); the mock engine mirrors the real events and `summary.boost` / `summary.sky`.
 
+## v4.3.1: cow thumbnails; Miss LaBue's week of Dec 7 (changelog)
+
+- The Moo track cards show the Rocket Cow mid-jump (a tiny spotted cow on skis with its rocket and the rider's helmet) in place of the little car; Cheese Mountain gets its cheese moon on the card.
+- Miss LaBue's list for the week of Dec 7: silent e (cake, scrape, flame, theme, compete, concrete, write, drive, bite, home, phone, stove, cube, amuse, tube; high-frequency awake, busy, cover). The pattern is the suffix "-e", so the Look step lights the silent e at the end of each word (a split pattern like a_e cannot be highlighted).
+
 ## v4.3.0: the Moo Era (changelog)
 
 A silly bonus third era, open to everyone from the day it ships (no gate, no road, no parent switch). Build contract: `docs/V4.3-MOO.md`.

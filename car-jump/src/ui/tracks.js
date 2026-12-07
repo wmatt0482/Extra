@@ -12,6 +12,18 @@ import { luminance } from '../game/util.js';
 import { $, h, money } from './dom.js';
 import { icon } from './icons.js';
 
+// v4.3.1: the Moo cards show the Rocket Cow mid-jump (a tiny version of src/game/mooArt.js's cow) in place of the car
+const MINI_COW = `<g transform="translate(78 62) rotate(-14)" stroke="#0d1230" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-25 -3 L-17 -5.5 L-17 -0.5Z" fill="#ff8a1f" stroke="none"/><path d="M-21 -3 L-16.5 -4.5 L-16.5 -1.5Z" fill="#ffe14a" stroke="none"/>
+      <rect x="-17" y="-7" width="10" height="5" rx="2.2" fill="#fff"/><path d="M-13.5 -7v5M-10.5 -7v5" stroke="#e8483c" stroke-width="1.6"/>
+      <path d="M-7 3v6M-3 3v6M5 3v6M9 3v6" stroke-width="2"/>
+      <ellipse cx="1" cy="0" rx="11" ry="6.5" fill="#fff"/>
+      <path d="M-6 -4 q3 -2 5 1 q-1 3 -5 2z M3 1 q3 -1 4 2 q-2 2 -4 0z M-4 3 q2 0 2 2 l-3 0z" fill="#1b1b2a" stroke="none"/>
+      <circle cx="13" cy="-4" r="5" fill="#fff"/><ellipse cx="16.5" cy="-2.2" rx="2.8" ry="2" fill="#ffb3c7"/><path d="M10 -8 l-3 -2 l1 3z" fill="#1b1b2a"/><circle cx="13.5" cy="-5.5" r=".9" fill="#0d1230" stroke="none"/>
+      <circle cx="0" cy="-10" r="3.6" fill="#3b82f6"/><path d="M1.5 -11.5 h3" stroke="#bfe6ff" stroke-width="1.4"/>
+      <path d="M-13 9.5 H14 q3 0 4 -3" fill="none" stroke="#2f7fd6" stroke-width="2"/>
+    </g>`;
+
 export function trackArt(t) {
   const th = t.theme;
   const id = 'g' + t.id;
@@ -20,7 +32,9 @@ export function trackArt(t) {
   // 160×130 artboard: ramp on the left, finish flag on the right; "xMidYMax slice" keeps the ground
   const hills = Array.from({ length: 9 }, (_, i) => `${i * 20} ${66 - Math.abs(Math.sin(i * 1.9 + t.finish)) * 16}`).join(' L');
   const stars = night ? Array.from({ length: 16 }, (_, i) => `<circle cx="${(i * 41) % 160}" cy="${8 + ((i * 23) % 50)}" r="${i % 3 ? 0.9 : 1.5}" fill="#fff" opacity=".85"/>`).join('') : '';
-  const sun = planet === 'earth' ? `<circle cx="124" cy="28" r="12" fill="#3b82f6"/><path d="M118 22a12 12 0 0 0 14 16" fill="#2fa36b"/>`
+  const moo = t.era === 'moo';
+  const sun = moo && th.moo === 'cheese' ? `<circle cx="124" cy="28" r="12" fill="#ffd84a" stroke="#c99a1a" stroke-width="1.2"/><circle cx="119" cy="24" r="2.4" fill="#e8b92e"/><circle cx="128" cy="31" r="2" fill="#e8b92e"/><circle cx="126" cy="22" r="1.4" fill="#e8b92e"/>`
+    : planet === 'earth' ? `<circle cx="124" cy="28" r="12" fill="#3b82f6"/><path d="M118 22a12 12 0 0 0 14 16" fill="#2fa36b"/>`
     : planet === 'moon' ? `<circle cx="124" cy="28" r="10" fill="#f4ecc8"/><circle cx="120" cy="25" r="2.2" fill="#d9d0a8"/><circle cx="127" cy="31" r="1.6" fill="#d9d0a8"/>`
     : night ? `<ellipse cx="124" cy="28" rx="22" ry="10" fill="${th.accent}" opacity=".18" transform="rotate(-20 124 28)"/>`
     : `<circle cx="124" cy="30" r="13" fill="#fff" opacity=".55"/>`;
@@ -33,7 +47,7 @@ export function trackArt(t) {
     <path d="M-4 34 C 18 34 40 80 60 104 L 66 100" fill="none" stroke="${th.accent}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M84 130 L84 116 C110 110 135 116 160 110 L160 130Z" fill="${th.ground}"/>
     <g transform="translate(136 90)"><rect x="0" y="0" width="2.5" height="24" fill="#fff"/><path d="M2.5 0h13v9h-13z" fill="#111"/><path d="M2.5 0h4.3v4.5H2.5zM11.2 0h4.3v4.5h-4.3zM6.8 4.5h4.4V9H6.8z" fill="#fff"/></g>
-    <g transform="translate(76 66) rotate(-14)"><rect x="-9" y="-4" width="18" height="6" rx="2" fill="${th.accent}" stroke="#0d1230" stroke-width="1.4"/><circle cx="-5.5" cy="2.5" r="2.6" fill="#0d1230"/><circle cx="5.5" cy="2.5" r="2.6" fill="#0d1230"/></g>
+    ${moo ? MINI_COW : `<g transform="translate(76 66) rotate(-14)"><rect x="-9" y="-4" width="18" height="6" rx="2" fill="${th.accent}" stroke="#0d1230" stroke-width="1.4"/><circle cx="-5.5" cy="2.5" r="2.6" fill="#0d1230"/><circle cx="5.5" cy="2.5" r="2.6" fill="#0d1230"/></g>`}
   </svg>`;
 }
 

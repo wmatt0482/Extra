@@ -16,6 +16,32 @@ import { dayKey } from '../spelling/scheduler.js';
 
 const LABUE_WEEKS = [
   {
+    id: 'class-2026-12-07',
+    name: 'Week of Dec 7 · silent e',
+    weekOf: '2026-12-07',
+    pattern: '-e',
+    words: `
+cake | cake | We baked a chocolate cake for Grandpa's birthday.
+scrape | scrape | I fell off my bike and got a scrape on my knee.
+flame | flame | The candle flame flickered in the breeze.
+theme | theme | The theme of our class party is outer space.
+compete | com/pete | Ten teams will compete in the spelling bee.
+concrete | con/crete | The new sidewalk is made of smooth concrete.
+write | write | Please write your name at the top of the page.
+drive | drive | Mom will drive us to soccer practice.
+bite | bite | Take a big bite of your apple.
+home | home | We walked home from school together.
+phone | phone | Dad answered the phone on the first ring.
+stove | stove | The soup is warming on the stove.
+cube | cube | I dropped an ice cube into my lemonade.
+amuse | a/muse | The clown tried to amuse the crowd with silly tricks.
+tube | tube | Squeeze the toothpaste from the bottom of the tube.
+awake | a/wake | The puppy was awake before the sun came up.
+busy | bus/y | The store was busy on Saturday morning.
+cover | cov/er | Pull the cover over your head and go to sleep.
+`,
+  },
+  {
     id: 'class-2026-11-16',
     name: 'Week of Nov 16 · er, ir and ur',
     weekOf: '2026-11-16',
