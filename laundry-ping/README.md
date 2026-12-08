@@ -38,6 +38,8 @@ Mount each sensor flat against the side or top panel of its machine, rigidly. A 
 4. Tools menu: Board **ESP32C3 Dev Module**, USB CDC On Boot **Enabled** (needed to see serial output on the SuperMini).
 5. Upload.
 
+Or with PlatformIO, from this folder: `pio run -t upload && pio device monitor` (settings are in `platformio.ini`).
+
 ## Phones
 
 Install the ntfy app on each phone and subscribe to the same topic name you put in `config.h`. A "Laundry Ping is online" push arrives when the board boots and joins WiFi, and it says whether each sensor was found.
