@@ -26,7 +26,6 @@ BOARD_GAP = 0.5     # clearance per side around a board (covers break-off nubs)
 
 # ESP32-C3 SuperMini
 ESP_L, ESP_W, ESP_PCB = 22.6, 18.0, 1.2
-ESP_FLOOR = 1.2
 ESP_UNDER = 1.5         # room under the board for solder joints
 ESP_ABOVE = 9.0         # room above the board for wires
 ESP_LIP = 2.5
@@ -38,6 +37,7 @@ SEN_L, SEN_W, SEN_PCB = 21.0, 16.0, 1.6
 MAG_D, MAG_T = 10.0, 3.0    # disc magnet diameter and thickness
 MAG_FIT = 0.4               # added to magnet diameter (holes print small)
 MAG_ROOF = 0.8              # plastic between magnet and board
+ESP_FLOOR = MAG_T + 0.1 + MAG_ROOF   # thick enough to hold the magnets
 SEN_ABOVE = 8.0
 SEN_LIP = 2.0
 SOLDER_TRENCH_W, SOLDER_TRENCH_D = 3.0, 1.5
@@ -119,6 +119,11 @@ def esp_base():
             x0, x1 = sorted((sx * il / 2, sx * (il / 2 - 2.2)))
             y0, y1 = sorted((sy * iw / 2, sy * (iw / 2 - 3.5)))
             part += box(x0, x1, y0, y1, ESP_FLOOR, board_z)
+    # Magnet pockets, open to the bottom, same as the sensor pods.
+    d = MAG_D + MAG_FIT
+    for sx in (-1, 1):
+        part -= cyl(d, MAG_T + 0.1 + 1, sx * 6.2, 0, -1)
+        part -= Manifold.cylinder(0.5, d / 2 + 0.5, d / 2, 64).translate([sx * 6.2, 0, 0])
     # USB-C opening in the +x wall, open to the top so it prints unsupported.
     part -= box(il / 2 - 1, ol / 2 + 1, -USB_SLOT_W / 2, USB_SLOT_W / 2,
                 board_z - 1.0, top + 1)

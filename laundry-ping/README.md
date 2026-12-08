@@ -77,7 +77,7 @@ g++ -std=c++17 -Wall -Wextra -o /tmp/lp_test test/test_cycle_detector.cpp && /tm
 
 - Print as laid out, no supports. PLA or PETG, 0.2 mm layers. The parts are already oriented: bases open side up, lids flat side down.
 - **Sensor pods:** glue two 10 x 3 mm disc magnets into the pockets on the underside so they sit flush and touch the machine. Solder the cable to the sensor, then glue the board to the pod floor with CA or hot glue, header row over the trench. The glue matters: the board has to move with the machine. Skip the magnets and use VHB on the flat bottom if you prefer.
-- **ESP case:** the board rests on four corner ledges with the USB-C port in the wide opening. One sensor cable leaves through each side slot. A zip tie around each cable just inside the wall works as strain relief.
+- **ESP case:** two more 10 x 3 mm magnets glue into the underside, same as the pods (six magnets in total). The board rests on four corner ledges with the USB-C port in the wide opening. One sensor cable leaves through each side slot. A zip tie around each cable just inside the wall works as strain relief.
 - Lids are a push fit: the lip has 0.2 mm clearance per side and small tapered crush ribs that grip as the lid seats. If a lid is loose, raise `RIB`; if it won't go on, lower `RIB` or shave the ribs with a knife.
 - Clearances: 0.5 mm per side around each board, 0.4 mm on the magnet pocket diameter.
 
