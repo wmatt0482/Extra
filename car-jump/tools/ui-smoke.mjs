@@ -1982,6 +1982,54 @@ async function classListTest(browser, layout) {
 }
 
 
+// ---------- v4.3.2: the Parent Zone applies this week's list for EVERY subscribed child (ONLY=class) ----------
+// The owner opened Parents → Report on his phone and saw last week's words: the new week applied only to the child playing on
+// that device. Leo (Miss LaBue) is on an older week and is not the one playing (Mia, custom words, is); opening Parents applies
+// Leo's newest week on this device, his Report shows it, Mia's custom words are untouched, no console errors.
+async function parentWeekTest(browser, layout) {
+  console.log(`\n=== the Parent Zone applies this week's list for every child (${layout.name}) ===`);
+  const context = await browser.newContext({ viewport: { width: layout.width, height: layout.height }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  await routeFonts(context);
+  await context.route('**/api/family/**', (r) => r.abort());
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|\/lab\/src\/|api\/family/.test(m.text() + (m.location().url || ''))) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  await page.addInitScript(() => { window.__noSkyTeaser = true; window.__ttsBackend = { speaking: false, pending: false, getVoices: () => [], speak(u) { setTimeout(() => { try { u.onend && u.onend(); } catch (_) {} }, 20); }, cancel() {}, addEventListener() {} }; });
+  await page.goto(BASE + '/index.html?mock=1&nosw=1', { waitUntil: 'networkidle' });
+  const W0 = await J(page, async () => {
+    const C = await import('/src/data/classLists.js'); const WS = await import('/src/spelling/wordStore.js');
+    const now = Date.now(), newest = C.newestClassList(now, 'labue'), older = C.classroomById('labue').weeks.find((w) => w.weekOf < newest.weekOf);
+    localStorage.clear();
+    localStorage.setItem('spellJump.family', JSON.stringify({ v: 1, migrated: true, lastPlayer: null, options: { pleo: { classroom: 'labue' }, pmia: { classroom: null } }, optionsUpdatedAt: { pleo: 1, pmia: 1 },
+      players: [['pmia', 'Mia', '#ff3b5c'], ['pleo', 'Leo', '#22d3ff']].map(([id, name, color], i) => ({ id, name, color, createdAt: i + 1, updatedAt: i + 1 })) }));
+    for (const id of ['pmia', 'pleo']) localStorage.setItem(`spellJump.${id}.save`, JSON.stringify({ v: 2, cash: 100, owned: ['beater'], seen: { coach: true, ach: 0, moo: true } }));
+    const leo = WS.defaultWords(now - 9 * 864e5); WS.applyClassList(leo, older, now - 9 * 864e5); localStorage.setItem('spellJump.pleo.words', JSON.stringify(leo));
+    localStorage.setItem('spellJump.pmia.words', JSON.stringify({ v: 1, lists: [{ id: 'L1', name: 'Our list', createdAt: now - 3 * 864e5, archivedAt: 0, pattern: '', words: [{ word: 'neighbor' }, { word: 'because' }] }], activeId: 'L1', records: {}, tests: [], qualifierPending: null }));
+    return { newest: newest.id, older: older.id };
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector(visibleSel('#screen-players'));
+  await page.click('[data-player="pmia"]');
+  await page.waitForSelector(visibleSel('#screen-title'));
+  const active = (id) => J(page, (pid) => { const d = JSON.parse(localStorage.getItem(`spellJump.${pid}.words`)); const l = d.lists.find((x) => x.id === d.activeId); return { id: l.id, classId: l.classId || null }; }, id);
+  const leo0 = await active('pleo');
+  check(leo0.classId === W0.older, `before Parents: Leo (not playing) is still on the older week (${leo0.classId})`);
+  await page.click('#btn-parents');
+  for (let k = 0; k < 2 && await J(page, () => !!document.querySelector('.pinpad')); k++) { await pinIn(page, '1234'); await page.waitForTimeout(250); }
+  await page.waitForSelector('.pz-content');
+  const leo1 = await active('pleo'), mia1 = await active('pmia');
+  check(leo1.classId === W0.newest, `opening Parents applied Leo's newest week on this device (${leo1.classId})`);
+  check(mia1.id === 'L1' && !mia1.classId, 'Mia (custom words) is untouched');
+  await page.click('.pz-tabs [data-tab="report"]');
+  await page.click('.pz-ptab[data-player="pleo"]');
+  await page.waitForSelector('.pz-listname');
+  const shown = await J(page, () => document.querySelector('.pz-listname').dataset.list);
+  check(shown === W0.newest, `Leo's Report shows this week's list (${shown})`);
+  check(errors.length === 0, `parent week: no console errors${errors.length ? ' — ' + errors.slice(0, 3).join(' | ') : ''}`);
+  await context.close();
+}
+
 // ---------- v3.9.1: a page left open picks up a new week (ONLY=class runs it, with classListTest) ----------
 // The owner's iPad kept Spell Jump open since last week and never applied the new class list (the check ran only when a
 // player was chosen or on a sync). Leo follows the class lists and is on an older week; the page is opened while the class
@@ -3285,6 +3333,7 @@ try {
   for (const l of LAYOUTS) if (!only || only === 'bank' || only === l.name) await bankingTest(browser, l);
   for (const l of LAYOUTS) if (!only || only === 'class' || only === l.name) await classListTest(browser, l);
   for (const l of LAYOUTS) if (!only || only === 'class' || only === l.name) await openTitleNewWeekTest(browser, l);
+  for (const l of LAYOUTS) if (!only || only === 'class' || only === l.name) await parentWeekTest(browser, l);
   if (!only || only === 'voice') for (const sc of ['cloud', 'qualifier', 'nokey', 'slow']) await newListVoiceTest(browser, LAYOUTS[0], sc);
   for (const l of LAYOUTS) if (!only || only === 'sky' || only === l.name) await skyTeaserTest(browser, l);
   if (!only || only === 'sky') await skyTeaserTest(browser, LAYOUTS[1], { reduced: true });

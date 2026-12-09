@@ -57,7 +57,7 @@ import { autoUnlock, ceremonyDue, currentEra, markCeremonySeen, setEra, skyTrack
 import { markMooSeen, mooIntroDue, mooTracksText } from './meta/moo.js';
 import { mooTracks } from './meta/mooData.js';
 
-const VERSION = '4.3.1';
+const VERSION = '4.3.2';
 const params = new URLSearchParams(location.search);
 // v3.6 levels: cross a level's finish line and the car launches again (new word set, longer finish, more cash)
 const LEVEL_FINISH = [1, 1.2, 1.4];     // finish line of level k as a multiple of the track's
@@ -258,6 +258,23 @@ async function boot() {
       const week = list ? list.name.split(' · ')[0] : '';
       return { id: cr.id, name: cr.name, list, week, waiting: !newestClassList(Date.now(), cr.id), label: week ? `${cr.name} · ${week}` : cr.name };
     },
+    /** v4.3.2: apply each subscribed child's newest classroom week on THIS device, for every child, not only the one playing.
+     *  Runs as the Parent Zone opens (before the Report renders), so a parent's phone shows this week's words even when the child
+     *  has not played since the week arrived. Same rule as a child's own check (autoClassList: their classroom's newest week,
+     *  never a custom list); the write syncs like any other, and two devices applying the same week merge into one list. */
+    applyClassWeeks(now = Date.now()) {
+      if (window.__noClassLists) return [];
+      const applied = [];
+      for (const p of family.players) {
+        const d = app.wordsFor(p.id);
+        const l = WS.autoClassList(d, now, Profiles.classroomFor(family, p.id, d));
+        if (!l) continue;
+        if (p.id === currentPlayerId) { session = createSession(); app.persistWords(); } else Profiles.writeWords(p.id, d);
+        applied.push({ id: p.id, list: l.id });
+      }
+      if (applied.length) { pingNow('list'); if (screen === 'title') refreshTitle(); }
+      return applied;
+    },
     saveWordsFor(id, d) {
       Profiles.writeWords(id, d);
       if (id === currentPlayerId) { words = d; session = createSession(); refreshTitle(); }
@@ -281,7 +298,7 @@ async function boot() {
       if (id === currentPlayerId) { currentPlayerId = null; words = null; setSaveKey(null); }
     },
     onOptionsChanged(id) { if (id === currentPlayerId) applyPlayerOptions(); },
-    openFamilySync: () => pz.open(null, { tab: 'sync' }),
+    openFamilySync: () => { app.applyClassWeeks(); pz.open(null, { tab: 'sync' }); },
     onParentZoneClosed() {
       wordsCache.clear();
       if (!currentPlayerId || screen === 'players') go('players');   // players may have been added, joined or removed
@@ -1558,7 +1575,7 @@ async function boot() {
   // ---------- navigation wiring ----------
   $('#btn-play').addEventListener('click', () => { if (words && WS.qualifierDue(words)) startTest('qualifier'); else go('garage'); });
   $('#btn-friday').addEventListener('click', () => startTest('friday'));
-  $('#btn-parents').addEventListener('click', () => pz.open(currentPlayerId));
+  $('#btn-parents').addEventListener('click', () => { app.applyClassWeeks(); pz.open(currentPlayerId); });   // v4.3.2: this week's lists first
   $('#btn-sky').addEventListener('click', () => { if (currentPlayerId && screen === 'title' && !sky.isOpen) playSky({ kind: 'full', step: skyRoadSteps(save) }); });
   $('#btn-player').addEventListener('click', () => go('players'));
   $('#btn-streak').addEventListener('click', () => openPanel('streak'));

@@ -761,6 +761,11 @@ Simulated 480 runs in 177.0 s; lifetime sky earnings $36,534,043.
   the engine's sim speed via `?sim=3`, a test knob), `ONLY=skyreal node tools/ui-smoke.mjs` (the Sky part on the real data files). The fixtures in `tools/fixtures/sky/`
   remain only for the fast ui-smoke paths (`?mock=1&skyfixture=1`); the mock engine mirrors the real events and `summary.boost` / `summary.sky`.
 
+## v4.3.2: Parents shows this week's list for every child (changelog)
+
+- A new classroom week applied only to the child playing on that device, so Parents → Report on another device (a parent's phone) showed last week's words until the child played. Opening Parents now applies each subscribed child's newest week on that device first (the same rule as the child's own check: their classroom's newest week, never custom words); the change syncs like any other.
+- ui-smoke (ONLY=class): a child who is not playing, on an older week, gets the new week when Parents opens; their Report shows it; a custom-words child is untouched.
+
 ## v4.3.1: cow thumbnails; Miss LaBue's week of Dec 7 (changelog)
 
 - The Moo track cards show the Rocket Cow mid-jump (a tiny spotted cow on skis with its rocket and the rider's helmet) in place of the little car; Cheese Mountain gets its cheese moon on the card.
