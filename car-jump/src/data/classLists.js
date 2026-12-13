@@ -176,6 +176,34 @@ course | course | We ran the whole course in gym class.
 // Mr. Lombardi (Gabe's class). Newest week first; ids 'lombardi-YYYY-MM-DD'.
 const LOMBARDI_WEEKS = [
   {
+    id: 'lombardi-2026-12-14',
+    name: 'Week of Dec 14 · silent letters',
+    weekOf: '2026-12-14',
+    pattern: 'wr kn mb mn gn bt sw ho',
+    words: `
+wrinkle | wrin/kle | Grandma ironed the wrinkle out of my shirt.
+wriggle | wrig/gle | The worm began to wriggle in the wet dirt.
+wrapper | wrap/per | Throw the candy wrapper in the trash can.
+wrench | wrench | Dad used a wrench to tighten the bolt on my bike.
+answer | an/swer | Raise your hand if you know the answer.
+knead | knead | We had to knead the dough before baking the bread.
+knives | knives | The chef keeps the sharp knives in a wooden block.
+known | known | She has known her best friend since kindergarten.
+kneel | kneel | Please kneel down to tie your shoe.
+knew | knew | I knew the answer to every question on the quiz.
+plumber | plumb/er | The plumber fixed the leaky kitchen sink.
+combs | combs | My sister combs her hair every morning.
+thumbs | thumbs | The coach gave our team two thumbs up.
+lambs | lambs | The baby lambs stayed close to their mother.
+condemn | con/demn | The town had to condemn the old, unsafe bridge.
+resign | re/sign | The team captain did not want to resign from the job.
+doubtful | doubt/ful | It looks doubtful that it will snow tomorrow.
+hour | hour | We read quietly for one hour after lunch.
+honest | hon/est | It is always best to be honest with your friends.
+honor | hon/or | It was an honor to carry the class flag.
+`,
+  },
+  {
     id: 'lombardi-2026-11-16',
     name: 'Week of Nov 16 · vocabulary',
     weekOf: '2026-11-16',
