@@ -146,6 +146,21 @@ int main() {
     CHECK(d.events.size() == 2);
   }
 
+  printf("dryer wrinkle release (5 min tumble / 5 min rest for 45 min): one 'done', no repeats\n");
+  for (int tumbleFirst = 0; tumbleFirst < 2; tumbleFirst++) {
+    Trace d(DRYER_CYCLE);
+    d.run(50 * MIN, true);                  // drying + cool down
+    for (int i = 0; i < 9; i++)             // 9 x 5 min = 45 min
+      d.run(5 * MIN, (i % 2 == 0) == (tumbleFirst == 1));
+    d.run(3 * 3600, false);
+    CHECK(d.count(CycleEvent::Done) == 1);
+    CHECK(d.count(CycleEvent::Reminder) <= 1);
+    printf("  %s: done at minute %ld, reminders %d\n",
+           tumbleFirst ? "tumble first" : "rest first",
+           [&] { for (auto &e : d.events) if (e.second == CycleEvent::Done) return e.first / 60; return -1L; }(),
+           d.count(CycleEvent::Reminder));
+  }
+
   printf(failures ? "\n%d check(s) FAILED\n" : "\nall checks passed\n", failures);
   return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }
