@@ -5,10 +5,18 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
+#include <WebServer.h>
+#include <ESPmDNS.h>
 #include <Wire.h>
 #include <math.h>
 #include "config.h"
 #include "cycle_detector.h"
+
+// The status page is served at http://<STATUS_HOSTNAME>.local on your WiFi.
+// Define STATUS_HOSTNAME in config.h to change it.
+#ifndef STATUS_HOSTNAME
+#define STATUS_HOSTNAME "laundry-ping"
+#endif
 
 static const uint32_t SAMPLE_INTERVAL_MS = 10;   // 100 Hz
 static const uint16_t SAMPLES_PER_WINDOW = 100;  // one-second windows
@@ -25,13 +33,16 @@ struct Machine {
   double sum;
   double sumSq;
   uint16_t samples;
+  float level;           // last one-second shake level, mg
+  uint32_t doneAtMs;     // millis() when the last cycle finished
+  bool hasFinished;
 };
 
 static Machine machines[] = {
   {"Washer", WASHER_ADDR, WASHER_THRESHOLD_MG, WASHER_DONE_TITLE,
-   WASHER_REMIND_TITLE, "basket", CycleDetector(WASHER_CYCLE), false, 0, 0, 0},
+   WASHER_REMIND_TITLE, "basket", CycleDetector(WASHER_CYCLE), false, 0, 0, 0, 0, 0, false},
   {"Dryer", DRYER_ADDR, DRYER_THRESHOLD_MG, DRYER_DONE_TITLE,
-   DRYER_REMIND_TITLE, "shirt", CycleDetector(DRYER_CYCLE), false, 0, 0, 0},
+   DRYER_REMIND_TITLE, "shirt", CycleDetector(DRYER_CYCLE), false, 0, 0, 0, 0, 0, false},
 };
 static const size_t MACHINE_COUNT = sizeof(machines) / sizeof(machines[0]);
 
@@ -135,6 +146,8 @@ static void handleEvent(Machine &m, CycleEvent ev) {
       break;
     case CycleEvent::Done:
       Serial.printf("[%s] cycle done\n", m.name);
+      m.doneAtMs = millis();
+      m.hasFinished = true;
       enqueue(m.doneTitle,
               "Ran for about " + minutesText(m.detector.lastRunSeconds()) + ".",
               m.tag);
@@ -163,6 +176,7 @@ static void closeWindow() {
     m.sum = m.sumSq = 0;
     m.samples = 0;
 
+    m.level = level;
     bool active = level > m.thresholdMg;
     handleEvent(m, m.detector.tick(active));
 
@@ -171,6 +185,84 @@ static void closeWindow() {
                   m.sensorOk ? "" : " (no sensor)");
   }
   Serial.println();
+}
+
+// ---- Status page ---------------------------------------------------------
+static WebServer server(80);
+static bool serverStarted = false;
+
+static String statusLine(Machine &m) {
+  if (!m.sensorOk) return "Sensor not found";
+  if (m.detector.running()) {
+    String s = "Running for " + minutesText(m.detector.runningSeconds());
+    // Still inside the quiet window: it may be a pause, or it may be done.
+    if (m.detector.quietSeconds() >= 60) s += " (quiet now, may be finishing)";
+    return s;
+  }
+  if (m.hasFinished) {
+    return "Finished " + minutesText((millis() - m.doneAtMs) / 1000) +
+           " ago, ran " + minutesText(m.detector.lastRunSeconds());
+  }
+  return "Idle";
+}
+
+static void handleRoot() {
+  String h = F(
+      "<!doctype html><html><head><meta charset=utf-8>"
+      "<meta name=viewport content='width=device-width,initial-scale=1'>"
+      "<meta http-equiv=refresh content=15><title>Laundry Ping</title><style>"
+      "body{font:18px system-ui,sans-serif;margin:0;padding:24px;background:#f4f5f7;color:#1c1e21}"
+      "h1{font-size:20px;margin:0 0 16px}"
+      ".c{background:#fff;border-radius:14px;padding:18px 20px;margin:0 0 14px;"
+      "border-left:8px solid #c5c9d0}"
+      ".on{border-left-color:#2f9e5b}.n{font-size:14px;color:#6b7280;margin:0 0 4px}"
+      ".s{font-size:22px;font-weight:600;margin:0}"
+      "@media(prefers-color-scheme:dark){body{background:#15171a;color:#e8eaed}"
+      ".c{background:#22252a}.n{color:#9aa0a6}}"
+      "</style></head><body><h1>Laundry Ping</h1>");
+  for (size_t i = 0; i < MACHINE_COUNT; i++) {
+    Machine &m = machines[i];
+    h += m.detector.running() ? F("<div class='c on'>") : F("<div class=c>");
+    h += "<p class=n>" + String(m.name) + "</p><p class=s>" + statusLine(m) + "</p></div>";
+  }
+  h += F("</body></html>");
+  server.send(200, "text/html", h);
+}
+
+static void handleJson() {
+  String j = "{";
+  for (size_t i = 0; i < MACHINE_COUNT; i++) {
+    Machine &m = machines[i];
+    String key = m.name;
+    key.toLowerCase();
+    if (i) j += ",";
+    j += "\"" + key + "\":{\"running\":" + (m.detector.running() ? "true" : "false") +
+         ",\"running_minutes\":" + String((m.detector.runningSeconds() + 30) / 60) +
+         ",\"level_mg\":" + String(m.level, 1) +
+         ",\"sensor_ok\":" + (m.sensorOk ? "true" : "false") + "}";
+  }
+  j += "}";
+  server.send(200, "application/json", j);
+}
+
+// Starts the page the first time WiFi is up, and announces where it lives.
+static void serviceStatusPage() {
+  if (!serverStarted) {
+    if (WiFi.status() != WL_CONNECTED) return;
+    server.on("/", handleRoot);
+    server.on("/status.json", handleJson);
+    server.begin();
+    MDNS.begin(STATUS_HOSTNAME);
+    MDNS.addService("http", "tcp", 80);
+    serverStarted = true;
+    String ip = WiFi.localIP().toString();
+    Serial.printf("Status page: http://%s.local  or  http://%s\n", STATUS_HOSTNAME, ip.c_str());
+    if (NOTIFY_ON_BOOT) {
+      enqueue("Laundry Ping status page",
+              String("http://") + STATUS_HOSTNAME + ".local or http://" + ip, "link");
+    }
+  }
+  server.handleClient();
 }
 
 // ---- Arduino entry points -----------------------------------------------
@@ -236,4 +328,5 @@ void loop() {
   }
 
   serviceQueue();
+  serviceStatusPage();
 }

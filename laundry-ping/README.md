@@ -44,6 +44,15 @@ Or with PlatformIO, from this folder: `pio run -t upload && pio device monitor` 
 
 Install the ntfy app on each phone and subscribe to the same topic name you put in `config.h`. A "Laundry Ping is online" push arrives when the board boots and joins WiFi, and it says whether each sensor was found.
 
+## Status page
+
+While it is on your WiFi, the board serves a small page at `http://laundry-ping.local` showing each machine: "Running for 23 min", "Finished 12 min ago, ran 52 min", or "Idle". It refreshes every 15 seconds. Add it to each phone's home screen for one-tap access.
+
+- The address is also printed on the serial monitor and sent as a push at boot, with the board's IP address in case `.local` names don't resolve on a device.
+- The page only works on the home network.
+- Running time counts from the start of the cycle and straight through pauses. After a machine stops, the page keeps saying "Running" (with "quiet now, may be finishing") until the quiet window confirms the cycle is over.
+- `http://laundry-ping.local/status.json` gives the same data plus the live shake level, which is handy while tuning.
+
 ## Tuning
 
 Open the serial monitor at 115200. Once a second it prints a shake level for each machine:

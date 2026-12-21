@@ -92,6 +92,11 @@ class CycleDetector {
   }
 
   bool running() const { return state_ == State::Running; }
+  // Seconds since the current cycle began (0 when not running). Counts
+  // straight through mid-cycle pauses.
+  uint32_t runningSeconds() const { return running() ? runSeconds_ : 0; }
+  // Seconds the machine has been still within the current cycle.
+  uint16_t quietSeconds() const { return running() ? quiet_ : 0; }
   // Length of the cycle that most recently finished, excluding the quiet tail.
   uint32_t lastRunSeconds() const { return lastRunSeconds_; }
 

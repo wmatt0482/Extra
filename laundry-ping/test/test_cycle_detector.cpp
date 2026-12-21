@@ -161,6 +161,20 @@ int main() {
            d.count(CycleEvent::Reminder));
   }
 
+  printf("running time counts from the start of the cycle, through pauses\n");
+  {
+    Trace w(WASHER_CYCLE);
+    CHECK(w.d.runningSeconds() == 0);
+    w.run(20 * MIN, true);
+    CHECK(w.d.running() && w.d.runningSeconds() == 20 * MIN);
+    w.run(3 * MIN, false);  // soak
+    CHECK(w.d.runningSeconds() == 23 * MIN && w.d.quietSeconds() == 3 * MIN);
+    w.run(10 * MIN, true);
+    CHECK(w.d.runningSeconds() == 33 * MIN && w.d.quietSeconds() == 0);
+    w.run(WASHER_CYCLE.quietSeconds, false);
+    CHECK(!w.d.running() && w.d.runningSeconds() == 0);
+  }
+
   printf(failures ? "\n%d check(s) FAILED\n" : "\nall checks passed\n", failures);
   return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }
