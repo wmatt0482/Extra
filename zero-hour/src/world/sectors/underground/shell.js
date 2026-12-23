@@ -45,10 +45,13 @@ export function makeShell(kit) {
       const P = (u, y) => (X ? [u, y, p] : [p, y, u]);
       core.flags({ shadow: false }, () => (flip ? core.quad(m, P(a, y1), P(b, y1), P(b, y2), P(a, y2)) : core.quad(m, P(b, y1), P(a, y1), P(a, y2), P(b, y2))));
     };
+    // A second caster behind the inner face: shadow bias eats the first few centimetres at the corners, and one plane
+    // alone lets a pale line of moonlight in along every wall foot and ceiling edge. Nobody ever sees this one.
+    const shade = (a, b, ya, ye) => { const p = at - face * T * 0.9; if (X) core.box(mr, (a + b) / 2, (ya + ye) / 2, p - face * 0.01, b - a, ye - ya, 0.02, 0, inner); else core.box(mr, p - face * 0.01, (ya + ye) / 2, (a + b) / 2, 0.02, ye - ya, b - a, 0, inner); };
     const solid = (a, b, jambA, jambB) => {
       if (b - a < 1e-3) return;
       box(mr, a, b, yb, yt, inner | (jambA ? endA : 0) | (jambB ? endB : 0)); if (mb) box(mb, a, b, yb, yt, outer);
-      col(a, b, yb, yt); stripe(o.band, a, b, 1); if (mb) stripe(o.bandBack, a, b, -1);
+      shade(a, b, yb, yt); col(a, b, yb, yt); stripe(o.band, a, b, 1); if (mb) stripe(o.bandBack, a, b, -1);
     };
     let x = from;
     for (let i = 0; i <= gs.length; i++) {
@@ -92,6 +95,7 @@ export function makeShell(kit) {
       for (const g of gaps.w || []) if (g.open) holes.push([x0 - T, g.a, x0, g.b]);
       for (const g of gaps.e || []) if (g.open) holes.push([x1, g.a, x1 + T, g.b]);
       kit.slab({ rect: [x0 - e('w'), z0 - e('n'), x1 + e('e'), z1 + e('s')], y: y0 + h + 0.25, thick: 0.25, mat: o.ceilMat || L.ceil, faces: F.NY, map: false, shadow: true, holes });
+      kit.slab({ rect: [x0 - e('w'), z0 - e('n'), x1 + e('e'), z1 + e('s')], y: y0 + h + 0.27, thick: 0.03, mat: o.ceilMat || L.ceil, faces: F.NY, map: false, shadow: true, collide: false, holes });
     }
     return { rect: o.rect, y0, h, lin: L, gaps, open };
   }

@@ -58,7 +58,7 @@ export default {
 
     // ---- services: trays, pipes, gutters, lights ---------------------------------------------------------
     const service = (c, o) => {
-      for (const s of [].concat(o.tray || [])) { dress.tray(c, s, { y: 2.42 }); dress.tray(c, s, { y: 2.02, w: 0.26, cables: 3 }); }
+      for (const s of [].concat(o.tray || [])) { dress.tray(c, s, { y: 2.42 }); dress.tray(c, s, { y: 2.02, w: 0.26, cables: 3, cross: false }); }
       if (o.pipe) { dress.pipeRun(c, o.pipe, { y: 0.55, r: 0.11, color: o.big || '#5d6d64', valves: o.valves }); dress.pipeRun(c, o.pipe, { y: 0.97, r: 0.055, color: o.small || '#8a5a2b', rank: 1, valves: o.valves2, wheel: '#c9a227' }); }
       dress.gutterGrates(c);
       dress.lights(c, o.lights || {});
@@ -157,10 +157,10 @@ export default {
     wear(C.H1, 'H1', { every: 7 }); wear(C.H2, 'H2', { every: 7 }); wear(C.D2, 'D2', { every: 4, wet: 0.2 }); wear(C.Q, 'Q', { every: 3.5, wet: 0.25 });
     for (const [c, x, z] of [[C.M, -30.5, -40.4], [C.M, -6, -39.3], [C.A, 0.5, -60], [C.B, 4.6, -24], [C.C, -0.4, 22], [C.D1, -5.3, 58], [C.D2, 0.4, 79], [C.D2, -0.5, 90], [C.Q, 6, 101], [C.Q, 17, 102.2], [C.Q, 26.5, 101.2], [C.Q, 35, 102], [C.H2, 60, 44.5]]) dress.drip(c, x, z);
     // steam from tired joints (the same lines that feed the street vents on Kessler and Harbor above)
-    kit.emitter({ kind: 'steam', pos: [-33.2, FLOOR + 0.8, -38.8], vel: [0, 0.5, -0.5], rate: 5, life: 2.4 });
-    kit.emitter({ kind: 'steam', pos: [-1.15, FLOOR + 0.8, -66], vel: [-0.45, 0.55, 0], rate: 4, life: 2.2 });
-    kit.emitter({ kind: 'steam', pos: [46, FLOOR + 2.7, 41.2], vel: [0, -0.3, 0.2], rate: 4, life: 2.6 });
-    kit.emitter({ kind: 'steam', pos: [14, FLOOR + 0.8, 102.7], vel: [0, 0.5, -0.45], rate: 5, life: 2.4 });
+    dress.steam([-33.2, FLOOR + 0.8, -38.8], [0, 0.5, -0.5]);
+    dress.steam([-1.15, FLOOR + 0.8, -66], [-0.45, 0.55, 0]);
+    dress.steam([46, FLOOR + 2.7, 41.2], [0, -0.3, 0.2]);
+    dress.steam([14, FLOOR + 0.8, 102.7], [0, 0.5, -0.45]);
 
     buildPlay({ ...ctx, cages });
   },

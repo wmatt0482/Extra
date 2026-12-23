@@ -7,7 +7,10 @@ import * as THREE from 'three';
 import { mulberry32 } from '../core/util.js';
 import { playerPos, normalizeSpawn } from './lib.js';
 
-const ZONES = ['oldtown', 'streets', 'comms', 'warehouse', 'waterfront', 'garage', 'substation', 'control'];
+const POWER_ZONES = ['oldtown', 'streets', 'comms', 'warehouse', 'waterfront', 'garage', 'substation', 'control'];
+const ZONES = [...POWER_ZONES, 'underground'];
+/** The flag that says a zone is secured. The tunnels have no power zone of their own: they go quiet with Helix Control. */
+const secureFlag = (zone) => 'power.' + (zone === 'underground' ? 'control' : zone);
 export const AMBIENT = { cap: 5, minDist: 38, maxDist: 150, respawn: 80, spacing: 20, tick: 1.5 };
 const _p = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
 
@@ -32,8 +35,8 @@ export function createAmbient(C) {
   function patrolSize(zone) {
     const d = G.prefs?.combat; let size = d === 'story' ? 1 : d === 'veteran' ? 3 : 2;
     if (zone === 'streets') {                                    // street patrols thin out as the district is secured
-      let dark = 0; for (const z of ZONES) if (!G.flags.get('power.' + z)) dark++;
-      size = Math.max(1, Math.round((size * dark) / ZONES.length));
+      let dark = 0; for (const z of POWER_ZONES) if (!G.flags.get(secureFlag(z))) dark++;
+      size = Math.max(1, Math.round((size * dark) / POWER_ZONES.length));
     }
     return size;
   }
@@ -55,7 +58,7 @@ export function createAmbient(C) {
       if (had[zone] > 0 && alive === 0) cooldown[zone] = now + AMBIENT.respawn;       // patrol cleared: leave the zone quiet for a while
       had[zone] = alive;
       const pp = playerPos(G, _p);
-      if (G.flags.get('power.' + zone)) {                          // secured: stragglers leave when nobody is near
+      if (G.flags.get(secureFlag(zone))) {                          // secured: stragglers leave when nobody is near
         if (alive) { let near = false; for (const e of G.enemies.list) if (e.group === group && e.alive !== false && e.pos.distanceToSquared(pp) < 45 * 45) near = true; if (!near) { G.enemies.clear(group); had[zone] = 0; } }
         return;
       }
@@ -82,7 +85,7 @@ export function createAmbient(C) {
     },
     reset() { t = 0; graceT = 0; lastSpawn = -1e9; for (const k of Object.keys(cooldown)) delete cooldown[k]; for (const k of Object.keys(had)) delete had[k]; },
     /** Dev: state of every zone. */
-    debug() { return zoneList().map((z) => ({ zone: z, secured: !!G.flags.get('power.' + z), alive: G.enemies?.alive?.('ambient.' + z) || 0, points: entries(z).length, cooldown: Math.max(0, Math.round((cooldown[z] || 0) - G.time.now)) })); },
+    debug() { return zoneList().map((z) => ({ zone: z, secured: !!G.flags.get(secureFlag(z)), alive: G.enemies?.alive?.('ambient.' + z) || 0, points: entries(z).length, cooldown: Math.max(0, Math.round((cooldown[z] || 0) - G.time.now)) })); },
   };
   return api;
 }

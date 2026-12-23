@@ -93,7 +93,7 @@ export function makeDress(kit, shell, G) {
   /** Amber emergency lamp under the ceiling at world x, z (always on, needs no power). */
   function lamp(c, x, z, o = {}) {
     const y = c.y0 + c.h - (o.drop ?? 0.3);
-    kit.light({ kind: 'emergency', pos: [x, y, z], color: o.color ?? AMBER, flicker: o.flicker ?? false, intensity: o.intensity ?? 15, range: o.range ?? 9.5, glow: o.glow ?? 0.6, pool: o.pool ?? 3, priority: o.priority ?? 1 });
+    kit.light({ kind: 'emergency', pos: [x, y, z], color: o.color ?? AMBER, flicker: o.flicker ?? false, intensity: o.intensity ?? 9.5, range: o.range ?? 8.5, glow: o.glow ?? 0.34, pool: o.pool ?? 2.6, priority: o.priority ?? 1 });
     core.flags({ detail: true, shadow: false }, () => {
       const m = M(DARK); core.cyl(m, [x, y + 0.12, z], [x, c.y0 + c.h, z], 0.02, 0.02, { segs: 5, caps: 0 });
       for (const [dx, dz] of [[0.075, 0], [-0.075, 0], [0, 0.075], [0, -0.075]]) core.box(m, x + dx, y - 0.01, z + dz, 0.008, 0.17, 0.008, 0, F.SIDES);
@@ -112,8 +112,8 @@ export function makeDress(kit, shell, G) {
   }
   /** Emergency lamps and work lights spread along a tunnel piece (between the ribs). */
   function lights(c, o = {}) {
-    const X = c.axis === 'x', len = c.b - c.a, na = o.amber === 0 ? 0 : Math.max(1, Math.round(len / (o.amber || 14))), nw = o.work === 0 ? 0 : Math.max(1, Math.round(len / (o.work || 9.5))), off = o.off ?? 0.55;
-    for (let i = 0; i < na; i++) { const u = c.slot(c.a + (len * (i + 0.5)) / na); if (X) lamp(c, u, c.c, o); else lamp(c, c.c, u, o); }
+    const X = c.axis === 'x', len = c.b - c.a, na = o.amber === 0 ? 0 : Math.max(1, Math.round(len / (o.amber || 18))), nw = o.work === 0 ? 0 : Math.max(1, Math.round(len / (o.work || 9.5))), off = o.off ?? 0.55;
+    for (let i = 0; i < na; i++) { const u = c.slot(c.a + (len * (i + 0.5)) / na); const p = { ...o, flicker: o.flicker ?? (i % 3 === 1 ? 'flicker' : undefined) }; if (X) lamp(c, u, c.c, p); else lamp(c, c.c, u, p); }
     for (let i = 0; i < nw; i++) { const u = c.slot(c.a + (len * (i + 0.5)) / nw + c.step); if (u > c.b - 0.6) continue; if (X) tubeLight(c, u, c.c + off, true, o); else tubeLight(c, c.c + off, u, false, o); }
   }
 
@@ -181,7 +181,10 @@ export function makeDress(kit, shell, G) {
   /** Lit direction board (always on, so there is a way out in view even with the power down). */
   function led(c, side, u, y, lines, o = {}) {
     const f = W(c, side), text = typeof lines === 'string' ? lines : lines.map(([to, label]) => dirLine(f.facing, to, label)).join('\n'), n = text.split('\n').length;
-    kit.sign({ text, pos: f.P(u, y, o.out ?? 0.05), facing: f.facing, style: 'led', height: (o.h ?? 0.2) * n, width: o.width, color: o.color || '#5dff9b', zone: null, backing: true });
+    // a board that would cut through a rib stands clear of it instead
+    const h = o.h ?? 0.2, hw = (h * 0.56 * Math.max(...text.split('\n').map((l) => l.length)) + h * n * 0.5) / 2 + 0.2, a = c.axis === 'x' ? c.rect[0] : c.rect[1];
+    let out = o.out ?? 0.05; if (c.step && f.X === (c.axis === 'x')) for (let i = 0; i < c.ribN; i++) if (Math.abs(a + c.step * (i + 0.5) - u) < hw) out = Math.max(out, 0.2);
+    kit.sign({ text, pos: f.P(u, y, out), facing: f.facing, style: 'led', height: h * n, width: o.width, color: o.color || '#5dff9b', zone: null, backing: true });
   }
   function plate(c, side, u, y, text, o = {}) {
     const f = W(c, side);
@@ -189,10 +192,15 @@ export function makeDress(kit, shell, G) {
   }
   /** Dripping joint under the ceiling with its puddle on the floor. */
   function drip(c, x, z, size = 1.4) {
-    kit.emitter({ kind: 'drip', pos: [x, c.y0 + c.h - 0.06, z], life: 1.1 });
+    drop([x, c.y0 + c.h - 0.06, z], 1.1);
     kit.puddle({ pos: [x, c.y0, z], size: [size, size * 0.75], rot: (x * 37 + z * 11) % 180 });
     kit.decal('leak', { pos: [x, c.y0 + c.h - 0.004, z], normal: [0, -1, 0], size: 1.1, opacity: 0.8 });
   }
 
-  return { W, bx, tray, valve, pipeRun, lamp, tubeLight, lights, jbox, grate, gutterGrates, cage, stencil, led, plate, drip, AMBER, WORK, DARK, GALV, paintM, pipeM, T };
+  /** Falling drops alone (dimmed: particles are unlit). */
+  function drop(pos, life = 1.1) { kit.emitter({ kind: 'drip', pos, life, color: [0.2, 0.24, 0.28], alpha: 0.5 }); }
+  /** Steam from a tired joint. Particles are not lit, so down here they are thin and grey or they would glow in the dark. */
+  function steam(pos, vel, o = {}) { kit.emitter({ kind: 'steam', pos, vel, rate: 6, life: 2.2, size: [0.12, 1.05], spread: 0.16, color: [0.2, 0.19, 0.18], alpha: 0.13, ...o }); }
+
+  return { drop, steam, W, bx, tray, valve, pipeRun, lamp, tubeLight, lights, jbox, grate, gutterGrates, cage, stencil, led, plate, drip, AMBER, WORK, DARK, GALV, paintM, pipeM, T };
 }
