@@ -376,6 +376,7 @@ const suite = async (filter) => {
 };
 
 (async () => {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 640, height: 360 }, deviceScaleFactor: 1 });
   const errors = [], missing = [];

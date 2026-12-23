@@ -17,6 +17,7 @@ const SETS = {
 const shots = (SETS[args.shots] || args.shots || Object.values(SETS).join(';')).split(';').filter(Boolean).map((s) => { const [name, c] = s.split(':'); return { name, cam: c.split(',').map(Number) }; });
 const tods = (args.tod || 'dusk').split(','), qs = (args.q || '').split(',').filter(Boolean);
 (async () => {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: +(args.w || 1280), height: +(args.h || 720) }, deviceScaleFactor: 1 });
   const errors = [];

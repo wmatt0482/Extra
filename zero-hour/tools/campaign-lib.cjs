@@ -111,6 +111,7 @@ function helpers() {
  * not landed yet go to `peer` instead.
  */
 async function launch({ width = 960, height = 540 } = {}) {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ARGS });
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();

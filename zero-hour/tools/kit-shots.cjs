@@ -8,6 +8,7 @@ const args = {}; for (let i = 2; i < process.argv.length; i += 2) args[process.a
 (async () => {
   const only = args.only === 'all' ? '' : '&only=' + (args.only || 'mats,interact,kit,world');
   const url = `http://localhost:${args.port || 8700}/play.html?dev=1&fly=1&vlock=1${only}${args.q || ''}`;
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: +(args.w || 1280), height: +(args.h || 720) }, deviceScaleFactor: 1 });
   const errors = [];

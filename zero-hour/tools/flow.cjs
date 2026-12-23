@@ -7,6 +7,7 @@ const args = {}; for (let i = 2; i < process.argv.length; i += 2) args[process.a
 const base = (args.base || 'http://localhost:8700').replace(/\/$/, ''), out = args.out || '.';
 const results = []; const ok = (name, pass, note) => { results.push({ name, pass }); console.log((pass ? 'PASS  ' : 'FAIL  ') + name.padEnd(16) + (note || '')); };
 (async () => {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));

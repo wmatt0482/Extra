@@ -22,6 +22,7 @@ const out = args.out || '/tmp/puzzle-run';
 fs.mkdirSync(out, { recursive: true });
 
 (async () => {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: +(args.w || 1280), height: +(args.h || 720) }, deviceScaleFactor: 1 });
   const rows = []; let failed = 0;

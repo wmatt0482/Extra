@@ -10,6 +10,7 @@ const args = {}; for (let i = 2; i < process.argv.length; i += 2) args[process.a
 (async () => {
   const shots = JSON.parse(fs.readFileSync(args.shots, 'utf8'));
   fs.mkdirSync(args.out, { recursive: true });
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: +(args.w || 1280), height: +(args.h || 720) }, deviceScaleFactor: 1 });
   const errors = [];

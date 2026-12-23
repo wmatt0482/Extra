@@ -15,6 +15,7 @@ const url = `${base}/play.html?dev=1&arena=1&vlock=1&aifake=1&aitest=1&navdebug=
 const AI = /\/src\/ai\/(?!models\/|boss)|\/src\/dev\/ai-|\[nav\]|\[enemies\]|ai-scenarios|ai-fakeplayer/;   // models and the boss are other streams' files
 
 (async () => {
+  await require('./mem.cjs')();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const errors = [], others = [], info = [];
