@@ -159,7 +159,7 @@ const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:un
 
   t.section(`7. resupply, bay ${order[2]}, both Aegis units`);
   r = await collect('m4.supply.b');
-  t('collected the second case', r.got.filter((k) => k === 'core').length >= 2 && r.got.includes('medkit') && r.got.includes('cell'), r);
+  t('collected the second case', r.got.filter((k) => k === 'core').length >= 2 && (r.got.includes('medkit') || await ev(() => window.__ZH.inventory.count('medkit') >= window.__ZH.inventory.max('medkit'))) && r.got.includes('cell'), r);
   await ev(() => window.__S.charge());
   r = await bay(order[2]);
   t(`bay ${order[2]} solved (${r.type}, ${r.steps} steps)`, r.solved && r.power && r.step === 'wave_3', r);

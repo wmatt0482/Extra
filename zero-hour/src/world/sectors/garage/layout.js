@@ -121,8 +121,9 @@ export function tube(kit, pos, axis = 'z', o = {}) {
     else { core.color(TUBE); core.box(core.own.emissive('garage'), x, y - 0.072, z, axis === 'x' ? L - 0.1 : 0.05, 0.04, axis === 'x' ? 0.05 : L - 0.1, 0, kit.F.SIDES | kit.F.NY); core.color(null); }
   });
   if (o.dead) return null;
-  return kit.light({ kind: 'interior', pos: [x, y - 0.14, z], zone: 'garage', fixture: false, color: TUBE, intensity: o.intensity ?? 36, range: o.range ?? 11.5,
-    glow: o.glow ?? 0.5, pool: o.pool ?? 3.4, flicker: o.flicker });
+  const steady = !o.flicker; if (steady) kit.light({ kind: 'interior', pos: [x, y - 0.12, z], zone: 'garage', fixture: false, color: TUBE, virtual: false, pool: false, glow: o.glow ?? 0.5 });
+  return kit.light({ kind: 'interior', pos: [x, y - (steady ? 0.42 : 0.14), z], zone: 'garage', fixture: false, color: TUBE, intensity: o.intensity ?? 36, range: o.range ?? 11.5,
+    glow: steady ? 0 : o.glow ?? 0.5, pool: o.pool ?? 3.4, flicker: o.flicker });
 }
 
 /**
@@ -136,8 +137,10 @@ export function bulkhead(kit, pos, facing, o = {}) {
       core.box(kit.mat(STEEL), 0, 0, -0.035, 0.3, 0.16, 0.07, 0, kit.F.ALL);
       core.color(color); core.box(core.own.emissive(zone), 0, 0, -0.085, 0.24, 0.1, 0.03, 0, kit.F.ALL); core.color(null);
     });
-    kit.light({ kind: red ? 'emergency' : 'wall', pos: [0, -0.05, -0.3], zone: 'garage', always: red || !!o.always, fixture: false, color, flicker: o.flicker ?? 'steady',
-      intensity: o.intensity ?? (red ? 9 : 16), range: o.range ?? (red ? 7.5 : 8), pool: o.pool ?? (red ? 2.2 : 2.4), glow: o.glow ?? (red ? 0.5 : 0.45) });
+    const steady = !o.flicker || o.flicker === 'steady', glow = o.glow ?? (red ? 0.5 : 0.45);
+    if (steady) kit.light({ kind: red ? 'emergency' : 'wall', pos: [0, 0, -0.12], zone: 'garage', always: red || !!o.always, fixture: false, color, flicker: 'steady', virtual: false, pool: false, glow });
+    kit.light({ kind: red ? 'emergency' : 'wall', pos: steady ? [0, -0.08, -0.5] : [0, -0.05, -0.3], zone: 'garage', always: red || !!o.always, fixture: false, color, flicker: o.flicker ?? 'steady',
+      intensity: o.intensity ?? (red ? 5.5 : 16), range: o.range ?? (red ? 7.5 : 8), pool: o.pool ?? (red ? 2.2 : 2.4), glow: steady ? 0 : glow });
   });
 }
 
