@@ -1,16 +1,16 @@
 // Old Town: Lantern Court. The transformer in its cage, the lantern that names the place, the tree, the
 // market stalls, the gate with the fused lock, the mural, and the strings of bulbs that come back with the power.
 import { L, AX, LOCK, TERMINAL, AWN, ROOF3, OKAFOR, OKAFOR_H, PELL, PELL_H } from './plan.js';
-import { festoon, stall, poster, silhouette, windowAt } from './dressing.js';
+import { festoon, stall, poster, silhouette, windowAt, crate, pot } from './dressing.js';
 import { bike, lantern } from './interiors.js';
 
-const DARK = { name: 'metal_painted', color: '#23272b', roughness: 0.6 };
-const IRON = { name: 'metal_painted', color: '#1d2124', roughness: 0.5, metalness: 0.6 };
+const DARK = { name: 'metal_painted', color: '#23272b' };
+const IRON = { name: 'metal_painted', color: '#1d2124' };
 
 /** The pad-mount transformer, T-14, behind chain link on the west side of the court. */
 function transformer(kit) {
   const c = kit.core, F = kit.F, X0 = -71.2, X1 = -66.2, Z0 = -5.4, Z1 = -1.0, py = L + 0.14, cx = -69.0, cz = -3.2;
-  const green = kit.mat({ name: 'metal_painted', color: '#4a5a52', roughness: 0.55 }), dk = kit.mat(DARK), cer = kit.mat({ name: 'ceramic', color: '#7a4a38' }), cop = kit.mat('copper');
+  const green = kit.mat({ name: 'metal_painted', color: '#4a5a52' }), dk = kit.mat(DARK), cer = kit.mat({ name: 'ceramic', color: '#7a4a38' }), cop = kit.mat('copper');
   kit.slab({ rect: [X0, Z0, X1, Z1], y: py, thick: 0.14, mat: 'concrete_dirty', map: false });
   kit.fence({ path: [[X0 + 0.12, Z0 + 0.12], [X1 - 0.12, Z0 + 0.12], [X1 - 0.12, Z1 - 0.12], [X0 + 0.12, Z1 - 0.12]], closed: true, y: py, height: 2.5, barbed: true });
   // tank on skids, radiator banks north and south, lid, bushings, conservator
@@ -28,7 +28,7 @@ function transformer(kit) {
   c.cyl(green, [cx - 0.75, py + 2.25, cz + 0.42], [cx + 0.75, py + 2.25, cz + 0.42], 0.2, 0.2, { segs: 10, caps: 3 });
   for (const sx of [-0.55, 0.55]) c.box(dk, cx + sx, py + 1.96, cz + 0.42, 0.06, 0.22, 0.06, 0, F.SIDES);
   // switchgear cabinet on the east end, facing the terminal
-  c.box(kit.mat({ name: 'metal_painted', color: '#8a9096', roughness: 0.5 }), cx + 1.72, py + 0.85, cz, 0.6, 1.7, 1.1, 0, F.ALL);
+  c.box(kit.mat({ name: 'metal_painted', color: '#8a9096' }), cx + 1.72, py + 0.85, cz, 0.6, 1.7, 1.1, 0, F.ALL);
   c.box(kit.mat('hazard_stripes'), cx + 2.025, py + 0.2, cz, 0.008, 0.2, 1.1, 0, F.PX, 0.4);
   kit.sign({ text: 'T-14 ONLINE', style: 'led', pos: [cx + 2.03, py + 1.42, cz], facing: 'e', height: 0.2, width: 0.8, color: '#5dff8a' });
   kit.sign({ text: 'CALDER MUNICIPAL POWER\nLANTERN COURT T-14 · 11 kV', style: 'plate', pos: [cx + 2.03, py + 1.02, cz], facing: 'e', height: 0.3, width: 0.9 });
@@ -85,7 +85,7 @@ function bulbs(kit, hub) {
 function tree(kit) {
   const x = -49.2, z = 3.6;
   kit.box({ size: [3.2, 0.46, 3.2], pos: [x, L, z], mat: 'concrete_dirty' });
-  kit.slab({ rect: [x - 1.4, z - 1.4, x + 1.4, z + 1.4], y: L + 0.47, thick: 0.02, mat: 'dirt', collide: false, faces: kit.F.PY, map: false });
+  kit.slab({ rect: [x - 1.4, z - 1.4, x + 1.4, z + 1.4], y: L + 0.47, thick: 0.02, mat: { name: 'dirt', color: '#5a4a3a' }, collide: false, faces: kit.F.PY, map: false });
   kit.prop('tree_street_01', { pos: [x, L + 0.44, z], rotY: 40, scale: 1.12, collide: false });
   kit.collider({ size: [0.5, 3.6, 0.5], pos: [x, L + 0.46, z], surface: 'wood' });
   kit.prop('weeds_01', { pos: [x + 0.9, L + 0.46, z - 0.8], rotY: 10 }); kit.prop('weeds_02', { pos: [x - 0.8, L + 0.46, z + 0.9], rotY: 200 });
@@ -101,7 +101,7 @@ function tree(kit) {
 function gate(kit) {
   const c = kit.core, F = kit.F, iron = kit.mat(IRON);
   for (const x of [-61.75, -58.25]) {
-    kit.box({ size: [0.5, 3.3, 0.5], pos: [x, L, 10], mat: 'brick_dark' }); kit.box({ size: [0.62, 0.12, 0.62], pos: [x, L + 3.3, 10], mat: 'concrete', collide: false });
+    kit.box({ size: [0.5, 3.3, 0.56], pos: [x, L, 10], mat: 'brick_dark' }); kit.box({ size: [0.62, 0.12, 0.62], pos: [x, L + 3.3, 10], mat: 'concrete', collide: false });
     c.cyl(iron, [x, L + 3.42, 10], [x, L + 3.62, 10], 0.05, 0.05, { segs: 6, caps: 0 });
     const em = c.own.emissive('oldtown'); c.flags({ shadow: false }, () => { c.colorRGB(1, 0.76, 0.42); c.box(em, x, L + 3.78, 10, 0.24, 0.32, 0.24, 0, F.ALL); c.color(null); }); c.cyl(iron, [x, L + 3.94, 10], [x, L + 4.12, 10], 0.2, 0.02, { segs: 4, caps: 1 });
     kit.light({ kind: 'wall', pos: [x, L + 3.78, 10], fixture: false, intensity: 16, range: 8, pool: 2.6 });
@@ -109,13 +109,13 @@ function gate(kit) {
   // overthrow: two bars and the name, readable from both sides
   kit._strut(iron, [-61.5, L + 2.72, 10], [-58.5, L + 2.72, 10], 0.05, 0.06); kit._strut(iron, [-61.5, L + 3.22, 10], [-58.5, L + 3.22, 10], 0.05, 0.05);
   for (let x = -61.3; x < -58.6; x += 0.3) c.box(iron, x, L + 2.97, 10, 0.02, 0.5, 0.02, 0, F.SIDES);
-  kit.sign({ text: 'LANTERN COURT', style: 'shop', pos: [-60, L + 2.97, 10], facing: 's', height: 0.3, width: 2.2, double: true, lift: 0.03, color: '#d8c9a0' });
-  kit.door({ id: 'm1.court_gate', pos: [-60, L, 10], facing: 'n', width: 3.0, height: 2.62, type: 'swing', look: 'bars', prompt: 'Open the gate' });
+  kit.sign({ text: 'LANTERN COURT', style: 'shop', pos: [-60, L + 2.97, 10], facing: 's', height: 0.3, width: 2.3, double: true, lift: 0.03, backing: true, color: '#d8c9a0' });
+  kit.door({ id: 'm1.court_gate', pos: [-60, L, 10], facing: 'n', width: 3.0, height: 2.62, type: 'swing', look: 'bars', locked: true, prompt: 'Open the gate' });
   // lock housing on the west pier (the dynamic part, and what happens to it, is in meta.js)
   kit.collider({ size: [0.32, 0.46, 0.3], pos: [LOCK[0], LOCK[1] - 0.23, LOCK[2]], surface: 'metal' });
-  kit.sign({ text: 'CASTELLAN\nLOCKDOWN SEAL', style: 'castellan', pos: [-61.75, L + 1.95, 10.256], facing: 's', height: 0.26, width: 0.42 });
+  kit.sign({ text: 'CASTELLAN\nLOCKDOWN SEAL', style: 'castellan', pos: [-61.75, L + 1.95, 10.29], facing: 's', height: 0.26, width: 0.42 });
   // the yard wall east of the gate carries the court's mural on its north face
-  kit.wall({ from: [-58, 10.125], to: [-52, 10.125], y0: L, height: 3.3, thick: 0.25, mat: 'brick_painted', matBack: 'brick_dark', cap: { mat: 'concrete', over: 0.05, height: 0.08 } });
+  kit.wall({ from: [-58.12, 10.125], to: [-52, 10.125], y0: L, height: 3.3, thick: 0.25, mat: 'brick_painted', matBack: 'brick_dark', cap: { mat: 'concrete', over: 0.05, height: 0.08 } });
   mural(kit);
 }
 
@@ -137,9 +137,9 @@ function mural(kit) {
     P([[2.62, 1.18], [3.38, 1.18], [3.56, 2.1], [2.44, 2.1]], '#f0c35a'); P([[2.76, 1.3], [3.24, 1.3], [3.36, 2.0], [2.64, 2.0]], '#fff0b8');
     R(2.5, 1.05, 3.5, 1.18, '#0d1f29'); P([[2.36, 2.1], [3.64, 2.1], [3.0, 2.56]], '#0d1f29'); R(2.94, 0.7, 3.06, 1.05, '#0d1f29');
     // hand prints of the people who painted it
-    const r = kit.rng('mural'); for (let k = 0; k < 14; k++) { const u = 0.3 + r() * 5.4, v = 2.75 + r() * 0.35, s = 0.07 + r() * 0.03; R(u, v, u + s, v + s * 1.2, ['#c9762f', '#e9b44c', '#8fb9a8', '#d9d2bd'][k % 4]); }
+    const r = kit.rng('mural'); for (let k = 0; k < 14; k++) { const u = 0.3 + r() * 5.4, v = 0.78 + r() * 0.25, s = 0.07 + r() * 0.03; R(u, v, u + s, v + s * 1.2, ['#c9762f', '#e9b44c', '#8fb9a8', '#d9d2bd'][k % 4]); }
   });
-  kit.sign({ text: 'WE KEEP THE LIGHTS ON', style: 'stencil', pos: [x0 - W / 2, L + 2.42, z - 0.045], facing: 'n', height: 0.36, width: 4.6, color: '#f3ead2' });
+  kit.sign({ text: 'WE KEEP THE LIGHTS ON', style: 'stencil', pos: [x0 - W / 2, L + 2.92, z - 0.05], facing: 'n', height: 0.36, width: 4.6, color: '#f3ead2' });
   kit.sign({ text: 'painted by the block, summer of the long outage', style: 'shop', pos: [x0 - 4.5, L + 0.16, z - 0.045], facing: 'n', height: 0.1, width: 2.4, color: '#b9c4c0' });
 }
 
@@ -185,20 +185,20 @@ export function buildCourt(kit) {
   // ---- market stalls just inside the gate -----------------------------------------------------------------
   stall(kit, [-64.6, L, 3.4], 'e', AWN.red, 'FRUIT · VEG · EGGS'); stall(kit, [-64.6, L, 6.7], 'e', AWN.green, 'KEYS · BATTERIES');
   stall(kit, [-55.3, L, 5.6], 'w', AWN.ochre, 'HOT CHESTNUTS');
-  kit.prop('crate_plastic_01', { pos: [-63.4, L, 5.05], rotY: 14 }); kit.prop('crate_plastic_01', { pos: [-63.4, L + 0.254, 5.0], rotY: -6 }); kit.prop('pallet_01', { pos: [-56.6, L, 7.6], rotY: 8 });
+  crate(kit, [-63.4, L, 5.05], 14); crate(kit, [-63.4, L + 0.254, 5.0], -6); kit.prop('pallet_01', { pos: [-56.6, L, 7.6], rotY: 8 });
   kit.prop('barrel_03', { pos: [-56.4, L, 3.9] }); kit.prop('cardboard_box_01', { pos: [-56.5, L + 0.134, 7.5], rotY: 30 });
   kit.cover([-63.0, L, 3.4]); kit.cover([-63.0, L, 6.7]); kit.cover([-56.9, L, 5.6]);
 
   // ---- the Copper Kettle's tables, by the transformer ---------------------------------------------------
   for (const [x, z, r] of [[-74.3, -6.6, 6], [-74.2, -3.7, -8]]) { kit.prop('table_wood_01', { pos: [x, L, z], rotY: r }); kit.prop('chair_plastic_01', { pos: [x + 0.15, L, z + 0.85], rotY: 190 + r }); kit.prop('chair_plastic_01', { pos: [x - 0.1, L, z - 0.85], rotY: 10 + r }); }
-  kit.prop('chalkboard_sign_01', { pos: [-74.9, L, -1.9], rotY: -70 }); kit.prop('potted_plant_01', { pos: [-75.4, L, -9.3] }); kit.prop('potted_plant_01', { pos: [-75.4, L, -2.6], rotY: 80 });
+  kit.prop('chalkboard_sign_01', { pos: [-74.9, L, -1.9], rotY: -70 }); pot(kit, [-75.4, L, -9.3], 0); pot(kit, [-75.4, L, -2.6], 80);
   // ---- fire-escape corner: Zhao's and Ruiz Produce ---------------------------------------------------
-  kit.prop('trash_can_01', { pos: [-75.3, L, 9.4], rotY: 20 }); kit.prop('crate_plastic_01', { pos: [-67.5, L, 9.5], rotY: 4 }); kit.prop('crate_plastic_01', { pos: [-66.9, L, 9.45], rotY: -12 }); kit.prop('crate_plastic_01', { pos: [-67.2, L + 0.254, 9.5], rotY: 40 });
+  kit.prop('trash_can_01', { pos: [-75.3, L, 9.4], rotY: 20 }); crate(kit, [-67.5, L, 9.5], 4); crate(kit, [-66.9, L, 9.45], -12); crate(kit, [-67.2, L + 0.254, 9.5], 40);
   kit.prop('planter_wood_01', { pos: [-70.6, L, 9.6] }); kit.prop('planter_wood_01', { pos: [-72.0, L, 9.6] });
-  bike(kit, [-75.55, L, 1.2], 4, '#7b2d26', 8);
+  bike(kit, [-75.6, L, 5.4], 2, '#7b2d26', -9);
   kit.streetLamp({ pos: [-73.2, L, 9.2], style: 'post' });
   // ---- east side: the tea house, the pawn shop, Pell's door ----------------------------------------------
-  kit.prop('bench_01', { pos: [-44.7, L, 8.6], rotY: -90 }); kit.prop('potted_plant_01', { pos: [-44.7, L, 3.0], rotY: 30 }); kit.prop('trash_can_02', { pos: [-44.8, L, -2.6], rotY: 5 });
+  kit.prop('bench_01', { pos: [-44.7, L, 8.6], rotY: -90 }); pot(kit, [-44.7, L, 3.0], 30); kit.prop('trash_can_02', { pos: [-44.8, L, -2.6], rotY: 5 });
   kit.streetLamp({ pos: [-45.0, L, -9.2], style: 'post' }); kit.streetLamp({ pos: [-45.2, L, 9.3], style: 'post', flicker: 'buzz' });
   bike(kit, [-52.6, L, 9.55], 88, '#2d5a3f', -7); bike(kit, [-54.3, L, 9.6], 84, '#b8a03a', -9);
   poster(kit, 'BREAKWATER\nTENANTS\nUNION\n\nMEETING\nTHURSDAY 7PM\nRUIZ PRODUCE', [-58.25, L + 1.6, 9.744], 'n', { height: 0.62, width: 0.42 });

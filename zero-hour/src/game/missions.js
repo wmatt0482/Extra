@@ -399,6 +399,7 @@ export function createMissions(C) {
       C.setTimeOfDay(def.time, { fade: o.teleport === false ? 3 : 0 });
       if (o.teleport !== false && def.start != null) { const p = resolvePos(G, def.start, new THREE.Vector3()); if (p) G.player?.teleport?.(p, resolveYaw(G, def.start, G.player?.yaw || 0)); }
       s.active = { id, replay, downs: 0, elapsed: 0, roamFlags, roamTod, roamItems };
+      syncObjective();                                          // `active` must name this mission before anyone hears about it
       G.bus.emit('mission:start', { id, title: def.title, brief: def.brief, replay });
       if (def.music) run.ctx.music(def.music);
       safe(`${id} setup`, def.setup, run.ctx);

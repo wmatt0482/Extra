@@ -169,7 +169,7 @@ export function installGameplay(kit, core) {
     const led = core.indicator([0.36, 0.42, -0.255], [0.06, 0.035, 0.012], 0, COL.amber, 1.6), at = core.V3([0, 0.55, 0]), hinge = core.V3([0, 0.52, 0.25]), yaw = core.yaw(0) * DEG;
     core.colBox(0, 0.3, 0, 0.98, 0.6, 0.54, 0, 'metal'); core.pop();
     lidG.position.copy(hinge); lidG.rotation.order = 'YXZ'; lidG.rotation.y = yaw; core.dynamic.add(lidG);
-    const c = { id, pos: at, lock: o.lock ?? 'math', loot: o.loot || [{ kind: 'cell', amount: 20 }], led, lid: lidG, t: 0, get opened() { return !!G.flags.get('cache.' + id); } };
+    const c = { id, pos: at, lock: o.lock === undefined ? 'math' : o.lock || null, loot: o.loot || [{ kind: 'cell', amount: 20 }], led, lid: lidG, t: 0, get opened() { return !!G.flags.get('cache.' + id); } };
     const open = () => { if (c.opened) return; G.flags.set('cache.' + id, true); G.bus.emit('cache:opened', { id, pos: at }); c.loot.forEach((l, i) => G.pickups?.spawn({ kind: l.kind, amount: l.amount, weapon: l.weapon, item: l.item, pos: [at.x, at.y + 0.3, at.z], pop: true, tag: 'drop' })); };
     reg.caches.set(id, c);
     addInteract({ id: 'cache:' + id, pos: at, radius: 2.2, hold: 0.35, prompt: () => (c.opened ? 'Empty' : c.lock ? 'Unlock cache' : 'Open cache'),

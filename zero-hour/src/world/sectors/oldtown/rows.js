@@ -84,7 +84,7 @@ export function buildRows(kit) {
   kit.wall({ from: [-76, -2.125], to: [-81.2, -2.125], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });       // alley edge, east of the plank
   kit.wall({ from: [-83, -2.125], to: [-90, -2.125], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });
   kit.parapet({ ...P, rect: [-90, 2, -76, 17], sides: 'w' });
-  kit.wall({ from: [-76.125, 2], to: [-76.125, 10], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });
+  for (const [a, b] of [[2, 2.9], [4.3, 10]]) kit.wall({ from: [-76.125, a], to: [-76.125, b], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });       // court edge, open at the fire-escape ladder
   kit.wall({ from: [-90, 2.125], to: [-83, 2.125], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });
   kit.wall({ from: [-81.2, 2.125], to: [-76, 2.125], y0: ROOF3, height: 0.9, thick: 0.25, mat: 'brick_red', cap: { mat: 'concrete', over: 0.04, height: 0.07 } });
   kit.parapet({ ...P, rect: [-72.8, -17, -62, -10], sides: 'es' });

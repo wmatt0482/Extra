@@ -6,6 +6,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
+/** Transmissive glass makes the renderer draw every opaque object a second time. Plain alpha blending looks close enough here. */
+function flattenGlass(root) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.transmission > 0) { m.transmission = 0; m.thickness = 0; m.transparent = true; m.depthWrite = false; m.opacity = Math.min(m.opacity, 0.35); m.needsUpdate = true; }
+  });
+}
+
 export function createAssets(base, bus) {
   let manifest = { textures: {}, materials: {}, models: {}, hdri: {}, audio: {}, fonts: {} };
   const textures = new Map();   // key -> THREE.Texture
@@ -86,7 +94,7 @@ export function createAssets(base, bus) {
       if (p) return p;
       const def = manifest.models[key];
       if (!def) return Promise.reject(new Error('unknown model ' + key));
-      p = track(gltf.loadAsync(url(def.src)).then((g) => { g.def = def; modelsReady.set(key, g); return g; }));
+      p = track(gltf.loadAsync(url(def.src)).then((g) => { g.def = def; flattenGlass(g.scene); modelsReady.set(key, g); return g; }));
       models.set(key, p);
       return p;
     },
