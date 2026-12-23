@@ -217,7 +217,7 @@ export default {
       boss: {
         /** Show the boss bar. value is health 0..1. */
         show(o = {}) {
-          bossName.textContent = o.name || 'Unknown unit'; S.bossV = -1; S.bossOn = true; boss.classList.add('on');
+          bossName.textContent = o.name || 'Unknown unit'; S.bossV = -1; S.bossOn = true; boss.classList.add('on'); document.documentElement.classList.add('zh-boss-on');
           G.hud.boss.set(o.value ?? 1, o);
         },
         /** Update the bar: value 0..1, optional { shielded, sub }. */
@@ -226,7 +226,7 @@ export default {
           if (Math.abs(v - S.bossV) > 0.002) { S.bossV = v; scale(bossFill, v); scale(bossGhost, v); }
           if ('shielded' in o || 'sub' in o) { boss.classList.toggle('enc', !!o.shielded); bossSub.classList.toggle('enc', !!o.shielded); bossSub.textContent = o.shielded ? 'Shield encrypted' : o.sub || ''; }
         },
-        hide() { S.bossOn = false; boss.classList.remove('on'); },
+        hide() { S.bossOn = false; boss.classList.remove('on'); document.documentElement.classList.remove('zh-boss-on'); },
       },
     };
 
