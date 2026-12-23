@@ -141,8 +141,8 @@ export function createMissions(C) {
       if (o.state !== 'idle') continue;
       const from = o.def.from ? stepIndexOf(run.def, o.def.from) : 0;
       if (i < from) continue;
+      if (run.optState[o.def.id] === 'done' || run.optState[o.def.id] === 'failed') { o.state = run.optState[o.def.id]; continue; }   // first: a resumed run keeps what was finished
       if (o.def.until && i > stepIndexOf(run.def, o.def.until)) { o.state = 'missed'; continue; }
-      if (run.optState[o.def.id] === 'done' || run.optState[o.def.id] === 'failed') { o.state = run.optState[o.def.id]; continue; }
       o.state = 'active'; run.optState[o.def.id] = 'active';
       o.node = compileCondition(o.def.done, env); o.node.start(run.missionScope);
       o.failNode = o.def.fail ? compileCondition(o.def.fail, env) : null; o.failNode?.start(run.missionScope);

@@ -34,7 +34,7 @@ function glowMaterial() {
 }
 function poolMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {}]), fog: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -8,
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {}]), fog: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8,
     vertexShader: `attribute float aOn; attribute vec3 aColor; varying vec2 vUv; varying vec3 vColor;
       #include <fog_pars_vertex>
       void main() { vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition; vUv = uv * 2.0 - 1.0; vColor = aColor * aOn;

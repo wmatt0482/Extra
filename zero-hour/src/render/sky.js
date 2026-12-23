@@ -347,6 +347,7 @@ export function createSky(G, { renderer, scene, viewScene, camera }) {
 
   // ---- state --------------------------------------------------------------------------------------------
   let A = null, B = null, fade = 0, mixT = 0, fadeDur = 0, fading = false, envStep = 0, envSteps = 2, pendingName = null, resolveFade = null;
+  const visPos = new THREE.Vector3(1e6, 0, 0);
   let interior = 0, interiorTarget = 0, interiorAuto = true, sunVis = 1, sunVisTarget = 1, frame = 0, pixelRatio = 1;
   const shadowCfg = { enabled: true, map: 2048, dist: 50, every: 1, soft: true };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), centre = new THREE.Vector3();
@@ -485,11 +486,13 @@ export function createSky(G, { renderer, scene, viewScene, camera }) {
       interior = damp(interior, interiorTarget, 2.2, dt);
       if (Math.abs(interior - interiorTarget) < 0.002) interior = interiorTarget;
       // is the camera in direct sun? (lights the first-person layer)
-      if (frame % 9 === 0 && G.physics?.ready) {
+      const jumped = camera.position.distanceToSquared(visPos) > 16;      // a new place (respawn, cutscene cut): look at once and do not fade
+      if ((jumped || frame % 9 === 0) && G.physics?.ready) {
+        visPos.copy(camera.position);
         v1.copy(camera.position).addScaledVector(sunDir, 0.3);
         sunVisTarget = G.physics.raycast(v1, sunDir, 220, { staticOnly: true }) ? 0.12 : 1;
       }
-      sunVis = damp(sunVis, sunVisTarget, 6, dt);
+      sunVis = jumped ? sunVisTarget : damp(sunVis, sunVisTarget, 6, dt);
       applyState();
       domeMat.uniforms.uCamY.value = camera.position.y;
       starMat.uniforms.uTime.value = time; starMat.uniforms.uCamY.value = camera.position.y;

@@ -20,7 +20,7 @@
 // Events: boss:stage { stage, name }, boss:defeated {}, and for sounds, radio lines and tests: boss:attack { kind,
 // phase: 'windup' | 'strike', duration, pos }, boss:coupler { index, left, pos }, boss:pylon { index, state, pos }.
 import { createFight, NAME } from './boss/fight.js';
-import { preloadWarden } from './models/warden.js';
+import { createWarden, preloadWarden } from './models/warden.js';
 
 let fight = null;
 
@@ -34,6 +34,14 @@ export default {
       spawn(o = {}) {
         if (!o.center) throw new Error('[boss] spawn needs { center, radius, pylons }');
         drop(); return (fight = createFight(G, o, (f) => { if (fight === f) fight = null; }));
+      },
+      /** Only the machine, already kneeling and dark, for a save made after the fight. { center, yaw }. @returns {{ remove() }} */
+      rest(o) {
+        drop(); const body = createWarden(G); let gone = false;
+        body.root.position.set(...(Array.isArray(o.center) ? o.center : [o.center.x, o.center.y, o.center.z])); body.root.rotation.y = o.yaw ?? 0;
+        body.sleep(); body.ember = 0; for (let i = 0; i < 3; i++) body.setBroken(i); G.scene.add(body.root); body.animate(0.016, { speed: 0, alert: 0 });
+        const h = { root: body.root, update() {}, phase: 'done', remove() { if (gone) return; gone = true; if (fight === h) fight = null; body.dispose(); } };
+        return (fight = h);
       },
       /** { name, hp, maxHp, stage, ... } while it is up, otherwise null. */
       get active() { return fight && fight.phase !== 'done' ? fight : null; },

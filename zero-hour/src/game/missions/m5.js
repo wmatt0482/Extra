@@ -308,7 +308,10 @@ export default {
       hint: 'The master console is on the east side of the floor, under the board. Estimate each line: one is far too big.',
       hintAfter: 70,
       pause: 0.3,
-      enter(ctx) { ctx.flag('story.m5.unsealed', true); ctx.flag('story.m5.guardian', 'down'); ctx.music('tension'); },
+      enter(ctx) {
+        ctx.flag('story.m5.unsealed', true); ctx.flag('story.m5.guardian', 'down'); ctx.music('tension');
+        if (ctx.G.boss?.rest && !ctx.G.boss.last) { const h = ctx.G.boss.rest({ center: HALL.center, yaw: Math.PI }); ctx.onCleanup(() => h.remove(), { scope: 'mission' }); }   // a save made after the fight
+      },
       skip(ctx) { ctx.flag('story.m5.unsealed', true); ctx.flag('terminal.m5.decimal', true); },
     },
     {
