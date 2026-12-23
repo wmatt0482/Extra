@@ -1,0 +1,6 @@
+{
+  "_comment": "Poly Haven 'pure sky' HDRIs: open horizon, no baked landscape or buildings. key = target median sky luminance of the tonemapped background (before the ACES curve). sunAzimuth rotates the map so the sun / moon sits at that bearing (degrees, 0 = +X east, 90 = +Z south, 180 = -X west). clamp = cap on texel luminance in multiples of the median.",
+  "dusk":  { "id": "belfast_sunset_puresky",   "key": 0.16,  "group": "core", "sunAzimuth": 125, "saturation": 0.92, "tint": [0.9, 0.98, 1.1] },
+  "night": { "id": "kloppenheim_07_puresky",   "key": 0.035, "group": "late", "sunAzimuth": 105, "saturation": 0.85, "tint": [0.82, 0.92, 1.1] },
+  "dawn":  { "id": "qwantani_sunrise_puresky", "key": 0.30,  "group": "late", "sunAzimuth": 55 }
+}

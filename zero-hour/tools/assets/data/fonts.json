@@ -1,0 +1,86 @@
+{
+  "fonts": {
+    "saira_condensed_500": {
+      "src": "fonts/saira-condensed-500.woff2",
+      "family": "Saira Condensed",
+      "weight": 500,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "saira_condensed_600": {
+      "src": "fonts/saira-condensed-600.woff2",
+      "family": "Saira Condensed",
+      "weight": 600,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "saira_condensed_700": {
+      "src": "fonts/saira-condensed-700.woff2",
+      "family": "Saira Condensed",
+      "weight": 700,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "barlow_400": {
+      "src": "fonts/barlow-400.woff2",
+      "family": "Barlow",
+      "weight": 400,
+      "style": "normal",
+      "use": "body text"
+    },
+    "barlow_500": {
+      "src": "fonts/barlow-500.woff2",
+      "family": "Barlow",
+      "weight": 500,
+      "style": "normal",
+      "use": "body text"
+    },
+    "barlow_600": {
+      "src": "fonts/barlow-600.woff2",
+      "family": "Barlow",
+      "weight": 600,
+      "style": "normal",
+      "use": "body text"
+    },
+    "jetbrains_mono_500": {
+      "src": "fonts/jetbrains-mono-500.woff2",
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "style": "normal",
+      "use": "numbers, terminals"
+    },
+    "css": {
+      "src": "fonts/fonts.css",
+      "note": "stylesheet with the @font-face rules for every entry above (font-display: swap)"
+    }
+  },
+  "attribution": [
+    {
+      "file": "fonts/saira-condensed-500-ext.woff2, fonts/saira-condensed-500.woff2, fonts/saira-condensed-600-ext.woff2, fonts/saira-condensed-600.woff2, fonts/saira-condensed-700-ext.woff2, fonts/saira-condensed-700.woff2",
+      "title": "Saira Condensed (500, 600, 700)",
+      "author": "Omnibus-Type",
+      "source": "Fontsource",
+      "url": "https://fontsource.org/fonts/saira-condensed",
+      "license": "OFL-1.1",
+      "note": "@fontsource/saira-condensed 5.3.1"
+    },
+    {
+      "file": "fonts/barlow-400-ext.woff2, fonts/barlow-400.woff2, fonts/barlow-500-ext.woff2, fonts/barlow-500.woff2, fonts/barlow-600-ext.woff2, fonts/barlow-600.woff2",
+      "title": "Barlow (400, 500, 600)",
+      "author": "Jeremy Tribby",
+      "source": "Fontsource",
+      "url": "https://fontsource.org/fonts/barlow",
+      "license": "OFL-1.1",
+      "note": "@fontsource/barlow 5.3.1"
+    },
+    {
+      "file": "fonts/jetbrains-mono-500-ext.woff2, fonts/jetbrains-mono-500.woff2",
+      "title": "JetBrains Mono (500)",
+      "author": "JetBrains",
+      "source": "Fontsource",
+      "url": "https://fontsource.org/fonts/jetbrains-mono",
+      "license": "OFL-1.1",
+      "note": "@fontsource/jetbrains-mono 5.3.1"
+    }
+  ]
+}

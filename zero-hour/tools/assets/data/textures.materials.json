@@ -1,0 +1,2052 @@
+{
+  "textures": {
+    "asphalt.color": {
+      "src": "textures/asphalt_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#41413f"
+    },
+    "asphalt.normal": {
+      "src": "textures/asphalt_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "asphalt.arm": {
+      "src": "textures/asphalt_arm.webp",
+      "group": "core",
+      "avg": "#c6b500"
+    },
+    "asphalt_worn.color": {
+      "src": "textures/asphalt_worn_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#484743"
+    },
+    "asphalt_worn.normal": {
+      "src": "textures/asphalt_worn_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "asphalt_worn.arm": {
+      "src": "textures/asphalt_worn_arm.webp",
+      "group": "core",
+      "avg": "#eaac00"
+    },
+    "sidewalk.color": {
+      "src": "textures/sidewalk_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#80817c"
+    },
+    "sidewalk.normal": {
+      "src": "textures/sidewalk_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "sidewalk.arm": {
+      "src": "textures/sidewalk_arm.webp",
+      "group": "core",
+      "avg": "#e3aa00"
+    },
+    "concrete.color": {
+      "src": "textures/concrete_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#7e8387"
+    },
+    "concrete.normal": {
+      "src": "textures/concrete_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "concrete.arm": {
+      "src": "textures/concrete_arm.webp",
+      "group": "core",
+      "avg": "#ffa000"
+    },
+    "concrete_dirty.color": {
+      "src": "textures/concrete_dirty_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#615d59"
+    },
+    "concrete_dirty.normal": {
+      "src": "textures/concrete_dirty_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "concrete_dirty.arm": {
+      "src": "textures/concrete_dirty_arm.webp",
+      "group": "core",
+      "avg": "#f3b200"
+    },
+    "concrete_floor.color": {
+      "src": "textures/concrete_floor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#565754"
+    },
+    "concrete_floor.normal": {
+      "src": "textures/concrete_floor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_floor.arm": {
+      "src": "textures/concrete_floor_arm.webp",
+      "group": "late",
+      "avg": "#f48a01"
+    },
+    "gravel.color": {
+      "src": "textures/gravel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#837f74"
+    },
+    "gravel.normal": {
+      "src": "textures/gravel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "gravel.arm": {
+      "src": "textures/gravel_arm.webp",
+      "group": "late",
+      "avg": "#be7600"
+    },
+    "dirt.color": {
+      "src": "textures/dirt_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#918582"
+    },
+    "dirt.normal": {
+      "src": "textures/dirt_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "dirt.arm": {
+      "src": "textures/dirt_arm.webp",
+      "group": "late",
+      "avg": "#f28800"
+    },
+    "grass.color": {
+      "src": "textures/grass_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#455d29"
+    },
+    "grass.normal": {
+      "src": "textures/grass_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "grass.arm": {
+      "src": "textures/grass_arm.webp",
+      "group": "late",
+      "avg": "#cf8b00"
+    },
+    "cobble.color": {
+      "src": "textures/cobble_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#958f84"
+    },
+    "cobble.normal": {
+      "src": "textures/cobble_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "cobble.arm": {
+      "src": "textures/cobble_arm.webp",
+      "group": "core",
+      "avg": "#c19302"
+    },
+    "roof_tar.color": {
+      "src": "textures/roof_tar_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3b3734"
+    },
+    "roof_tar.normal": {
+      "src": "textures/roof_tar_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "roof_tar.arm": {
+      "src": "textures/roof_tar_arm.webp",
+      "group": "late",
+      "avg": "#feef00"
+    },
+    "roof_gravel.color": {
+      "src": "textures/roof_gravel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#4e4d49"
+    },
+    "roof_gravel.normal": {
+      "src": "textures/roof_gravel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "roof_gravel.arm": {
+      "src": "textures/roof_gravel_arm.webp",
+      "group": "late",
+      "avg": "#bf7800"
+    },
+    "brick_red.color": {
+      "src": "textures/brick_red_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#836654"
+    },
+    "brick_red.normal": {
+      "src": "textures/brick_red_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_red.arm": {
+      "src": "textures/brick_red_arm.webp",
+      "group": "core",
+      "avg": "#deef01"
+    },
+    "brick_dark.color": {
+      "src": "textures/brick_dark_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#4a3931"
+    },
+    "brick_dark.normal": {
+      "src": "textures/brick_dark_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_dark.arm": {
+      "src": "textures/brick_dark_arm.webp",
+      "group": "core",
+      "avg": "#d8c901"
+    },
+    "brick_painted.color": {
+      "src": "textures/brick_painted_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#c5c7c9"
+    },
+    "brick_painted.normal": {
+      "src": "textures/brick_painted_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_painted.arm": {
+      "src": "textures/brick_painted_arm.webp",
+      "group": "core",
+      "avg": "#f69d00"
+    },
+    "plaster.color": {
+      "src": "textures/plaster_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#c2c2c0"
+    },
+    "plaster.normal": {
+      "src": "textures/plaster_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plaster.arm": {
+      "src": "textures/plaster_arm.webp",
+      "group": "core",
+      "avg": "#ff8300"
+    },
+    "plaster_worn.color": {
+      "src": "textures/plaster_worn_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#9b9b95"
+    },
+    "plaster_worn.normal": {
+      "src": "textures/plaster_worn_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plaster_worn.arm": {
+      "src": "textures/plaster_worn_arm.webp",
+      "group": "core",
+      "avg": "#eaa500"
+    },
+    "concrete_panel.color": {
+      "src": "textures/concrete_panel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7b7b7d"
+    },
+    "concrete_panel.normal": {
+      "src": "textures/concrete_panel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_panel.arm": {
+      "src": "textures/concrete_panel_arm.webp",
+      "group": "late",
+      "avg": "#eb8700"
+    },
+    "concrete_block.color": {
+      "src": "textures/concrete_block_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#878786"
+    },
+    "concrete_block.normal": {
+      "src": "textures/concrete_block_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_block.arm": {
+      "src": "textures/concrete_block_arm.webp",
+      "group": "late",
+      "avg": "#e49e00"
+    },
+    "corrugated_steel.color": {
+      "src": "textures/corrugated_steel_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#9a9b9e"
+    },
+    "corrugated_steel.normal": {
+      "src": "textures/corrugated_steel_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "corrugated_steel.arm": {
+      "src": "textures/corrugated_steel_arm.webp",
+      "group": "core",
+      "avg": "#b468f9"
+    },
+    "corrugated_rust.color": {
+      "src": "textures/corrugated_rust_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#592b1a"
+    },
+    "corrugated_rust.normal": {
+      "src": "textures/corrugated_rust_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "corrugated_rust.arm": {
+      "src": "textures/corrugated_rust_arm.webp",
+      "group": "late",
+      "avg": "#cfef01"
+    },
+    "metal_painted.color": {
+      "src": "textures/metal_painted_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#b3b3b3"
+    },
+    "metal_painted.normal": {
+      "src": "textures/metal_painted_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "metal_painted.arm": {
+      "src": "textures/metal_painted_arm.webp",
+      "group": "core",
+      "avg": "#df8001"
+    },
+    "metal_plate.color": {
+      "src": "textures/metal_plate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#81878d"
+    },
+    "metal_plate.normal": {
+      "src": "textures/metal_plate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "metal_plate.arm": {
+      "src": "textures/metal_plate_arm.webp",
+      "group": "late",
+      "avg": "#ff44ee"
+    },
+    "metal_rust.color": {
+      "src": "textures/metal_rust_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#554239"
+    },
+    "metal_rust.normal": {
+      "src": "textures/metal_rust_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "metal_rust.arm": {
+      "src": "textures/metal_rust_arm.webp",
+      "group": "core",
+      "avg": "#ffa37f"
+    },
+    "diamond_plate.color": {
+      "src": "textures/diamond_plate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#6c6d72"
+    },
+    "diamond_plate.normal": {
+      "src": "textures/diamond_plate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "diamond_plate.arm": {
+      "src": "textures/diamond_plate_arm.webp",
+      "group": "late",
+      "avg": "#c477c3"
+    },
+    "steel_brushed.color": {
+      "src": "textures/steel_brushed_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#929598"
+    },
+    "steel_brushed.normal": {
+      "src": "textures/steel_brushed_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "steel_brushed.arm": {
+      "src": "textures/steel_brushed_arm.webp",
+      "group": "late",
+      "avg": "#ff78ff"
+    },
+    "wood_planks.color": {
+      "src": "textures/wood_planks_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#624d3c"
+    },
+    "wood_planks.normal": {
+      "src": "textures/wood_planks_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "wood_planks.arm": {
+      "src": "textures/wood_planks_arm.webp",
+      "group": "core",
+      "avg": "#f2a702"
+    },
+    "wood_crate.color": {
+      "src": "textures/wood_crate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#a28c78"
+    },
+    "wood_crate.normal": {
+      "src": "textures/wood_crate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "wood_crate.arm": {
+      "src": "textures/wood_crate_arm.webp",
+      "group": "late",
+      "avg": "#d5b802"
+    },
+    "plywood.color": {
+      "src": "textures/plywood_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7f6242"
+    },
+    "plywood.normal": {
+      "src": "textures/plywood_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "plywood.arm": {
+      "src": "textures/plywood_arm.webp",
+      "group": "late",
+      "avg": "#e3bf02"
+    },
+    "tiles_white.color": {
+      "src": "textures/tiles_white_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#f8f8f8"
+    },
+    "tiles_white.normal": {
+      "src": "textures/tiles_white_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tiles_white.arm": {
+      "src": "textures/tiles_white_arm.webp",
+      "group": "late",
+      "avg": "#fe0e00"
+    },
+    "tiles_floor.color": {
+      "src": "textures/tiles_floor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7d726e"
+    },
+    "tiles_floor.normal": {
+      "src": "textures/tiles_floor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tiles_floor.arm": {
+      "src": "textures/tiles_floor_arm.webp",
+      "group": "late",
+      "avg": "#f08101"
+    },
+    "carpet.color": {
+      "src": "textures/carpet_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3a404d"
+    },
+    "carpet.normal": {
+      "src": "textures/carpet_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "carpet.arm": {
+      "src": "textures/carpet_arm.webp",
+      "group": "late",
+      "avg": "#9ee000"
+    },
+    "drywall.color": {
+      "src": "textures/drywall_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#ceccca"
+    },
+    "drywall.normal": {
+      "src": "textures/drywall_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "drywall.arm": {
+      "src": "textures/drywall_arm.webp",
+      "group": "late",
+      "avg": "#ffca00"
+    },
+    "ceiling_tiles.color": {
+      "src": "textures/ceiling_tiles_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#f4f4f4"
+    },
+    "ceiling_tiles.normal": {
+      "src": "textures/ceiling_tiles_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "ceiling_tiles.arm": {
+      "src": "textures/ceiling_tiles_arm.webp",
+      "group": "late",
+      "avg": "#ecb000"
+    },
+    "chainlink.color": {
+      "src": "textures/chainlink_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#a8a6a6",
+      "alpha": true
+    },
+    "chainlink.normal": {
+      "src": "textures/chainlink_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "chainlink.arm": {
+      "src": "textures/chainlink_arm.webp",
+      "group": "core",
+      "avg": "#ff74fb"
+    },
+    "metal_grate.color": {
+      "src": "textures/metal_grate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#848590",
+      "alpha": true
+    },
+    "metal_grate.normal": {
+      "src": "textures/metal_grate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "metal_grate.arm": {
+      "src": "textures/metal_grate_arm.webp",
+      "group": "late",
+      "avg": "#ff5af2"
+    },
+    "rubber.color": {
+      "src": "textures/rubber_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#2a2c32"
+    },
+    "rubber.normal": {
+      "src": "textures/rubber_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "rubber.arm": {
+      "src": "textures/rubber_arm.webp",
+      "group": "core",
+      "avg": "#ff9700"
+    },
+    "plastic.color": {
+      "src": "textures/plastic_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#d1d1d1"
+    },
+    "plastic.normal": {
+      "src": "textures/plastic_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plastic.arm": {
+      "src": "textures/plastic_arm.webp",
+      "group": "core",
+      "avg": "#ff6600"
+    },
+    "fabric.color": {
+      "src": "textures/fabric_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#b9b9b9"
+    },
+    "fabric.normal": {
+      "src": "textures/fabric_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "fabric.arm": {
+      "src": "textures/fabric_arm.webp",
+      "group": "late",
+      "avg": "#ebba00"
+    },
+    "cardboard.color": {
+      "src": "textures/cardboard_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#b98f4d"
+    },
+    "cardboard.normal": {
+      "src": "textures/cardboard_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "cardboard.arm": {
+      "src": "textures/cardboard_arm.webp",
+      "group": "late",
+      "avg": "#ffa200"
+    },
+    "tarp.color": {
+      "src": "textures/tarp_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#5b709b"
+    },
+    "tarp.normal": {
+      "src": "textures/tarp_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tarp.arm": {
+      "src": "textures/tarp_arm.webp",
+      "group": "late",
+      "avg": "#c0d700"
+    },
+    "container_side.color": {
+      "src": "textures/container_side_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#999999"
+    },
+    "container_side.normal": {
+      "src": "textures/container_side_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "container_side.arm": {
+      "src": "textures/container_side_arm.webp",
+      "group": "late",
+      "avg": "#d2aa00"
+    },
+    "robot_armor.color": {
+      "src": "textures/robot_armor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#d6d6d6"
+    },
+    "robot_armor.normal": {
+      "src": "textures/robot_armor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_armor.arm": {
+      "src": "textures/robot_armor_arm.webp",
+      "group": "late",
+      "avg": "#e27700"
+    },
+    "robot_dark.color": {
+      "src": "textures/robot_dark_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3f3f40"
+    },
+    "robot_dark.normal": {
+      "src": "textures/robot_dark_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_dark.arm": {
+      "src": "textures/robot_dark_arm.webp",
+      "group": "late",
+      "avg": "#ff5ad3"
+    },
+    "robot_joint.color": {
+      "src": "textures/robot_joint_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#606262"
+    },
+    "robot_joint.normal": {
+      "src": "textures/robot_joint_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_joint.arm": {
+      "src": "textures/robot_joint_arm.webp",
+      "group": "late",
+      "avg": "#ff5dfe"
+    },
+    "gun_polymer.color": {
+      "src": "textures/gun_polymer_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#2c2b29"
+    },
+    "gun_polymer.normal": {
+      "src": "textures/gun_polymer_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "gun_polymer.arm": {
+      "src": "textures/gun_polymer_arm.webp",
+      "group": "core",
+      "avg": "#ff6500"
+    },
+    "gun_metal.color": {
+      "src": "textures/gun_metal_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#5c5c5e"
+    },
+    "gun_metal.normal": {
+      "src": "textures/gun_metal_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "gun_metal.arm": {
+      "src": "textures/gun_metal_arm.webp",
+      "group": "core",
+      "avg": "#ff34ff"
+    }
+  },
+  "materials": {
+    "asphalt": {
+      "color": "asphalt.color",
+      "normal": "asphalt.normal",
+      "arm": "asphalt.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.71
+    },
+    "asphalt_worn": {
+      "color": "asphalt_worn.color",
+      "normal": "asphalt_worn.normal",
+      "arm": "asphalt_worn.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.68
+    },
+    "sidewalk": {
+      "color": "sidewalk.color",
+      "normal": "sidewalk.normal",
+      "arm": "sidewalk.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "5 x 5 slabs per repeat (1 m slabs at tile 5)",
+      "meanRoughness": 0.67
+    },
+    "concrete": {
+      "color": "concrete.color",
+      "normal": "concrete.normal",
+      "arm": "concrete.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.63
+    },
+    "concrete_dirty": {
+      "color": "concrete_dirty.color",
+      "normal": "concrete_dirty.normal",
+      "arm": "concrete_dirty.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.7
+    },
+    "concrete_floor": {
+      "color": "concrete_floor.color",
+      "normal": "concrete_floor.normal",
+      "arm": "concrete_floor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.54
+    },
+    "gravel": {
+      "color": "gravel.color",
+      "normal": "gravel.normal",
+      "arm": "gravel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.46
+    },
+    "dirt": {
+      "color": "dirt.color",
+      "normal": "dirt.normal",
+      "arm": "dirt.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "dirt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.53
+    },
+    "grass": {
+      "color": "grass.color",
+      "normal": "grass.normal",
+      "arm": "grass.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.54
+    },
+    "cobble": {
+      "color": "cobble.color",
+      "normal": "cobble.normal",
+      "arm": "cobble.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.58
+    },
+    "roof_tar": {
+      "color": "roof_tar.color",
+      "normal": "roof_tar.normal",
+      "arm": "roof_tar.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "roof_gravel": {
+      "color": "roof_gravel.color",
+      "normal": "roof_gravel.normal",
+      "arm": "roof_gravel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "brick_red": {
+      "color": "brick_red.color",
+      "normal": "brick_red.normal",
+      "arm": "brick_red.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "brick_dark": {
+      "color": "brick_dark.color",
+      "normal": "brick_dark.normal",
+      "arm": "brick_dark.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.9,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.79
+    },
+    "brick_painted": {
+      "color": "brick_painted.color",
+      "normal": "brick_painted.normal",
+      "arm": "brick_painted.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.55,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "off-white: tint with variant()",
+      "meanRoughness": 0.61
+    },
+    "plaster": {
+      "color": "plaster.color",
+      "normal": "plaster.normal",
+      "arm": "plaster.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "light neutral: tint with variant()",
+      "meanRoughness": 0.51
+    },
+    "plaster_worn": {
+      "color": "plaster_worn.color",
+      "normal": "plaster_worn.normal",
+      "arm": "plaster_worn.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.65
+    },
+    "concrete_panel": {
+      "color": "concrete_panel.color",
+      "normal": "concrete_panel.normal",
+      "arm": "concrete_panel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "4 x 4 form panels with tie holes per repeat",
+      "meanRoughness": 0.53
+    },
+    "concrete_block": {
+      "color": "concrete_block.color",
+      "normal": "concrete_block.normal",
+      "arm": "concrete_block.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.62
+    },
+    "corrugated_steel": {
+      "color": "corrugated_steel.color",
+      "normal": "corrugated_steel.normal",
+      "arm": "corrugated_steel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "ribs run along V (vertical on walls)",
+      "meanRoughness": 0.41
+    },
+    "corrugated_rust": {
+      "color": "corrugated_rust.color",
+      "normal": "corrugated_rust.normal",
+      "arm": "corrugated_rust.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "metal_painted": {
+      "color": "metal_painted.color",
+      "normal": "metal_painted.normal",
+      "arm": "metal_painted.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "neutral grey paint with chips: tint with variant()",
+      "meanRoughness": 0.5
+    },
+    "metal_plate": {
+      "color": "metal_plate.color",
+      "normal": "metal_plate.normal",
+      "arm": "metal_plate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.27
+    },
+    "metal_rust": {
+      "color": "metal_rust.color",
+      "normal": "metal_rust.normal",
+      "arm": "metal_rust.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.64
+    },
+    "diamond_plate": {
+      "color": "diamond_plate.color",
+      "normal": "diamond_plate.normal",
+      "arm": "diamond_plate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "steel_brushed": {
+      "color": "steel_brushed.color",
+      "normal": "steel_brushed.normal",
+      "arm": "steel_brushed.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "wood_planks": {
+      "color": "wood_planks.color",
+      "normal": "wood_planks.normal",
+      "arm": "wood_planks.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.65
+    },
+    "wood_crate": {
+      "color": "wood_crate.color",
+      "normal": "wood_crate.normal",
+      "arm": "wood_crate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.72
+    },
+    "plywood": {
+      "color": "plywood.color",
+      "normal": "plywood.normal",
+      "arm": "plywood.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.75
+    },
+    "tiles_white": {
+      "color": "tiles_white.color",
+      "normal": "tiles_white.normal",
+      "arm": "tiles_white.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "8 x 8 tiles per repeat (15 cm tiles)",
+      "meanRoughness": 0.05
+    },
+    "tiles_floor": {
+      "color": "tiles_floor.color",
+      "normal": "tiles_floor.normal",
+      "arm": "tiles_floor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.51
+    },
+    "carpet": {
+      "color": "carpet.color",
+      "normal": "carpet.normal",
+      "arm": "carpet.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "carpet",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.88
+    },
+    "drywall": {
+      "color": "drywall.color",
+      "normal": "drywall.normal",
+      "arm": "drywall.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 0.5,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.79
+    },
+    "ceiling_tiles": {
+      "color": "ceiling_tiles.color",
+      "normal": "ceiling_tiles.normal",
+      "arm": "ceiling_tiles.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3.6,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "6 x 6 panels per repeat (60 cm panels)",
+      "meanRoughness": 0.69
+    },
+    "glass": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.05,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#9fb7c2",
+      "transparent": true,
+      "alphaTest": 0,
+      "opacity": 0.28,
+      "depthWrite": false,
+      "envMapIntensity": 1.5
+    },
+    "chainlink": {
+      "color": "chainlink.color",
+      "normal": "chainlink.normal",
+      "arm": "chainlink.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0.4,
+      "side": "double",
+      "alphaInColor": true,
+      "meanRoughness": 0.45
+    },
+    "metal_grate": {
+      "color": "metal_grate.color",
+      "normal": "metal_grate.normal",
+      "arm": "metal_grate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "grate",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0.5,
+      "side": "double",
+      "alphaInColor": true,
+      "meanRoughness": 0.35
+    },
+    "rubber": {
+      "color": "rubber.color",
+      "normal": "rubber.normal",
+      "arm": "rubber.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.75,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.59
+    },
+    "plastic": {
+      "color": "plastic.color",
+      "normal": "plastic.normal",
+      "arm": "plastic.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "white: tint with variant()",
+      "meanRoughness": 0.4
+    },
+    "fabric": {
+      "color": "fabric.color",
+      "normal": "fabric.normal",
+      "arm": "fabric.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.6,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "carpet",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "light grey weave: tint with variant()",
+      "meanRoughness": 0.73
+    },
+    "cardboard": {
+      "color": "cardboard.color",
+      "normal": "cardboard.normal",
+      "arm": "cardboard.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.64
+    },
+    "tarp": {
+      "color": "tarp.color",
+      "normal": "tarp.normal",
+      "arm": "tarp.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "side": "double",
+      "note": "blue woven poly tarp",
+      "meanRoughness": 0.84
+    },
+    "container_side": {
+      "color": "container_side.color",
+      "normal": "container_side.normal",
+      "arm": "container_side.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.94,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "extra (not in the canonical list): painted corrugated shipping-container wall, neutral grey, tint with variant(); corrugations run vertically, one repeat = 1.94 m",
+      "meanRoughness": 0.67
+    },
+    "screen": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#05080b",
+      "transparent": false,
+      "alphaTest": 0,
+      "envMapIntensity": 1.2
+    },
+    "chrome": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.07,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#e6ebee",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "copper": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.32,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#c27c4e",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "ceramic": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.12,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ebe9e2",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "emissive": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "unlit": true,
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1
+    },
+    "robot_armor": {
+      "color": "robot_armor.color",
+      "normal": "robot_armor.normal",
+      "arm": "robot_armor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 0.6,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "off-white armour paint",
+      "meanRoughness": 0.47
+    },
+    "robot_dark": {
+      "color": "robot_dark.color",
+      "normal": "robot_dark.normal",
+      "arm": "robot_dark.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.35
+    },
+    "robot_joint": {
+      "color": "robot_joint.color",
+      "normal": "robot_joint.normal",
+      "arm": "robot_joint.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.37
+    },
+    "gun_polymer": {
+      "color": "gun_polymer.color",
+      "normal": "gun_polymer.normal",
+      "arm": "gun_polymer.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.39
+    },
+    "gun_metal": {
+      "color": "gun_metal.color",
+      "normal": "gun_metal.normal",
+      "arm": "gun_metal.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.2
+    }
+  },
+  "attribution": [
+    {
+      "file": "textures/asphalt_color.webp, textures/asphalt_normal.webp, textures/asphalt_arm.webp",
+      "material": "asphalt",
+      "title": "Road 012A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Road012A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/asphalt_worn_color.webp, textures/asphalt_worn_normal.webp, textures/asphalt_worn_arm.webp",
+      "material": "asphalt_worn",
+      "title": "Asphalt 027C",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Asphalt027C",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/sidewalk_color.webp, textures/sidewalk_normal.webp, textures/sidewalk_arm.webp",
+      "material": "sidewalk",
+      "title": "PavingStones 112",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/PavingStones112",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/concrete_color.webp, textures/concrete_normal.webp, textures/concrete_arm.webp",
+      "material": "concrete",
+      "title": "Concrete 016",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Concrete016",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/concrete_dirty_color.webp, textures/concrete_dirty_normal.webp, textures/concrete_dirty_arm.webp",
+      "material": "concrete_dirty",
+      "title": "Concrete 042A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Concrete042A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/concrete_floor_color.webp, textures/concrete_floor_normal.webp, textures/concrete_floor_arm.webp",
+      "material": "concrete_floor",
+      "title": "Concrete Floor Worn 001",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/gravel_color.webp, textures/gravel_normal.webp, textures/gravel_arm.webp",
+      "material": "gravel",
+      "title": "Gravel 022",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Gravel022",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/dirt_color.webp, textures/dirt_normal.webp, textures/dirt_arm.webp",
+      "material": "dirt",
+      "title": "Ground 038",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Ground038",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/grass_color.webp, textures/grass_normal.webp, textures/grass_arm.webp",
+      "material": "grass",
+      "title": "Grass 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Grass001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/cobble_color.webp, textures/cobble_normal.webp, textures/cobble_arm.webp",
+      "material": "cobble",
+      "title": "Cobblestone Floor 08",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/cobblestone_floor_08",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/roof_tar_color.webp, textures/roof_tar_normal.webp, textures/roof_tar_arm.webp",
+      "material": "roof_tar",
+      "title": "Bitumen",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/bitumen",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/roof_gravel_color.webp, textures/roof_gravel_normal.webp, textures/roof_gravel_arm.webp",
+      "material": "roof_gravel",
+      "title": "Gravel 024",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Gravel024",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/brick_red_color.webp, textures/brick_red_normal.webp, textures/brick_red_arm.webp",
+      "material": "brick_red",
+      "title": "Medieval Red Brick",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/medieval_red_brick",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/brick_dark_color.webp, textures/brick_dark_normal.webp, textures/brick_dark_arm.webp",
+      "material": "brick_dark",
+      "title": "Brick Wall 10",
+      "author": "Dimitrios Savva",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/brick_wall_10",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/brick_painted_color.webp, textures/brick_painted_normal.webp, textures/brick_painted_arm.webp",
+      "material": "brick_painted",
+      "title": "PaintedBricks 004",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/PaintedBricks004",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/plaster_color.webp, textures/plaster_normal.webp, textures/plaster_arm.webp",
+      "material": "plaster",
+      "title": "PaintedPlaster 017",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/PaintedPlaster017",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/plaster_worn_color.webp, textures/plaster_worn_normal.webp, textures/plaster_worn_arm.webp",
+      "material": "plaster_worn",
+      "title": "PaintedPlaster 015",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/PaintedPlaster015",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/concrete_panel_color.webp, textures/concrete_panel_normal.webp, textures/concrete_panel_arm.webp",
+      "material": "concrete_panel",
+      "title": "Concrete 007",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Concrete007",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/concrete_block_color.webp, textures/concrete_block_normal.webp, textures/concrete_block_arm.webp",
+      "material": "concrete_block",
+      "title": "Bricks 066",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Bricks066",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/corrugated_steel_color.webp, textures/corrugated_steel_normal.webp, textures/corrugated_steel_arm.webp",
+      "material": "corrugated_steel",
+      "title": "CorrugatedSteel 005",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/CorrugatedSteel005",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/corrugated_rust_color.webp, textures/corrugated_rust_normal.webp, textures/corrugated_rust_arm.webp",
+      "material": "corrugated_rust",
+      "title": "Rusty Corrugated Iron",
+      "author": "Charlotte Baglioni",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/metal_painted_color.webp, textures/metal_painted_normal.webp, textures/metal_painted_arm.webp",
+      "material": "metal_painted",
+      "title": "Green Metal Rust",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/green_metal_rust",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/metal_plate_color.webp, textures/metal_plate_normal.webp, textures/metal_plate_arm.webp",
+      "material": "metal_plate",
+      "title": "MetalPlates 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/MetalPlates001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/metal_rust_color.webp, textures/metal_rust_normal.webp, textures/metal_rust_arm.webp",
+      "material": "metal_rust",
+      "title": "Metal 025",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Metal025",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/diamond_plate_color.webp, textures/diamond_plate_normal.webp, textures/diamond_plate_arm.webp",
+      "material": "diamond_plate",
+      "title": "DiamondPlate 008C",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/DiamondPlate008C",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/steel_brushed_color.webp, textures/steel_brushed_normal.webp, textures/steel_brushed_arm.webp",
+      "material": "steel_brushed",
+      "title": "Metal 009",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Metal009",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/wood_planks_color.webp, textures/wood_planks_normal.webp, textures/wood_planks_arm.webp",
+      "material": "wood_planks",
+      "title": "Weathered Brown Planks",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/weathered_brown_planks",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/wood_crate_color.webp, textures/wood_crate_normal.webp, textures/wood_crate_arm.webp",
+      "material": "wood_crate",
+      "title": "Planks 016",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Planks016",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/plywood_color.webp, textures/plywood_normal.webp, textures/plywood_arm.webp",
+      "material": "plywood",
+      "title": "Plywood",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plywood",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/tiles_white_color.webp, textures/tiles_white_normal.webp, textures/tiles_white_arm.webp",
+      "material": "tiles_white",
+      "title": "Tiles 107",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Tiles107",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/tiles_floor_color.webp, textures/tiles_floor_normal.webp, textures/tiles_floor_arm.webp",
+      "material": "tiles_floor",
+      "title": "Floor Tiles 06",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/floor_tiles_06",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/carpet_color.webp, textures/carpet_normal.webp, textures/carpet_arm.webp",
+      "material": "carpet",
+      "title": "Carpet 012",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Carpet012",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/drywall_color.webp, textures/drywall_normal.webp, textures/drywall_arm.webp",
+      "material": "drywall",
+      "title": "Plaster 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Plaster001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/ceiling_tiles_color.webp, textures/ceiling_tiles_normal.webp, textures/ceiling_tiles_arm.webp",
+      "material": "ceiling_tiles",
+      "title": "OfficeCeiling 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/OfficeCeiling001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/chainlink_color.webp, textures/chainlink_normal.webp, textures/chainlink_arm.webp",
+      "material": "chainlink",
+      "title": "Fence 003",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Fence003",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/metal_grate_color.webp, textures/metal_grate_normal.webp, textures/metal_grate_arm.webp",
+      "material": "metal_grate",
+      "title": "MetalWalkway 006",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/MetalWalkway006",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/rubber_color.webp, textures/rubber_normal.webp, textures/rubber_arm.webp",
+      "material": "rubber",
+      "title": "Rubber 004",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Rubber004",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/plastic_color.webp, textures/plastic_normal.webp, textures/plastic_arm.webp",
+      "material": "plastic",
+      "title": "Plastic 013A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Plastic013A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/fabric_color.webp, textures/fabric_normal.webp, textures/fabric_arm.webp",
+      "material": "fabric",
+      "title": "Fabric 030",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Fabric030",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/cardboard_color.webp, textures/cardboard_normal.webp, textures/cardboard_arm.webp",
+      "material": "cardboard",
+      "title": "Cardboard 004",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Cardboard004",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/tarp_color.webp, textures/tarp_normal.webp, textures/tarp_arm.webp",
+      "material": "tarp",
+      "title": "Fabric 038",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Fabric038",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/container_side_color.webp, textures/container_side_normal.webp, textures/container_side_arm.webp",
+      "material": "container_side",
+      "title": "Container Side",
+      "author": "Dimitrios Savva",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/container_side",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/robot_armor_color.webp, textures/robot_armor_normal.webp, textures/robot_armor_arm.webp",
+      "material": "robot_armor",
+      "title": "Paint 004",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Paint004",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/robot_dark_color.webp, textures/robot_dark_normal.webp, textures/robot_dark_arm.webp",
+      "material": "robot_dark",
+      "title": "Metal 046B",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Metal046B",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/robot_joint_color.webp, textures/robot_joint_normal.webp, textures/robot_joint_arm.webp",
+      "material": "robot_joint",
+      "title": "Metal 038",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Metal038",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/gun_polymer_color.webp, textures/gun_polymer_normal.webp, textures/gun_polymer_arm.webp",
+      "material": "gun_polymer",
+      "title": "Plastic 012A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Plastic012A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/gun_metal_color.webp, textures/gun_metal_normal.webp, textures/gun_metal_arm.webp",
+      "material": "gun_metal",
+      "title": "Metal 046A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Metal046A",
+      "license": "CC0-1.0"
+    }
+  ]
+}

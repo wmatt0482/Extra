@@ -1,0 +1,123 @@
+{
+  "textures": {
+    "hazard_stripes.color": {
+      "src": "textures/hazard_stripes_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#8c6815"
+    },
+    "hazard_stripes.normal": {
+      "src": "textures/hazard_stripes_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "hazard_stripes.arm": {
+      "src": "textures/hazard_stripes_arm.webp",
+      "group": "core",
+      "avg": "#ff872e"
+    },
+    "water.normal": {
+      "src": "textures/water_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "glass_dirty.color": {
+      "src": "textures/glass_dirty_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#89918d",
+      "alpha": true
+    },
+    "glass_dirty.arm": {
+      "src": "textures/glass_dirty_arm.webp",
+      "group": "core",
+      "avg": "#ff5f00"
+    }
+  },
+  "materials": {
+    "hazard_stripes": {
+      "color": "hazard_stripes.color",
+      "normal": "hazard_stripes.normal",
+      "arm": "hazard_stripes.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.6,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "generated: worn yellow / black paint on steel; two stripe pairs per repeat at 45 degrees (10.6 cm stripes at tile 0.6)"
+    },
+    "water": {
+      "color": null,
+      "normal": "water.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 7,
+      "roughness": 0.06,
+      "metalness": 0,
+      "normalScale": 0.7,
+      "surface": "water",
+      "tint": "#0b1c24",
+      "transparent": true,
+      "alphaTest": 0,
+      "opacity": 0.92,
+      "envMapIntensity": 1.6,
+      "note": "generated tileable ripple normal map only; scroll two copies at different scales and directions. tint is the deep-water colour."
+    },
+    "glass_dirty": {
+      "color": "glass_dirty.color",
+      "normal": null,
+      "arm": "glass_dirty.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "envMapIntensity": 1.3,
+      "note": "alpha in the colour map: 0.26 on clean glass rising to about 0.75 where dust sits; roughness follows the dust"
+    }
+  },
+  "attribution": [
+    {
+      "file": "textures/hazard_stripes_color.webp, textures/hazard_stripes_normal.webp, textures/hazard_stripes_arm.webp",
+      "material": "hazard_stripes",
+      "title": "hazard_stripes (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-special.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/water_normal.webp",
+      "material": "water",
+      "title": "water (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-special.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/glass_dirty_color.webp, textures/glass_dirty_arm.webp",
+      "material": "glass_dirty",
+      "title": "SurfaceImperfections 015",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/SurfaceImperfections015",
+      "license": "CC0-1.0",
+      "note": "dust mask only; colour, alpha and roughness composed by tools/assets/build-special.mjs"
+    }
+  ]
+}

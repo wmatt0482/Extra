@@ -155,3 +155,39 @@ The district has to feel inhabited and to change with the story.
   ambient rules and `ambient.*` spawns), thinning as zones are secured.
 - Small dynamic events in free roam: a drone tailing a resident (drive it off), a supply drop, a stuck
   shutter with someone behind it. Each pays a little and never blocks the story.
+
+## Phase 2 ownership and the joins between designers
+
+| Designer | Owns (plus `src/world/sectors/<id>/` and `src/game/missions/<id>/` helper folders, `tools/<id>-*`, `src/dev/<id>-*`) |
+| --- | --- |
+| OLDTOWN | `sectors/oldtown.js`, `missions/m1.js` |
+| COMMS | `sectors/comms.js`, `missions/m2.js` |
+| WAREHOUSE | `sectors/warehouse.js`, `missions/m3.js` |
+| WATERFRONT | `sectors/waterfront.js`, `missions/side.js` (the side job "High Tide" and any other side jobs) |
+| SUBSTATION | `sectors/substation.js`, `missions/m4.js` |
+| GARAGE | `sectors/garage.js`, including Coil Alley (x 52 to 56, z -31 to 31): its ground, dressing and the gantry |
+| CONTROL | `sectors/control.js`, `missions/m5.js` |
+| UNDERGROUND | `sectors/underground.js` (Conduit 7) |
+| LIFE | `src/life/**` |
+| BOSS | `src/ai/boss.js`, `src/ai/boss/**`, `src/ai/models/warden.js` |
+
+Nobody edits another designer's file or any Phase 1 file. If the kit or the mission framework lacks something,
+work around it inside your own files and say so in your report.
+
+Joins (build exactly to these so the pieces meet):
+- **Gantry, garage to substation.** Deck at y = 9.6 (the garage roof level), centred on z = 12, 1.6 m wide with
+  railings. GARAGE builds the span across Coil Alley from x = 52 to x = 56. SUBSTATION builds the landing
+  inside its wall (x 56 to 60, z 10 to 14, deck y = 9.6) and a way down into the yard.
+- **Conduit 7 to Helix Control.** A doorway on the plane x = 9, centred on z = -90, floor y = -5, 3 m wide and
+  3 m high. UNDERGROUND builds the tunnel under Kessler Avenue up to x = 9; CONTROL builds its basement from
+  x = 9 eastward. The junction gate (door `m5.conduit.gate`, locked until terminal `m5.conduit`, type
+  `cable-measure`, is solved) is in the tunnel near x = 3 and belongs to UNDERGROUND.
+- **Stairwells.** The three sidewalk openings (CONTRACTS section 7) are holes cut by `streets`. UNDERGROUND
+  builds the stairs down from each and names anchors `ug.u1`, `ug.u2`, `ug.u3`, `ug.junction`, `ug.control`.
+- **Mission starts.** Each mission's designer places `m<N>.start` (with a yaw) on the sidewalk outside their
+  main gate, and dresses that spot. `m1.start` already exists at (-116, 0, 44).
+- **Weapons.** VOLT sidearm: M1's equipment case. PULSE carbine: M2's security locker cache. ARC scatter:
+  the waterfront crane-walkway cache. RAIL lance: the garage roof cache. Tess also sells them later.
+- **Boss.** CONTROL scripts the fight through `G.boss.spawn(...)` as specified above and tests with a
+  stand-in when `G.boss` is missing; BOSS builds it in parallel.
+- **Tess and the safehouse.** OLDTOWN places `kit.shop({ id: 'tess', ... })` and the anchor `safehouse`.

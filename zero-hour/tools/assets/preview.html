@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Asset preview sheet. Serve the repository root over http and open
+       /tools/assets/preview.html?kind=models            every model in assets/manifest.json, one tile each
+       /tools/assets/preview.html?kind=models&only=a,b   chosen models, larger
+       /tools/assets/preview.html?kind=materials         every material on a lit sphere-and-plane swatch
+     window.__done turns true when the sheet is complete (used by tools/assets/render-preview.mjs). -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>ZERO HOUR asset preview</title>
+<style>body{margin:0;background:#1b1d20;color:#ddd;font:12px system-ui,sans-serif}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three/three.module.js", "three/addons/": "../../vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="sheet"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const kind = q.get('kind') || 'models', only = q.get('only') ? q.get('only').split(',') : null;
+const TILE = +(q.get('tile') || (only ? 420 : 256)), COLS = +(q.get('cols') || (only ? Math.min(4, only.length) : 8));
+const base = new URL('../../assets/', location.href);
+const manifest = await (await fetch(new URL('manifest.json', base))).json();
+for (const f of manifest.fragments || []) { try { const m = await (await fetch(new URL(f, base))).json(); for (const k of ['textures', 'materials', 'models']) Object.assign(manifest[k], m[k] || {}); } catch { /* fragment not written yet */ } }
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(TILE, TILE); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const sheet = document.getElementById('sheet'), ctx = sheet.getContext('2d');
+const texLoader = new THREE.TextureLoader();
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const errors = [];
+
+function makeScene() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('bg') || '#2b2e33'); scene.environment = env; scene.environmentIntensity = 0.7;
+  const sun = new THREE.DirectionalLight(0xfff2e0, 2.2); sun.position.set(2.5, 4, 3); scene.add(sun);
+  return scene;
+}
+function tile(i, label, sub) {
+  const x = (i % COLS) * TILE, y = Math.floor(i / COLS) * (TILE + 30);
+  ctx.drawImage(renderer.domElement, x, y, TILE, TILE);
+  ctx.fillStyle = '#16181b'; ctx.fillRect(x, y + TILE, TILE, 30);
+  ctx.fillStyle = '#e8e8e8'; ctx.font = '12px system-ui,sans-serif'; ctx.fillText(label, x + 6, y + TILE + 13);
+  ctx.fillStyle = '#9aa'; ctx.font = '10px system-ui,sans-serif'; ctx.fillText(sub, x + 6, y + TILE + 25);
+}
+
+if (kind === 'models') {
+  const keys = (only || Object.keys(manifest.models)).filter((k) => manifest.models[k]);
+  sheet.width = COLS * TILE; sheet.height = Math.ceil(keys.length / COLS) * (TILE + 30);
+  let i = 0;
+  for (const key of keys) {
+    const def = manifest.models[key], scene = makeScene();
+    try {
+      const gltf = await gltfLoader.loadAsync(new URL(def.src, base).href);
+      const obj = gltf.scene; scene.add(obj);
+      const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+      const r = Math.max(size.x, size.y, size.z) * 0.5 || 1;
+      // ground plane at y = 0 and origin marker, to check pivots
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(r * 2.2, 48), new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.9 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+      const axes = new THREE.AxesHelper(r * 0.35); scene.add(axes);
+      const cam = new THREE.PerspectiveCamera(32, 1, r * 0.02, r * 60);
+      const yaw = +(q.get('yaw') || 35) * Math.PI / 180, pitch = +(q.get('pitch') || 18) * Math.PI / 180, dist = r * 3.9;
+      cam.position.set(c.x + Math.sin(yaw) * Math.cos(pitch) * dist, c.y + Math.sin(pitch) * dist, c.z + Math.cos(yaw) * Math.cos(pitch) * dist); cam.lookAt(c);
+      // wait for textures to decode
+      const texs = new Set(); obj.traverse((o) => { if (o.material) for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap']) if (m[k]) texs.add(m[k]); });
+      renderer.render(scene, cam); await new Promise((r2) => setTimeout(r2, 30)); renderer.render(scene, cam);
+      let tris = 0; obj.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+      tile(i, key, `${size.x.toFixed(2)} x ${size.y.toFixed(2)} x ${size.z.toFixed(2)} m  ${Math.round(tris)} tris  ${texs.size} tex  ${def.collide}${gltf.animations.length ? '  ' + gltf.animations.length + ' clips' : ''}`);
+      obj.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const m of [].concat(o.material)) { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); } } });
+    } catch (e) { errors.push(`${key}: ${e.message}`); renderer.render(scene, new THREE.PerspectiveCamera()); tile(i, key, 'FAILED: ' + e.message); }
+    i++;
+  }
+} else {
+  const keys = (only || Object.keys(manifest.materials)).filter((k) => manifest.materials[k]);
+  sheet.width = COLS * TILE; sheet.height = Math.ceil(keys.length / COLS) * (TILE + 30);
+  const load = (key, srgbDefault) => new Promise((res) => { const t = manifest.textures[key]; if (!t) return res(null); texLoader.load(new URL(t.src, base).href, (tex) => { tex.colorSpace = t.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (t.repeat !== false) tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8; res(tex); }, undefined, () => { errors.push('texture ' + key); res(null); }); });
+  let i = 0;
+  for (const key of keys) {
+    const d = manifest.materials[key], scene = makeScene();
+    const [map, normalMap, arm, emissiveMap] = await Promise.all([d.color && load(d.color), d.normal && load(d.normal), d.arm && load(d.arm), d.emissive && load(d.emissive)]);
+    const isDecal = key.startsWith('decal_');
+    const mat = new THREE.MeshStandardMaterial({ color: d.tint || '#ffffff', map: map || null, normalMap: normalMap || null, roughnessMap: arm || null, metalnessMap: arm || null, aoMap: arm || null,
+      roughness: d.roughness ?? 1, metalness: d.metalness ?? 0, transparent: !!d.transparent, alphaTest: d.alphaTest || 0, opacity: d.opacity ?? 1, side: d.side === 'double' ? THREE.DoubleSide : THREE.FrontSide,
+      emissiveMap: emissiveMap || null, emissive: emissiveMap ? new THREE.Color(d.emissiveColor || '#ffffff') : new THREE.Color(0), emissiveIntensity: d.emissiveIntensity ?? 1 });
+    if (normalMap) mat.normalScale.setScalar(d.normalScale ?? 1);
+    // a 4 m wall and a 4 m floor, textured at the material's real tile size
+    const rep = isDecal ? 1 : 4 / (d.tile || 1);
+    for (const t of [map, normalMap, arm, emissiveMap]) if (t && !isDecal) t.repeat.set(rep, rep);
+    const geo = new THREE.PlaneGeometry(4, 4);
+    const under = new THREE.MeshStandardMaterial({ color: 0x6a6a68, roughness: 0.9 });
+    const wall = new THREE.Mesh(geo, mat); wall.position.set(0, 2, 0); scene.add(wall);
+    if (isDecal || d.transparent || d.alphaTest) { const back = new THREE.Mesh(geo, under); back.position.set(0, 2, -0.02); scene.add(back); }
+    const floor = new THREE.Mesh(geo, isDecal ? under : mat); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 2); scene.add(floor);
+    const lamp = new THREE.PointLight(0xffd9a8, 30, 12); lamp.position.set(-1.6, 1.6, 2.6); scene.add(lamp);
+    const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 50); cam.position.set(1.2, 1.7, 6.4); cam.lookAt(0, 1.5, 0.6);
+    renderer.render(scene, cam);
+    tile(i, key, `tile ${d.tile} m  ${d.surface}${d.emissive ? '  emissive' : ''}${d.transparent ? '  transparent' : ''}${d.alphaTest ? '  alphaTest' : ''}`);
+    for (const t of [map, normalMap, arm, emissiveMap]) if (t) t.dispose(); mat.dispose();
+    i++;
+  }
+}
+window.__errors = errors; window.__done = true;
+</script>
+</body>
+</html>

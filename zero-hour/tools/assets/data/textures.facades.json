@@ -1,0 +1,374 @@
+{
+  "textures": {
+    "facade_brick_apartments.color": {
+      "src": "textures/facade_brick_apartments_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#776e6b"
+    },
+    "facade_brick_apartments.normal": {
+      "src": "textures/facade_brick_apartments_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_brick_apartments.arm": {
+      "src": "textures/facade_brick_apartments_arm.webp",
+      "group": "core",
+      "avg": "#cc5e84"
+    },
+    "facade_brick_apartments.emissive": {
+      "src": "textures/facade_brick_apartments_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#757663"
+    },
+    "facade_brick_old.color": {
+      "src": "textures/facade_brick_old_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#6a6767"
+    },
+    "facade_brick_old.normal": {
+      "src": "textures/facade_brick_old_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_brick_old.arm": {
+      "src": "textures/facade_brick_old_arm.webp",
+      "group": "core",
+      "avg": "#ca6584"
+    },
+    "facade_brick_old.emissive": {
+      "src": "textures/facade_brick_old_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#5c5c4f"
+    },
+    "facade_office_concrete.color": {
+      "src": "textures/facade_office_concrete_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#646567"
+    },
+    "facade_office_concrete.normal": {
+      "src": "textures/facade_office_concrete_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "facade_office_concrete.arm": {
+      "src": "textures/facade_office_concrete_arm.webp",
+      "group": "late",
+      "avg": "#ca6484"
+    },
+    "facade_office_concrete.emissive": {
+      "src": "textures/facade_office_concrete_emissive.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#6d6d5a"
+    },
+    "facade_office_glass.color": {
+      "src": "textures/facade_office_glass_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#898e8e"
+    },
+    "facade_office_glass.normal": {
+      "src": "textures/facade_office_glass_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "facade_office_glass.arm": {
+      "src": "textures/facade_office_glass_arm.webp",
+      "group": "late",
+      "avg": "#ff1ab2"
+    },
+    "facade_office_glass.emissive": {
+      "src": "textures/facade_office_glass_emissive.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#5c5144"
+    },
+    "facade_industrial.color": {
+      "src": "textures/facade_industrial_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#3e342c"
+    },
+    "facade_industrial.normal": {
+      "src": "textures/facade_industrial_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_industrial.arm": {
+      "src": "textures/facade_industrial_arm.webp",
+      "group": "core",
+      "avg": "#d09720"
+    },
+    "facade_industrial.emissive": {
+      "src": "textures/facade_industrial_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#312e27"
+    },
+    "facade_stucco.color": {
+      "src": "textures/facade_stucco_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#877c6a"
+    },
+    "facade_stucco.normal": {
+      "src": "textures/facade_stucco_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_stucco.arm": {
+      "src": "textures/facade_stucco_arm.webp",
+      "group": "core",
+      "avg": "#eab400"
+    },
+    "facade_stucco.emissive": {
+      "src": "textures/facade_stucco_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#191718"
+    }
+  },
+  "materials": {
+    "facade_brick_apartments": {
+      "color": "facade_brick_apartments.color",
+      "normal": "facade_brick_apartments.normal",
+      "arm": "facade_brick_apartments.arm",
+      "emissive": "facade_brick_apartments.emissive",
+      "alpha": null,
+      "tile": 18,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.271,
+      "note": "6 floors x 6 window bays per repeat (3 m floors at tile 18)"
+    },
+    "facade_brick_old": {
+      "color": "facade_brick_old.color",
+      "normal": "facade_brick_old.normal",
+      "arm": "facade_brick_old.arm",
+      "emissive": "facade_brick_old.emissive",
+      "alpha": null,
+      "tile": 18,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.171,
+      "note": "6 floors x 6 bays per repeat; brick piers with stone spandrels"
+    },
+    "facade_office_concrete": {
+      "color": "facade_office_concrete.color",
+      "normal": "facade_office_concrete.normal",
+      "arm": "facade_office_concrete.arm",
+      "emissive": "facade_office_concrete.emissive",
+      "alpha": null,
+      "tile": 19.2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.222,
+      "note": "6 floors x 6 bays per repeat (3.2 m floors at tile 19.2)"
+    },
+    "facade_office_glass": {
+      "color": "facade_office_glass.color",
+      "normal": "facade_office_glass.normal",
+      "arm": "facade_office_glass.arm",
+      "emissive": "facade_office_glass.emissive",
+      "alpha": null,
+      "tile": 12.6,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 4,
+      "bays": 7,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.4,
+      "litFraction": 0.36,
+      "note": "4 floors x 7 panes per repeat (3.15 m floors, 1.8 m panes at tile 12.6)"
+    },
+    "facade_industrial": {
+      "color": "facade_industrial.color",
+      "normal": "facade_industrial.normal",
+      "arm": "facade_industrial.arm",
+      "emissive": "facade_industrial.emissive",
+      "alpha": null,
+      "tile": 12,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 3,
+      "bays": 3,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.33,
+      "note": "3 floors x 3 bays per repeat (4 m floors and bays at tile 12): brick piers, steel factory windows"
+    },
+    "facade_stucco": {
+      "color": "facade_stucco.color",
+      "normal": "facade_stucco.normal",
+      "arm": "facade_stucco.arm",
+      "emissive": "facade_stucco.emissive",
+      "alpha": null,
+      "tile": 12,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 4,
+      "bays": 4,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.31,
+      "note": "4 floors x 4 bays per repeat (3 m floors and bays at tile 12): painted stucco, sash windows"
+    }
+  },
+  "attribution": [
+    {
+      "file": "textures/facade_brick_apartments_color.webp, textures/facade_brick_apartments_normal.webp, textures/facade_brick_apartments_arm.webp, textures/facade_brick_apartments_emissive.webp",
+      "material": "facade_brick_apartments",
+      "title": "Facade 018A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade018A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_brick_apartments_color.webp, textures/facade_brick_apartments_normal.webp, textures/facade_brick_apartments_arm.webp, textures/facade_brick_apartments_emissive.webp",
+      "material": "facade_brick_apartments",
+      "title": "Facade 018B",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade018B",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_brick_old_color.webp, textures/facade_brick_old_normal.webp, textures/facade_brick_old_arm.webp, textures/facade_brick_old_emissive.webp",
+      "material": "facade_brick_old",
+      "title": "Facade 020A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade020A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_brick_old_color.webp, textures/facade_brick_old_normal.webp, textures/facade_brick_old_arm.webp, textures/facade_brick_old_emissive.webp",
+      "material": "facade_brick_old",
+      "title": "Facade 020B",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade020B",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_office_concrete_color.webp, textures/facade_office_concrete_normal.webp, textures/facade_office_concrete_arm.webp, textures/facade_office_concrete_emissive.webp",
+      "material": "facade_office_concrete",
+      "title": "Facade 019A",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade019A",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_office_concrete_color.webp, textures/facade_office_concrete_normal.webp, textures/facade_office_concrete_arm.webp, textures/facade_office_concrete_emissive.webp",
+      "material": "facade_office_concrete",
+      "title": "Facade 019B",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade019B",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/facade_office_glass_color.webp, textures/facade_office_glass_normal.webp, textures/facade_office_glass_arm.webp, textures/facade_office_glass_emissive.webp",
+      "material": "facade_office_glass",
+      "title": "Facade 006",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Facade006",
+      "license": "CC0-1.0",
+      "note": "cropped to 7 x 4 panes; emission map generated by tools/assets/build-facades.mjs"
+    },
+    {
+      "file": "textures/facade_industrial_color.webp, textures/facade_industrial_normal.webp, textures/facade_industrial_arm.webp, textures/facade_industrial_emissive.webp",
+      "material": "facade_industrial",
+      "title": "Red Bricks 04",
+      "author": "Rob Tuytel",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/red_bricks_04",
+      "license": "CC0-1.0",
+      "note": "wall material only; windows, trim and emission map generated by tools/assets/build-facades.mjs"
+    },
+    {
+      "file": "textures/facade_stucco_color.webp, textures/facade_stucco_normal.webp, textures/facade_stucco_arm.webp, textures/facade_stucco_emissive.webp",
+      "material": "facade_stucco",
+      "title": "Plaster 003",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Plaster003",
+      "license": "CC0-1.0",
+      "note": "wall material only; windows, trim and emission map generated by tools/assets/build-facades.mjs"
+    }
+  ]
+}

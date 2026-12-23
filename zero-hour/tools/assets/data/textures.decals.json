@@ -1,0 +1,1374 @@
+{
+  "textures": {
+    "decal_manhole_1.color": {
+      "src": "textures/decal_manhole_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#686562"
+    },
+    "decal_manhole_1.normal": {
+      "src": "textures/decal_manhole_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_1.arm": {
+      "src": "textures/decal_manhole_1_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#d88a8d"
+    },
+    "decal_manhole_2.color": {
+      "src": "textures/decal_manhole_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#786a66"
+    },
+    "decal_manhole_2.normal": {
+      "src": "textures/decal_manhole_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_2.arm": {
+      "src": "textures/decal_manhole_2_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#dd836f"
+    },
+    "decal_manhole_3.color": {
+      "src": "textures/decal_manhole_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#3c3129"
+    },
+    "decal_manhole_3.normal": {
+      "src": "textures/decal_manhole_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_3.arm": {
+      "src": "textures/decal_manhole_3_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#d9aa98"
+    },
+    "decal_leak_1.color": {
+      "src": "textures/decal_leak_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#453925"
+    },
+    "decal_leak_2.color": {
+      "src": "textures/decal_leak_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#38341f"
+    },
+    "decal_leak_3.color": {
+      "src": "textures/decal_leak_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#867754"
+    },
+    "decal_grime_1.color": {
+      "src": "textures/decal_grime_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#37382a"
+    },
+    "decal_grime_2.color": {
+      "src": "textures/decal_grime_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1d1e19"
+    },
+    "decal_grime_3.color": {
+      "src": "textures/decal_grime_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#212312"
+    },
+    "decal_damage_1.color": {
+      "src": "textures/decal_damage_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6a6767"
+    },
+    "decal_damage_1.normal": {
+      "src": "textures/decal_damage_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_2.color": {
+      "src": "textures/decal_damage_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6b6a6d"
+    },
+    "decal_damage_2.normal": {
+      "src": "textures/decal_damage_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_3.color": {
+      "src": "textures/decal_damage_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#676665"
+    },
+    "decal_damage_3.normal": {
+      "src": "textures/decal_damage_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_4.color": {
+      "src": "textures/decal_damage_4_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#716f70"
+    },
+    "decal_damage_4.normal": {
+      "src": "textures/decal_damage_4_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_leaves_1.color": {
+      "src": "textures/decal_leaves_1_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#715e37"
+    },
+    "decal_leaves_2.color": {
+      "src": "textures/decal_leaves_2_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6a4a32"
+    },
+    "decal_crack_1.color": {
+      "src": "textures/decal_crack_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1d1b19"
+    },
+    "decal_crack_1.normal": {
+      "src": "textures/decal_crack_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_crack_2.color": {
+      "src": "textures/decal_crack_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1e1c19"
+    },
+    "decal_crack_2.normal": {
+      "src": "textures/decal_crack_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_crack_3.color": {
+      "src": "textures/decal_crack_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1f1c1a"
+    },
+    "decal_crack_3.normal": {
+      "src": "textures/decal_crack_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_stain_1.color": {
+      "src": "textures/decal_stain_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_stain_2.color": {
+      "src": "textures/decal_stain_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_stain_3.color": {
+      "src": "textures/decal_stain_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_oil_1.color": {
+      "src": "textures/decal_oil_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0e0e11"
+    },
+    "decal_oil_2.color": {
+      "src": "textures/decal_oil_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0d11"
+    },
+    "decal_scorch_1.color": {
+      "src": "textures/decal_scorch_1_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#110e0b"
+    },
+    "decal_scorch_2.color": {
+      "src": "textures/decal_scorch_2_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#110e0b"
+    },
+    "decal_tiremarks_1.color": {
+      "src": "textures/decal_tiremarks_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0c0d"
+    },
+    "decal_tiremarks_2.color": {
+      "src": "textures/decal_tiremarks_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0c0d"
+    }
+  },
+  "materials": {
+    "decal_manhole_1": {
+      "color": "decal_manhole_1.color",
+      "normal": "decal_manhole_1.normal",
+      "arm": "decal_manhole_1.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "round cover with concrete infill; alpha is a clean disc, alphaTest 0.5 also works"
+    },
+    "decal_manhole_2": {
+      "color": "decal_manhole_2.color",
+      "normal": "decal_manhole_2.normal",
+      "arm": "decal_manhole_2.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "perforated storm-drain cover"
+    },
+    "decal_manhole_3": {
+      "color": "decal_manhole_3.color",
+      "normal": "decal_manhole_3.normal",
+      "arm": "decal_manhole_3.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "rusty cast-iron cover"
+    },
+    "decal_manhole": {
+      "color": "decal_manhole_1.color",
+      "normal": "decal_manhole_1.normal",
+      "arm": "decal_manhole_1.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "round cover with concrete infill; alpha is a clean disc, alphaTest 0.5 also works",
+      "variations": 3
+    },
+    "decal_leak_1": {
+      "color": "decal_leak_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: drain outlet at the top, dark run-off below (top of image = up)"
+    },
+    "decal_leak_2": {
+      "color": "decal_leak_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: narrow dark run-off"
+    },
+    "decal_leak_3": {
+      "color": "decal_leak_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.5,
+      "size": [
+        0.5,
+        2
+      ],
+      "roughness": 0.25,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: rust-coloured streak"
+    },
+    "decal_leak": {
+      "color": "decal_leak_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: drain outlet at the top, dark run-off below (top of image = up)",
+      "variations": 3
+    },
+    "decal_grime_1": {
+      "color": "decal_grime_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.36,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: mossy streaks hanging from a ledge; tiles left-right (set wrapS to repeat for long runs)"
+    },
+    "decal_grime_2": {
+      "color": "decal_grime_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: grey streaks under a ledge; tiles left-right"
+    },
+    "decal_grime_3": {
+      "color": "decal_grime_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        1
+      ],
+      "roughness": 0.71,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: dark band of splash-back dirt, for the foot of a wall; tiles left-right"
+    },
+    "decal_grime": {
+      "color": "decal_grime_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.36,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: mossy streaks hanging from a ledge; tiles left-right (set wrapS to repeat for long runs)",
+      "variations": 3
+    },
+    "decal_damage_1": {
+      "color": "decal_damage_1.color",
+      "normal": "decal_damage_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.4,
+      "size": [
+        1.4,
+        1.4
+      ],
+      "roughness": 0.64,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: broken-out patch of road surface"
+    },
+    "decal_damage_2": {
+      "color": "decal_damage_2.color",
+      "normal": "decal_damage_2.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        0.6
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: long ragged pothole"
+    },
+    "decal_damage_3": {
+      "color": "decal_damage_3.color",
+      "normal": "decal_damage_3.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "size": [
+        1.2,
+        0.75
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: small pothole"
+    },
+    "decal_damage_4": {
+      "color": "decal_damage_4.color",
+      "normal": "decal_damage_4.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: crumbled seam"
+    },
+    "decal_damage": {
+      "color": "decal_damage_1.color",
+      "normal": "decal_damage_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.4,
+      "size": [
+        1.4,
+        1.4
+      ],
+      "roughness": 0.64,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: broken-out patch of road surface",
+      "variations": 4
+    },
+    "decal_leaves_1": {
+      "color": "decal_leaves_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: pile of autumn leaves"
+    },
+    "decal_leaves_2": {
+      "color": "decal_leaves_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: loose scatter of leaves"
+    },
+    "decal_leaves": {
+      "color": "decal_leaves_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: pile of autumn leaves",
+      "variations": 2
+    },
+    "decal_crack_1": {
+      "color": "decal_crack_1.color",
+      "normal": "decal_crack_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: radial impact crack"
+    },
+    "decal_crack_2": {
+      "color": "decal_crack_2.color",
+      "normal": "decal_crack_2.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: long wandering crack (runs left to right)"
+    },
+    "decal_crack_3": {
+      "color": "decal_crack_3.color",
+      "normal": "decal_crack_3.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: forked crack"
+    },
+    "decal_crack": {
+      "color": "decal_crack_1.color",
+      "normal": "decal_crack_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: radial impact crack",
+      "variations": 3
+    },
+    "decal_stain_1": {
+      "color": "decal_stain_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: damp patch with a tide line; low roughness, reads as wet"
+    },
+    "decal_stain_2": {
+      "color": "decal_stain_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: ragged damp patch"
+    },
+    "decal_stain_3": {
+      "color": "decal_stain_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: elongated run-off stain"
+    },
+    "decal_stain": {
+      "color": "decal_stain_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: damp patch with a tide line; low roughness, reads as wet",
+      "variations": 3
+    },
+    "decal_oil_1": {
+      "color": "decal_oil_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.1,
+      "size": [
+        1.1,
+        1.1
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: oil spot with a faint iridescent rim; very low roughness"
+    },
+    "decal_oil_2": {
+      "color": "decal_oil_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: irregular oil drip patch"
+    },
+    "decal_oil": {
+      "color": "decal_oil_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.1,
+      "size": [
+        1.1,
+        1.1
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: oil spot with a faint iridescent rim; very low roughness",
+      "variations": 2
+    },
+    "decal_scorch_1": {
+      "color": "decal_scorch_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: blast scorch, radial"
+    },
+    "decal_scorch_2": {
+      "color": "decal_scorch_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        2.2
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: directional burn (heat source at the bottom)"
+    },
+    "decal_scorch": {
+      "color": "decal_scorch_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: blast scorch, radial",
+      "variations": 2
+    },
+    "decal_tiremarks_1": {
+      "color": "decal_tiremarks_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "size": [
+        2,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: straight skid marks, 1.44 m track; long axis is the image height"
+    },
+    "decal_tiremarks_2": {
+      "color": "decal_tiremarks_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: skid marks curving right"
+    },
+    "decal_tiremarks": {
+      "color": "decal_tiremarks_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "size": [
+        2,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: straight skid marks, 1.44 m track; long axis is the image height",
+      "variations": 2
+    }
+  },
+  "attribution": [
+    {
+      "file": "textures/decal_manhole_1_color.webp, textures/decal_manhole_1_normal.webp, textures/decal_manhole_1_arm.webp",
+      "material": "decal_manhole_1",
+      "title": "ManholeCover 003",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/ManholeCover003",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_manhole_2_color.webp, textures/decal_manhole_2_normal.webp, textures/decal_manhole_2_arm.webp",
+      "material": "decal_manhole_2",
+      "title": "ManholeCover 005",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/ManholeCover005",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_manhole_3_color.webp, textures/decal_manhole_3_normal.webp, textures/decal_manhole_3_arm.webp",
+      "material": "decal_manhole_3",
+      "title": "ManholeCover 006",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/ManholeCover006",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_leak_1_color.webp",
+      "material": "decal_leak_1",
+      "title": "Leaking 010C",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking010C",
+      "license": "CC0-1.0",
+      "note": "cropped"
+    },
+    {
+      "file": "textures/decal_leak_2_color.webp",
+      "material": "decal_leak_2",
+      "title": "Leaking 011C",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking011C",
+      "license": "CC0-1.0",
+      "note": "cropped"
+    },
+    {
+      "file": "textures/decal_leak_3_color.webp",
+      "material": "decal_leak_3",
+      "title": "Leaking 006",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking006",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_grime_1_color.webp",
+      "material": "decal_grime_1",
+      "title": "Leaking 003",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking003",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_grime_2_color.webp",
+      "material": "decal_grime_2",
+      "title": "Leaking 005",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking005",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_grime_3_color.webp",
+      "material": "decal_grime_3",
+      "title": "Leaking 008",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/Leaking008",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_damage_1_color.webp, textures/decal_damage_1_normal.webp",
+      "material": "decal_damage_1",
+      "title": "AsphaltDamage 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/AsphaltDamage001",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_damage_2_color.webp, textures/decal_damage_2_normal.webp",
+      "material": "decal_damage_2",
+      "title": "AsphaltDamageSet 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+      "license": "CC0-1.0",
+      "note": "cropped"
+    },
+    {
+      "file": "textures/decal_damage_3_color.webp, textures/decal_damage_3_normal.webp",
+      "material": "decal_damage_3",
+      "title": "AsphaltDamageSet 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+      "license": "CC0-1.0",
+      "note": "cropped"
+    },
+    {
+      "file": "textures/decal_damage_4_color.webp, textures/decal_damage_4_normal.webp",
+      "material": "decal_damage_4",
+      "title": "AsphaltDamageSet 001",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+      "license": "CC0-1.0",
+      "note": "cropped"
+    },
+    {
+      "file": "textures/decal_leaves_1_color.webp",
+      "material": "decal_leaves_1",
+      "title": "ScatteredLeaves 004",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/ScatteredLeaves004",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_leaves_2_color.webp",
+      "material": "decal_leaves_2",
+      "title": "ScatteredLeaves 006",
+      "author": "Lennart Demes (ambientCG)",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/a/ScatteredLeaves006",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_crack_1_color.webp, textures/decal_crack_1_normal.webp",
+      "material": "decal_crack_1",
+      "title": "decal_crack_1 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_crack_2_color.webp, textures/decal_crack_2_normal.webp",
+      "material": "decal_crack_2",
+      "title": "decal_crack_2 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_crack_3_color.webp, textures/decal_crack_3_normal.webp",
+      "material": "decal_crack_3",
+      "title": "decal_crack_3 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_stain_1_color.webp",
+      "material": "decal_stain_1",
+      "title": "decal_stain_1 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_stain_2_color.webp",
+      "material": "decal_stain_2",
+      "title": "decal_stain_2 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_stain_3_color.webp",
+      "material": "decal_stain_3",
+      "title": "decal_stain_3 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_oil_1_color.webp",
+      "material": "decal_oil_1",
+      "title": "decal_oil_1 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_oil_2_color.webp",
+      "material": "decal_oil_2",
+      "title": "decal_oil_2 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_scorch_1_color.webp",
+      "material": "decal_scorch_1",
+      "title": "decal_scorch_1 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_scorch_2_color.webp",
+      "material": "decal_scorch_2",
+      "title": "decal_scorch_2 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_tiremarks_1_color.webp",
+      "material": "decal_tiremarks_1",
+      "title": "decal_tiremarks_1 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "textures/decal_tiremarks_2_color.webp",
+      "material": "decal_tiremarks_2",
+      "title": "decal_tiremarks_2 (generated)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-decals.mjs",
+      "license": "CC0-1.0"
+    }
+  ]
+}

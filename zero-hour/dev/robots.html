@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZERO HOUR · Castellan machines (dev gallery)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0d11; color: #cfd6de; font: 12px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #panel { position: fixed; left: 10px; top: 10px; background: rgba(10, 13, 17, 0.82); border: 1px solid #2a323c; border-radius: 6px; padding: 8px 10px; max-width: 420px; }
+  #panel[hidden] { display: none; }
+  #panel b { color: #fff; letter-spacing: 0.08em; }
+  #panel button { background: #1b222b; color: #cfd6de; border: 1px solid #36404c; border-radius: 4px; padding: 3px 7px; margin: 2px 2px 2px 0; cursor: pointer; font: inherit; }
+  #panel button:hover { background: #2a3440; }
+  #panel pre { margin: 6px 0 0; font: 11px/1.35 ui-monospace, monospace; color: #9fb0c0; white-space: pre-wrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/", "three-mesh-bvh": "../vendor/three-mesh-bvh.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="panel"><b>CASTELLAN MACHINES</b> · drag to orbit, wheel to zoom<div id="buttons"></div><pre id="report"></pre></div>
+<script type="module">
+// Standalone harness for src/dev/robots-gallery.js. It fakes just enough of G for the gallery and for
+// tools/shot.cjs (window.__ZH.ready, cam(), advance(), gfx.stats()).
+// URL: ?light=night|studio  &types=hound,trooper  &ui=0  &freeze=1  &treadmill=1  &scale=1
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { start } from '../src/dev/robots-gallery.js';
+
+const params = new URLSearchParams(location.search), light = params.get('light') || 'night';
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, 1, 0.05, 400); camera.rotation.order = 'YXZ';
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
+if (light === 'studio') {
+  renderer.toneMappingExposure = 1.0; scene.background = new THREE.Color(0x8d949c); scene.environmentIntensity = 0.9;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x555a60, 0.9));
+  const key = new THREE.DirectionalLight(0xfff4e6, 2.6); key.position.set(-5, 9, 7); key.castShadow = true; scene.add(key);
+  Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 }); key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+} else {
+  // the Breakwater at night: cold sky fill, a warm sodium lamp overhead, a cool rim from behind
+  renderer.toneMappingExposure = 1.05; scene.background = new THREE.Color(0x0b1016); scene.fog = new THREE.FogExp2(0x0b1016, 0.018); scene.environmentIntensity = 0.22;
+  scene.add(new THREE.HemisphereLight(0x5f7fb0, 0x1b1712, 0.55));
+  const lamp = new THREE.SpotLight(0xffb066, 420, 40, 0.75, 0.6, 1.6); lamp.position.set(-3, 8.5, 4.5); lamp.target.position.set(0.5, 0.5, 0); lamp.castShadow = true;
+  lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0005; lamp.shadow.normalBias = 0.02; scene.add(lamp, lamp.target);
+  const rim = new THREE.DirectionalLight(0x7fb2ff, 0.9); rim.position.set(6, 5, -8); scene.add(rim);
+}
+// ground: wet-ish asphalt with metre marks
+{
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#3a3c40'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { const v = 40 + Math.random() * 40; x.fillStyle = `rgba(${v},${v},${v + 4},0.5)`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
+  x.strokeStyle = 'rgba(255,255,255,0.16)'; x.lineWidth = 2; x.strokeRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: t, roughness: 0.62, metalness: 0.0 }));
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g);
+  if (params.has('scale')) {                                  // a 1.8 m figure for scale
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.24, 4, 12), new THREE.MeshStandardMaterial({ color: 0x35506b, roughness: 0.8 }));
+    m.position.set(+(params.get('scalex') || -9), 0.9, 0); m.castShadow = true; scene.add(m);
+  }
+}
+const loop = { systems: [], add(s) { this.systems.push(s); } };
+const G = (window.__ZH = {
+  ready: false, dev: true, params, canvas, scene, camera, renderer, loop, missing: [], state: { mode: 'play' },
+  time: { now: 0, dt: 0 }, freeze: params.has('freeze'),
+  setMode(m) { this.state.mode = m; this.freeze = m !== 'play'; },
+  gfx: { renderer, scene, camera, stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(fps) }) },
+});
+function step(dt) { G.time.dt = dt; G.time.now += dt; for (const s of loop.systems) s.update?.(dt, G); }
+G.advance = (seconds, h = 1 / 60) => { const n = Math.round(seconds / h); for (let i = 0; i < n; i++) step(h); return G.time.now; };
+let yaw = 0, pitch = -0.08, dist = 9, target = new THREE.Vector3(0, 1.0, 0), orbit = true;
+G.cam = (x, y, z, yawDeg = 0, pitchDeg = 0) => { orbit = false; if (camera.fov !== 75) { camera.fov = 75; camera.updateProjectionMatrix(); } camera.position.set(x, y, z); camera.rotation.set((pitchDeg * Math.PI) / 180, (yawDeg * Math.PI) / 180, 0); };
+G.orbit = (tx, ty, tz, d, yawDeg, pitchDeg, fov) => { orbit = true; target.set(tx, ty, tz); dist = d; yaw = (yawDeg * Math.PI) / 180; pitch = (pitchDeg * Math.PI) / 180; if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } };
+canvas.addEventListener('pointermove', (e) => { if (e.buttons & 1) { orbit = true; yaw -= e.movementX * 0.006; pitch = Math.max(-1.4, Math.min(0.3, pitch - e.movementY * 0.006)); } if (e.buttons & 2) { target.y += e.movementY * 0.01; } });
+canvas.addEventListener('wheel', (e) => { dist = Math.max(1, Math.min(40, dist * (e.deltaY > 0 ? 1.1 : 0.9))); });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+function resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const gallery = await start(G, { origin: [0, 0, 0], types: params.get('types')?.split(','), treadmill: params.has('treadmill'), env: false, spacing: +(params.get('spacing') || 3.2), copies: +(params.get('copies') || 1) });
+const panel = document.getElementById('panel'); if (params.get('ui') === '0') panel.hidden = true;
+const buttons = document.getElementById('buttons');
+const act = { idle: () => gallery.state('idle').move('idle').aim(null).alert(0).fire(0), walk: () => gallery.state('patrol').move('walk'), run: () => gallery.state('chase').move('run'),
+  circle: () => gallery.move('circle'), 'aim at me': () => gallery.aim('camera').alert(1).state('attack'), fire: () => gallery.fire(5), cover: () => gallery.state('cover'),
+  stunned: () => gallery.state('stunned'), offline: () => gallery.state('offline'), friendly: () => gallery.allegiance('friendly'), hostile: () => gallery.allegiance('hostile'),
+  'shield on': () => gallery.shield(true), 'shield off': () => gallery.shield(false), flinch: () => gallery.flinch([0, 0, 1]), hitboxes: () => gallery.hitboxes(!(act._hb = !act._hb) ? false : true), destroy: () => gallery.destroy() };
+for (const k in act) { if (k[0] === '_') continue; const b = document.createElement('button'); b.textContent = k; b.onclick = act[k]; buttons.append(b); }
+const rep = gallery.report();
+document.getElementById('report').textContent = Object.entries(rep).map(([k, v]) => `${k.padEnd(8)} ${String(v.calls).padStart(2)} calls  ${String(v.tris).padStart(6)} tris  ${v.bones} bones  ${v.buildMs} ms`).join('\n');
+
+let last = performance.now(), fps = 60;
+function frame(ms) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((ms - last) / 1000, 0.1); last = ms; if (dt <= 0) return;
+  fps += (1 / dt - fps) * 0.05;
+  if (!G.freeze) step(dt);
+  if (orbit) { camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * dist, target.y - Math.sin(pitch) * dist, target.z + Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(target); }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+G.ready = true;
+</script>
+</body>
+</html>

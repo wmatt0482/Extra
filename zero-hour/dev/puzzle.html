@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERO HOUR · puzzle bench</title>
+<link rel="icon" href="../assets/ui/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/", "three-mesh-bvh": "../vendor/three-mesh-bvh.module.js" } }
+</script>
+</head>
+<body class="zh-game">
+<!-- Dev bench for the PUZZLES stream: terminals, the LINK wrist panel and the shop on the real core, no renderer.
+     See src/dev/puzzle-bench.js for the URL parameters. -->
+<canvas id="gl" tabindex="0" aria-label="bench backdrop"></canvas>
+<div id="ui"></div>
+<script type="module" src="../src/dev/puzzle-bench.js"></script>
+</body>
+</html>

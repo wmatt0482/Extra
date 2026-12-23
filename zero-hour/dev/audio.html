@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO HOUR audio board</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 13px/1.45 system-ui, sans-serif; background: #0b1016; color: #d5dde5; }
+  header { position: sticky; top: 0; z-index: 2; padding: 10px 16px; background: #101821; border-bottom: 1px solid #22303c; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  h1 { font-size: 15px; margin: 0 12px 0 0; letter-spacing: .08em; }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #7fa2bd; margin: 18px 0 6px; }
+  main { padding: 4px 16px 40px; }
+  button { font: inherit; color: inherit; background: #17222d; border: 1px solid #2b3c4b; border-radius: 4px; padding: 3px 8px; margin: 2px; cursor: pointer; }
+  button:hover { background: #20303f; } button.on { background: #1f5f8a; border-color: #3d8fc4; }
+  label { display: inline-flex; gap: 6px; align-items: center; } input[type=range] { width: 90px; }
+  pre { margin: 0; font: 11px/1.4 ui-monospace, monospace; color: #9fd0ee; white-space: pre-wrap; }
+  #gate { padding: 6px 14px; background: #1f5f8a; border-color: #3d8fc4; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ZERO HOUR / AUDIO</h1>
+  <button id="gate">Start audio</button>
+  <span id="vols"></span>
+  <label><input type="checkbox" id="spatial"> play 8 m ahead-right</label>
+  <label><input type="checkbox" id="slow"> slow motion</label>
+  <pre id="stat">rendering the sound bank...</pre>
+</header>
+<main id="app"></main>
+<script type="module">
+// Sound board and measurement page for the audio stream. Open it from the static server (dev/audio.html).
+// It runs the real audio system against a minimal game context, so it also proves the system starts alone.
+//   ?check=1   render every sound and every music state through OfflineAudioContext, measure, assert,
+//              and leave the result on window.__audioCheck (tools/audio-check.cjs reads it).
+import { createBus } from '../src/core/bus.js';
+import audio from '../src/audio/audio.js';
+import { DEFS, NAMES, CATS, renderSound } from '../src/audio/bank.js';
+import { createScore, STATES, BAR, BEAT, STEP } from '../src/audio/music.js';
+import { createEngine } from '../src/audio/engine.js';
+import { createAmbience } from '../src/audio/ambience.js';
+import { createDirector } from '../src/audio/director.js';
+import { bindEvents } from '../src/audio/events.js';
+import { measure, loopSeam, encodeWav, musicStats } from '../src/dev/audio-measure.js';
+
+const params = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
+const settings = { volMaster: 0.8, volMusic: 0.55, volSfx: 0.9, volVoice: 0.9, volAmbience: 0.8, quality: 'high', radioVoice: false };
+const bus = createBus();
+const cam = { position: { x: 0, y: 1.65, z: 0 }, quaternion: { x: 0, y: 0, z: 0, w: 1 } };
+const G = window.__ZH = { bus, camera: cam, state: { mode: 'play' }, time: { scale: 1, unscaledDt: 0.016 }, missing: [],
+  settings: { get: (k) => settings[k], set(k, v) { settings[k] = v; bus.emit('settings:changed', { key: k, value: v }); } } };
+audio.init(G);
+const A = G.audio;
+let last = performance.now();
+(function frame(ms) { requestAnimationFrame(frame); const dt = Math.min(0.1, (ms - last) / 1000) || 0.016; last = ms; G.time.unscaledDt = dt; audio.update(dt, G); })(last);
+
+// ------------------------------------------------------------------ the board
+const app = $('app'), el = (tag, props = {}, parent = app) => Object.assign(parent.appendChild(document.createElement(tag)), props);
+const pos = () => ($('spatial').checked ? { x: 5, y: 1.5, z: -6 } : undefined);
+$('gate').onclick = async () => { $('gate').textContent = (await A.unlock()) ? 'Audio running' : 'Audio blocked'; };
+$('slow').onchange = (e) => { G.time.scale = e.target.checked ? 0.3 : 1; };
+for (const [key, name] of [['volMaster', 'master'], ['volMusic', 'music'], ['volSfx', 'sfx'], ['volVoice', 'voice'], ['volAmbience', 'ambience']]) {
+  const l = el('label', { textContent: name + ' ' }, $('vols')), r = el('input', { type: 'range', min: 0, max: 1, step: 0.01, value: settings[key] }, l);
+  r.oninput = () => G.settings.set(key, +r.value);
+}
+el('h2', { textContent: 'Music (changes land on the next bar)' });
+for (const s of STATES) el('button', { textContent: s, onclick: () => A.music.setState(s) });
+el('button', { textContent: 'fight starts', onclick: () => bus.emit('combat:state', { state: 'combat', hostiles: 4 }) });
+el('button', { textContent: 'fight ends', onclick: () => bus.emit('combat:state', { state: 'calm', hostiles: 0 }) });
+el('h2', { textContent: 'Ambience zone' });
+for (const z of A.ambience.zones) el('button', { textContent: z, onclick: () => A.ambience.setZone(z) });
+el('h2', { textContent: 'Emitters (placed 6 m ahead)' });
+let emitter = null;
+for (const k of A.ambience.kinds) el('button', { textContent: k, onclick: () => { emitter?.stop(); emitter = A.ambience.addEmitter({ pos: { x: 0, y: 1.5, z: -6 }, kind: k }); } });
+el('button', { textContent: 'stop', onclick: () => { emitter?.stop(); emitter = null; } });
+el('h2', { textContent: 'Events' });
+const P = { x: 4, y: 1.4, z: -7 }, robot = { type: 'trooper', pos: P, alive: true };
+const EVENTS = {
+  'footsteps': () => { let i = 0; const t = setInterval(() => { bus.emit('player:footstep', { pos: cam.position, surface: ['concrete', 'metal', 'gravel', 'wood', 'water', 'grass'][Math.floor(i / 4) % 6], speed: 4.6, crouched: false }); if (++i > 23) clearInterval(t); }, 380); },
+  'carbine burst': () => { let i = 0; const t = setInterval(() => { bus.emit('weapon:fire', { id: 'carbine', pos: cam.position, overcharged: false }); bus.emit('hit:world', { point: { x: Math.random() * 6 - 3, y: 1, z: -9 }, surface: 'concrete', source: 'player' }); if (++i > 14) clearInterval(t); }, 100); },
+  'lance overcharged': () => bus.emit('weapon:fire', { id: 'lance', pos: cam.position, overcharged: true, power: 1 }),
+  'damage': () => bus.emit('player:damage', { amount: 18, kind: 'energy', shield: 0, health: 22 }),
+  'heal': () => bus.emit('player:damage', { amount: 0, kind: 'energy', shield: 40, health: 100 }),
+  'robot alert + fire': () => { bus.emit('enemy:alert', { enemy: robot, type: 'trooper', pos: P }); setTimeout(() => bus.emit('enemy:windup', { enemy: robot, type: 'trooper', pos: P, kind: 'burst', duration: 0.6 }), 700); setTimeout(() => bus.emit('enemy:fire', { enemy: robot, type: 'trooper', pos: P }), 1300); },
+  'robot destroyed': () => bus.emit('enemy:destroyed', { enemy: robot, type: 'trooper', pos: P }),
+  'explosion': () => bus.emit('noise', { kind: 'explosion', radius: 45, pos: { x: 2, y: 1, z: -14 } }),
+  'radio: JUNO': () => bus.emit('radio', { who: 'JUNO', id: 'juno', text: 'Relay, the substation is two blocks east of you.', duration: 3.4 }),
+  'radio: WARDEN': () => bus.emit('radio', { who: 'WARDEN', id: 'warden', text: 'This district is closed. Return to your homes.', duration: 3.2 }),
+  'radio end': () => bus.emit('radio:end', {}),
+  'power restored': () => bus.emit('power:changed', { zone: 'substation', on: true }),
+  'door (roll-up)': () => bus.emit('door:opened', { id: 'x', pos: P, type: 'rollup' }),
+  'terminal solved': () => bus.emit('terminal:solved', { id: 't' }),
+  'wrist correct': () => bus.emit('math:answered', { correct: true, context: 'charge' }),
+  'wrist miss': () => bus.emit('math:answered', { correct: false, context: 'charge' }),
+  'objective': () => bus.emit('objective', { text: 'Reach the substation' }),
+  'mission complete': () => bus.emit('mission:complete', { id: 'm1' }),
+  'pause': () => { G.state.mode = G.state.mode === 'paused' ? 'play' : 'paused'; bus.emit('game:mode', { mode: G.state.mode, prev: G.state.mode === 'paused' ? 'play' : 'paused' }); },
+};
+for (const [label, fn] of Object.entries(EVENTS)) el('button', { textContent: label, onclick: fn });
+for (const cat of Object.keys(CATS)) {
+  if (cat === 'music') continue;
+  el('h2', { textContent: cat });
+  const loops = new Map();
+  for (const name of NAMES.filter((n) => DEFS[n].cat === cat)) {
+    const b = el('button', { textContent: name + (DEFS[name].vars > 1 ? ` (${DEFS[name].vars})` : '') });
+    b.onclick = () => {
+      if (!DEFS[name].loop) { A.play(name, { pos: pos() }); return; }
+      if (loops.has(name)) { loops.get(name).stop(); loops.delete(name); b.classList.remove('on'); } else { loops.set(name, A.loop(name, { pos: pos() })); b.classList.add('on'); }
+    };
+  }
+}
+setInterval(() => { const d = A.debug(), v = d.voices; $('stat').textContent = `${d.state}  bank ${d.loaded}/${d.total}  voices ${v.spatialBusy + v.flatBusy}/${v.spatial + v.flat}  loops ${d.loopsPlaying}  music ${d.music.state}${d.music.pending ? ' > ' + d.music.pending : ''} bar ${d.music.bar}  zone ${d.ambience.kind}  reverb ${d.space}`; }, 300);
+
+// ------------------------------------------------------------------ the check
+const SR = 44100, db = (v) => (v > 1e-10 ? 20 * Math.log10(v) : -200), r1 = (v) => Math.round(v * 10) / 10;
+/** Category rules: [min s, max s, loudest-100ms dB min, max, centroid Hz min, max, attack ms max] (null = not checked). */
+/** Exceptions by name: the hound's "fire" is a lunge and bite, which swells instead of cracking. */
+const ATTACK_MAX = { rob_hound_fire: 80 };
+const RULES = {
+  ui: [0.015, 2.6, -34, -8, 300, 9000, null], wrist: [0.02, 1.2, -34, -8, 300, 9000, null], handling: [0.04, 2.6, -32, -6, 200, 9000, null],
+  weapon: [0.2, 3.2, -12, -3, 900, 7000, 4], step: [0.05, 0.6, -32, -11, 250, 6500, 35], foley: [0.1, 1.2, -32, -4, 200, 7000, null],
+  player: [0.15, 4.5, -28, -5, 40, 8000, null], impact: [0.05, 1.4, -26, -5, 300, 10000, 30], pickup: [0.1, 1.6, -30, -9, 400, 9000, null],
+  terminal: [0.02, 2.2, -34, -9, 300, 9000, null], radio: [0.1, 8, -30, -8, 300, 9000, null], sting: [0.4, 4, -24, -7, 300, 6000, null],
+  ability: [0.4, 4, -20, -4, 150, 8000, null], robotfire: [0.1, 2, -18, -4, 300, 9000, 12], robot: [0.05, 3.6, -34, -5, 80, 9000, null],
+  robotloop: [1, 8, -34, -8, 60, 8000, null], door: [0.2, 4.5, -30, -5, 100, 7000, null], fx: [0.2, 2, -30, -8, 800, 12000, null],
+  explosion: [0.8, 3.5, -10, -3, 300, 6000, 8], power: [1, 4.5, -16, -4, 100, 4000, null], bed: [6, 20, -26, -10, 150, 10000, null],
+  emitter: [1.5, 14, -30, -9, 100, 10000, null], spot: [0.4, 9, -28, -6, 50, 8000, null], music: [0.03, 6, -40, -1, 40, 12000, null],
+};
+async function offline(buf, extra = 0.02) {
+  const ctx = new OfflineAudioContext(buf.numberOfChannels, Math.ceil((buf.duration + extra) * SR), SR), src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); src.start(0);
+  return ctx.startRendering();
+}
+const mono = (b) => { const a = b.getChannelData(0); if (b.numberOfChannels < 2) return a; const c = b.getChannelData(1), m = new Float32Array(a.length); for (let i = 0; i < a.length; i++) m[i] = (a[i] + c[i]) * 0.5; return m; };
+function trimTail(x) { let n = x.length; while (n > 1 && Math.abs(x[n - 1]) < 1e-5) n--; return x.subarray(0, n); }
+
+async function runCheck() {
+  const out = { rows: [], failures: [], music: [], transitions: [], scene: null, wav: [], cats: {} }, bank = new Map(), t0 = performance.now();
+  const fail = (what, why) => out.failures.push(`${what}: ${why}`);
+  const save = async (name, channels, sr) => { if (window.__saveWav) { const u8 = new Uint8Array(encodeWav(channels, sr)); let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); await window.__saveWav(name, btoa(s)); out.wav.push(name); } };
+  const KEEP = new Set(['wpn_sidearm_fire', 'wpn_carbine_fire', 'wpn_scatter_fire', 'wpn_lance_fire_oc', 'step_concrete', 'step_metal', 'step_gravel', 'hit_metal', 'explosion_large', 'rob_trooper_alert', 'rob_drone_rotor', 'rob_aegis_step', 'door_rollup_open', 'power_on', 'term_solved', 'wrist_ok', 'radio_voice_juno', 'objective_new', 'mission_complete', 'bed_city', 'bed_water', 'em_transformer', 'spot_siren', 'mus_piano_50']);
+  // 1. every variation of every sound, through Web Audio
+  for (const name of NAMES) {
+    const d = DEFS[name], rule = RULES[d.cat], list = [];
+    for (let v = 0; v < d.vars; v++) {
+      const r = renderSound(name, v), buf = new AudioBuffer({ length: r.channels[0].length, numberOfChannels: r.channels.length, sampleRate: r.sr });
+      r.channels.forEach((c, i) => buf.copyToChannel(c, i)); list.push(buf);
+      const rendered = await offline(buf), x = trimTail(mono(rendered)), m = measure(x, SR), seam = d.loop ? loopSeam(r.channels[0]) : 0, flags = [];
+      if (m.nan) flags.push('NaN'); if (m.silent) flags.push('SILENT'); if (m.peak > 0.989) flags.push('CLIP'); if (Math.abs(m.dc) > 0.01) flags.push('DC');
+      if (d.loop && seam > 6) flags.push('SEAM');
+      if (m.dur < rule[0] || m.dur > rule[1]) flags.push('DUR');
+      if (m.loudDb < rule[2] || m.loudDb > rule[3]) flags.push('LOUD');
+      if (m.centroid < rule[4] || m.centroid > rule[5]) flags.push('TONE');
+      if (rule[6] != null && m.attackMs > (ATTACK_MAX[name] ?? rule[6])) flags.push('ATTACK');
+      if (flags.length) fail(`${name}#${v}`, flags.join(' '));
+      out.rows.push({ name, v, cat: d.cat, dur: +m.dur.toFixed(2), peakDb: r1(m.peakDb), rmsDb: r1(m.rmsDb), loudDb: r1(m.loudDb), centroid: Math.round(m.centroid), attackMs: r1(m.attackMs), low: Math.round(m.low * 100), high: Math.round(m.high * 100), flags });
+      const c = out.cats[d.cat] ||= { n: 0, sec: 0, loud: 0, cen: 0, minDur: 99, maxDur: 0, atk: 0 }; c.n++; c.sec += m.dur; c.loud += m.loudDb; c.cen += m.centroid; c.minDur = Math.min(c.minDur, m.dur); c.maxDur = Math.max(c.maxDur, m.dur); c.atk = Math.max(c.atk, m.attackMs);
+      if (v === 0 && KEEP.has(name)) await save(name, [...Array(rendered.numberOfChannels)].map((_, i) => rendered.getChannelData(i)), SR);
+    }
+    bank.set(name, list);
+  }
+  for (const c of Object.values(out.cats)) { c.loud = r1(c.loud / c.n); c.cen = Math.round(c.cen / c.n); c.sec = r1(c.sec); c.minDur = +c.minDur.toFixed(2); c.maxDur = +c.maxDur.toFixed(2); c.atk = r1(c.atk); }
+  // category relations: a footstep is short and dull next to a weapon; a weapon hits harder than a footstep
+  const C = out.cats;
+  if (!(C.step.maxDur < 0.6 && C.step.cen < C.weapon.cen)) fail('steps', `should be short and duller than weapons (max ${C.step.maxDur}s, centroid ${C.step.cen} vs ${C.weapon.cen})`);
+  if (!(C.weapon.loud > C.step.loud + 6)) fail('weapons', `should be at least 6 dB above footsteps (${C.weapon.loud} vs ${C.step.loud})`);
+  if (!(C.weapon.atk <= 4)) fail('weapons', `slow transient ${C.weapon.atk} ms`);
+  if (!(C.explosion.loud >= C.impact.loud)) fail('explosions', 'should not be quieter than impacts');
+  if (!(C.ui.loud < C.weapon.loud - 4)) fail('ui', 'interface sounds should sit under the weapons');
+  out.bankMs = Math.round(performance.now() - t0);
+
+  // 2. every music state through the real score, rendered offline
+  const getBuffer = (n) => bank.get(n)?.[0] || null, BARS = { title: 16, explore: 16, tension: 8, combat: 16, boss: 16, victory: 8, silence: 4 }, mus = {};
+  for (const state of STATES) {
+    const len = BARS[state] * BAR + 2, ctx = new OfflineAudioContext(2, Math.ceil(len * SR), SR), score = createScore(ctx, ctx.destination, getBuffer);
+    score.start(0); score.setState(state, { at: 0 }); score.schedule(BARS[state] * BAR);
+    const buf = await ctx.startRendering(), x = mono(buf), body = x.subarray(Math.floor(BAR * SR), Math.floor(BARS[state] * BAR * SR)), m = measure(body, SR);
+    const st = musicStats(body, SR, { beat: BEAT, step: STEP, origin: 0.06, scale: state === 'boss' ? [2, 3, 4, 5, 7, 9, 10, 0, 1] : state === 'victory' ? [2, 4, 6, 7, 9, 11, 1, 10, 0, 5] : undefined });
+    const row = mus[state] = { state, bars: BARS[state], peakDb: r1(db(Math.max(measure(buf.getChannelData(0), SR).peak, measure(buf.getChannelData(1), SR).peak))), rmsDb: r1(m.rmsDb), loudDb: r1(m.loudDb), centroid: Math.round(m.centroid), low: Math.round(m.low * 100), high: Math.round(m.high * 100),
+      onsets: +st.onsetsPerSec.toFixed(2), inKey: Math.round(st.inKey * 100), onGrid: Math.round(st.gridFit * 100), gridN: st.gridN, nan: m.nan };
+    out.music.push(row);
+    if (m.nan) fail('music ' + state, 'NaN');
+    if (state !== 'silence' && m.rmsDb < -45) fail('music ' + state, 'silent');
+    if (row.peakDb > -1) fail('music ' + state, `peak ${row.peakDb} dB at the music bus input`);
+    await save('music_' + state, [buf.getChannelData(0).subarray(0, Math.floor(8 * BAR * SR)), buf.getChannelData(1).subarray(0, Math.floor(8 * BAR * SR))], SR);
+  }
+  if (!(mus.silence.rmsDb < -70)) fail('music silence', `not silent (${mus.silence.rmsDb} dB)`);
+  if (!(mus.combat.rmsDb > mus.explore.rmsDb + 5)) fail('music', `combat should carry at least 5 dB more energy than explore (${mus.combat.rmsDb} vs ${mus.explore.rmsDb})`);
+  if (!(mus.tension.rmsDb > mus.explore.rmsDb - 1 && mus.tension.onsets > mus.explore.onsets)) fail('music', 'tension should be busier than explore');
+  if (!(mus.combat.onsets > mus.explore.onsets * 2.5)) fail('music', `combat should be far busier than explore (${mus.combat.onsets} vs ${mus.explore.onsets} onsets/s)`);
+  if (!(mus.boss.rmsDb >= mus.combat.rmsDb - 0.5 && mus.boss.low >= mus.combat.low - 5)) fail('music', `boss should be at least as big as combat (${mus.boss.rmsDb} vs ${mus.combat.rmsDb})`);
+  if (!(mus.combat.centroid > mus.explore.centroid)) fail('music', 'combat should be brighter than explore');
+  // key: white noise would score 67 % (8 of 12 pitch classes), a wrong key about 30 %; drums pull the fight states towards the noise figure
+  for (const s of ['title', 'explore', 'tension', 'combat', 'boss']) if (mus[s].inKey < (s === 'combat' ? 72 : 78)) fail('music ' + s, `only ${mus[s].inKey} % of tonal energy on scale notes`);
+  // tempo: every state shares one 16th-note grid at 116 BPM; transients off the grid would score about 23 %
+  for (const s of ['title', 'explore', 'tension', 'combat', 'boss']) if (mus[s].onGrid < 90) fail('music ' + s, `only ${mus[s].onGrid} % of ${mus[s].gridN} transients on the 16th grid`);
+  if (mus.tension.gridN < 20 || mus.combat.gridN < 60) fail('music', 'too few transients detected to judge the tempo');
+
+  // 3. transitions land on bar lines
+  {
+    const ctx = new OfflineAudioContext(2, Math.ceil(17 * BAR * SR), SR), score = createScore(ctx, ctx.destination, getBuffer), log = [];
+    score.onChange = (s, from, t) => log.push({ to: s, from, t });
+    score.start(0); score.setState('explore', { at: 0 }); score.schedule(3.4 * BAR);
+    score.setState('combat', { at: 3.4 * BAR }); score.schedule(9.3 * BAR);
+    score.setState('explore', { at: 9.3 * BAR, linger: true }); score.schedule(13.2 * BAR);
+    score.setState('victory', { at: 13.2 * BAR }); score.schedule(16 * BAR);
+    const buf = await ctx.startRendering();
+    let origin = log[0]?.t ?? 0;
+    for (const e of log) {
+      if (e.to === 'victory') origin = e.t;                              // the victory cue restarts the bar clock by design
+      const bars = (e.t - origin) / BAR, off = Math.abs(bars - Math.round(bars)) * BAR;
+      out.transitions.push({ to: e.to, from: e.from, time: +e.t.toFixed(3), bar: +bars.toFixed(3), offMs: Math.round(off * 1000) });
+      if (off > 0.002) fail('transition to ' + e.to, `${Math.round(off * 1000)} ms off the bar line`);
+    }
+    const want = ['explore', 'combat', 'explore', 'victory'];
+    if (log.map((e) => e.to).join() !== want.join()) fail('transitions', `expected ${want.join(' > ')}, got ${log.map((e) => e.to).join(' > ')}`);
+    const lingered = log[2] ? Math.round((log[2].t - 9.3 * BAR) / BAR * 10) / 10 : -1;
+    if (!(lingered >= 2 && lingered <= 3)) fail('transitions', `step down from combat should wait 2 to 3 bars, waited ${lingered}`);
+    await save('music_transitions', [buf.getChannelData(0), buf.getChannelData(1)], SR);
+  }
+
+  // 4. a busy scene through the whole stack offline: event map -> engine -> buses -> limiter, with the director and ambience
+  {
+    const len = 13, ctx = new OfflineAudioContext(2, len * SR, SR), gb = createBus();
+    const g = { camera: cam, time: { scale: 1 }, bus: gb, flags: null, state: { mode: 'play' }, settings: { get: (k) => settings[k] } };
+    const eng = createEngine(g, { context: ctx }), amb = createAmbience(eng, g), dir = createDirector(g, eng);
+    for (const [name, list] of bank) eng.setBuffers(name, list);
+    const ev = bindEvents(g, { engine: eng, score: dir, ambience: amb, setting() {} }), at = (x, y, z) => ({ x, y, z });
+    const T = [[0, () => { gb.emit('session:start', {}); gb.emit('game:mode', { mode: 'play', prev: 'title' }); }], [1, () => gb.emit('combat:state', { state: 'combat', hostiles: 4 })]];
+    for (let i = 0; i < 16; i++) T.push([0.3 + i * 0.4, () => gb.emit('player:footstep', { pos: cam.position, surface: 'asphalt', speed: 4.6, crouched: false })]);
+    for (let i = 0; i < 40; i++) T.push([2 + i * 0.1, () => { gb.emit('weapon:fire', { id: 'carbine', pos: cam.position, overcharged: false }); gb.emit('hit:world', { point: at((i % 7) - 3, 1, -8), surface: ['concrete', 'metal', 'glass'][i % 3], source: 'player', weapon: 'carbine' }); }]);
+    const bot1 = { type: 'trooper', pos: at(6, 1.5, -12), alive: true }, bot2 = { type: 'drone', pos: at(-8, 4, -10), alive: true };
+    T.push([2.5, () => { gb.emit('enemy:alert', { enemy: bot1, type: 'trooper', pos: bot1.pos }); gb.emit('enemy:alert', { enemy: bot2, type: 'drone', pos: bot2.pos }); }]);
+    for (let i = 0; i < 6; i++) { T.push([3 + i * 0.5, () => gb.emit('enemy:fire', { enemy: bot1, type: 'trooper', pos: bot1.pos })]); T.push([3.2 + i * 0.5, () => gb.emit('enemy:fire', { enemy: bot2, type: 'drone', pos: bot2.pos })]); }
+    T.push([4.1, () => gb.emit('player:damage', { amount: 22, kind: 'energy', shield: 0, health: 40 })], [6.5, () => gb.emit('noise', { kind: 'explosion', radius: 45, pos: at(2, 0, -6) })], [6.6, () => gb.emit('enemy:destroyed', { enemy: bot1, type: 'trooper', pos: bot1.pos })],
+      [7.1, () => gb.emit('enemy:destroyed', { enemy: bot2, type: 'drone', pos: bot2.pos })], [8, () => gb.emit('weapon:fire', { id: 'lance', pos: cam.position, overcharged: true, power: 1 })], [8.6, () => gb.emit('weapon:fire', { id: 'scatter', pos: cam.position, overcharged: true })],
+      [9.2, () => gb.emit('ability:used', { id: 'nova', pos: cam.position })], [9.4, () => gb.emit('power:changed', { zone: 'substation', on: true })], [9.6, () => gb.emit('combat:state', { state: 'calm', hostiles: 0 })],
+      [10, () => gb.emit('radio', { who: 'JUNO', id: 'juno', text: 'Good work.', duration: 1.5 })], [10.4, () => gb.emit('mission:complete', { id: 'm1' })], [11.6, () => gb.emit('radio:end', {})]);
+    T.sort((a, b) => a[0] - b[0]);
+    let cursor = 0, peakVoices = 0; const STEPT = 0.05;
+    for (let k = 0; k * STEPT < len - 0.01; k++) ctx.suspend(k * STEPT).then(() => {
+      const now = k * STEPT;
+      while (cursor < T.length && T[cursor][0] < now + STEPT - 1e-6) T[cursor++][1]();
+      for (let i = 0; i < 3; i++) { eng.update(STEPT / 3); amb.update(STEPT / 3); ev.update(STEPT / 3); } dir.update();
+      const v = eng.debug().voices; peakVoices = Math.max(peakVoices, v.spatialBusy + v.flatBusy);
+      ctx.resume();
+    });
+    const buf = await ctx.startRendering(), l = buf.getChannelData(0), r = buf.getChannelData(1), ml = measure(l, SR), mr = measure(r, SR), mm = measure(mono(buf), SR), d = eng.debug();
+    dir.dispose(); ev.off();
+    out.scene = { seconds: len, events: T.length, peakDb: r1(db(Math.max(ml.peak, mr.peak))), rmsDb: r1(mm.rmsDb), loudDb: r1(mm.loudDb), centroid: Math.round(mm.centroid), nan: ml.nan || mr.nan,
+      started: d.started, ended: d.ended, stolen: d.stolen, dropped: d.dropped, peakVoices, poolSpatial: d.voices.spatial, poolFlat: d.voices.flat, busyAtEnd: d.voices.spatialBusy + d.voices.flatBusy, loopsAtEnd: d.loopsPlaying, music: d.music ? d.music.state : dir.debug().state };
+    if (out.scene.nan) fail('scene', 'NaN in the mix');
+    if (out.scene.peakDb > -0.05) fail('scene', `mix peaks at ${out.scene.peakDb} dBFS after the limiter`);
+    if (out.scene.rmsDb < -30) fail('scene', `mix too quiet (${out.scene.rmsDb} dB RMS)`);
+    if (d.started < 80) fail('scene', `only ${d.started} voices started for ${T.length} events`);
+    if (out.scene.busyAtEnd > out.scene.loopsAtEnd + 8) fail('scene', `${out.scene.busyAtEnd} voices still busy at the end: not released`);
+    await save('scene_mix', [l, r], SR);
+  }
+  out.totalMs = Math.round(performance.now() - t0);
+  out.live = A.debug();
+  return out;
+}
+if (params.has('check')) window.__audioCheck = A.whenLoaded().then(runCheck).catch((e) => ({ error: String(e?.stack || e) }));
+</script>
+</body>
+</html>

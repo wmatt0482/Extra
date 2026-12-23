@@ -3,7 +3,7 @@
 export const DEFAULT_BINDINGS = {
   moveF: ['KeyW', 'ArrowUp'], moveB: ['KeyS', 'ArrowDown'], moveL: ['KeyA', 'ArrowLeft'], moveR: ['KeyD', 'ArrowRight'],
   jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC', 'ControlLeft'],
-  fire: ['Mouse0'], ads: ['Mouse2'], reload: ['KeyR'], interact: ['KeyE'], flashlight: ['KeyF'],
+  fire: ['Mouse0'], ads: ['Mouse2'], reload: ['KeyR'], interact: ['KeyE'], flashlight: ['KeyF'], heal: ['KeyH'],
   wrist: ['KeyQ'], melee: ['Mouse1'],
   weapon1: ['Digit1'], weapon2: ['Digit2'], weapon3: ['Digit3'], weapon4: ['Digit4'],
   weaponNext: ['WheelDown'], weaponPrev: ['WheelUp'],

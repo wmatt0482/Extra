@@ -1,0 +1,1414 @@
+[
+  {
+    "file": "fonts/barlow-400-ext.woff2, fonts/barlow-400.woff2, fonts/barlow-500-ext.woff2, fonts/barlow-500.woff2, fonts/barlow-600-ext.woff2, fonts/barlow-600.woff2",
+    "title": "Barlow (400, 500, 600)",
+    "author": "Jeremy Tribby",
+    "source": "Fontsource",
+    "url": "https://fontsource.org/fonts/barlow",
+    "license": "OFL-1.1",
+    "note": "@fontsource/barlow 5.3.1"
+  },
+  {
+    "file": "fonts/jetbrains-mono-500-ext.woff2, fonts/jetbrains-mono-500.woff2",
+    "title": "JetBrains Mono (500)",
+    "author": "JetBrains",
+    "source": "Fontsource",
+    "url": "https://fontsource.org/fonts/jetbrains-mono",
+    "license": "OFL-1.1",
+    "note": "@fontsource/jetbrains-mono 5.3.1"
+  },
+  {
+    "file": "fonts/saira-condensed-500-ext.woff2, fonts/saira-condensed-500.woff2, fonts/saira-condensed-600-ext.woff2, fonts/saira-condensed-600.woff2, fonts/saira-condensed-700-ext.woff2, fonts/saira-condensed-700.woff2",
+    "title": "Saira Condensed (500, 600, 700)",
+    "author": "Omnibus-Type",
+    "source": "Fontsource",
+    "url": "https://fontsource.org/fonts/saira-condensed",
+    "license": "OFL-1.1",
+    "note": "@fontsource/saira-condensed 5.3.1"
+  },
+  {
+    "file": "hdri/dawn_1k.hdr, hdri/dawn_bg.webp",
+    "title": "Qwantani Sunrise (Pure Sky)",
+    "author": "Greg Zaal, Jarod Guest",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "hdri/dusk_1k.hdr, hdri/dusk_bg.webp",
+    "title": "Belfast Sunset (Pure Sky)",
+    "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "hdri/night_1k.hdr, hdri/night_bg.webp",
+    "title": "Kloppenheim 07 (Pure Sky)",
+    "author": "Greg Zaal, Jarod Guest",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/kloppenheim_07_puresky",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/aircon_wall_01.glb",
+    "title": "Exterior Aircon Unit (one variant)",
+    "author": "Monsta3D",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/exterior_aircon_unit",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/barrel_01.glb",
+    "title": "Barrel_01",
+    "author": "Jorge Camacho",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/Barrel_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/barrel_02.glb",
+    "title": "Barrel 02",
+    "author": "Jorge Camacho",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/Barrel_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/barrel_03.glb",
+    "title": "Barrel 03",
+    "author": "Serhii Khromov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/barrel_03",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/barrier_concrete_01.glb",
+    "title": "Concrete Road Barrier",
+    "author": "Amal Kumar",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/concrete_road_barrier",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/barrier_concrete_02.glb",
+    "title": "Concrete Road Barrier 02",
+    "author": "Amal Kumar",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/concrete_road_barrier_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/bench_01.glb",
+    "title": "Modular Street Seating (one variant)",
+    "author": "Stuart Attenborrow",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/modular_street_seating",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/bookshelf_01.glb",
+    "title": "Wooden Bookshelf Worn",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/buoy_01.glb",
+    "title": "Ocean Buoy",
+    "author": "Mateusz Sadek",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/ocean_buoy",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/bush_01.glb",
+    "title": "Searsia Lucida (one variant)",
+    "author": "James Ray Cock, Jenelle van Heerden",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/searsia_lucida",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/bush_02.glb",
+    "title": "Searsia Lucida (one variant)",
+    "author": "James Ray Cock, Jenelle van Heerden",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/searsia_lucida",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/cable_spool_01.glb",
+    "title": "Cable spool (generated model)",
+    "author": "ZERO HOUR project; textures: Planks 016 by Lennart Demes (ambientCG) (ambientCG, CC0); Rubber 004 by Lennart Demes (ambientCG) (ambientCG, CC0); Metal 025 by Lennart Demes (ambientCG) (ambientCG, CC0)",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/car_covered_01.glb",
+    "title": "Covered Car",
+    "author": "MP",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/covered_car",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/cardboard_box_01.glb",
+    "title": "Cardboard Box 01",
+    "author": "Rahul Chaudhary",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/cardboard_box_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/cement_bag_01.glb",
+    "title": "Cement Bag",
+    "author": "PierreB3D",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/cement_bag",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/chair_plastic_01.glb",
+    "title": "Plastic Monobloc Chair 01",
+    "author": "Kuutti Siitonen",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/chair_school_01.glb",
+    "title": "School Chair 01",
+    "author": "Ethan Place",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/SchoolChair_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/chalkboard_sign_01.glb",
+    "title": "Standing Chalkboard 01",
+    "author": "ParzivalCG",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/standing_chalkboard_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/chest_wood_01.glb",
+    "title": "Wooden Crate 02",
+    "author": "James Ray Cock, Jurita Burger",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_crate_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/chest_wood_02.glb",
+    "title": "Wooden Crate 01",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_crate_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/container_plastic_01.glb",
+    "title": "Industrial Plastic Container",
+    "author": "Galo Benivegna",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/industrial_pastic_container",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/container_plastic_02.glb",
+    "title": "Plastic Container",
+    "author": "PierreB3D",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/plastic_container",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/crane_overhead_01.glb",
+    "title": "Overhead Crane",
+    "author": "Timothy3D",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/overhead_crane",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/crate_plastic_01.glb",
+    "title": "Plastic Crate 02",
+    "author": "Fabi_G",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/plastic_crate_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/desk_metal_01.glb",
+    "title": "Metal Office Desk",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_office_desk",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/drawer_cabinet_01.glb",
+    "title": "Drawer Cabinet",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/drawer_cabinet",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/fire_alarm_01.glb",
+    "title": "Fire Alarm",
+    "author": "Slinc",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/fire_alarm",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/fire_escape_kit.glb",
+    "title": "Modular Fire Escape",
+    "author": "Juniix",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/modular_fire_escape",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/fire_extinguisher_01.glb",
+    "title": "Korean Fire Extinguisher 01",
+    "author": "UM JOORIN",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/flood_light_tripod_01.glb",
+    "title": "Flood Lights (one variant)",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/flood_lights",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/gas_cylinder_01.glb",
+    "title": "Propane Tank",
+    "author": "Slinc",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/propane_tank",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/gas_cylinder_02.glb",
+    "title": "Small Lpg Tank",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/small_lpg_tank",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/generator_portable_01.glb",
+    "title": "Portable Generator",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/portable_generator",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/hall_bench_01.glb",
+    "title": "Painted Wooden Bench",
+    "author": "Kirill Sannikov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/painted_wooden_bench",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/hand_truck_01.glb",
+    "title": "Hand Truck",
+    "author": "Mutanzom3D",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/hand_truck",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/hydrant_01.glb",
+    "title": "Fire Hydrant (one variant)",
+    "author": "Gonçalo Felício",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/fire_hydrant",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/jerrycan_01.glb",
+    "title": "Metal Jerrycan",
+    "author": "Sean Buckley",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_jerrycan",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/ladder_01.glb",
+    "title": "Ladder Sectioned 01",
+    "author": "MP",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/ladder_sectioned_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/ladder_wood_01.glb",
+    "title": "Wooden Ladder 02",
+    "author": "JN_3DPRINTINGNERD",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_ladder_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/lamp_industrial_01.glb",
+    "title": "Hanging Industrial Lamp",
+    "author": "Kuutti Siitonen",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/lamp_wall_01.glb",
+    "title": "Industrial Wall Lamp",
+    "author": "Kuutti Siitonen",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/industrial_wall_lamp",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/laptop_01.glb",
+    "title": "Classic Laptop",
+    "author": "Arrangemonk",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/classic_laptop",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/lifebuoy_01.glb",
+    "title": "Lifebuoy",
+    "author": "Hank Kaamura",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/lifebuoy",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/locker_01.glb",
+    "title": "Steel lockers, bank of three (generated model)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/medical_box_01.glb",
+    "title": "Medical Box",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/medical_box",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/pallet_01.glb",
+    "title": "Wooden pallet (generated model)",
+    "author": "ZERO HOUR project; textures: Planks 016 by Lennart Demes (ambientCG) (ambientCG, CC0)",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/picnic_table_01.glb",
+    "title": "Wooden Picnic Table",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_picnic_table",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/pipes_kit.glb",
+    "title": "Modular Industrial Pipes 01",
+    "author": "Jorge Camacho",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/planter_wood_01.glb",
+    "title": "Planter Box 01",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/planter_box_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/potted_plant_01.glb",
+    "title": "Potted Plant 02",
+    "author": "Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/potted_plant_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/power_box_01.glb",
+    "title": "Power Box 01",
+    "author": "Rico Cilliers, Yann Kervran",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/power_box_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/rack_metal_01.glb",
+    "title": "Worn Metal Rack",
+    "author": "Luca B",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/worn_metal_rack",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/security_camera_01.glb",
+    "title": "Security Camera 01",
+    "author": "Alexander Otterbeck, Yann Kervran",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/security_camera_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/security_camera_02.glb",
+    "title": "Security Camera 02",
+    "author": "Garrison Gager, Yann Kervran",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/security_camera_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shelves_steel_01.glb",
+    "title": "Steel Frame Shelves 01",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/steel_frame_shelves_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shelves_steel_02.glb",
+    "title": "Steel Frame Shelves 03",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/steel_frame_shelves_03",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shrub_dry_01.glb",
+    "title": "Shrub 02 (one variant)",
+    "author": "Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/shrub_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shrub_dry_02.glb",
+    "title": "Shrub 02 (one variant)",
+    "author": "Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/shrub_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shutter_door_01.glb",
+    "title": "Rollershutter Door (one variant)",
+    "author": "MP",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/rollershutter_door",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/shutter_door_02.glb",
+    "title": "Rollershutter Door (one variant)",
+    "author": "MP",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/rollershutter_door",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/sofa_01.glb",
+    "title": "Sofa 02",
+    "author": "Kirill Sannikov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/sofa_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/stool_metal_01.glb",
+    "title": "Metal Stool 01",
+    "author": "Ulan Cabanilla",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_stool_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/storage_cart_01.glb",
+    "title": "Industrial Storage Cart",
+    "author": "Jule Bielitz",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/industrial_storage_cart",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/street_lamp_01.glb",
+    "title": "Street Lamp 01",
+    "author": "Josh Dean",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/street_lamp_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/table_wood_01.glb",
+    "title": "Wooden Table 02",
+    "author": "Serhii Khromov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/wooden_table_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tool_cart_01.glb",
+    "title": "Tool Cart",
+    "author": "Savva Zakharov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/tool_cart",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tool_chest_01.glb",
+    "title": "Metal Tool Chest",
+    "author": "Yann Kervran, John Hutcheson",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_tool_chest",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/toolbox_01.glb",
+    "title": "Metal Toolbox",
+    "author": "Mateusz Sadek",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_toolbox",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/traffic_cone_01.glb",
+    "title": "Traffic cone (generated model)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/trash_bag_01.glb",
+    "title": "Trashbag",
+    "author": "Benny Weimer",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/trashbag",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/trash_can_01.glb",
+    "title": "Metal Trash Can (one variant)",
+    "author": "GurJas Studios",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_trash_can",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/trash_can_02.glb",
+    "title": "Metal Trash Can (one variant)",
+    "author": "GurJas Studios",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/metal_trash_can",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tree_street_01.glb",
+    "title": "Street tree, broad crown (generated model)",
+    "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tree_street_02.glb",
+    "title": "Street tree, upright crown (generated model)",
+    "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tree_young_01.glb",
+    "title": "Young street tree (generated model)",
+    "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+    "source": "generated",
+    "url": "tools/assets/build-generated-models.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/tyre_01.glb",
+    "title": "Old Tyre",
+    "author": "MP",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/old_tyre",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/utility_box_01.glb",
+    "title": "Utility Box 01",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/utility_box_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/utility_box_02.glb",
+    "title": "Utility Box 02",
+    "author": "James Ray Cock",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/utility_box_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/wall_lantern_01.glb",
+    "title": "Street Lamp 02",
+    "author": "Josh Dean",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/street_lamp_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/weeds_01.glb",
+    "title": "Shrub 02 (one variant)",
+    "author": "Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/shrub_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/weeds_02.glb",
+    "title": "Shrub 02 (one variant)",
+    "author": "Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/shrub_02",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/welding_cart_01.glb",
+    "title": "Portable Welding Cart",
+    "author": "Georgii Gorbunov",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/portable_welding_cart",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "models/wet_floor_sign_01.glb",
+    "title": "Wet Floor Sign 01",
+    "author": "Fran Calvente",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/WetFloorSign_01",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/asphalt_color.webp, textures/asphalt_normal.webp, textures/asphalt_arm.webp",
+    "title": "Road 012A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Road012A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/asphalt_worn_color.webp, textures/asphalt_worn_normal.webp, textures/asphalt_worn_arm.webp",
+    "title": "Asphalt 027C",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Asphalt027C",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/brick_dark_color.webp, textures/brick_dark_normal.webp, textures/brick_dark_arm.webp",
+    "title": "Brick Wall 10",
+    "author": "Dimitrios Savva",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/brick_wall_10",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/brick_painted_color.webp, textures/brick_painted_normal.webp, textures/brick_painted_arm.webp",
+    "title": "PaintedBricks 004",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/PaintedBricks004",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/brick_red_color.webp, textures/brick_red_normal.webp, textures/brick_red_arm.webp",
+    "title": "Medieval Red Brick",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/medieval_red_brick",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/cardboard_color.webp, textures/cardboard_normal.webp, textures/cardboard_arm.webp",
+    "title": "Cardboard 004",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Cardboard004",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/carpet_color.webp, textures/carpet_normal.webp, textures/carpet_arm.webp",
+    "title": "Carpet 012",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Carpet012",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/ceiling_tiles_color.webp, textures/ceiling_tiles_normal.webp, textures/ceiling_tiles_arm.webp",
+    "title": "OfficeCeiling 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/OfficeCeiling001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/chainlink_color.webp, textures/chainlink_normal.webp, textures/chainlink_arm.webp",
+    "title": "Fence 003",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Fence003",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/cobble_color.webp, textures/cobble_normal.webp, textures/cobble_arm.webp",
+    "title": "Cobblestone Floor 08",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/cobblestone_floor_08",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/concrete_block_color.webp, textures/concrete_block_normal.webp, textures/concrete_block_arm.webp",
+    "title": "Bricks 066",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Bricks066",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/concrete_color.webp, textures/concrete_normal.webp, textures/concrete_arm.webp",
+    "title": "Concrete 016",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Concrete016",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/concrete_dirty_color.webp, textures/concrete_dirty_normal.webp, textures/concrete_dirty_arm.webp",
+    "title": "Concrete 042A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Concrete042A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/concrete_floor_color.webp, textures/concrete_floor_normal.webp, textures/concrete_floor_arm.webp",
+    "title": "Concrete Floor Worn 001",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/concrete_panel_color.webp, textures/concrete_panel_normal.webp, textures/concrete_panel_arm.webp",
+    "title": "Concrete 007",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Concrete007",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/container_side_color.webp, textures/container_side_normal.webp, textures/container_side_arm.webp",
+    "title": "Container Side",
+    "author": "Dimitrios Savva",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/container_side",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/corrugated_rust_color.webp, textures/corrugated_rust_normal.webp, textures/corrugated_rust_arm.webp",
+    "title": "Rusty Corrugated Iron",
+    "author": "Charlotte Baglioni",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/corrugated_steel_color.webp, textures/corrugated_steel_normal.webp, textures/corrugated_steel_arm.webp",
+    "title": "CorrugatedSteel 005",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/CorrugatedSteel005",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_crack_1_color.webp, textures/decal_crack_1_normal.webp",
+    "title": "decal_crack_1 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_crack_2_color.webp, textures/decal_crack_2_normal.webp",
+    "title": "decal_crack_2 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_crack_3_color.webp, textures/decal_crack_3_normal.webp",
+    "title": "decal_crack_3 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_damage_1_color.webp, textures/decal_damage_1_normal.webp",
+    "title": "AsphaltDamage 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/AsphaltDamage001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_damage_2_color.webp, textures/decal_damage_2_normal.webp",
+    "title": "AsphaltDamageSet 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+    "license": "CC0-1.0",
+    "note": "cropped"
+  },
+  {
+    "file": "textures/decal_damage_3_color.webp, textures/decal_damage_3_normal.webp",
+    "title": "AsphaltDamageSet 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+    "license": "CC0-1.0",
+    "note": "cropped"
+  },
+  {
+    "file": "textures/decal_damage_4_color.webp, textures/decal_damage_4_normal.webp",
+    "title": "AsphaltDamageSet 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/AsphaltDamageSet001",
+    "license": "CC0-1.0",
+    "note": "cropped"
+  },
+  {
+    "file": "textures/decal_grime_1_color.webp",
+    "title": "Leaking 003",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking003",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_grime_2_color.webp",
+    "title": "Leaking 005",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking005",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_grime_3_color.webp",
+    "title": "Leaking 008",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking008",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_leak_1_color.webp",
+    "title": "Leaking 010C",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking010C",
+    "license": "CC0-1.0",
+    "note": "cropped"
+  },
+  {
+    "file": "textures/decal_leak_2_color.webp",
+    "title": "Leaking 011C",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking011C",
+    "license": "CC0-1.0",
+    "note": "cropped"
+  },
+  {
+    "file": "textures/decal_leak_3_color.webp",
+    "title": "Leaking 006",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Leaking006",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_leaves_1_color.webp",
+    "title": "ScatteredLeaves 004",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/ScatteredLeaves004",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_leaves_2_color.webp",
+    "title": "ScatteredLeaves 006",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/ScatteredLeaves006",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_manhole_1_color.webp, textures/decal_manhole_1_normal.webp, textures/decal_manhole_1_arm.webp",
+    "title": "ManholeCover 003",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/ManholeCover003",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_manhole_2_color.webp, textures/decal_manhole_2_normal.webp, textures/decal_manhole_2_arm.webp",
+    "title": "ManholeCover 005",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/ManholeCover005",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_manhole_3_color.webp, textures/decal_manhole_3_normal.webp, textures/decal_manhole_3_arm.webp",
+    "title": "ManholeCover 006",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/ManholeCover006",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_oil_1_color.webp",
+    "title": "decal_oil_1 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_oil_2_color.webp",
+    "title": "decal_oil_2 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_scorch_1_color.webp",
+    "title": "decal_scorch_1 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_scorch_2_color.webp",
+    "title": "decal_scorch_2 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_stain_1_color.webp",
+    "title": "decal_stain_1 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_stain_2_color.webp",
+    "title": "decal_stain_2 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_stain_3_color.webp",
+    "title": "decal_stain_3 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_tiremarks_1_color.webp",
+    "title": "decal_tiremarks_1 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/decal_tiremarks_2_color.webp",
+    "title": "decal_tiremarks_2 (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-decals.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/diamond_plate_color.webp, textures/diamond_plate_normal.webp, textures/diamond_plate_arm.webp",
+    "title": "DiamondPlate 008C",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/DiamondPlate008C",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/dirt_color.webp, textures/dirt_normal.webp, textures/dirt_arm.webp",
+    "title": "Ground 038",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Ground038",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/drywall_color.webp, textures/drywall_normal.webp, textures/drywall_arm.webp",
+    "title": "Plaster 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Plaster001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/fabric_color.webp, textures/fabric_normal.webp, textures/fabric_arm.webp",
+    "title": "Fabric 030",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Fabric030",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_brick_apartments_color.webp, textures/facade_brick_apartments_normal.webp, textures/facade_brick_apartments_arm.webp, textures/facade_brick_apartments_emissive.webp",
+    "title": "Facade 018A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade018A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_brick_apartments_color.webp, textures/facade_brick_apartments_normal.webp, textures/facade_brick_apartments_arm.webp, textures/facade_brick_apartments_emissive.webp",
+    "title": "Facade 018B",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade018B",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_brick_old_color.webp, textures/facade_brick_old_normal.webp, textures/facade_brick_old_arm.webp, textures/facade_brick_old_emissive.webp",
+    "title": "Facade 020A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade020A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_brick_old_color.webp, textures/facade_brick_old_normal.webp, textures/facade_brick_old_arm.webp, textures/facade_brick_old_emissive.webp",
+    "title": "Facade 020B",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade020B",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_industrial_color.webp, textures/facade_industrial_normal.webp, textures/facade_industrial_arm.webp, textures/facade_industrial_emissive.webp",
+    "title": "Red Bricks 04",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/red_bricks_04",
+    "license": "CC0-1.0",
+    "note": "wall material only; windows, trim and emission map generated by tools/assets/build-facades.mjs"
+  },
+  {
+    "file": "textures/facade_office_concrete_color.webp, textures/facade_office_concrete_normal.webp, textures/facade_office_concrete_arm.webp, textures/facade_office_concrete_emissive.webp",
+    "title": "Facade 019A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade019A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_office_concrete_color.webp, textures/facade_office_concrete_normal.webp, textures/facade_office_concrete_arm.webp, textures/facade_office_concrete_emissive.webp",
+    "title": "Facade 019B",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade019B",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/facade_office_glass_color.webp, textures/facade_office_glass_normal.webp, textures/facade_office_glass_arm.webp, textures/facade_office_glass_emissive.webp",
+    "title": "Facade 006",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Facade006",
+    "license": "CC0-1.0",
+    "note": "cropped to 7 x 4 panes; emission map generated by tools/assets/build-facades.mjs"
+  },
+  {
+    "file": "textures/facade_stucco_color.webp, textures/facade_stucco_normal.webp, textures/facade_stucco_arm.webp, textures/facade_stucco_emissive.webp",
+    "title": "Plaster 003",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Plaster003",
+    "license": "CC0-1.0",
+    "note": "wall material only; windows, trim and emission map generated by tools/assets/build-facades.mjs"
+  },
+  {
+    "file": "textures/glass_dirty_color.webp, textures/glass_dirty_arm.webp",
+    "title": "SurfaceImperfections 015",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/SurfaceImperfections015",
+    "license": "CC0-1.0",
+    "note": "dust mask only; colour, alpha and roughness composed by tools/assets/build-special.mjs"
+  },
+  {
+    "file": "textures/grass_color.webp, textures/grass_normal.webp, textures/grass_arm.webp",
+    "title": "Grass 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Grass001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/gravel_color.webp, textures/gravel_normal.webp, textures/gravel_arm.webp",
+    "title": "Gravel 022",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Gravel022",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/gun_metal_color.webp, textures/gun_metal_normal.webp, textures/gun_metal_arm.webp",
+    "title": "Metal 046A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Metal046A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/gun_polymer_color.webp, textures/gun_polymer_normal.webp, textures/gun_polymer_arm.webp",
+    "title": "Plastic 012A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Plastic012A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/hazard_stripes_color.webp, textures/hazard_stripes_normal.webp, textures/hazard_stripes_arm.webp",
+    "title": "hazard_stripes (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-special.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/metal_grate_color.webp, textures/metal_grate_normal.webp, textures/metal_grate_arm.webp",
+    "title": "MetalWalkway 006",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/MetalWalkway006",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/metal_painted_color.webp, textures/metal_painted_normal.webp, textures/metal_painted_arm.webp",
+    "title": "Green Metal Rust",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/green_metal_rust",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/metal_plate_color.webp, textures/metal_plate_normal.webp, textures/metal_plate_arm.webp",
+    "title": "MetalPlates 001",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/MetalPlates001",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/metal_rust_color.webp, textures/metal_rust_normal.webp, textures/metal_rust_arm.webp",
+    "title": "Metal 025",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Metal025",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/plaster_color.webp, textures/plaster_normal.webp, textures/plaster_arm.webp",
+    "title": "PaintedPlaster 017",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/PaintedPlaster017",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/plaster_worn_color.webp, textures/plaster_worn_normal.webp, textures/plaster_worn_arm.webp",
+    "title": "PaintedPlaster 015",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/PaintedPlaster015",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/plastic_color.webp, textures/plastic_normal.webp, textures/plastic_arm.webp",
+    "title": "Plastic 013A",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Plastic013A",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/plywood_color.webp, textures/plywood_normal.webp, textures/plywood_arm.webp",
+    "title": "Plywood",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/plywood",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/robot_armor_color.webp, textures/robot_armor_normal.webp, textures/robot_armor_arm.webp",
+    "title": "Paint 004",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Paint004",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/robot_dark_color.webp, textures/robot_dark_normal.webp, textures/robot_dark_arm.webp",
+    "title": "Metal 046B",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Metal046B",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/robot_joint_color.webp, textures/robot_joint_normal.webp, textures/robot_joint_arm.webp",
+    "title": "Metal 038",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Metal038",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/roof_gravel_color.webp, textures/roof_gravel_normal.webp, textures/roof_gravel_arm.webp",
+    "title": "Gravel 024",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Gravel024",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/roof_tar_color.webp, textures/roof_tar_normal.webp, textures/roof_tar_arm.webp",
+    "title": "Bitumen",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/bitumen",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/rubber_color.webp, textures/rubber_normal.webp, textures/rubber_arm.webp",
+    "title": "Rubber 004",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Rubber004",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/sidewalk_color.webp, textures/sidewalk_normal.webp, textures/sidewalk_arm.webp",
+    "title": "PavingStones 112",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/PavingStones112",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/steel_brushed_color.webp, textures/steel_brushed_normal.webp, textures/steel_brushed_arm.webp",
+    "title": "Metal 009",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Metal009",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/tarp_color.webp, textures/tarp_normal.webp, textures/tarp_arm.webp",
+    "title": "Fabric 038",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Fabric038",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/tiles_floor_color.webp, textures/tiles_floor_normal.webp, textures/tiles_floor_arm.webp",
+    "title": "Floor Tiles 06",
+    "author": "Rob Tuytel",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/floor_tiles_06",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/tiles_white_color.webp, textures/tiles_white_normal.webp, textures/tiles_white_arm.webp",
+    "title": "Tiles 107",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Tiles107",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/water_normal.webp",
+    "title": "water (generated)",
+    "author": "ZERO HOUR project",
+    "source": "generated",
+    "url": "tools/assets/build-special.mjs",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/wood_crate_color.webp, textures/wood_crate_normal.webp, textures/wood_crate_arm.webp",
+    "title": "Planks 016",
+    "author": "Lennart Demes (ambientCG)",
+    "source": "ambientCG",
+    "url": "https://ambientcg.com/a/Planks016",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "textures/wood_planks_color.webp, textures/wood_planks_normal.webp, textures/wood_planks_arm.webp",
+    "title": "Weathered Brown Planks",
+    "author": "Dimitrios Savva, Rico Cilliers",
+    "source": "Poly Haven",
+    "url": "https://polyhaven.com/a/weathered_brown_planks",
+    "license": "CC0-1.0"
+  }
+]

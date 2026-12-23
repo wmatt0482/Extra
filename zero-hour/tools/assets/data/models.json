@@ -1,0 +1,3457 @@
+{
+  "models": {
+    "barrel_01": {
+      "src": "models/barrel_01.glb",
+      "group": "core",
+      "size": [
+        0.563,
+        0.88,
+        0.563
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "industrial",
+        "container",
+        "barrel",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.282,
+          0,
+          -0.282
+        ],
+        "max": [
+          0.282,
+          0.88,
+          0.282
+        ]
+      },
+      "origin": "ground",
+      "tris": 2682,
+      "materials": 1,
+      "title": "Barrel_01",
+      "source": "Barrel_01"
+    },
+    "barrel_02": {
+      "src": "models/barrel_02.glb",
+      "group": "late",
+      "size": [
+        0.488,
+        0.88,
+        0.485
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "waterfront",
+        "container",
+        "barrel",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.244,
+          0,
+          -0.242
+        ],
+        "max": [
+          0.244,
+          0.88,
+          0.242
+        ]
+      },
+      "origin": "ground",
+      "tris": 2688,
+      "materials": 1,
+      "title": "Barrel 02",
+      "source": "Barrel_02"
+    },
+    "barrel_03": {
+      "src": "models/barrel_03.glb",
+      "group": "late",
+      "size": [
+        0.634,
+        0.93,
+        0.639
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "container",
+        "barrel"
+      ],
+      "bounds": {
+        "min": [
+          -0.317,
+          0,
+          -0.319
+        ],
+        "max": [
+          0.317,
+          0.93,
+          0.319
+        ]
+      },
+      "origin": "ground",
+      "tris": 1473,
+      "materials": 1,
+      "title": "Barrel 03",
+      "source": "barrel_03"
+    },
+    "crate_plastic_01": {
+      "src": "models/crate_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.506,
+        0.254,
+        0.406
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "container",
+        "crate",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.253,
+          0,
+          -0.203
+        ],
+        "max": [
+          0.253,
+          0.254,
+          0.203
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Plastic Crate 02",
+      "source": "plastic_crate_02"
+    },
+    "container_plastic_01": {
+      "src": "models/container_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.457,
+        0.419,
+        0.631
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "container",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.229,
+          0,
+          -0.316
+        ],
+        "max": [
+          0.229,
+          0.419,
+          0.316
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Industrial Plastic Container",
+      "source": "industrial_pastic_container"
+    },
+    "container_plastic_02": {
+      "src": "models/container_plastic_02.glb",
+      "group": "late",
+      "size": [
+        0.895,
+        0.43,
+        0.626
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "office",
+        "container",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.448,
+          0,
+          -0.313
+        ],
+        "max": [
+          0.448,
+          0.43,
+          0.313
+        ]
+      },
+      "origin": "ground",
+      "tris": 4070,
+      "materials": 1,
+      "title": "Plastic Container",
+      "source": "plastic_container"
+    },
+    "cardboard_box_01": {
+      "src": "models/cardboard_box_01.glb",
+      "group": "core",
+      "size": [
+        0.387,
+        0.342,
+        0.516
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "warehouse",
+        "storefront",
+        "container",
+        "cardboard"
+      ],
+      "bounds": {
+        "min": [
+          -0.193,
+          0,
+          -0.258
+        ],
+        "max": [
+          0.193,
+          0.342,
+          0.258
+        ]
+      },
+      "origin": "ground",
+      "tris": 3500,
+      "materials": 1,
+      "title": "Cardboard Box 01",
+      "source": "cardboard_box_01"
+    },
+    "cement_bag_01": {
+      "src": "models/cement_bag_01.glb",
+      "group": "late",
+      "size": [
+        0.462,
+        0.18,
+        0.7
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "construction"
+      ],
+      "bounds": {
+        "min": [
+          -0.231,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.231,
+          0.18,
+          0.35
+        ]
+      },
+      "origin": "ground",
+      "tris": 844,
+      "materials": 1,
+      "title": "Cement Bag",
+      "source": "cement_bag"
+    },
+    "barrier_concrete_01": {
+      "src": "models/barrier_concrete_01.glb",
+      "group": "core",
+      "size": [
+        1.544,
+        0.83,
+        0.639
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "barrier",
+        "cover",
+        "concrete"
+      ],
+      "bounds": {
+        "min": [
+          -0.772,
+          0,
+          -0.319
+        ],
+        "max": [
+          0.772,
+          0.83,
+          0.319
+        ]
+      },
+      "origin": "ground",
+      "tris": 3200,
+      "materials": 1,
+      "title": "Concrete Road Barrier",
+      "source": "concrete_road_barrier"
+    },
+    "barrier_concrete_02": {
+      "src": "models/barrier_concrete_02.glb",
+      "group": "late",
+      "size": [
+        1.564,
+        1.111,
+        0.442
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "barrier",
+        "cover",
+        "concrete"
+      ],
+      "bounds": {
+        "min": [
+          -0.782,
+          0,
+          -0.221
+        ],
+        "max": [
+          0.782,
+          1.111,
+          0.221
+        ]
+      },
+      "origin": "ground",
+      "tris": 3200,
+      "materials": 1,
+      "title": "Concrete Road Barrier 02",
+      "source": "concrete_road_barrier_02"
+    },
+    "street_lamp_01": {
+      "src": "models/street_lamp_01.glb",
+      "group": "core",
+      "size": [
+        0.703,
+        3.871,
+        0.386
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "waterfront",
+        "light",
+        "lamp_post"
+      ],
+      "bounds": {
+        "min": [
+          -0.352,
+          0,
+          -0.193
+        ],
+        "max": [
+          0.352,
+          3.871,
+          0.193
+        ]
+      },
+      "origin": "ground",
+      "tris": 6998,
+      "materials": 2,
+      "title": "Street Lamp 01",
+      "source": "street_lamp_01"
+    },
+    "wall_lantern_01": {
+      "src": "models/wall_lantern_01.glb",
+      "group": "late",
+      "size": [
+        0.385,
+        1.674,
+        0.806
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "light",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.193,
+          -0.395,
+          0
+        ],
+        "max": [
+          0.192,
+          1.28,
+          0.806
+        ]
+      },
+      "origin": "source",
+      "tris": 4999,
+      "materials": 2,
+      "title": "Street Lamp 02",
+      "source": "street_lamp_02"
+    },
+    "trash_can_01": {
+      "src": "models/trash_can_01.glb",
+      "group": "core",
+      "size": [
+        0.778,
+        0.906,
+        0.556
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "alley",
+        "trash"
+      ],
+      "bounds": {
+        "min": [
+          -0.389,
+          0,
+          -0.278
+        ],
+        "max": [
+          0.389,
+          0.906,
+          0.278
+        ]
+      },
+      "origin": "ground",
+      "tris": 6428,
+      "materials": 1,
+      "title": "Metal Trash Can",
+      "source": "metal_trash_can"
+    },
+    "trash_can_02": {
+      "src": "models/trash_can_02.glb",
+      "group": "late",
+      "size": [
+        0.773,
+        0.906,
+        0.549
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "alley",
+        "trash",
+        "rusty"
+      ],
+      "bounds": {
+        "min": [
+          -0.387,
+          0,
+          -0.275
+        ],
+        "max": [
+          0.387,
+          0.906,
+          0.275
+        ]
+      },
+      "origin": "ground",
+      "tris": 7532,
+      "materials": 1,
+      "title": "Metal Trash Can",
+      "source": "metal_trash_can"
+    },
+    "trash_bag_01": {
+      "src": "models/trash_bag_01.glb",
+      "group": "core",
+      "size": [
+        0.528,
+        0.575,
+        0.463
+      ],
+      "collide": "hull",
+      "tags": [
+        "street",
+        "alley",
+        "trash"
+      ],
+      "bounds": {
+        "min": [
+          -0.264,
+          0,
+          -0.231
+        ],
+        "max": [
+          0.264,
+          0.575,
+          0.231
+        ]
+      },
+      "origin": "ground",
+      "tris": 3000,
+      "materials": 1,
+      "title": "Trashbag",
+      "source": "trashbag"
+    },
+    "hydrant_01": {
+      "src": "models/hydrant_01.glb",
+      "group": "core",
+      "size": [
+        0.275,
+        0.799,
+        0.317
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "hydrant"
+      ],
+      "bounds": {
+        "min": [
+          -0.137,
+          0,
+          -0.159
+        ],
+        "max": [
+          0.137,
+          0.799,
+          0.159
+        ]
+      },
+      "origin": "ground",
+      "tris": 6964,
+      "materials": 1,
+      "title": "Fire Hydrant",
+      "source": "fire_hydrant"
+    },
+    "utility_box_01": {
+      "src": "models/utility_box_01.glb",
+      "group": "core",
+      "size": [
+        0.52,
+        1.12,
+        0.432
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "substation",
+        "electrical",
+        "utility"
+      ],
+      "bounds": {
+        "min": [
+          -0.26,
+          0,
+          -0.216
+        ],
+        "max": [
+          0.26,
+          1.12,
+          0.216
+        ]
+      },
+      "origin": "ground",
+      "tris": 4404,
+      "materials": 1,
+      "title": "Utility Box 01",
+      "source": "utility_box_01"
+    },
+    "utility_box_02": {
+      "src": "models/utility_box_02.glb",
+      "group": "late",
+      "size": [
+        0.92,
+        1.12,
+        0.432
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "substation",
+        "electrical",
+        "utility"
+      ],
+      "bounds": {
+        "min": [
+          -0.46,
+          0,
+          -0.216
+        ],
+        "max": [
+          0.46,
+          1.12,
+          0.216
+        ]
+      },
+      "origin": "ground",
+      "tris": 6268,
+      "materials": 1,
+      "title": "Utility Box 02",
+      "source": "utility_box_02"
+    },
+    "power_box_01": {
+      "src": "models/power_box_01.glb",
+      "group": "late",
+      "size": [
+        0.461,
+        0.503,
+        0.399
+      ],
+      "collide": "none",
+      "tags": [
+        "substation",
+        "warehouse",
+        "electrical",
+        "wall_mounted",
+        "breaker_panel"
+      ],
+      "bounds": {
+        "min": [
+          -0.286,
+          -0.252,
+          -0.047
+        ],
+        "max": [
+          0.175,
+          0.252,
+          0.352
+        ]
+      },
+      "origin": "source",
+      "tris": 6000,
+      "materials": 1,
+      "title": "Power Box 01",
+      "source": "power_box_01"
+    },
+    "bench_01": {
+      "src": "models/bench_01.glb",
+      "group": "core",
+      "size": [
+        2.452,
+        0.867,
+        0.67
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "waterfront",
+        "seating",
+        "bench"
+      ],
+      "bounds": {
+        "min": [
+          -1.226,
+          0,
+          -0.335
+        ],
+        "max": [
+          1.226,
+          0.867,
+          0.335
+        ]
+      },
+      "origin": "ground",
+      "tris": 6998,
+      "materials": 3,
+      "title": "Modular Street Seating",
+      "source": "modular_street_seating"
+    },
+    "car_covered_01": {
+      "src": "models/car_covered_01.glb",
+      "group": "core",
+      "size": [
+        1.789,
+        1.411,
+        4.38
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "garage",
+        "vehicle",
+        "car",
+        "cover"
+      ],
+      "bounds": {
+        "min": [
+          -0.894,
+          0,
+          -2.19
+        ],
+        "max": [
+          0.894,
+          1.411,
+          2.19
+        ]
+      },
+      "origin": "ground",
+      "tris": 12592,
+      "materials": 1,
+      "title": "Covered Car",
+      "source": "covered_car"
+    },
+    "fire_escape_kit": {
+      "src": "models/fire_escape_kit.glb",
+      "group": "late",
+      "size": [
+        4.894,
+        6.466,
+        1.657
+      ],
+      "collide": "mesh",
+      "tags": [
+        "kit",
+        "street",
+        "alley",
+        "rooftop",
+        "fire_escape",
+        "structure"
+      ],
+      "bounds": {
+        "min": [
+          -2.381,
+          -3.565,
+          -1.142
+        ],
+        "max": [
+          2.513,
+          2.901,
+          0.514
+        ]
+      },
+      "origin": "parts",
+      "parts": {
+        "railing_middle": {
+          "size": [
+            4.711,
+            0.984,
+            1.387
+          ],
+          "min": [
+            -2.354,
+            -0.635,
+            -1.112
+          ],
+          "max": [
+            2.358,
+            0.349,
+            0.274
+          ]
+        },
+        "platform_railing": {
+          "size": [
+            2.234,
+            0.986,
+            0.73
+          ],
+          "min": [
+            -0.686,
+            -0.904,
+            -0.25
+          ],
+          "max": [
+            1.548,
+            0.082,
+            0.48
+          ]
+        },
+        "platform_middle": {
+          "size": [
+            4.793,
+            0.772,
+            1.364
+          ],
+          "min": [
+            -2.319,
+            -0.7,
+            -0.85
+          ],
+          "max": [
+            2.474,
+            0.072,
+            0.514
+          ]
+        },
+        "stairs": {
+          "size": [
+            2.995,
+            4.006,
+            1.372
+          ],
+          "min": [
+            -1.662,
+            -2.403,
+            -1.142
+          ],
+          "max": [
+            1.333,
+            1.603,
+            0.229
+          ]
+        },
+        "ladder_bottom": {
+          "size": [
+            0.775,
+            6.466,
+            0.064
+          ],
+          "min": [
+            -0.387,
+            -3.565,
+            -0.039
+          ],
+          "max": [
+            0.388,
+            2.901,
+            0.026
+          ]
+        },
+        "railing_bottom": {
+          "size": [
+            4.711,
+            0.984,
+            1.408
+          ],
+          "min": [
+            -2.381,
+            -0.689,
+            -1.126
+          ],
+          "max": [
+            2.33,
+            0.295,
+            0.282
+          ]
+        },
+        "platform_bottom": {
+          "size": [
+            4.793,
+            0.772,
+            1.364
+          ],
+          "min": [
+            -2.28,
+            -0.695,
+            -0.892
+          ],
+          "max": [
+            2.513,
+            0.077,
+            0.472
+          ]
+        }
+      },
+      "tris": 11322,
+      "materials": 2,
+      "title": "Modular Fire Escape",
+      "source": "modular_fire_escape",
+      "note": "kit of loose parts, each at its own origin under a named node: take one with scene.getObjectByName(part). Do not place the whole scene."
+    },
+    "pipes_kit": {
+      "src": "models/pipes_kit.glb",
+      "group": "late",
+      "size": [
+        0.607,
+        1.955,
+        0.308
+      ],
+      "collide": "none",
+      "tags": [
+        "kit",
+        "industrial",
+        "substation",
+        "warehouse",
+        "pipes"
+      ],
+      "bounds": {
+        "min": [
+          -0.307,
+          -0.977,
+          -0.103
+        ],
+        "max": [
+          0.299,
+          0.977,
+          0.204
+        ]
+      },
+      "origin": "parts",
+      "parts": {
+        "pipe01": {
+          "size": [
+            0.207,
+            0.859,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.43,
+            -0.103
+          ],
+          "max": [
+            0.104,
+            0.43,
+            0.103
+          ]
+        },
+        "pipe02": {
+          "size": [
+            0.207,
+            1.955,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.977,
+            -0.103
+          ],
+          "max": [
+            0.104,
+            0.977,
+            0.103
+          ]
+        },
+        "pipe03": {
+          "size": [
+            0.599,
+            1.314,
+            0.206
+          ],
+          "min": [
+            -0.307,
+            -0.67,
+            -0.103
+          ],
+          "max": [
+            0.291,
+            0.644,
+            0.104
+          ]
+        },
+        "pipe05": {
+          "size": [
+            0.598,
+            0.433,
+            0.206
+          ],
+          "min": [
+            -0.299,
+            -0.216,
+            -0.103
+          ],
+          "max": [
+            0.299,
+            0.216,
+            0.103
+          ]
+        },
+        "pipe06": {
+          "size": [
+            0.309,
+            0.358,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.179,
+            -0.103
+          ],
+          "max": [
+            0.205,
+            0.179,
+            0.103
+          ]
+        },
+        "pipe07": {
+          "size": [
+            0.357,
+            0.411,
+            0.206
+          ],
+          "min": [
+            -0.178,
+            -0.206,
+            -0.103
+          ],
+          "max": [
+            0.178,
+            0.205,
+            0.103
+          ]
+        },
+        "pipe08": {
+          "size": [
+            0.266,
+            0.379,
+            0.308
+          ],
+          "min": [
+            -0.104,
+            -0.189,
+            -0.103
+          ],
+          "max": [
+            0.163,
+            0.19,
+            0.204
+          ]
+        },
+        "pipe04": {
+          "size": [
+            0.424,
+            0.445,
+            0.206
+          ],
+          "min": [
+            -0.297,
+            -0.19,
+            -0.103
+          ],
+          "max": [
+            0.127,
+            0.254,
+            0.103
+          ]
+        }
+      },
+      "tris": 12340,
+      "materials": 2,
+      "title": "Modular Industrial Pipes 01",
+      "source": "modular_industrial_pipes_01",
+      "note": "kit of loose pipe sections, bends and a valve, each at its own origin under a named node: take one with scene.getObjectByName(part). Do not place the whole scene."
+    },
+    "shutter_door_01": {
+      "src": "models/shutter_door_01.glb",
+      "group": "core",
+      "size": [
+        1.08,
+        2.4,
+        0.3
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "garage",
+        "door",
+        "shutter"
+      ],
+      "bounds": {
+        "min": [
+          -0.54,
+          0,
+          -0.001
+        ],
+        "max": [
+          0.54,
+          2.4,
+          0.299
+        ]
+      },
+      "origin": "source",
+      "tris": 552,
+      "materials": 1,
+      "title": "Rollershutter Door",
+      "source": "rollershutter_door"
+    },
+    "shutter_door_02": {
+      "src": "models/shutter_door_02.glb",
+      "group": "late",
+      "size": [
+        1.08,
+        2.4,
+        0.3
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "alley",
+        "door",
+        "shutter",
+        "graffiti"
+      ],
+      "bounds": {
+        "min": [
+          -0.54,
+          0,
+          -0.001
+        ],
+        "max": [
+          0.54,
+          2.4,
+          0.299
+        ]
+      },
+      "origin": "source",
+      "tris": 552,
+      "materials": 1,
+      "title": "Rollershutter Door",
+      "source": "rollershutter_door"
+    },
+    "bush_01": {
+      "src": "models/bush_01.glb",
+      "group": "late",
+      "size": [
+        1.025,
+        1.024,
+        0.716
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.512,
+          0,
+          -0.358
+        ],
+        "max": [
+          0.512,
+          1.024,
+          0.358
+        ]
+      },
+      "origin": "ground",
+      "tris": 13893,
+      "materials": 2,
+      "title": "Searsia Lucida",
+      "source": "searsia_lucida"
+    },
+    "bush_02": {
+      "src": "models/bush_02.glb",
+      "group": "late",
+      "size": [
+        0.382,
+        0.787,
+        0.325
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.191,
+          0,
+          -0.162
+        ],
+        "max": [
+          0.191,
+          0.787,
+          0.162
+        ]
+      },
+      "origin": "ground",
+      "tris": 6302,
+      "materials": 2,
+      "title": "Searsia Lucida",
+      "source": "searsia_lucida"
+    },
+    "potted_plant_01": {
+      "src": "models/potted_plant_01.glb",
+      "group": "late",
+      "size": [
+        0.701,
+        0.84,
+        0.656
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "office",
+        "storefront",
+        "vegetation",
+        "plant"
+      ],
+      "bounds": {
+        "min": [
+          -0.35,
+          0,
+          -0.328
+        ],
+        "max": [
+          0.35,
+          0.84,
+          0.328
+        ]
+      },
+      "origin": "ground",
+      "tris": 11972,
+      "materials": 2,
+      "title": "Potted Plant 02",
+      "source": "potted_plant_02"
+    },
+    "tyre_01": {
+      "src": "models/tyre_01.glb",
+      "group": "core",
+      "size": [
+        0.6,
+        0.6,
+        0.165
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "garage",
+        "tyre",
+        "rubber"
+      ],
+      "bounds": {
+        "min": [
+          -0.3,
+          0,
+          -0.082
+        ],
+        "max": [
+          0.3,
+          0.6,
+          0.082
+        ]
+      },
+      "origin": "ground",
+      "tris": 2880,
+      "materials": 1,
+      "title": "Old Tyre",
+      "source": "old_tyre"
+    },
+    "gas_cylinder_01": {
+      "src": "models/gas_cylinder_01.glb",
+      "group": "late",
+      "size": [
+        0.337,
+        0.554,
+        0.337
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "gas",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.169,
+          0,
+          -0.169
+        ],
+        "max": [
+          0.169,
+          0.554,
+          0.169
+        ]
+      },
+      "origin": "ground",
+      "tris": 5238,
+      "materials": 1,
+      "title": "Propane Tank",
+      "source": "propane_tank"
+    },
+    "gas_cylinder_02": {
+      "src": "models/gas_cylinder_02.glb",
+      "group": "late",
+      "size": [
+        0.41,
+        0.642,
+        0.409
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "gas",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.205,
+          0,
+          -0.205
+        ],
+        "max": [
+          0.205,
+          0.642,
+          0.205
+        ]
+      },
+      "origin": "ground",
+      "tris": 4500,
+      "materials": 1,
+      "title": "Small Lpg Tank",
+      "source": "small_lpg_tank"
+    },
+    "welding_cart_01": {
+      "src": "models/welding_cart_01.glb",
+      "group": "late",
+      "size": [
+        0.837,
+        1.563,
+        0.655
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "gas",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.418,
+          0,
+          -0.327
+        ],
+        "max": [
+          0.418,
+          1.563,
+          0.327
+        ]
+      },
+      "origin": "ground",
+      "tris": 9095,
+      "materials": 2,
+      "title": "Portable Welding Cart",
+      "source": "portable_welding_cart"
+    },
+    "jerrycan_01": {
+      "src": "models/jerrycan_01.glb",
+      "group": "late",
+      "size": [
+        0.35,
+        0.455,
+        0.172
+      ],
+      "collide": "box",
+      "tags": [
+        "garage",
+        "industrial",
+        "fuel",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.175,
+          0,
+          -0.086
+        ],
+        "max": [
+          0.175,
+          0.455,
+          0.086
+        ]
+      },
+      "origin": "ground",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Metal Jerrycan",
+      "source": "metal_jerrycan"
+    },
+    "hand_truck_01": {
+      "src": "models/hand_truck_01.glb",
+      "group": "late",
+      "size": [
+        0.593,
+        1.402,
+        0.692
+      ],
+      "collide": "hull",
+      "tags": [
+        "warehouse",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.297,
+          0,
+          -0.346
+        ],
+        "max": [
+          0.297,
+          1.402,
+          0.346
+        ]
+      },
+      "origin": "ground",
+      "tris": 6000,
+      "materials": 1,
+      "title": "Hand Truck",
+      "source": "hand_truck"
+    },
+    "ladder_01": {
+      "src": "models/ladder_01.glb",
+      "group": "late",
+      "size": [
+        0.662,
+        2.134,
+        0.178
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "ladder"
+      ],
+      "bounds": {
+        "min": [
+          -0.331,
+          0,
+          -0.089
+        ],
+        "max": [
+          0.331,
+          2.134,
+          0.089
+        ]
+      },
+      "origin": "ground",
+      "tris": 6989,
+      "materials": 1,
+      "title": "Ladder Sectioned 01",
+      "source": "ladder_sectioned_01"
+    },
+    "ladder_wood_01": {
+      "src": "models/ladder_wood_01.glb",
+      "group": "late",
+      "size": [
+        0.99,
+        1.722,
+        0.618
+      ],
+      "collide": "hull",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "ladder",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.495,
+          0,
+          -0.309
+        ],
+        "max": [
+          0.495,
+          1.722,
+          0.309
+        ]
+      },
+      "origin": "ground",
+      "tris": 6126,
+      "materials": 1,
+      "title": "Wooden Ladder 02",
+      "source": "wooden_ladder_02"
+    },
+    "toolbox_01": {
+      "src": "models/toolbox_01.glb",
+      "group": "late",
+      "size": [
+        0.4,
+        0.305,
+        0.271
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.2,
+          0,
+          -0.135
+        ],
+        "max": [
+          0.2,
+          0.305,
+          0.135
+        ]
+      },
+      "origin": "ground",
+      "tris": 4999,
+      "materials": 1,
+      "title": "Metal Toolbox",
+      "source": "metal_toolbox"
+    },
+    "tool_chest_01": {
+      "src": "models/tool_chest_01.glb",
+      "group": "late",
+      "size": [
+        0.685,
+        0.652,
+        0.407
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.343,
+          0,
+          -0.204
+        ],
+        "max": [
+          0.343,
+          0.652,
+          0.204
+        ]
+      },
+      "origin": "ground",
+      "tris": 5999,
+      "materials": 1,
+      "title": "Metal Tool Chest",
+      "source": "metal_tool_chest"
+    },
+    "tool_cart_01": {
+      "src": "models/tool_cart_01.glb",
+      "group": "late",
+      "size": [
+        1.273,
+        0.965,
+        0.753
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools",
+        "cart"
+      ],
+      "bounds": {
+        "min": [
+          -0.637,
+          0,
+          -0.376
+        ],
+        "max": [
+          0.637,
+          0.965,
+          0.376
+        ]
+      },
+      "origin": "ground",
+      "tris": 7999,
+      "materials": 1,
+      "title": "Tool Cart",
+      "source": "tool_cart"
+    },
+    "storage_cart_01": {
+      "src": "models/storage_cart_01.glb",
+      "group": "late",
+      "size": [
+        1.601,
+        1.377,
+        1.102
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "industrial",
+        "cart"
+      ],
+      "bounds": {
+        "min": [
+          -0.801,
+          0,
+          -0.551
+        ],
+        "max": [
+          0.801,
+          1.377,
+          0.551
+        ]
+      },
+      "origin": "ground",
+      "tris": 7000,
+      "materials": 1,
+      "title": "Industrial Storage Cart",
+      "source": "industrial_storage_cart"
+    },
+    "shelves_steel_01": {
+      "src": "models/shelves_steel_01.glb",
+      "group": "late",
+      "size": [
+        1.097,
+        2.141,
+        0.502
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "office",
+        "storefront",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.549,
+          0,
+          -0.251
+        ],
+        "max": [
+          0.549,
+          2.141,
+          0.251
+        ]
+      },
+      "origin": "ground",
+      "tris": 4348,
+      "materials": 1,
+      "title": "Steel Frame Shelves 01",
+      "source": "steel_frame_shelves_01"
+    },
+    "shelves_steel_02": {
+      "src": "models/shelves_steel_02.glb",
+      "group": "late",
+      "size": [
+        2.351,
+        2.312,
+        0.721
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -1.176,
+          0,
+          -0.361
+        ],
+        "max": [
+          1.176,
+          2.312,
+          0.361
+        ]
+      },
+      "origin": "ground",
+      "tris": 8396,
+      "materials": 2,
+      "title": "Steel Frame Shelves 03",
+      "source": "steel_frame_shelves_03"
+    },
+    "rack_metal_01": {
+      "src": "models/rack_metal_01.glb",
+      "group": "late",
+      "size": [
+        0.915,
+        1.9,
+        0.6
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.458,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.458,
+          1.9,
+          0.3
+        ]
+      },
+      "origin": "ground",
+      "tris": 6372,
+      "materials": 1,
+      "title": "Worn Metal Rack",
+      "source": "worn_metal_rack"
+    },
+    "crane_overhead_01": {
+      "src": "models/crane_overhead_01.glb",
+      "group": "late",
+      "size": [
+        12.492,
+        5.095,
+        4
+      ],
+      "collide": "none",
+      "tags": [
+        "warehouse",
+        "waterfront",
+        "industrial",
+        "crane",
+        "ceiling_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -6.246,
+          -3.884,
+          -0.955
+        ],
+        "max": [
+          6.246,
+          1.211,
+          3.045
+        ]
+      },
+      "origin": "source",
+      "tris": 15976,
+      "materials": 2,
+      "title": "Overhead Crane",
+      "source": "overhead_crane"
+    },
+    "flood_light_tripod_01": {
+      "src": "models/flood_light_tripod_01.glb",
+      "group": "late",
+      "size": [
+        0.778,
+        1.788,
+        1.282
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "street",
+        "light",
+        "work_light"
+      ],
+      "bounds": {
+        "min": [
+          -0.389,
+          0,
+          -0.641
+        ],
+        "max": [
+          0.389,
+          1.788,
+          0.641
+        ]
+      },
+      "origin": "ground",
+      "tris": 8997,
+      "materials": 2,
+      "title": "Flood Lights",
+      "source": "flood_lights"
+    },
+    "lamp_industrial_01": {
+      "src": "models/lamp_industrial_01.glb",
+      "group": "late",
+      "size": [
+        0.55,
+        1.355,
+        0.55
+      ],
+      "collide": "none",
+      "tags": [
+        "warehouse",
+        "garage",
+        "light",
+        "ceiling_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.275,
+          -1.34,
+          -0.275
+        ],
+        "max": [
+          0.275,
+          0.015,
+          0.275
+        ]
+      },
+      "origin": "source",
+      "tris": 5326,
+      "materials": 2,
+      "title": "Hanging Industrial Lamp",
+      "source": "hanging_industrial_lamp"
+    },
+    "lamp_wall_01": {
+      "src": "models/lamp_wall_01.glb",
+      "group": "core",
+      "size": [
+        0.273,
+        0.43,
+        0.14
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "warehouse",
+        "light",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.137,
+          -0.215,
+          0
+        ],
+        "max": [
+          0.137,
+          0.215,
+          0.14
+        ]
+      },
+      "origin": "source",
+      "tris": 4446,
+      "materials": 2,
+      "title": "Industrial Wall Lamp",
+      "source": "industrial_wall_lamp"
+    },
+    "security_camera_01": {
+      "src": "models/security_camera_01.glb",
+      "group": "core",
+      "size": [
+        0.17,
+        0.286,
+        0.554
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "substation",
+        "security",
+        "camera",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.085,
+          -0.025,
+          -0.303
+        ],
+        "max": [
+          0.085,
+          0.261,
+          0.25
+        ]
+      },
+      "origin": "source",
+      "tris": 5000,
+      "materials": 2,
+      "title": "Security Camera 01",
+      "source": "security_camera_01"
+    },
+    "security_camera_02": {
+      "src": "models/security_camera_02.glb",
+      "group": "late",
+      "size": [
+        0.141,
+        0.208,
+        0.394
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "garage",
+        "security",
+        "camera",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.07,
+          -0.044,
+          -0.152
+        ],
+        "max": [
+          0.07,
+          0.164,
+          0.241
+        ]
+      },
+      "origin": "source",
+      "tris": 5000,
+      "materials": 2,
+      "title": "Security Camera 02",
+      "source": "security_camera_02"
+    },
+    "fire_extinguisher_01": {
+      "src": "models/fire_extinguisher_01.glb",
+      "group": "late",
+      "size": [
+        0.28,
+        0.659,
+        0.367
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "office",
+        "warehouse",
+        "garage",
+        "safety"
+      ],
+      "bounds": {
+        "min": [
+          -0.14,
+          0,
+          -0.184
+        ],
+        "max": [
+          0.14,
+          0.659,
+          0.184
+        ]
+      },
+      "origin": "ground",
+      "tris": 5076,
+      "materials": 3,
+      "title": "Korean Fire Extinguisher 01",
+      "source": "korean_fire_extinguisher_01",
+      "note": "source labels were Korean: stand lettering, cylinder label and inspection card repainted in English by build-models.mjs"
+    },
+    "fire_alarm_01": {
+      "src": "models/fire_alarm_01.glb",
+      "group": "late",
+      "size": [
+        0.099,
+        0.144,
+        0.026
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "warehouse",
+        "safety",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.05,
+          -0.077,
+          0
+        ],
+        "max": [
+          0.05,
+          0.066,
+          0.027
+        ]
+      },
+      "origin": "source",
+      "tris": 2705,
+      "materials": 1,
+      "title": "Fire Alarm",
+      "source": "fire_alarm"
+    },
+    "wet_floor_sign_01": {
+      "src": "models/wet_floor_sign_01.glb",
+      "group": "late",
+      "size": [
+        0.3,
+        0.63,
+        0.359
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "garage",
+        "storefront",
+        "sign"
+      ],
+      "bounds": {
+        "min": [
+          -0.15,
+          0,
+          -0.179
+        ],
+        "max": [
+          0.15,
+          0.63,
+          0.179
+        ]
+      },
+      "origin": "ground",
+      "tris": 228,
+      "materials": 1,
+      "title": "Wet Floor Sign 01",
+      "source": "WetFloorSign_01"
+    },
+    "medical_box_01": {
+      "src": "models/medical_box_01.glb",
+      "group": "late",
+      "size": [
+        0.525,
+        0.098,
+        0.35
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "pickup",
+        "medical"
+      ],
+      "bounds": {
+        "min": [
+          -0.263,
+          0,
+          -0.175
+        ],
+        "max": [
+          0.263,
+          0.098,
+          0.175
+        ]
+      },
+      "origin": "ground",
+      "tris": 3718,
+      "materials": 1,
+      "title": "Medical Box",
+      "source": "medical_box"
+    },
+    "desk_metal_01": {
+      "src": "models/desk_metal_01.glb",
+      "group": "late",
+      "size": [
+        2,
+        0.788,
+        0.947
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "substation",
+        "furniture",
+        "desk"
+      ],
+      "bounds": {
+        "min": [
+          -1,
+          0,
+          -0.474
+        ],
+        "max": [
+          1,
+          0.788,
+          0.474
+        ]
+      },
+      "origin": "ground",
+      "tris": 6898,
+      "materials": 1,
+      "title": "Metal Office Desk",
+      "source": "metal_office_desk"
+    },
+    "table_wood_01": {
+      "src": "models/table_wood_01.glb",
+      "group": "late",
+      "size": [
+        1.134,
+        0.8,
+        0.706
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "table"
+      ],
+      "bounds": {
+        "min": [
+          -0.567,
+          0,
+          -0.353
+        ],
+        "max": [
+          0.567,
+          0.8,
+          0.353
+        ]
+      },
+      "origin": "ground",
+      "tris": 196,
+      "materials": 1,
+      "title": "Wooden Table 02",
+      "source": "wooden_table_02"
+    },
+    "picnic_table_01": {
+      "src": "models/picnic_table_01.glb",
+      "group": "late",
+      "size": [
+        2.241,
+        0.746,
+        3.022
+      ],
+      "collide": "box",
+      "tags": [
+        "waterfront",
+        "street",
+        "furniture",
+        "table",
+        "seating"
+      ],
+      "bounds": {
+        "min": [
+          -1.12,
+          0,
+          -1.511
+        ],
+        "max": [
+          1.12,
+          0.746,
+          1.511
+        ]
+      },
+      "origin": "ground",
+      "tris": 5998,
+      "materials": 2,
+      "title": "Wooden Picnic Table",
+      "source": "wooden_picnic_table"
+    },
+    "chair_plastic_01": {
+      "src": "models/chair_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.642,
+        0.88,
+        0.628
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "storefront",
+        "waterfront",
+        "furniture",
+        "chair"
+      ],
+      "bounds": {
+        "min": [
+          -0.321,
+          0,
+          -0.314
+        ],
+        "max": [
+          0.321,
+          0.88,
+          0.314
+        ]
+      },
+      "origin": "ground",
+      "tris": 3356,
+      "materials": 1,
+      "title": "Plastic Monobloc Chair 01",
+      "source": "plastic_monobloc_chair_01"
+    },
+    "chair_school_01": {
+      "src": "models/chair_school_01.glb",
+      "group": "late",
+      "size": [
+        0.566,
+        1.006,
+        0.675
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "furniture",
+        "chair"
+      ],
+      "bounds": {
+        "min": [
+          -0.283,
+          0,
+          -0.338
+        ],
+        "max": [
+          0.283,
+          1.006,
+          0.338
+        ]
+      },
+      "origin": "ground",
+      "tris": 5072,
+      "materials": 1,
+      "title": "School Chair 01",
+      "source": "SchoolChair_01"
+    },
+    "stool_metal_01": {
+      "src": "models/stool_metal_01.glb",
+      "group": "late",
+      "size": [
+        0.351,
+        0.882,
+        0.354
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "furniture",
+        "stool"
+      ],
+      "bounds": {
+        "min": [
+          -0.175,
+          0,
+          -0.177
+        ],
+        "max": [
+          0.175,
+          0.882,
+          0.177
+        ]
+      },
+      "origin": "ground",
+      "tris": 3999,
+      "materials": 1,
+      "title": "Metal Stool 01",
+      "source": "metal_stool_01"
+    },
+    "sofa_01": {
+      "src": "models/sofa_01.glb",
+      "group": "late",
+      "size": [
+        1.807,
+        0.709,
+        0.818
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "sofa"
+      ],
+      "bounds": {
+        "min": [
+          -0.904,
+          0,
+          -0.409
+        ],
+        "max": [
+          0.904,
+          0.709,
+          0.409
+        ]
+      },
+      "origin": "ground",
+      "tris": 2728,
+      "materials": 1,
+      "title": "Sofa 02",
+      "source": "sofa_02"
+    },
+    "drawer_cabinet_01": {
+      "src": "models/drawer_cabinet_01.glb",
+      "group": "late",
+      "size": [
+        1.141,
+        1.881,
+        0.488
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "warehouse",
+        "furniture",
+        "cabinet"
+      ],
+      "bounds": {
+        "min": [
+          -0.571,
+          0,
+          -0.244
+        ],
+        "max": [
+          0.571,
+          1.881,
+          0.244
+        ]
+      },
+      "origin": "ground",
+      "tris": 6997,
+      "materials": 1,
+      "title": "Drawer Cabinet",
+      "source": "drawer_cabinet"
+    },
+    "bookshelf_01": {
+      "src": "models/bookshelf_01.glb",
+      "group": "late",
+      "size": [
+        1.374,
+        2.063,
+        0.581
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.687,
+          0,
+          -0.291
+        ],
+        "max": [
+          0.687,
+          2.063,
+          0.291
+        ]
+      },
+      "origin": "ground",
+      "tris": 4999,
+      "materials": 1,
+      "title": "Wooden Bookshelf Worn",
+      "source": "wooden_bookshelf_worn"
+    },
+    "laptop_01": {
+      "src": "models/laptop_01.glb",
+      "group": "late",
+      "size": [
+        0.652,
+        0.543,
+        0.486
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "substation",
+        "electronics",
+        "terminal"
+      ],
+      "bounds": {
+        "min": [
+          -0.326,
+          0,
+          -0.243
+        ],
+        "max": [
+          0.326,
+          0.543,
+          0.243
+        ]
+      },
+      "origin": "ground",
+      "tris": 4997,
+      "materials": 2,
+      "title": "Classic Laptop",
+      "source": "classic_laptop"
+    },
+    "chalkboard_sign_01": {
+      "src": "models/chalkboard_sign_01.glb",
+      "group": "late",
+      "size": [
+        0.92,
+        1.509,
+        0.759
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "street",
+        "sign"
+      ],
+      "bounds": {
+        "min": [
+          -0.46,
+          0,
+          -0.379
+        ],
+        "max": [
+          0.46,
+          1.509,
+          0.379
+        ]
+      },
+      "origin": "ground",
+      "tris": 2372,
+      "materials": 2,
+      "title": "Standing Chalkboard 01",
+      "source": "standing_chalkboard_01"
+    },
+    "lifebuoy_01": {
+      "src": "models/lifebuoy_01.glb",
+      "group": "late",
+      "size": [
+        0.783,
+        0.841,
+        0.155
+      ],
+      "collide": "none",
+      "tags": [
+        "waterfront",
+        "safety",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.39,
+          -0.462,
+          -0.07
+        ],
+        "max": [
+          0.393,
+          0.379,
+          0.084
+        ]
+      },
+      "origin": "source",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Lifebuoy",
+      "source": "lifebuoy"
+    },
+    "buoy_01": {
+      "src": "models/buoy_01.glb",
+      "group": "late",
+      "size": [
+        1.066,
+        2.656,
+        0.952
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "waterfront",
+        "water",
+        "marker"
+      ],
+      "bounds": {
+        "min": [
+          -0.533,
+          0,
+          -0.476
+        ],
+        "max": [
+          0.533,
+          2.656,
+          0.476
+        ]
+      },
+      "origin": "ground",
+      "tris": 7000,
+      "materials": 1,
+      "title": "Ocean Buoy",
+      "source": "ocean_buoy"
+    },
+    "chest_wood_01": {
+      "src": "models/chest_wood_01.glb",
+      "group": "core",
+      "size": [
+        0.529,
+        0.464,
+        1.166
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "street",
+        "container",
+        "crate",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.265,
+          0,
+          -0.583
+        ],
+        "max": [
+          0.265,
+          0.464,
+          0.583
+        ]
+      },
+      "origin": "ground",
+      "tris": 5176,
+      "materials": 1,
+      "title": "Wooden Crate 02",
+      "source": "wooden_crate_02"
+    },
+    "chest_wood_02": {
+      "src": "models/chest_wood_02.glb",
+      "group": "late",
+      "size": [
+        0.825,
+        0.35,
+        0.409
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "container",
+        "crate",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.413,
+          0,
+          -0.204
+        ],
+        "max": [
+          0.413,
+          0.35,
+          0.204
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Wooden Crate 01",
+      "source": "wooden_crate_01"
+    },
+    "aircon_wall_01": {
+      "src": "models/aircon_wall_01.glb",
+      "group": "core",
+      "size": [
+        0.8,
+        0.928,
+        0.374
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "rooftop",
+        "wall_mounted",
+        "hvac"
+      ],
+      "bounds": {
+        "min": [
+          -0.393,
+          -0.32,
+          -0.216
+        ],
+        "max": [
+          0.407,
+          0.608,
+          0.158
+        ]
+      },
+      "origin": "source",
+      "tris": 5998,
+      "materials": 2,
+      "title": "Exterior Aircon Unit",
+      "source": "exterior_aircon_unit"
+    },
+    "hall_bench_01": {
+      "src": "models/hall_bench_01.glb",
+      "group": "late",
+      "size": [
+        1.165,
+        0.889,
+        0.497
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "seating",
+        "bench",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.582,
+          0,
+          -0.248
+        ],
+        "max": [
+          0.582,
+          0.889,
+          0.248
+        ]
+      },
+      "origin": "ground",
+      "tris": 630,
+      "materials": 1,
+      "title": "Painted Wooden Bench",
+      "source": "painted_wooden_bench"
+    },
+    "shrub_dry_01": {
+      "src": "models/shrub_dry_01.glb",
+      "group": "late",
+      "size": [
+        1.767,
+        1.315,
+        2.285
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.883,
+          0,
+          -1.143
+        ],
+        "max": [
+          0.883,
+          1.315,
+          1.143
+        ]
+      },
+      "origin": "ground",
+      "tris": 9234,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02"
+    },
+    "weeds_01": {
+      "src": "models/weeds_01.glb",
+      "group": "late",
+      "size": [
+        0.618,
+        0.46,
+        0.8
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "weeds"
+      ],
+      "bounds": {
+        "min": [
+          -0.309,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.309,
+          0.46,
+          0.4
+        ]
+      },
+      "origin": "ground",
+      "tris": 2593,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02",
+      "note": "the dry shrub at 0.35 scale: pavement and kerb weeds"
+    },
+    "shrub_dry_02": {
+      "src": "models/shrub_dry_02.glb",
+      "group": "late",
+      "size": [
+        1.11,
+        1.506,
+        1.28
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.555,
+          0,
+          -0.64
+        ],
+        "max": [
+          0.555,
+          1.506,
+          0.64
+        ]
+      },
+      "origin": "ground",
+      "tris": 5242,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02"
+    },
+    "weeds_02": {
+      "src": "models/weeds_02.glb",
+      "group": "late",
+      "size": [
+        0.389,
+        0.527,
+        0.448
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "weeds"
+      ],
+      "bounds": {
+        "min": [
+          -0.194,
+          0,
+          -0.224
+        ],
+        "max": [
+          0.194,
+          0.527,
+          0.224
+        ]
+      },
+      "origin": "ground",
+      "tris": 1798,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02",
+      "note": "the dry shrub at 0.35 scale: pavement and kerb weeds"
+    },
+    "planter_wood_01": {
+      "src": "models/planter_wood_01.glb",
+      "group": "late",
+      "size": [
+        0.913,
+        0.425,
+        0.414
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "storefront",
+        "planter",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.456,
+          0,
+          -0.207
+        ],
+        "max": [
+          0.456,
+          0.425,
+          0.207
+        ]
+      },
+      "origin": "ground",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Planter Box 01",
+      "source": "planter_box_01"
+    },
+    "generator_portable_01": {
+      "src": "models/generator_portable_01.glb",
+      "group": "late",
+      "size": [
+        0.817,
+        0.575,
+        0.564
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "substation",
+        "electrical",
+        "machine"
+      ],
+      "bounds": {
+        "min": [
+          -0.408,
+          0,
+          -0.282
+        ],
+        "max": [
+          0.408,
+          0.575,
+          0.282
+        ]
+      },
+      "origin": "ground",
+      "tris": 9001,
+      "materials": 2,
+      "title": "Portable Generator",
+      "source": "portable_generator"
+    }
+  },
+  "attribution": [
+    {
+      "file": "models/barrel_01.glb",
+      "model": "barrel_01",
+      "title": "Barrel_01",
+      "author": "Jorge Camacho",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Barrel_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/barrel_02.glb",
+      "model": "barrel_02",
+      "title": "Barrel 02",
+      "author": "Jorge Camacho",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/Barrel_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/barrel_03.glb",
+      "model": "barrel_03",
+      "title": "Barrel 03",
+      "author": "Serhii Khromov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/barrel_03",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/crate_plastic_01.glb",
+      "model": "crate_plastic_01",
+      "title": "Plastic Crate 02",
+      "author": "Fabi_G",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_crate_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/container_plastic_01.glb",
+      "model": "container_plastic_01",
+      "title": "Industrial Plastic Container",
+      "author": "Galo Benivegna",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_pastic_container",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/container_plastic_02.glb",
+      "model": "container_plastic_02",
+      "title": "Plastic Container",
+      "author": "PierreB3D",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_container",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/cardboard_box_01.glb",
+      "model": "cardboard_box_01",
+      "title": "Cardboard Box 01",
+      "author": "Rahul Chaudhary",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/cardboard_box_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/cement_bag_01.glb",
+      "model": "cement_bag_01",
+      "title": "Cement Bag",
+      "author": "PierreB3D",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/cement_bag",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/barrier_concrete_01.glb",
+      "model": "barrier_concrete_01",
+      "title": "Concrete Road Barrier",
+      "author": "Amal Kumar",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/concrete_road_barrier",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/barrier_concrete_02.glb",
+      "model": "barrier_concrete_02",
+      "title": "Concrete Road Barrier 02",
+      "author": "Amal Kumar",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/street_lamp_01.glb",
+      "model": "street_lamp_01",
+      "title": "Street Lamp 01",
+      "author": "Josh Dean",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/street_lamp_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/wall_lantern_01.glb",
+      "model": "wall_lantern_01",
+      "title": "Street Lamp 02",
+      "author": "Josh Dean",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/trash_can_01.glb",
+      "model": "trash_can_01",
+      "title": "Metal Trash Can (one variant)",
+      "author": "GurJas Studios",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_trash_can",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/trash_can_02.glb",
+      "model": "trash_can_02",
+      "title": "Metal Trash Can (one variant)",
+      "author": "GurJas Studios",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_trash_can",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/trash_bag_01.glb",
+      "model": "trash_bag_01",
+      "title": "Trashbag",
+      "author": "Benny Weimer",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/trashbag",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/hydrant_01.glb",
+      "model": "hydrant_01",
+      "title": "Fire Hydrant (one variant)",
+      "author": "Gonçalo Felício",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/fire_hydrant",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/utility_box_01.glb",
+      "model": "utility_box_01",
+      "title": "Utility Box 01",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/utility_box_02.glb",
+      "model": "utility_box_02",
+      "title": "Utility Box 02",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/utility_box_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/power_box_01.glb",
+      "model": "power_box_01",
+      "title": "Power Box 01",
+      "author": "Rico Cilliers, Yann Kervran",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/power_box_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/bench_01.glb",
+      "model": "bench_01",
+      "title": "Modular Street Seating (one variant)",
+      "author": "Stuart Attenborrow",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/modular_street_seating",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/car_covered_01.glb",
+      "model": "car_covered_01",
+      "title": "Covered Car",
+      "author": "MP",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/covered_car",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/fire_escape_kit.glb",
+      "model": "fire_escape_kit",
+      "title": "Modular Fire Escape",
+      "author": "Juniix",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/modular_fire_escape",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/pipes_kit.glb",
+      "model": "pipes_kit",
+      "title": "Modular Industrial Pipes 01",
+      "author": "Jorge Camacho",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shutter_door_01.glb",
+      "model": "shutter_door_01",
+      "title": "Rollershutter Door (one variant)",
+      "author": "MP",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rollershutter_door",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shutter_door_02.glb",
+      "model": "shutter_door_02",
+      "title": "Rollershutter Door (one variant)",
+      "author": "MP",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rollershutter_door",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/bush_01.glb",
+      "model": "bush_01",
+      "title": "Searsia Lucida (one variant)",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/bush_02.glb",
+      "model": "bush_02",
+      "title": "Searsia Lucida (one variant)",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/potted_plant_01.glb",
+      "model": "potted_plant_01",
+      "title": "Potted Plant 02",
+      "author": "Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tyre_01.glb",
+      "model": "tyre_01",
+      "title": "Old Tyre",
+      "author": "MP",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/old_tyre",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/gas_cylinder_01.glb",
+      "model": "gas_cylinder_01",
+      "title": "Propane Tank",
+      "author": "Slinc",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/propane_tank",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/gas_cylinder_02.glb",
+      "model": "gas_cylinder_02",
+      "title": "Small Lpg Tank",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/small_lpg_tank",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/welding_cart_01.glb",
+      "model": "welding_cart_01",
+      "title": "Portable Welding Cart",
+      "author": "Georgii Gorbunov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/portable_welding_cart",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/jerrycan_01.glb",
+      "model": "jerrycan_01",
+      "title": "Metal Jerrycan",
+      "author": "Sean Buckley",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_jerrycan",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/hand_truck_01.glb",
+      "model": "hand_truck_01",
+      "title": "Hand Truck",
+      "author": "Mutanzom3D",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/hand_truck",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/ladder_01.glb",
+      "model": "ladder_01",
+      "title": "Ladder Sectioned 01",
+      "author": "MP",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ladder_sectioned_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/ladder_wood_01.glb",
+      "model": "ladder_wood_01",
+      "title": "Wooden Ladder 02",
+      "author": "JN_3DPRINTINGNERD",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_ladder_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/toolbox_01.glb",
+      "model": "toolbox_01",
+      "title": "Metal Toolbox",
+      "author": "Mateusz Sadek",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_toolbox",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tool_chest_01.glb",
+      "model": "tool_chest_01",
+      "title": "Metal Tool Chest",
+      "author": "Yann Kervran, John Hutcheson",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_tool_chest",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tool_cart_01.glb",
+      "model": "tool_cart_01",
+      "title": "Tool Cart",
+      "author": "Savva Zakharov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tool_cart",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/storage_cart_01.glb",
+      "model": "storage_cart_01",
+      "title": "Industrial Storage Cart",
+      "author": "Jule Bielitz",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_storage_cart",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shelves_steel_01.glb",
+      "model": "shelves_steel_01",
+      "title": "Steel Frame Shelves 01",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shelves_steel_02.glb",
+      "model": "shelves_steel_02",
+      "title": "Steel Frame Shelves 03",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/steel_frame_shelves_03",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/rack_metal_01.glb",
+      "model": "rack_metal_01",
+      "title": "Worn Metal Rack",
+      "author": "Luca B",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/worn_metal_rack",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/crane_overhead_01.glb",
+      "model": "crane_overhead_01",
+      "title": "Overhead Crane",
+      "author": "Timothy3D",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/overhead_crane",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/flood_light_tripod_01.glb",
+      "model": "flood_light_tripod_01",
+      "title": "Flood Lights (one variant)",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/flood_lights",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/lamp_industrial_01.glb",
+      "model": "lamp_industrial_01",
+      "title": "Hanging Industrial Lamp",
+      "author": "Kuutti Siitonen",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/lamp_wall_01.glb",
+      "model": "lamp_wall_01",
+      "title": "Industrial Wall Lamp",
+      "author": "Kuutti Siitonen",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/security_camera_01.glb",
+      "model": "security_camera_01",
+      "title": "Security Camera 01",
+      "author": "Alexander Otterbeck, Yann Kervran",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/security_camera_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/security_camera_02.glb",
+      "model": "security_camera_02",
+      "title": "Security Camera 02",
+      "author": "Garrison Gager, Yann Kervran",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/security_camera_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/fire_extinguisher_01.glb",
+      "model": "fire_extinguisher_01",
+      "title": "Korean Fire Extinguisher 01",
+      "author": "UM JOORIN",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/fire_alarm_01.glb",
+      "model": "fire_alarm_01",
+      "title": "Fire Alarm",
+      "author": "Slinc",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/fire_alarm",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/wet_floor_sign_01.glb",
+      "model": "wet_floor_sign_01",
+      "title": "Wet Floor Sign 01",
+      "author": "Fran Calvente",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/WetFloorSign_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/medical_box_01.glb",
+      "model": "medical_box_01",
+      "title": "Medical Box",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/medical_box",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/desk_metal_01.glb",
+      "model": "desk_metal_01",
+      "title": "Metal Office Desk",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_office_desk",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/table_wood_01.glb",
+      "model": "table_wood_01",
+      "title": "Wooden Table 02",
+      "author": "Serhii Khromov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_table_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/picnic_table_01.glb",
+      "model": "picnic_table_01",
+      "title": "Wooden Picnic Table",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_picnic_table",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/chair_plastic_01.glb",
+      "model": "chair_plastic_01",
+      "title": "Plastic Monobloc Chair 01",
+      "author": "Kuutti Siitonen",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/chair_school_01.glb",
+      "model": "chair_school_01",
+      "title": "School Chair 01",
+      "author": "Ethan Place",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/SchoolChair_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/stool_metal_01.glb",
+      "model": "stool_metal_01",
+      "title": "Metal Stool 01",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/metal_stool_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/sofa_01.glb",
+      "model": "sofa_01",
+      "title": "Sofa 02",
+      "author": "Kirill Sannikov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/sofa_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/drawer_cabinet_01.glb",
+      "model": "drawer_cabinet_01",
+      "title": "Drawer Cabinet",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/drawer_cabinet",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/bookshelf_01.glb",
+      "model": "bookshelf_01",
+      "title": "Wooden Bookshelf Worn",
+      "author": "Ulan Cabanilla",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/laptop_01.glb",
+      "model": "laptop_01",
+      "title": "Classic Laptop",
+      "author": "Arrangemonk",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/classic_laptop",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/chalkboard_sign_01.glb",
+      "model": "chalkboard_sign_01",
+      "title": "Standing Chalkboard 01",
+      "author": "ParzivalCG",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/standing_chalkboard_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/lifebuoy_01.glb",
+      "model": "lifebuoy_01",
+      "title": "Lifebuoy",
+      "author": "Hank Kaamura",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/lifebuoy",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/buoy_01.glb",
+      "model": "buoy_01",
+      "title": "Ocean Buoy",
+      "author": "Mateusz Sadek",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/ocean_buoy",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/chest_wood_01.glb",
+      "model": "chest_wood_01",
+      "title": "Wooden Crate 02",
+      "author": "James Ray Cock, Jurita Burger",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_crate_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/chest_wood_02.glb",
+      "model": "chest_wood_02",
+      "title": "Wooden Crate 01",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/aircon_wall_01.glb",
+      "model": "aircon_wall_01",
+      "title": "Exterior Aircon Unit (one variant)",
+      "author": "Monsta3D",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/exterior_aircon_unit",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/hall_bench_01.glb",
+      "model": "hall_bench_01",
+      "title": "Painted Wooden Bench",
+      "author": "Kirill Sannikov",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shrub_dry_01.glb",
+      "model": "shrub_dry_01",
+      "title": "Shrub 02 (one variant)",
+      "author": "Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/weeds_01.glb",
+      "model": "weeds_01",
+      "title": "Shrub 02 (one variant)",
+      "author": "Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/shrub_dry_02.glb",
+      "model": "shrub_dry_02",
+      "title": "Shrub 02 (one variant)",
+      "author": "Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/weeds_02.glb",
+      "model": "weeds_02",
+      "title": "Shrub 02 (one variant)",
+      "author": "Rico Cilliers",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/planter_wood_01.glb",
+      "model": "planter_wood_01",
+      "title": "Planter Box 01",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/generator_portable_01.glb",
+      "model": "generator_portable_01",
+      "title": "Portable Generator",
+      "author": "James Ray Cock",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/portable_generator",
+      "license": "CC0-1.0"
+    }
+  ]
+}

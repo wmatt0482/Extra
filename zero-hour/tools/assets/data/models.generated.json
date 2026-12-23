@@ -1,0 +1,327 @@
+{
+  "models": {
+    "pallet_01": {
+      "src": "models/pallet_01.glb",
+      "group": "core",
+      "size": [
+        1.207,
+        0.134,
+        1.006
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "street",
+        "waterfront",
+        "pallet",
+        "wood",
+        "stackable"
+      ],
+      "bounds": {
+        "min": [
+          -0.604,
+          0,
+          -0.505
+        ],
+        "max": [
+          0.603,
+          0.134,
+          0.501
+        ]
+      },
+      "origin": "ground",
+      "tris": 156,
+      "materials": 1,
+      "title": "Wooden pallet",
+      "source": "generated",
+      "note": "1.2 x 1.0 m stringer pallet, 0.134 m high: stack with a 0.134 m step"
+    },
+    "traffic_cone_01": {
+      "src": "models/traffic_cone_01.glb",
+      "group": "core",
+      "size": [
+        0.37,
+        0.71,
+        0.37
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "garage",
+        "construction",
+        "cone",
+        "physics"
+      ],
+      "bounds": {
+        "min": [
+          -0.185,
+          0,
+          -0.185
+        ],
+        "max": [
+          0.185,
+          0.71,
+          0.185
+        ]
+      },
+      "origin": "ground",
+      "tris": 324,
+      "materials": 1,
+      "title": "Traffic cone",
+      "source": "generated",
+      "note": "0.71 m cone, two reflective bands, black base"
+    },
+    "locker_01": {
+      "src": "models/locker_01.glb",
+      "group": "late",
+      "size": [
+        0.9,
+        1.831,
+        0.47
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "warehouse",
+        "substation",
+        "garage",
+        "locker",
+        "furniture"
+      ],
+      "bounds": {
+        "min": [
+          -0.45,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.45,
+          1.831,
+          0.23
+        ]
+      },
+      "origin": "ground",
+      "tris": 72,
+      "materials": 1,
+      "title": "Steel lockers, bank of three",
+      "source": "generated",
+      "note": "three closed doors, 0.9 m wide; place rows side by side"
+    },
+    "cable_spool_01": {
+      "src": "models/cable_spool_01.glb",
+      "group": "late",
+      "size": [
+        0.85,
+        1.24,
+        1.24
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "substation",
+        "waterfront",
+        "construction",
+        "cable",
+        "spool",
+        "kit:cable_reel"
+      ],
+      "bounds": {
+        "min": [
+          -0.425,
+          0,
+          -0.62
+        ],
+        "max": [
+          0.425,
+          1.24,
+          0.62
+        ]
+      },
+      "origin": "ground",
+      "tris": 5344,
+      "materials": 3,
+      "title": "Cable spool",
+      "source": "generated",
+      "note": "stands on its rims with the axle along X; 1.24 m diameter, 0.81 m wide"
+    },
+    "tree_street_01": {
+      "src": "models/tree_street_01.glb",
+      "group": "core",
+      "size": [
+        7.328,
+        9.24,
+        6.994
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -3.722,
+          -0.002,
+          -3.276
+        ],
+        "max": [
+          3.605,
+          9.239,
+          3.718
+        ]
+      },
+      "origin": "trunk",
+      "tris": 3930,
+      "materials": 2,
+      "title": "Street tree, broad crown",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.25,
+        "height": 2.7
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    },
+    "tree_street_02": {
+      "src": "models/tree_street_02.glb",
+      "group": "late",
+      "size": [
+        6.447,
+        9.589,
+        6.2
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -3.972,
+          -0.005,
+          -3.258
+        ],
+        "max": [
+          2.474,
+          9.585,
+          2.942
+        ]
+      },
+      "origin": "trunk",
+      "tris": 3930,
+      "materials": 2,
+      "title": "Street tree, upright crown",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.213,
+        "height": 3.1
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    },
+    "tree_young_01": {
+      "src": "models/tree_young_01.glb",
+      "group": "late",
+      "size": [
+        3.039,
+        4.522,
+        3.296
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -1.525,
+          -0.001,
+          -1.611
+        ],
+        "max": [
+          1.513,
+          4.521,
+          1.684
+        ]
+      },
+      "origin": "trunk",
+      "tris": 1738,
+      "materials": 2,
+      "title": "Young street tree",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.063,
+        "height": 1.9
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    }
+  },
+  "attribution": [
+    {
+      "file": "models/pallet_01.glb",
+      "model": "pallet_01",
+      "title": "Wooden pallet (generated model)",
+      "author": "ZERO HOUR project; textures: Planks 016 by Lennart Demes (ambientCG) (ambientCG, CC0)",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/traffic_cone_01.glb",
+      "model": "traffic_cone_01",
+      "title": "Traffic cone (generated model)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/locker_01.glb",
+      "model": "locker_01",
+      "title": "Steel lockers, bank of three (generated model)",
+      "author": "ZERO HOUR project",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/cable_spool_01.glb",
+      "model": "cable_spool_01",
+      "title": "Cable spool (generated model)",
+      "author": "ZERO HOUR project; textures: Planks 016 by Lennart Demes (ambientCG) (ambientCG, CC0); Rubber 004 by Lennart Demes (ambientCG) (ambientCG, CC0); Metal 025 by Lennart Demes (ambientCG) (ambientCG, CC0)",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tree_street_01.glb",
+      "model": "tree_street_01",
+      "title": "Street tree, broad crown (generated model)",
+      "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tree_street_02.glb",
+      "model": "tree_street_02",
+      "title": "Street tree, upright crown (generated model)",
+      "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "models/tree_young_01.glb",
+      "model": "tree_young_01",
+      "title": "Young street tree (generated model)",
+      "author": "ZERO HOUR project; textures: leaves from Searsia Lucida by James Ray Cock, Jenelle van Heerden (Poly Haven, CC0); Bark 012 by Lennart Demes (ambientCG, CC0)",
+      "source": "generated",
+      "url": "tools/assets/build-generated-models.mjs",
+      "license": "CC0-1.0"
+    }
+  ]
+}

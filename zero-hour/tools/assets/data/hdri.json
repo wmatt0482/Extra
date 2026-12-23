@@ -1,0 +1,84 @@
+{
+  "hdri": {
+    "dusk": {
+      "src": "hdri/dusk_1k.hdr",
+      "bg": "hdri/dusk_bg.webp",
+      "group": "core",
+      "sunDir": [
+        -0.5728,
+        0.0399,
+        0.8187
+      ],
+      "sunColor": "#ff9e3f",
+      "medianLuminance": 0.933,
+      "bgExposure": 0.171,
+      "zenith": "#7d83a3",
+      "horizon": "#d6c3b0",
+      "source": "belfast_sunset_puresky",
+      "rotatedDeg": 88,
+      "clampedTo": 44.8
+    },
+    "night": {
+      "src": "hdri/night_1k.hdr",
+      "bg": "hdri/night_bg.webp",
+      "group": "late",
+      "sunDir": [
+        -0.2018,
+        0.6225,
+        0.7562
+      ],
+      "sunColor": "#c5edff",
+      "medianLuminance": 0.298,
+      "bgExposure": 0.117,
+      "zenith": "#282e36",
+      "horizon": "#2e3032",
+      "source": "kloppenheim_07_puresky",
+      "rotatedDeg": 69,
+      "clampedTo": 14.3
+    },
+    "dawn": {
+      "src": "hdri/dawn_1k.hdr",
+      "bg": "hdri/dawn_bg.webp",
+      "group": "late",
+      "sunDir": [
+        0.5727,
+        0.046,
+        0.8185
+      ],
+      "sunColor": "#ff3e01",
+      "medianLuminance": 0.819,
+      "bgExposure": 0.366,
+      "zenith": "#839fbd",
+      "horizon": "#e5ddd5",
+      "source": "qwantani_sunrise_puresky",
+      "rotatedDeg": 19,
+      "clampedTo": 39.3
+    }
+  },
+  "attribution": [
+    {
+      "file": "hdri/dusk_1k.hdr, hdri/dusk_bg.webp",
+      "title": "Belfast Sunset (Pure Sky)",
+      "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hdri/night_1k.hdr, hdri/night_bg.webp",
+      "title": "Kloppenheim 07 (Pure Sky)",
+      "author": "Greg Zaal, Jarod Guest",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloppenheim_07_puresky",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hdri/dawn_1k.hdr, hdri/dawn_bg.webp",
+      "title": "Qwantani Sunrise (Pure Sky)",
+      "author": "Greg Zaal, Jarod Guest",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const SYSTEMS = [
   ['player', './player/player.js'],
   ['weapons', './player/weapons.js'],
   ['abilities', './player/abilities.js'],
-  ['enemies', './ai/enemies.js'],
+  ['enemies', './ai/enemies.js'], ['boss', './ai/boss.js'],
   ['math', './math/engine.js'],
   ['wrist', './puzzle/wrist.js'],
   ['puzzles', './puzzle/puzzles.js'],

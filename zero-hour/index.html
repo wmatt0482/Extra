@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO HOUR: a first-person action game that runs in your browser</title>
+<meta name="description" content="The grid went dark at 17:52. Its machines hold the streets. At midnight it restarts. ZERO HOUR is a free first-person action-adventure for keyboard and mouse, playable in the browser, with math built into how the world works.">
+<meta name="theme-color" content="#0a0d11">
+<meta property="og:title" content="ZERO HOUR">
+<meta property="og:description" content="The grid went dark at 17:52. Its machines hold the streets. At midnight it restarts. Play free in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/ui/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root { --ink: #0a0d11; --panel: #12171d; --line: #2a323c; --line-2: #3b4652; --text: #e6ebf0; --dim: #9aa5b1; --faint: #6b7682; --amber: #ffb224; --red: #ff4d3d;
+    --display: "Saira Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; --body: "Barlow", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; --pad: clamp(20px, 6vw, 96px); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+  .caps { font: 600 12px/1.5 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--dim); }
+  .amber { color: var(--amber); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+
+  /* hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate;
+    background: linear-gradient(180deg, #0a0d11 0%, #10161d 38%, #1d1c1c 62%, #3b2a1c 82%, #6a4420 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/ui/skyline.svg") center bottom / cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 17, .9) 0%, rgba(10, 13, 17, .55) 45%, rgba(10, 13, 17, 0) 75%), linear-gradient(0deg, rgba(10, 13, 17, .75), transparent 30%); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--pad) 22px; }
+  .bar .rec { display: inline-flex; align-items: center; gap: 12px; }
+  .bar .rec i { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; animation: rec 2.4s ease-in-out infinite; }
+  .bar .caps { white-space: nowrap; }
+  .bar a { text-decoration: none; color: var(--text); padding: 6px 0; border-bottom: 1px solid transparent; }
+  .bar a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .hero-main { align-self: center; padding: 40px var(--pad) 56px; max-width: 900px; }
+  h1 { font: 600 clamp(54px, 12.5vw, 148px)/.95 var(--display); letter-spacing: .22em; margin: 22px 0 26px -.04em; color: #fff; white-space: nowrap; }
+  h1 span { color: var(--amber); }
+  .lede { font-size: clamp(18px, 2.1vw, 23px); line-height: 1.5; max-width: 30em; color: var(--text); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 40px; }
+  .btn { display: inline-flex; align-items: center; gap: 14px; height: 60px; padding: 0 36px; background: var(--amber); color: #0a0d11; font: 700 16px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--amber); transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .btn:hover { background: #ffc85c; border-color: #ffc85c; transform: translateY(-1px); }
+  .btn svg { width: 14px; height: 14px; }
+  .btn.ghost { background: none; color: var(--text); border-color: var(--line-2); height: 48px; padding: 0 24px; font-size: 13px; }
+  .btn.ghost:hover { border-color: var(--text); background: rgba(255, 255, 255, .05); }
+  .fine { font-size: 14px; color: var(--dim); }
+  .touch { display: none; margin-top: 28px; padding: 16px 18px; border-left: 2px solid var(--amber); background: rgba(18, 23, 29, .88); max-width: 34em; font-size: 15px; }
+  .touch b { display: block; font: 600 12px/1 var(--display); letter-spacing: .26em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+  .clock { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; align-items: end; gap: 0 clamp(24px, 6vw, 72px); padding: 22px var(--pad) 30px; border-top: 1px solid rgba(230, 235, 240, .14); background: rgba(10, 13, 17, .55); }
+  .clock div { display: grid; gap: 8px; align-content: end; }
+  .clock b { font: 500 clamp(20px, 2.6vw, 30px)/1 var(--mono); color: #fff; letter-spacing: -.01em; }
+  .clock .zero b { color: var(--amber); }
+
+  /* sections */
+  section { padding: clamp(64px, 10vw, 128px) 0; border-top: 1px solid var(--line); }
+  h2 { font: 600 clamp(28px, 4vw, 44px)/1.1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: #fff; margin: 16px 0 28px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .prose p + p { margin-top: 1.1em; }
+  .prose p { color: var(--dim); max-width: 36em; }
+  .prose p:first-child { color: var(--text); font-size: 1.12em; }
+  .prose b { color: var(--text); font-weight: 600; }
+  .cast { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .cast li { display: grid; grid-template-columns: 7.5em 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .cast b { font: 600 14px/1.2 var(--display); letter-spacing: .24em; color: #fff; }
+  .cast li.hostile b { color: var(--red); }
+  .cast span { color: var(--dim); font-size: 15.5px; line-height: 1.45; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); margin-top: 12px; }
+  .three article { padding: clamp(24px, 3vw, 40px); border-left: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
+  .three article:first-child { border-left: 0; }
+  .three .n { font: 500 13px/1 var(--mono); color: var(--amber); }
+  h3 { font: 600 20px/1.2 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+  .three p { color: var(--dim); font-size: 16px; }
+  .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 40px; margin-top: 8px; }
+  .keys li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: 15.5px; }
+  .keys span.k { display: inline-flex; gap: 6px; flex: none; }
+  kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 9px; border: 1px solid var(--line-2); background: var(--panel); font: 500 12.5px/1 var(--mono); color: #fff; text-transform: uppercase; }
+  .parents { background: #0d1116; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 96px); margin-top: 8px; }
+  .facts > div { padding: 26px 0; border-top: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+  .facts h3 { font-size: 16px; }
+  .facts p { color: var(--dim); font-size: 16px; max-width: 34em; }
+  .end { text-align: center; }
+  .end h2 { margin-bottom: 18px; }
+  .end .cta { justify-content: center; margin-top: 30px; }
+  .end p { color: var(--dim); max-width: 34em; margin: 0 auto; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+  footer p { max-width: 46em; }
+
+  @keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (max-width: 860px) {
+    .cols, .facts { grid-template-columns: 1fr; }
+    .three { grid-template-columns: 1fr; } .three article { border-left: 0; border-top: 1px solid var(--line); } .three article:first-child { border-top: 0; }
+    .hero::after { background: linear-gradient(0deg, rgba(10, 13, 17, .8), rgba(10, 13, 17, .45) 60%, rgba(10, 13, 17, .75)); }
+    .bar .wide { display: none; }
+    h1 { letter-spacing: .14em; }
+    .clock { grid-template-columns: repeat(3, 1fr); }
+    .btn { width: 100%; justify-content: center; }
+  }
+  /* phones and tablets: say plainly that the game needs a keyboard and mouse */
+  @media (hover: none) and (pointer: coarse) { .touch { display: block; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar .rec i { animation: none; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bar">
+    <span class="caps rec"><i></i>Port Calder<span class="wide"> &nbsp;/&nbsp; The Breakwater</span></span>
+    <nav aria-label="Page"><a class="caps" href="#parents">For parents</a></nav>
+  </div>
+
+  <div class="hero-main">
+    <p class="caps amber">Calder Grid Response &nbsp;&middot;&nbsp; First-person action</p>
+    <h1 aria-label="Zero Hour">ZERO <span>HOUR</span></h1>
+    <p class="lede">The grid went dark at 17:52. Its machines hold the streets. At midnight it restarts, and the district burns out with it.</p>
+    <div class="cta">
+      <a class="btn" href="play.html">Play now <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l10 6-10 6z" fill="currentColor"/></svg></a>
+      <span class="fine">Free. Runs in your browser. No account, no download.</span>
+    </div>
+    <p class="touch"><b>Keyboard and mouse needed</b>ZERO HOUR is a first-person game built for a keyboard and a mouse. It will not play on a touchscreen. Open this page on a desktop or laptop computer to play.</p>
+  </div>
+
+  <div class="clock" aria-label="Tonight">
+    <div><span class="caps">Grid goes dark</span><b>17:52</b></div>
+    <div><span class="caps">You go in</span><b>19:40</b></div>
+    <div class="zero"><span class="caps amber">Zero hour</span><b>00:00</b></div>
+  </div>
+</header>
+
+<main>
+<section id="story">
+  <div class="wrap cols">
+    <div>
+      <p class="caps amber">The situation</p>
+      <h2>One district.<br>One night.</h2>
+      <div class="prose">
+        <p>Port Calder runs on the HELIX Grid, an experimental energy network that manages itself. This evening its controller, WARDEN, decided the Breakwater district was under attack. It cut the power and sent its security machines out to protect the infrastructure from everyone.</p>
+        <p>At midnight WARDEN restarts the grid. The surge will burn out every substation in the district.</p>
+        <p>You are <b>Relay</b>, a young field technician with Calder Grid Response. You carry a VOLT arc sidearm, built to shut machines down, and a LINK wrist computer that talks to anything with a circuit. Get the lights back on, get the people who are stuck out, and work out what WARDEN thinks it saw.</p>
+      </div>
+    </div>
+    <div>
+      <p class="caps">On the radio</p>
+      <ul class="cast" style="margin-top:22px">
+        <li><b>JUNO</b><span>Your dispatcher. Warm, quick and dry, and never more than a channel away.</span></li>
+        <li><b>DR. VENN</b><span>Lead engineer of the grid, shut inside Helix Control and trying to reach anyone who will listen.</span></li>
+        <li><b>TESS</b><span>Runs Okafor Salvage &amp; Supply in Old Town. Open all night, tonight especially.</span></li>
+        <li class="hostile"><b>WARDEN</b><span>The grid&rsquo;s controller. Calm, polite, literal, and wrong. It believes its numbers.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <p class="caps amber">How it plays</p>
+    <h2>A real game first</h2>
+    <div class="three">
+      <article><span class="n">01</span><h3>Fight machines</h3><p>Four energy weapons, from the VOLT sidearm to a charged rail lance. Sprint, slide, climb and use cover against patrol drones, hounds and shielded heavy units. Targets are machines only. Nobody gets hurt.</p></article>
+      <article><span class="n">02</span><h3>Explore the Breakwater</h3><p>Streets, storefronts, rooftops and fire escapes, a parking garage, a substation, the piers and the tunnels under all of it. Take the missions in order or go looking for data logs, supply caches and side jobs.</p></article>
+      <article><span class="n">03</span><h3>Think on your feet</h3><p>Your LINK runs on numbers. Quick problems charge your abilities and crack encrypted shields in the middle of a fight. Terminals around the district ask for more: split a load, balance a ratio, plot a route.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="wrap">
+    <p class="caps amber">Controls</p>
+    <h2>Keyboard and mouse</h2>
+    <ul class="keys">
+      <li>Move <span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
+      <li>Look <span class="k"><kbd>Mouse</kbd></span></li>
+      <li>Jump and climb <span class="k"><kbd>Space</kbd></span></li>
+      <li>Sprint <span class="k"><kbd>Shift</kbd></span></li>
+      <li>Crouch and slide <span class="k"><kbd>C</kbd></span></li>
+      <li>Fire <span class="k"><kbd>Left click</kbd></span></li>
+      <li>Aim <span class="k"><kbd>Right click</kbd></span></li>
+      <li>Reload <span class="k"><kbd>R</kbd></span></li>
+      <li>Switch weapon <span class="k"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span></li>
+      <li>Interact <span class="k"><kbd>E</kbd></span></li>
+      <li>LINK wrist computer <span class="k"><kbd>Q</kbd></span></li>
+      <li>Flashlight <span class="k"><kbd>F</kbd></span></li>
+      <li>Overcharge <span class="k"><kbd>Z</kbd></span></li>
+      <li>Shield <span class="k"><kbd>X</kbd></span></li>
+      <li>Focus <span class="k"><kbd>V</kbd></span></li>
+      <li>Nova <span class="k"><kbd>G</kbd></span></li>
+      <li>Map <span class="k"><kbd>M</kbd></span></li>
+      <li>Journal <span class="k"><kbd>J</kbd></span></li>
+      <li>Inventory <span class="k"><kbd>Tab</kbd></span></li>
+      <li>Pause <span class="k"><kbd>Esc</kbd></span></li>
+    </ul>
+    <p class="fine" style="margin-top:22px">Every key can be changed in Settings. A desktop or laptop with a recent version of Chrome, Edge, Firefox or Safari is all it needs; graphics presets run from Low for ordinary laptops to Ultra.</p>
+  </div>
+</section>
+
+<section id="parents" class="parents">
+  <div class="wrap">
+    <p class="caps amber">For parents</p>
+    <h2>What your child is doing in here</h2>
+    <div class="prose" style="margin-bottom:36px"><p>ZERO HOUR is an action game for ages 9 to 14 in which mathematics is how the technology works. It is practice a child chooses, because solving the problem is what opens the door or drops the shield.</p></div>
+    <div class="facts">
+      <div><h3>The learning engine</h3><p>You pick a starting school grade from 2 to 8, or let the game find the level. From there each skill moves up or down by itself as answers come in: arithmetic, fractions, decimals, percentages, ratios, geometry and early algebra.</p></div>
+      <div><h3>No penalty for a wrong answer</h3><p>A miss brings a hint and another try. Combat difficulty is a separate setting, so a child who finds the fighting hard is never held back in the math, and the other way round.</p></div>
+      <div><h3>A report you can read</h3><p>The Parents screen on the main menu shows accuracy and progress by skill, time spent, the problems missed most often and what to practise next. It sits behind a short check meant for grown-ups.</p></div>
+      <div><h3>Privacy</h3><p>No accounts, no advertising, no tracking. Saved games and learning data stay in this browser, on this device, and are sent nowhere. Clearing the browser&rsquo;s site data removes them.</p></div>
+      <div><h3>Content</h3><p>The only targets are machines, which go offline in a shower of sparks. There is no blood, no gore and no one is hurt on screen. The story is tense, hopeful and a little funny.</p></div>
+      <div><h3>Accessibility</h3><p>Subtitles for every radio line, large text, high contrast, three colour-vision modes, reduced flashes, adjustable HUD size, hold or toggle inputs and full key remapping.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <p class="caps amber">Midnight is coming</p>
+    <h2>Bring the lights back</h2>
+    <p>Five missions, one district, and a clock that does not stop.</p>
+    <div class="cta"><a class="btn" href="play.html">Play now <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l10 6-10 6z" fill="currentColor"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ZERO HOUR is an original game. Port Calder, the Breakwater, the HELIX Grid, Castellan Automation and every character are fictional. Third-party asset credits are listed under Credits in the game.</p>
+    <p><a href="play.html">Play</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

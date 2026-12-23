@@ -1,10 +1,6266 @@
 {
   "version": 1,
-  "textures": {},
-  "materials": {},
-  "models": {},
-  "hdri": {},
+  "conventions": {
+    "textures": "WebP. *_color: sRGB (RGBA when alpha:true). *_normal: tangent space, OpenGL (+Y). *_arm: AO in R, roughness in G, metalness in B (linear). *_emissive: sRGB.",
+    "materials": "tile = metres per texture repeat. roughness / metalness multiply the ARM channels (use them directly when arm is null). alphaInColor: opacity lives in the colour map alpha channel (alpha stays null). tint multiplies the colour map. Facades: floors x bays windows per repeat, windowPhase = [u, v] offset in cells that puts each window inside one cell of floor(uv * [bays, floors] + windowPhase), litFraction = share of windows lit in the emissive map. Decals: decal_<type>_<n> are the variations, decal_<type> is variation 1 and carries variations = count; size = [width, height] in metres, tile = width. Extra keys (opacity, side, unlit, meanRoughness, emissiveColor, emissiveIntensity, depthWrite, envMapIntensity, note) are hints.",
+    "models": "GLB, metres, Y up, origin at the centre of the footprint on the ground (y = 0), meshopt-compressed (EXT_meshopt_compression), WebP textures (EXT_texture_webp). Every node has an identity transform and positions and UVs are float32, so a mesh can be instanced as it is. size = [x, y, z] bounding box in metres, bounds = its min and max corners. origin: ground = as above; source = the origin of the source model is kept (wall and ceiling mounts: place with bounds); parts = a kit, each named child node is one part sitting at its own origin, sizes under parts (take one with getObjectByName, do not place the whole scene); trunk = a generated tree with its trunk base at the origin and a trunk { radius, height } hint for the collider. collide: box | cylinder | hull | mesh | none. source: the Poly Haven asset id, or generated = built by tools/assets/build-generated-models.mjs from the CC0 textures of this project.",
+    "hdri": "src: 1K Radiance .hdr (equirectangular, hot texels clamped). bg: tonemapped sRGB WebP. sunDir: unit vector towards the sun / moon in world space with no environment rotation (+X east, +Y up, +Z south)."
+  },
+  "textures": {
+    "decal_manhole_1.color": {
+      "src": "textures/decal_manhole_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#686562"
+    },
+    "decal_manhole_1.normal": {
+      "src": "textures/decal_manhole_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_1.arm": {
+      "src": "textures/decal_manhole_1_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#d88a8d"
+    },
+    "decal_manhole_2.color": {
+      "src": "textures/decal_manhole_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#786a66"
+    },
+    "decal_manhole_2.normal": {
+      "src": "textures/decal_manhole_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_2.arm": {
+      "src": "textures/decal_manhole_2_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#dd836f"
+    },
+    "decal_manhole_3.color": {
+      "src": "textures/decal_manhole_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#3c3129"
+    },
+    "decal_manhole_3.normal": {
+      "src": "textures/decal_manhole_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_manhole_3.arm": {
+      "src": "textures/decal_manhole_3_arm.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#d9aa98"
+    },
+    "decal_leak_1.color": {
+      "src": "textures/decal_leak_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#453925"
+    },
+    "decal_leak_2.color": {
+      "src": "textures/decal_leak_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#38341f"
+    },
+    "decal_leak_3.color": {
+      "src": "textures/decal_leak_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#867754"
+    },
+    "decal_grime_1.color": {
+      "src": "textures/decal_grime_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#37382a"
+    },
+    "decal_grime_2.color": {
+      "src": "textures/decal_grime_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1d1e19"
+    },
+    "decal_grime_3.color": {
+      "src": "textures/decal_grime_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#212312"
+    },
+    "decal_damage_1.color": {
+      "src": "textures/decal_damage_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6a6767"
+    },
+    "decal_damage_1.normal": {
+      "src": "textures/decal_damage_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_2.color": {
+      "src": "textures/decal_damage_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6b6a6d"
+    },
+    "decal_damage_2.normal": {
+      "src": "textures/decal_damage_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_3.color": {
+      "src": "textures/decal_damage_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#676665"
+    },
+    "decal_damage_3.normal": {
+      "src": "textures/decal_damage_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_damage_4.color": {
+      "src": "textures/decal_damage_4_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#716f70"
+    },
+    "decal_damage_4.normal": {
+      "src": "textures/decal_damage_4_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_leaves_1.color": {
+      "src": "textures/decal_leaves_1_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#715e37"
+    },
+    "decal_leaves_2.color": {
+      "src": "textures/decal_leaves_2_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#6a4a32"
+    },
+    "decal_crack_1.color": {
+      "src": "textures/decal_crack_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1d1b19"
+    },
+    "decal_crack_1.normal": {
+      "src": "textures/decal_crack_1_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_crack_2.color": {
+      "src": "textures/decal_crack_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1e1c19"
+    },
+    "decal_crack_2.normal": {
+      "src": "textures/decal_crack_2_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_crack_3.color": {
+      "src": "textures/decal_crack_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1f1c1a"
+    },
+    "decal_crack_3.normal": {
+      "src": "textures/decal_crack_3_normal.webp",
+      "group": "core",
+      "repeat": false,
+      "avg": "#8080ff"
+    },
+    "decal_stain_1.color": {
+      "src": "textures/decal_stain_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_stain_2.color": {
+      "src": "textures/decal_stain_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_stain_3.color": {
+      "src": "textures/decal_stain_3_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#1c1814"
+    },
+    "decal_oil_1.color": {
+      "src": "textures/decal_oil_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0e0e11"
+    },
+    "decal_oil_2.color": {
+      "src": "textures/decal_oil_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0d11"
+    },
+    "decal_scorch_1.color": {
+      "src": "textures/decal_scorch_1_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#110e0b"
+    },
+    "decal_scorch_2.color": {
+      "src": "textures/decal_scorch_2_color.webp",
+      "group": "late",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#110e0b"
+    },
+    "decal_tiremarks_1.color": {
+      "src": "textures/decal_tiremarks_1_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0c0d"
+    },
+    "decal_tiremarks_2.color": {
+      "src": "textures/decal_tiremarks_2_color.webp",
+      "group": "core",
+      "repeat": false,
+      "srgb": true,
+      "alpha": true,
+      "avg": "#0c0c0d"
+    },
+    "facade_brick_apartments.color": {
+      "src": "textures/facade_brick_apartments_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#776e6b"
+    },
+    "facade_brick_apartments.normal": {
+      "src": "textures/facade_brick_apartments_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_brick_apartments.arm": {
+      "src": "textures/facade_brick_apartments_arm.webp",
+      "group": "core",
+      "avg": "#cc5e84"
+    },
+    "facade_brick_apartments.emissive": {
+      "src": "textures/facade_brick_apartments_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#757663"
+    },
+    "facade_brick_old.color": {
+      "src": "textures/facade_brick_old_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#6a6767"
+    },
+    "facade_brick_old.normal": {
+      "src": "textures/facade_brick_old_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_brick_old.arm": {
+      "src": "textures/facade_brick_old_arm.webp",
+      "group": "core",
+      "avg": "#ca6584"
+    },
+    "facade_brick_old.emissive": {
+      "src": "textures/facade_brick_old_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#5c5c4f"
+    },
+    "facade_office_concrete.color": {
+      "src": "textures/facade_office_concrete_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#646567"
+    },
+    "facade_office_concrete.normal": {
+      "src": "textures/facade_office_concrete_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "facade_office_concrete.arm": {
+      "src": "textures/facade_office_concrete_arm.webp",
+      "group": "late",
+      "avg": "#ca6484"
+    },
+    "facade_office_concrete.emissive": {
+      "src": "textures/facade_office_concrete_emissive.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#6d6d5a"
+    },
+    "facade_office_glass.color": {
+      "src": "textures/facade_office_glass_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#898e8e"
+    },
+    "facade_office_glass.normal": {
+      "src": "textures/facade_office_glass_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "facade_office_glass.arm": {
+      "src": "textures/facade_office_glass_arm.webp",
+      "group": "late",
+      "avg": "#ff1ab2"
+    },
+    "facade_office_glass.emissive": {
+      "src": "textures/facade_office_glass_emissive.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#5c5144"
+    },
+    "facade_industrial.color": {
+      "src": "textures/facade_industrial_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#3e342c"
+    },
+    "facade_industrial.normal": {
+      "src": "textures/facade_industrial_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_industrial.arm": {
+      "src": "textures/facade_industrial_arm.webp",
+      "group": "core",
+      "avg": "#d09720"
+    },
+    "facade_industrial.emissive": {
+      "src": "textures/facade_industrial_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#312e27"
+    },
+    "facade_stucco.color": {
+      "src": "textures/facade_stucco_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#877c6a"
+    },
+    "facade_stucco.normal": {
+      "src": "textures/facade_stucco_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "facade_stucco.arm": {
+      "src": "textures/facade_stucco_arm.webp",
+      "group": "core",
+      "avg": "#eab400"
+    },
+    "facade_stucco.emissive": {
+      "src": "textures/facade_stucco_emissive.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#191718"
+    },
+    "asphalt.color": {
+      "src": "textures/asphalt_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#41413f"
+    },
+    "asphalt.normal": {
+      "src": "textures/asphalt_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "asphalt.arm": {
+      "src": "textures/asphalt_arm.webp",
+      "group": "core",
+      "avg": "#c6b500"
+    },
+    "asphalt_worn.color": {
+      "src": "textures/asphalt_worn_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#484743"
+    },
+    "asphalt_worn.normal": {
+      "src": "textures/asphalt_worn_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "asphalt_worn.arm": {
+      "src": "textures/asphalt_worn_arm.webp",
+      "group": "core",
+      "avg": "#eaac00"
+    },
+    "sidewalk.color": {
+      "src": "textures/sidewalk_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#80817c"
+    },
+    "sidewalk.normal": {
+      "src": "textures/sidewalk_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "sidewalk.arm": {
+      "src": "textures/sidewalk_arm.webp",
+      "group": "core",
+      "avg": "#e3aa00"
+    },
+    "concrete.color": {
+      "src": "textures/concrete_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#7e8387"
+    },
+    "concrete.normal": {
+      "src": "textures/concrete_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "concrete.arm": {
+      "src": "textures/concrete_arm.webp",
+      "group": "core",
+      "avg": "#ffa000"
+    },
+    "concrete_dirty.color": {
+      "src": "textures/concrete_dirty_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#615d59"
+    },
+    "concrete_dirty.normal": {
+      "src": "textures/concrete_dirty_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "concrete_dirty.arm": {
+      "src": "textures/concrete_dirty_arm.webp",
+      "group": "core",
+      "avg": "#f3b200"
+    },
+    "concrete_floor.color": {
+      "src": "textures/concrete_floor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#565754"
+    },
+    "concrete_floor.normal": {
+      "src": "textures/concrete_floor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_floor.arm": {
+      "src": "textures/concrete_floor_arm.webp",
+      "group": "late",
+      "avg": "#f48a01"
+    },
+    "gravel.color": {
+      "src": "textures/gravel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#837f74"
+    },
+    "gravel.normal": {
+      "src": "textures/gravel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "gravel.arm": {
+      "src": "textures/gravel_arm.webp",
+      "group": "late",
+      "avg": "#be7600"
+    },
+    "dirt.color": {
+      "src": "textures/dirt_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#918582"
+    },
+    "dirt.normal": {
+      "src": "textures/dirt_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "dirt.arm": {
+      "src": "textures/dirt_arm.webp",
+      "group": "late",
+      "avg": "#f28800"
+    },
+    "grass.color": {
+      "src": "textures/grass_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#455d29"
+    },
+    "grass.normal": {
+      "src": "textures/grass_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "grass.arm": {
+      "src": "textures/grass_arm.webp",
+      "group": "late",
+      "avg": "#cf8b00"
+    },
+    "cobble.color": {
+      "src": "textures/cobble_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#958f84"
+    },
+    "cobble.normal": {
+      "src": "textures/cobble_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "cobble.arm": {
+      "src": "textures/cobble_arm.webp",
+      "group": "core",
+      "avg": "#c19302"
+    },
+    "roof_tar.color": {
+      "src": "textures/roof_tar_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3b3734"
+    },
+    "roof_tar.normal": {
+      "src": "textures/roof_tar_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "roof_tar.arm": {
+      "src": "textures/roof_tar_arm.webp",
+      "group": "late",
+      "avg": "#feef00"
+    },
+    "roof_gravel.color": {
+      "src": "textures/roof_gravel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#4e4d49"
+    },
+    "roof_gravel.normal": {
+      "src": "textures/roof_gravel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "roof_gravel.arm": {
+      "src": "textures/roof_gravel_arm.webp",
+      "group": "late",
+      "avg": "#bf7800"
+    },
+    "brick_red.color": {
+      "src": "textures/brick_red_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#836654"
+    },
+    "brick_red.normal": {
+      "src": "textures/brick_red_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_red.arm": {
+      "src": "textures/brick_red_arm.webp",
+      "group": "core",
+      "avg": "#deef01"
+    },
+    "brick_dark.color": {
+      "src": "textures/brick_dark_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#4a3931"
+    },
+    "brick_dark.normal": {
+      "src": "textures/brick_dark_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_dark.arm": {
+      "src": "textures/brick_dark_arm.webp",
+      "group": "core",
+      "avg": "#d8c901"
+    },
+    "brick_painted.color": {
+      "src": "textures/brick_painted_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#c5c7c9"
+    },
+    "brick_painted.normal": {
+      "src": "textures/brick_painted_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "brick_painted.arm": {
+      "src": "textures/brick_painted_arm.webp",
+      "group": "core",
+      "avg": "#f69d00"
+    },
+    "plaster.color": {
+      "src": "textures/plaster_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#c2c2c0"
+    },
+    "plaster.normal": {
+      "src": "textures/plaster_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plaster.arm": {
+      "src": "textures/plaster_arm.webp",
+      "group": "core",
+      "avg": "#ff8300"
+    },
+    "plaster_worn.color": {
+      "src": "textures/plaster_worn_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#9b9b95"
+    },
+    "plaster_worn.normal": {
+      "src": "textures/plaster_worn_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plaster_worn.arm": {
+      "src": "textures/plaster_worn_arm.webp",
+      "group": "core",
+      "avg": "#eaa500"
+    },
+    "concrete_panel.color": {
+      "src": "textures/concrete_panel_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7b7b7d"
+    },
+    "concrete_panel.normal": {
+      "src": "textures/concrete_panel_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_panel.arm": {
+      "src": "textures/concrete_panel_arm.webp",
+      "group": "late",
+      "avg": "#eb8700"
+    },
+    "concrete_block.color": {
+      "src": "textures/concrete_block_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#878786"
+    },
+    "concrete_block.normal": {
+      "src": "textures/concrete_block_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "concrete_block.arm": {
+      "src": "textures/concrete_block_arm.webp",
+      "group": "late",
+      "avg": "#e49e00"
+    },
+    "corrugated_steel.color": {
+      "src": "textures/corrugated_steel_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#9a9b9e"
+    },
+    "corrugated_steel.normal": {
+      "src": "textures/corrugated_steel_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "corrugated_steel.arm": {
+      "src": "textures/corrugated_steel_arm.webp",
+      "group": "core",
+      "avg": "#b468f9"
+    },
+    "corrugated_rust.color": {
+      "src": "textures/corrugated_rust_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#592b1a"
+    },
+    "corrugated_rust.normal": {
+      "src": "textures/corrugated_rust_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "corrugated_rust.arm": {
+      "src": "textures/corrugated_rust_arm.webp",
+      "group": "late",
+      "avg": "#cfef01"
+    },
+    "metal_painted.color": {
+      "src": "textures/metal_painted_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#b3b3b3"
+    },
+    "metal_painted.normal": {
+      "src": "textures/metal_painted_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "metal_painted.arm": {
+      "src": "textures/metal_painted_arm.webp",
+      "group": "core",
+      "avg": "#df8001"
+    },
+    "metal_plate.color": {
+      "src": "textures/metal_plate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#81878d"
+    },
+    "metal_plate.normal": {
+      "src": "textures/metal_plate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "metal_plate.arm": {
+      "src": "textures/metal_plate_arm.webp",
+      "group": "late",
+      "avg": "#ff44ee"
+    },
+    "metal_rust.color": {
+      "src": "textures/metal_rust_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#554239"
+    },
+    "metal_rust.normal": {
+      "src": "textures/metal_rust_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "metal_rust.arm": {
+      "src": "textures/metal_rust_arm.webp",
+      "group": "core",
+      "avg": "#ffa37f"
+    },
+    "diamond_plate.color": {
+      "src": "textures/diamond_plate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#6c6d72"
+    },
+    "diamond_plate.normal": {
+      "src": "textures/diamond_plate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "diamond_plate.arm": {
+      "src": "textures/diamond_plate_arm.webp",
+      "group": "late",
+      "avg": "#c477c3"
+    },
+    "steel_brushed.color": {
+      "src": "textures/steel_brushed_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#929598"
+    },
+    "steel_brushed.normal": {
+      "src": "textures/steel_brushed_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "steel_brushed.arm": {
+      "src": "textures/steel_brushed_arm.webp",
+      "group": "late",
+      "avg": "#ff78ff"
+    },
+    "wood_planks.color": {
+      "src": "textures/wood_planks_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#624d3c"
+    },
+    "wood_planks.normal": {
+      "src": "textures/wood_planks_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "wood_planks.arm": {
+      "src": "textures/wood_planks_arm.webp",
+      "group": "core",
+      "avg": "#f2a702"
+    },
+    "wood_crate.color": {
+      "src": "textures/wood_crate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#a28c78"
+    },
+    "wood_crate.normal": {
+      "src": "textures/wood_crate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "wood_crate.arm": {
+      "src": "textures/wood_crate_arm.webp",
+      "group": "late",
+      "avg": "#d5b802"
+    },
+    "plywood.color": {
+      "src": "textures/plywood_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7f6242"
+    },
+    "plywood.normal": {
+      "src": "textures/plywood_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "plywood.arm": {
+      "src": "textures/plywood_arm.webp",
+      "group": "late",
+      "avg": "#e3bf02"
+    },
+    "tiles_white.color": {
+      "src": "textures/tiles_white_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#f8f8f8"
+    },
+    "tiles_white.normal": {
+      "src": "textures/tiles_white_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tiles_white.arm": {
+      "src": "textures/tiles_white_arm.webp",
+      "group": "late",
+      "avg": "#fe0e00"
+    },
+    "tiles_floor.color": {
+      "src": "textures/tiles_floor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#7d726e"
+    },
+    "tiles_floor.normal": {
+      "src": "textures/tiles_floor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tiles_floor.arm": {
+      "src": "textures/tiles_floor_arm.webp",
+      "group": "late",
+      "avg": "#f08101"
+    },
+    "carpet.color": {
+      "src": "textures/carpet_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3a404d"
+    },
+    "carpet.normal": {
+      "src": "textures/carpet_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "carpet.arm": {
+      "src": "textures/carpet_arm.webp",
+      "group": "late",
+      "avg": "#9ee000"
+    },
+    "drywall.color": {
+      "src": "textures/drywall_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#ceccca"
+    },
+    "drywall.normal": {
+      "src": "textures/drywall_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "drywall.arm": {
+      "src": "textures/drywall_arm.webp",
+      "group": "late",
+      "avg": "#ffca00"
+    },
+    "ceiling_tiles.color": {
+      "src": "textures/ceiling_tiles_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#f4f4f4"
+    },
+    "ceiling_tiles.normal": {
+      "src": "textures/ceiling_tiles_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "ceiling_tiles.arm": {
+      "src": "textures/ceiling_tiles_arm.webp",
+      "group": "late",
+      "avg": "#ecb000"
+    },
+    "chainlink.color": {
+      "src": "textures/chainlink_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#a8a6a6",
+      "alpha": true
+    },
+    "chainlink.normal": {
+      "src": "textures/chainlink_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "chainlink.arm": {
+      "src": "textures/chainlink_arm.webp",
+      "group": "core",
+      "avg": "#ff74fb"
+    },
+    "metal_grate.color": {
+      "src": "textures/metal_grate_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#848590",
+      "alpha": true
+    },
+    "metal_grate.normal": {
+      "src": "textures/metal_grate_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "metal_grate.arm": {
+      "src": "textures/metal_grate_arm.webp",
+      "group": "late",
+      "avg": "#ff5af2"
+    },
+    "rubber.color": {
+      "src": "textures/rubber_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#2a2c32"
+    },
+    "rubber.normal": {
+      "src": "textures/rubber_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "rubber.arm": {
+      "src": "textures/rubber_arm.webp",
+      "group": "core",
+      "avg": "#ff9700"
+    },
+    "plastic.color": {
+      "src": "textures/plastic_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#d1d1d1"
+    },
+    "plastic.normal": {
+      "src": "textures/plastic_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "plastic.arm": {
+      "src": "textures/plastic_arm.webp",
+      "group": "core",
+      "avg": "#ff6600"
+    },
+    "fabric.color": {
+      "src": "textures/fabric_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#b9b9b9"
+    },
+    "fabric.normal": {
+      "src": "textures/fabric_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "fabric.arm": {
+      "src": "textures/fabric_arm.webp",
+      "group": "late",
+      "avg": "#ebba00"
+    },
+    "cardboard.color": {
+      "src": "textures/cardboard_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#b98f4d"
+    },
+    "cardboard.normal": {
+      "src": "textures/cardboard_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "cardboard.arm": {
+      "src": "textures/cardboard_arm.webp",
+      "group": "late",
+      "avg": "#ffa200"
+    },
+    "tarp.color": {
+      "src": "textures/tarp_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#5b709b"
+    },
+    "tarp.normal": {
+      "src": "textures/tarp_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "tarp.arm": {
+      "src": "textures/tarp_arm.webp",
+      "group": "late",
+      "avg": "#c0d700"
+    },
+    "container_side.color": {
+      "src": "textures/container_side_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#999999"
+    },
+    "container_side.normal": {
+      "src": "textures/container_side_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "container_side.arm": {
+      "src": "textures/container_side_arm.webp",
+      "group": "late",
+      "avg": "#d2aa00"
+    },
+    "robot_armor.color": {
+      "src": "textures/robot_armor_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#d6d6d6"
+    },
+    "robot_armor.normal": {
+      "src": "textures/robot_armor_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_armor.arm": {
+      "src": "textures/robot_armor_arm.webp",
+      "group": "late",
+      "avg": "#e27700"
+    },
+    "robot_dark.color": {
+      "src": "textures/robot_dark_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#3f3f40"
+    },
+    "robot_dark.normal": {
+      "src": "textures/robot_dark_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_dark.arm": {
+      "src": "textures/robot_dark_arm.webp",
+      "group": "late",
+      "avg": "#ff5ad3"
+    },
+    "robot_joint.color": {
+      "src": "textures/robot_joint_color.webp",
+      "group": "late",
+      "srgb": true,
+      "avg": "#606262"
+    },
+    "robot_joint.normal": {
+      "src": "textures/robot_joint_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "robot_joint.arm": {
+      "src": "textures/robot_joint_arm.webp",
+      "group": "late",
+      "avg": "#ff5dfe"
+    },
+    "gun_polymer.color": {
+      "src": "textures/gun_polymer_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#2c2b29"
+    },
+    "gun_polymer.normal": {
+      "src": "textures/gun_polymer_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "gun_polymer.arm": {
+      "src": "textures/gun_polymer_arm.webp",
+      "group": "core",
+      "avg": "#ff6500"
+    },
+    "gun_metal.color": {
+      "src": "textures/gun_metal_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#5c5c5e"
+    },
+    "gun_metal.normal": {
+      "src": "textures/gun_metal_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "gun_metal.arm": {
+      "src": "textures/gun_metal_arm.webp",
+      "group": "core",
+      "avg": "#ff34ff"
+    },
+    "hazard_stripes.color": {
+      "src": "textures/hazard_stripes_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#8c6815"
+    },
+    "hazard_stripes.normal": {
+      "src": "textures/hazard_stripes_normal.webp",
+      "group": "core",
+      "avg": "#8080ff"
+    },
+    "hazard_stripes.arm": {
+      "src": "textures/hazard_stripes_arm.webp",
+      "group": "core",
+      "avg": "#ff872e"
+    },
+    "water.normal": {
+      "src": "textures/water_normal.webp",
+      "group": "late",
+      "avg": "#8080ff"
+    },
+    "glass_dirty.color": {
+      "src": "textures/glass_dirty_color.webp",
+      "group": "core",
+      "srgb": true,
+      "avg": "#89918d",
+      "alpha": true
+    },
+    "glass_dirty.arm": {
+      "src": "textures/glass_dirty_arm.webp",
+      "group": "core",
+      "avg": "#ff5f00"
+    }
+  },
+  "materials": {
+    "decal_manhole_1": {
+      "color": "decal_manhole_1.color",
+      "normal": "decal_manhole_1.normal",
+      "arm": "decal_manhole_1.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "round cover with concrete infill; alpha is a clean disc, alphaTest 0.5 also works"
+    },
+    "decal_manhole_2": {
+      "color": "decal_manhole_2.color",
+      "normal": "decal_manhole_2.normal",
+      "arm": "decal_manhole_2.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "perforated storm-drain cover"
+    },
+    "decal_manhole_3": {
+      "color": "decal_manhole_3.color",
+      "normal": "decal_manhole_3.normal",
+      "arm": "decal_manhole_3.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "rusty cast-iron cover"
+    },
+    "decal_manhole": {
+      "color": "decal_manhole_1.color",
+      "normal": "decal_manhole_1.normal",
+      "arm": "decal_manhole_1.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "round cover with concrete infill; alpha is a clean disc, alphaTest 0.5 also works",
+      "variations": 3
+    },
+    "decal_leak_1": {
+      "color": "decal_leak_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: drain outlet at the top, dark run-off below (top of image = up)"
+    },
+    "decal_leak_2": {
+      "color": "decal_leak_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: narrow dark run-off"
+    },
+    "decal_leak_3": {
+      "color": "decal_leak_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.5,
+      "size": [
+        0.5,
+        2
+      ],
+      "roughness": 0.25,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: rust-coloured streak"
+    },
+    "decal_leak": {
+      "color": "decal_leak_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.17,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: drain outlet at the top, dark run-off below (top of image = up)",
+      "variations": 3
+    },
+    "decal_grime_1": {
+      "color": "decal_grime_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.36,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: mossy streaks hanging from a ledge; tiles left-right (set wrapS to repeat for long runs)"
+    },
+    "decal_grime_2": {
+      "color": "decal_grime_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: grey streaks under a ledge; tiles left-right"
+    },
+    "decal_grime_3": {
+      "color": "decal_grime_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        1
+      ],
+      "roughness": 0.71,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: dark band of splash-back dirt, for the foot of a wall; tiles left-right"
+    },
+    "decal_grime": {
+      "color": "decal_grime_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        2
+      ],
+      "roughness": 0.36,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "wall decal: mossy streaks hanging from a ledge; tiles left-right (set wrapS to repeat for long runs)",
+      "variations": 3
+    },
+    "decal_damage_1": {
+      "color": "decal_damage_1.color",
+      "normal": "decal_damage_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.4,
+      "size": [
+        1.4,
+        1.4
+      ],
+      "roughness": 0.64,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: broken-out patch of road surface"
+    },
+    "decal_damage_2": {
+      "color": "decal_damage_2.color",
+      "normal": "decal_damage_2.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        0.6
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: long ragged pothole"
+    },
+    "decal_damage_3": {
+      "color": "decal_damage_3.color",
+      "normal": "decal_damage_3.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "size": [
+        1.2,
+        0.75
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: small pothole"
+    },
+    "decal_damage_4": {
+      "color": "decal_damage_4.color",
+      "normal": "decal_damage_4.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: crumbled seam"
+    },
+    "decal_damage": {
+      "color": "decal_damage_1.color",
+      "normal": "decal_damage_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.4,
+      "size": [
+        1.4,
+        1.4
+      ],
+      "roughness": 0.64,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: broken-out patch of road surface",
+      "variations": 4
+    },
+    "decal_leaves_1": {
+      "color": "decal_leaves_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: pile of autumn leaves"
+    },
+    "decal_leaves_2": {
+      "color": "decal_leaves_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: loose scatter of leaves"
+    },
+    "decal_leaves": {
+      "color": "decal_leaves_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.52,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "ground decal: pile of autumn leaves",
+      "variations": 2
+    },
+    "decal_crack_1": {
+      "color": "decal_crack_1.color",
+      "normal": "decal_crack_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: radial impact crack"
+    },
+    "decal_crack_2": {
+      "color": "decal_crack_2.color",
+      "normal": "decal_crack_2.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: long wandering crack (runs left to right)"
+    },
+    "decal_crack_3": {
+      "color": "decal_crack_3.color",
+      "normal": "decal_crack_3.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: forked crack"
+    },
+    "decal_crack": {
+      "color": "decal_crack_1.color",
+      "normal": "decal_crack_1.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.92,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: radial impact crack",
+      "variations": 3
+    },
+    "decal_stain_1": {
+      "color": "decal_stain_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: damp patch with a tide line; low roughness, reads as wet"
+    },
+    "decal_stain_2": {
+      "color": "decal_stain_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        1.6
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: ragged damp patch"
+    },
+    "decal_stain_3": {
+      "color": "decal_stain_3.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "size": [
+        1,
+        2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: elongated run-off stain"
+    },
+    "decal_stain": {
+      "color": "decal_stain_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.2,
+      "size": [
+        2.2,
+        2.2
+      ],
+      "roughness": 0.3,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: damp patch with a tide line; low roughness, reads as wet",
+      "variations": 3
+    },
+    "decal_oil_1": {
+      "color": "decal_oil_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.1,
+      "size": [
+        1.1,
+        1.1
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: oil spot with a faint iridescent rim; very low roughness"
+    },
+    "decal_oil_2": {
+      "color": "decal_oil_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "size": [
+        0.8,
+        0.8
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: irregular oil drip patch"
+    },
+    "decal_oil": {
+      "color": "decal_oil_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.1,
+      "size": [
+        1.1,
+        1.1
+      ],
+      "roughness": 0.07,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: oil spot with a faint iridescent rim; very low roughness",
+      "variations": 2
+    },
+    "decal_scorch_1": {
+      "color": "decal_scorch_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: blast scorch, radial"
+    },
+    "decal_scorch_2": {
+      "color": "decal_scorch_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.6,
+      "size": [
+        1.6,
+        2.2
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: directional burn (heat source at the bottom)"
+    },
+    "decal_scorch": {
+      "color": "decal_scorch_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "size": [
+        2.4,
+        2.4
+      ],
+      "roughness": 0.96,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: blast scorch, radial",
+      "variations": 2
+    },
+    "decal_tiremarks_1": {
+      "color": "decal_tiremarks_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "size": [
+        2,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: straight skid marks, 1.44 m track; long axis is the image height"
+    },
+    "decal_tiremarks_2": {
+      "color": "decal_tiremarks_2.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "size": [
+        4,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: skid marks curving right"
+    },
+    "decal_tiremarks": {
+      "color": "decal_tiremarks_1.color",
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "size": [
+        2,
+        8
+      ],
+      "roughness": 0.6,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "depthWrite": false,
+      "note": "generated: straight skid marks, 1.44 m track; long axis is the image height",
+      "variations": 2
+    },
+    "facade_brick_apartments": {
+      "color": "facade_brick_apartments.color",
+      "normal": "facade_brick_apartments.normal",
+      "arm": "facade_brick_apartments.arm",
+      "emissive": "facade_brick_apartments.emissive",
+      "alpha": null,
+      "tile": 18,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.271,
+      "note": "6 floors x 6 window bays per repeat (3 m floors at tile 18)"
+    },
+    "facade_brick_old": {
+      "color": "facade_brick_old.color",
+      "normal": "facade_brick_old.normal",
+      "arm": "facade_brick_old.arm",
+      "emissive": "facade_brick_old.emissive",
+      "alpha": null,
+      "tile": 18,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.171,
+      "note": "6 floors x 6 bays per repeat; brick piers with stone spandrels"
+    },
+    "facade_office_concrete": {
+      "color": "facade_office_concrete.color",
+      "normal": "facade_office_concrete.normal",
+      "arm": "facade_office_concrete.arm",
+      "emissive": "facade_office_concrete.emissive",
+      "alpha": null,
+      "tile": 19.2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 6,
+      "bays": 6,
+      "windowPhase": [
+        0.5,
+        0.5
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.222,
+      "note": "6 floors x 6 bays per repeat (3.2 m floors at tile 19.2)"
+    },
+    "facade_office_glass": {
+      "color": "facade_office_glass.color",
+      "normal": "facade_office_glass.normal",
+      "arm": "facade_office_glass.arm",
+      "emissive": "facade_office_glass.emissive",
+      "alpha": null,
+      "tile": 12.6,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 4,
+      "bays": 7,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.4,
+      "litFraction": 0.36,
+      "note": "4 floors x 7 panes per repeat (3.15 m floors, 1.8 m panes at tile 12.6)"
+    },
+    "facade_industrial": {
+      "color": "facade_industrial.color",
+      "normal": "facade_industrial.normal",
+      "arm": "facade_industrial.arm",
+      "emissive": "facade_industrial.emissive",
+      "alpha": null,
+      "tile": 12,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 3,
+      "bays": 3,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.33,
+      "note": "3 floors x 3 bays per repeat (4 m floors and bays at tile 12): brick piers, steel factory windows"
+    },
+    "facade_stucco": {
+      "color": "facade_stucco.color",
+      "normal": "facade_stucco.normal",
+      "arm": "facade_stucco.arm",
+      "emissive": "facade_stucco.emissive",
+      "alpha": null,
+      "tile": 12,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "floors": 4,
+      "bays": 4,
+      "windowPhase": [
+        0,
+        0
+      ],
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1.6,
+      "litFraction": 0.31,
+      "note": "4 floors x 4 bays per repeat (3 m floors and bays at tile 12): painted stucco, sash windows"
+    },
+    "asphalt": {
+      "color": "asphalt.color",
+      "normal": "asphalt.normal",
+      "arm": "asphalt.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.71
+    },
+    "asphalt_worn": {
+      "color": "asphalt_worn.color",
+      "normal": "asphalt_worn.normal",
+      "arm": "asphalt_worn.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.68
+    },
+    "sidewalk": {
+      "color": "sidewalk.color",
+      "normal": "sidewalk.normal",
+      "arm": "sidewalk.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "5 x 5 slabs per repeat (1 m slabs at tile 5)",
+      "meanRoughness": 0.67
+    },
+    "concrete": {
+      "color": "concrete.color",
+      "normal": "concrete.normal",
+      "arm": "concrete.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.63
+    },
+    "concrete_dirty": {
+      "color": "concrete_dirty.color",
+      "normal": "concrete_dirty.normal",
+      "arm": "concrete_dirty.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.7
+    },
+    "concrete_floor": {
+      "color": "concrete_floor.color",
+      "normal": "concrete_floor.normal",
+      "arm": "concrete_floor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.54
+    },
+    "gravel": {
+      "color": "gravel.color",
+      "normal": "gravel.normal",
+      "arm": "gravel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.46
+    },
+    "dirt": {
+      "color": "dirt.color",
+      "normal": "dirt.normal",
+      "arm": "dirt.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "dirt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.53
+    },
+    "grass": {
+      "color": "grass.color",
+      "normal": "grass.normal",
+      "arm": "grass.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "grass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.54
+    },
+    "cobble": {
+      "color": "cobble.color",
+      "normal": "cobble.normal",
+      "arm": "cobble.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.58
+    },
+    "roof_tar": {
+      "color": "roof_tar.color",
+      "normal": "roof_tar.normal",
+      "arm": "roof_tar.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "asphalt",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "roof_gravel": {
+      "color": "roof_gravel.color",
+      "normal": "roof_gravel.normal",
+      "arm": "roof_gravel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "gravel",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "brick_red": {
+      "color": "brick_red.color",
+      "normal": "brick_red.normal",
+      "arm": "brick_red.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "brick_dark": {
+      "color": "brick_dark.color",
+      "normal": "brick_dark.normal",
+      "arm": "brick_dark.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.9,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.79
+    },
+    "brick_painted": {
+      "color": "brick_painted.color",
+      "normal": "brick_painted.normal",
+      "arm": "brick_painted.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.55,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "brick",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "off-white: tint with variant()",
+      "meanRoughness": 0.61
+    },
+    "plaster": {
+      "color": "plaster.color",
+      "normal": "plaster.normal",
+      "arm": "plaster.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "light neutral: tint with variant()",
+      "meanRoughness": 0.51
+    },
+    "plaster_worn": {
+      "color": "plaster_worn.color",
+      "normal": "plaster_worn.normal",
+      "arm": "plaster_worn.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.65
+    },
+    "concrete_panel": {
+      "color": "concrete_panel.color",
+      "normal": "concrete_panel.normal",
+      "arm": "concrete_panel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "4 x 4 form panels with tie holes per repeat",
+      "meanRoughness": 0.53
+    },
+    "concrete_block": {
+      "color": "concrete_block.color",
+      "normal": "concrete_block.normal",
+      "arm": "concrete_block.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.62
+    },
+    "corrugated_steel": {
+      "color": "corrugated_steel.color",
+      "normal": "corrugated_steel.normal",
+      "arm": "corrugated_steel.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "ribs run along V (vertical on walls)",
+      "meanRoughness": 0.41
+    },
+    "corrugated_rust": {
+      "color": "corrugated_rust.color",
+      "normal": "corrugated_rust.normal",
+      "arm": "corrugated_rust.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.94
+    },
+    "metal_painted": {
+      "color": "metal_painted.color",
+      "normal": "metal_painted.normal",
+      "arm": "metal_painted.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "neutral grey paint with chips: tint with variant()",
+      "meanRoughness": 0.5
+    },
+    "metal_plate": {
+      "color": "metal_plate.color",
+      "normal": "metal_plate.normal",
+      "arm": "metal_plate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.27
+    },
+    "metal_rust": {
+      "color": "metal_rust.color",
+      "normal": "metal_rust.normal",
+      "arm": "metal_rust.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.64
+    },
+    "diamond_plate": {
+      "color": "diamond_plate.color",
+      "normal": "diamond_plate.normal",
+      "arm": "diamond_plate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "steel_brushed": {
+      "color": "steel_brushed.color",
+      "normal": "steel_brushed.normal",
+      "arm": "steel_brushed.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.47
+    },
+    "wood_planks": {
+      "color": "wood_planks.color",
+      "normal": "wood_planks.normal",
+      "arm": "wood_planks.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.8,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.65
+    },
+    "wood_crate": {
+      "color": "wood_crate.color",
+      "normal": "wood_crate.normal",
+      "arm": "wood_crate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.72
+    },
+    "plywood": {
+      "color": "plywood.color",
+      "normal": "plywood.normal",
+      "arm": "plywood.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.75
+    },
+    "tiles_white": {
+      "color": "tiles_white.color",
+      "normal": "tiles_white.normal",
+      "arm": "tiles_white.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "8 x 8 tiles per repeat (15 cm tiles)",
+      "meanRoughness": 0.05
+    },
+    "tiles_floor": {
+      "color": "tiles_floor.color",
+      "normal": "tiles_floor.normal",
+      "arm": "tiles_floor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.51
+    },
+    "carpet": {
+      "color": "carpet.color",
+      "normal": "carpet.normal",
+      "arm": "carpet.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.2,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "carpet",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.88
+    },
+    "drywall": {
+      "color": "drywall.color",
+      "normal": "drywall.normal",
+      "arm": "drywall.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 2.5,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 0.5,
+      "surface": "concrete",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.79
+    },
+    "ceiling_tiles": {
+      "color": "ceiling_tiles.color",
+      "normal": "ceiling_tiles.normal",
+      "arm": "ceiling_tiles.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 3.6,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "6 x 6 panels per repeat (60 cm panels)",
+      "meanRoughness": 0.69
+    },
+    "glass": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.05,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#9fb7c2",
+      "transparent": true,
+      "alphaTest": 0,
+      "opacity": 0.28,
+      "depthWrite": false,
+      "envMapIntensity": 1.5
+    },
+    "chainlink": {
+      "color": "chainlink.color",
+      "normal": "chainlink.normal",
+      "arm": "chainlink.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0.4,
+      "side": "double",
+      "alphaInColor": true,
+      "meanRoughness": 0.45
+    },
+    "metal_grate": {
+      "color": "metal_grate.color",
+      "normal": "metal_grate.normal",
+      "arm": "metal_grate.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "grate",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0.5,
+      "side": "double",
+      "alphaInColor": true,
+      "meanRoughness": 0.35
+    },
+    "rubber": {
+      "color": "rubber.color",
+      "normal": "rubber.normal",
+      "arm": "rubber.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.75,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.59
+    },
+    "plastic": {
+      "color": "plastic.color",
+      "normal": "plastic.normal",
+      "arm": "plastic.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "white: tint with variant()",
+      "meanRoughness": 0.4
+    },
+    "fabric": {
+      "color": "fabric.color",
+      "normal": "fabric.normal",
+      "arm": "fabric.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.6,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "carpet",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "light grey weave: tint with variant()",
+      "meanRoughness": 0.73
+    },
+    "cardboard": {
+      "color": "cardboard.color",
+      "normal": "cardboard.normal",
+      "arm": "cardboard.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "wood",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.64
+    },
+    "tarp": {
+      "color": "tarp.color",
+      "normal": "tarp.normal",
+      "arm": "tarp.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "side": "double",
+      "note": "blue woven poly tarp",
+      "meanRoughness": 0.84
+    },
+    "container_side": {
+      "color": "container_side.color",
+      "normal": "container_side.normal",
+      "arm": "container_side.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.94,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "extra (not in the canonical list): painted corrugated shipping-container wall, neutral grey, tint with variant(); corrugations run vertically, one repeat = 1.94 m",
+      "meanRoughness": 0.67
+    },
+    "screen": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#05080b",
+      "transparent": false,
+      "alphaTest": 0,
+      "envMapIntensity": 1.2
+    },
+    "chrome": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.07,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#e6ebee",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "copper": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.32,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#c27c4e",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "ceramic": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 0.12,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "tile",
+      "tint": "#ebe9e2",
+      "transparent": false,
+      "alphaTest": 0
+    },
+    "emissive": {
+      "color": null,
+      "normal": null,
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "unlit": true,
+      "emissiveColor": "#ffffff",
+      "emissiveIntensity": 1
+    },
+    "robot_armor": {
+      "color": "robot_armor.color",
+      "normal": "robot_armor.normal",
+      "arm": "robot_armor.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 0.6,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "off-white armour paint",
+      "meanRoughness": 0.47
+    },
+    "robot_dark": {
+      "color": "robot_dark.color",
+      "normal": "robot_dark.normal",
+      "arm": "robot_dark.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.35
+    },
+    "robot_joint": {
+      "color": "robot_joint.color",
+      "normal": "robot_joint.normal",
+      "arm": "robot_joint.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.8,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.37
+    },
+    "gun_polymer": {
+      "color": "gun_polymer.color",
+      "normal": "gun_polymer.normal",
+      "arm": "gun_polymer.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.4,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "plastic",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.39
+    },
+    "gun_metal": {
+      "color": "gun_metal.color",
+      "normal": "gun_metal.normal",
+      "arm": "gun_metal.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.5,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "meanRoughness": 0.2
+    },
+    "hazard_stripes": {
+      "color": "hazard_stripes.color",
+      "normal": "hazard_stripes.normal",
+      "arm": "hazard_stripes.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 0.6,
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": 1,
+      "surface": "metal",
+      "tint": "#ffffff",
+      "transparent": false,
+      "alphaTest": 0,
+      "note": "generated: worn yellow / black paint on steel; two stripe pairs per repeat at 45 degrees (10.6 cm stripes at tile 0.6)"
+    },
+    "water": {
+      "color": null,
+      "normal": "water.normal",
+      "arm": null,
+      "emissive": null,
+      "alpha": null,
+      "tile": 7,
+      "roughness": 0.06,
+      "metalness": 0,
+      "normalScale": 0.7,
+      "surface": "water",
+      "tint": "#0b1c24",
+      "transparent": true,
+      "alphaTest": 0,
+      "opacity": 0.92,
+      "envMapIntensity": 1.6,
+      "note": "generated tileable ripple normal map only; scroll two copies at different scales and directions. tint is the deep-water colour."
+    },
+    "glass_dirty": {
+      "color": "glass_dirty.color",
+      "normal": null,
+      "arm": "glass_dirty.arm",
+      "emissive": null,
+      "alpha": null,
+      "tile": 1.3,
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 1,
+      "surface": "glass",
+      "tint": "#ffffff",
+      "transparent": true,
+      "alphaTest": 0,
+      "alphaInColor": true,
+      "opacity": 1,
+      "depthWrite": false,
+      "envMapIntensity": 1.3,
+      "note": "alpha in the colour map: 0.26 on clean glass rising to about 0.75 where dust sits; roughness follows the dust"
+    }
+  },
+  "models": {
+    "pallet_01": {
+      "src": "models/pallet_01.glb",
+      "group": "core",
+      "size": [
+        1.207,
+        0.134,
+        1.006
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "street",
+        "waterfront",
+        "pallet",
+        "wood",
+        "stackable"
+      ],
+      "bounds": {
+        "min": [
+          -0.604,
+          0,
+          -0.505
+        ],
+        "max": [
+          0.603,
+          0.134,
+          0.501
+        ]
+      },
+      "origin": "ground",
+      "tris": 156,
+      "materials": 1,
+      "title": "Wooden pallet",
+      "source": "generated",
+      "note": "1.2 x 1.0 m stringer pallet, 0.134 m high: stack with a 0.134 m step"
+    },
+    "traffic_cone_01": {
+      "src": "models/traffic_cone_01.glb",
+      "group": "core",
+      "size": [
+        0.37,
+        0.71,
+        0.37
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "garage",
+        "construction",
+        "cone",
+        "physics"
+      ],
+      "bounds": {
+        "min": [
+          -0.185,
+          0,
+          -0.185
+        ],
+        "max": [
+          0.185,
+          0.71,
+          0.185
+        ]
+      },
+      "origin": "ground",
+      "tris": 324,
+      "materials": 1,
+      "title": "Traffic cone",
+      "source": "generated",
+      "note": "0.71 m cone, two reflective bands, black base"
+    },
+    "locker_01": {
+      "src": "models/locker_01.glb",
+      "group": "late",
+      "size": [
+        0.9,
+        1.831,
+        0.47
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "warehouse",
+        "substation",
+        "garage",
+        "locker",
+        "furniture"
+      ],
+      "bounds": {
+        "min": [
+          -0.45,
+          0,
+          -0.24
+        ],
+        "max": [
+          0.45,
+          1.831,
+          0.23
+        ]
+      },
+      "origin": "ground",
+      "tris": 72,
+      "materials": 1,
+      "title": "Steel lockers, bank of three",
+      "source": "generated",
+      "note": "three closed doors, 0.9 m wide; place rows side by side"
+    },
+    "cable_spool_01": {
+      "src": "models/cable_spool_01.glb",
+      "group": "late",
+      "size": [
+        0.85,
+        1.24,
+        1.24
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "substation",
+        "waterfront",
+        "construction",
+        "cable",
+        "spool",
+        "kit:cable_reel"
+      ],
+      "bounds": {
+        "min": [
+          -0.425,
+          0,
+          -0.62
+        ],
+        "max": [
+          0.425,
+          1.24,
+          0.62
+        ]
+      },
+      "origin": "ground",
+      "tris": 5344,
+      "materials": 3,
+      "title": "Cable spool",
+      "source": "generated",
+      "note": "stands on its rims with the axle along X; 1.24 m diameter, 0.81 m wide"
+    },
+    "tree_street_01": {
+      "src": "models/tree_street_01.glb",
+      "group": "core",
+      "size": [
+        7.328,
+        9.24,
+        6.994
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -3.722,
+          -0.002,
+          -3.276
+        ],
+        "max": [
+          3.605,
+          9.239,
+          3.718
+        ]
+      },
+      "origin": "trunk",
+      "tris": 3930,
+      "materials": 2,
+      "title": "Street tree, broad crown",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.25,
+        "height": 2.7
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    },
+    "tree_street_02": {
+      "src": "models/tree_street_02.glb",
+      "group": "late",
+      "size": [
+        6.447,
+        9.589,
+        6.2
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -3.972,
+          -0.005,
+          -3.258
+        ],
+        "max": [
+          2.474,
+          9.585,
+          2.942
+        ]
+      },
+      "origin": "trunk",
+      "tris": 3930,
+      "materials": 2,
+      "title": "Street tree, upright crown",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.213,
+        "height": 3.1
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    },
+    "tree_young_01": {
+      "src": "models/tree_young_01.glb",
+      "group": "late",
+      "size": [
+        3.039,
+        4.522,
+        3.296
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "park",
+        "tree",
+        "vegetation"
+      ],
+      "bounds": {
+        "min": [
+          -1.525,
+          -0.001,
+          -1.611
+        ],
+        "max": [
+          1.513,
+          4.521,
+          1.684
+        ]
+      },
+      "origin": "trunk",
+      "tris": 1738,
+      "materials": 2,
+      "title": "Young street tree",
+      "source": "generated",
+      "trunk": {
+        "radius": 0.063,
+        "height": 1.9
+      },
+      "note": "generated tree, trunk base at the origin: collide only with the trunk (trunk.radius, trunk.height in metres); leaf cards are alpha-tested and carry both faces, so the material stays single-sided"
+    },
+    "barrel_01": {
+      "src": "models/barrel_01.glb",
+      "group": "core",
+      "size": [
+        0.563,
+        0.88,
+        0.563
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "industrial",
+        "container",
+        "barrel",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.282,
+          0,
+          -0.282
+        ],
+        "max": [
+          0.282,
+          0.88,
+          0.282
+        ]
+      },
+      "origin": "ground",
+      "tris": 2682,
+      "materials": 1,
+      "title": "Barrel_01",
+      "source": "Barrel_01"
+    },
+    "barrel_02": {
+      "src": "models/barrel_02.glb",
+      "group": "late",
+      "size": [
+        0.488,
+        0.88,
+        0.485
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "waterfront",
+        "container",
+        "barrel",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.244,
+          0,
+          -0.242
+        ],
+        "max": [
+          0.244,
+          0.88,
+          0.242
+        ]
+      },
+      "origin": "ground",
+      "tris": 2688,
+      "materials": 1,
+      "title": "Barrel 02",
+      "source": "Barrel_02"
+    },
+    "barrel_03": {
+      "src": "models/barrel_03.glb",
+      "group": "late",
+      "size": [
+        0.634,
+        0.93,
+        0.639
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "container",
+        "barrel"
+      ],
+      "bounds": {
+        "min": [
+          -0.317,
+          0,
+          -0.319
+        ],
+        "max": [
+          0.317,
+          0.93,
+          0.319
+        ]
+      },
+      "origin": "ground",
+      "tris": 1473,
+      "materials": 1,
+      "title": "Barrel 03",
+      "source": "barrel_03"
+    },
+    "crate_plastic_01": {
+      "src": "models/crate_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.506,
+        0.254,
+        0.406
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "container",
+        "crate",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.253,
+          0,
+          -0.203
+        ],
+        "max": [
+          0.253,
+          0.254,
+          0.203
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Plastic Crate 02",
+      "source": "plastic_crate_02"
+    },
+    "container_plastic_01": {
+      "src": "models/container_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.457,
+        0.419,
+        0.631
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "container",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.229,
+          0,
+          -0.316
+        ],
+        "max": [
+          0.229,
+          0.419,
+          0.316
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Industrial Plastic Container",
+      "source": "industrial_pastic_container"
+    },
+    "container_plastic_02": {
+      "src": "models/container_plastic_02.glb",
+      "group": "late",
+      "size": [
+        0.895,
+        0.43,
+        0.626
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "office",
+        "container",
+        "plastic"
+      ],
+      "bounds": {
+        "min": [
+          -0.448,
+          0,
+          -0.313
+        ],
+        "max": [
+          0.448,
+          0.43,
+          0.313
+        ]
+      },
+      "origin": "ground",
+      "tris": 4070,
+      "materials": 1,
+      "title": "Plastic Container",
+      "source": "plastic_container"
+    },
+    "cardboard_box_01": {
+      "src": "models/cardboard_box_01.glb",
+      "group": "core",
+      "size": [
+        0.387,
+        0.342,
+        0.516
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "warehouse",
+        "storefront",
+        "container",
+        "cardboard"
+      ],
+      "bounds": {
+        "min": [
+          -0.193,
+          0,
+          -0.258
+        ],
+        "max": [
+          0.193,
+          0.342,
+          0.258
+        ]
+      },
+      "origin": "ground",
+      "tris": 3500,
+      "materials": 1,
+      "title": "Cardboard Box 01",
+      "source": "cardboard_box_01"
+    },
+    "cement_bag_01": {
+      "src": "models/cement_bag_01.glb",
+      "group": "late",
+      "size": [
+        0.462,
+        0.18,
+        0.7
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "construction"
+      ],
+      "bounds": {
+        "min": [
+          -0.231,
+          0,
+          -0.35
+        ],
+        "max": [
+          0.231,
+          0.18,
+          0.35
+        ]
+      },
+      "origin": "ground",
+      "tris": 844,
+      "materials": 1,
+      "title": "Cement Bag",
+      "source": "cement_bag"
+    },
+    "barrier_concrete_01": {
+      "src": "models/barrier_concrete_01.glb",
+      "group": "core",
+      "size": [
+        1.544,
+        0.83,
+        0.639
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "barrier",
+        "cover",
+        "concrete"
+      ],
+      "bounds": {
+        "min": [
+          -0.772,
+          0,
+          -0.319
+        ],
+        "max": [
+          0.772,
+          0.83,
+          0.319
+        ]
+      },
+      "origin": "ground",
+      "tris": 3200,
+      "materials": 1,
+      "title": "Concrete Road Barrier",
+      "source": "concrete_road_barrier"
+    },
+    "barrier_concrete_02": {
+      "src": "models/barrier_concrete_02.glb",
+      "group": "late",
+      "size": [
+        1.564,
+        1.111,
+        0.442
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "barrier",
+        "cover",
+        "concrete"
+      ],
+      "bounds": {
+        "min": [
+          -0.782,
+          0,
+          -0.221
+        ],
+        "max": [
+          0.782,
+          1.111,
+          0.221
+        ]
+      },
+      "origin": "ground",
+      "tris": 3200,
+      "materials": 1,
+      "title": "Concrete Road Barrier 02",
+      "source": "concrete_road_barrier_02"
+    },
+    "street_lamp_01": {
+      "src": "models/street_lamp_01.glb",
+      "group": "core",
+      "size": [
+        0.703,
+        3.871,
+        0.386
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "waterfront",
+        "light",
+        "lamp_post"
+      ],
+      "bounds": {
+        "min": [
+          -0.352,
+          0,
+          -0.193
+        ],
+        "max": [
+          0.352,
+          3.871,
+          0.193
+        ]
+      },
+      "origin": "ground",
+      "tris": 6998,
+      "materials": 2,
+      "title": "Street Lamp 01",
+      "source": "street_lamp_01"
+    },
+    "wall_lantern_01": {
+      "src": "models/wall_lantern_01.glb",
+      "group": "late",
+      "size": [
+        0.385,
+        1.674,
+        0.806
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "light",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.193,
+          -0.395,
+          0
+        ],
+        "max": [
+          0.192,
+          1.28,
+          0.806
+        ]
+      },
+      "origin": "source",
+      "tris": 4999,
+      "materials": 2,
+      "title": "Street Lamp 02",
+      "source": "street_lamp_02"
+    },
+    "trash_can_01": {
+      "src": "models/trash_can_01.glb",
+      "group": "core",
+      "size": [
+        0.778,
+        0.906,
+        0.556
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "alley",
+        "trash"
+      ],
+      "bounds": {
+        "min": [
+          -0.389,
+          0,
+          -0.278
+        ],
+        "max": [
+          0.389,
+          0.906,
+          0.278
+        ]
+      },
+      "origin": "ground",
+      "tris": 6428,
+      "materials": 1,
+      "title": "Metal Trash Can",
+      "source": "metal_trash_can"
+    },
+    "trash_can_02": {
+      "src": "models/trash_can_02.glb",
+      "group": "late",
+      "size": [
+        0.773,
+        0.906,
+        0.549
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "alley",
+        "trash",
+        "rusty"
+      ],
+      "bounds": {
+        "min": [
+          -0.387,
+          0,
+          -0.275
+        ],
+        "max": [
+          0.387,
+          0.906,
+          0.275
+        ]
+      },
+      "origin": "ground",
+      "tris": 7532,
+      "materials": 1,
+      "title": "Metal Trash Can",
+      "source": "metal_trash_can"
+    },
+    "trash_bag_01": {
+      "src": "models/trash_bag_01.glb",
+      "group": "core",
+      "size": [
+        0.528,
+        0.575,
+        0.463
+      ],
+      "collide": "hull",
+      "tags": [
+        "street",
+        "alley",
+        "trash"
+      ],
+      "bounds": {
+        "min": [
+          -0.264,
+          0,
+          -0.231
+        ],
+        "max": [
+          0.264,
+          0.575,
+          0.231
+        ]
+      },
+      "origin": "ground",
+      "tris": 3000,
+      "materials": 1,
+      "title": "Trashbag",
+      "source": "trashbag"
+    },
+    "hydrant_01": {
+      "src": "models/hydrant_01.glb",
+      "group": "core",
+      "size": [
+        0.275,
+        0.799,
+        0.317
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "hydrant"
+      ],
+      "bounds": {
+        "min": [
+          -0.137,
+          0,
+          -0.159
+        ],
+        "max": [
+          0.137,
+          0.799,
+          0.159
+        ]
+      },
+      "origin": "ground",
+      "tris": 6964,
+      "materials": 1,
+      "title": "Fire Hydrant",
+      "source": "fire_hydrant"
+    },
+    "utility_box_01": {
+      "src": "models/utility_box_01.glb",
+      "group": "core",
+      "size": [
+        0.52,
+        1.12,
+        0.432
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "substation",
+        "electrical",
+        "utility"
+      ],
+      "bounds": {
+        "min": [
+          -0.26,
+          0,
+          -0.216
+        ],
+        "max": [
+          0.26,
+          1.12,
+          0.216
+        ]
+      },
+      "origin": "ground",
+      "tris": 4404,
+      "materials": 1,
+      "title": "Utility Box 01",
+      "source": "utility_box_01"
+    },
+    "utility_box_02": {
+      "src": "models/utility_box_02.glb",
+      "group": "late",
+      "size": [
+        0.92,
+        1.12,
+        0.432
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "substation",
+        "electrical",
+        "utility"
+      ],
+      "bounds": {
+        "min": [
+          -0.46,
+          0,
+          -0.216
+        ],
+        "max": [
+          0.46,
+          1.12,
+          0.216
+        ]
+      },
+      "origin": "ground",
+      "tris": 6268,
+      "materials": 1,
+      "title": "Utility Box 02",
+      "source": "utility_box_02"
+    },
+    "power_box_01": {
+      "src": "models/power_box_01.glb",
+      "group": "late",
+      "size": [
+        0.461,
+        0.503,
+        0.399
+      ],
+      "collide": "none",
+      "tags": [
+        "substation",
+        "warehouse",
+        "electrical",
+        "wall_mounted",
+        "breaker_panel"
+      ],
+      "bounds": {
+        "min": [
+          -0.286,
+          -0.252,
+          -0.047
+        ],
+        "max": [
+          0.175,
+          0.252,
+          0.352
+        ]
+      },
+      "origin": "source",
+      "tris": 6000,
+      "materials": 1,
+      "title": "Power Box 01",
+      "source": "power_box_01"
+    },
+    "bench_01": {
+      "src": "models/bench_01.glb",
+      "group": "core",
+      "size": [
+        2.452,
+        0.867,
+        0.67
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "waterfront",
+        "seating",
+        "bench"
+      ],
+      "bounds": {
+        "min": [
+          -1.226,
+          0,
+          -0.335
+        ],
+        "max": [
+          1.226,
+          0.867,
+          0.335
+        ]
+      },
+      "origin": "ground",
+      "tris": 6998,
+      "materials": 3,
+      "title": "Modular Street Seating",
+      "source": "modular_street_seating"
+    },
+    "car_covered_01": {
+      "src": "models/car_covered_01.glb",
+      "group": "core",
+      "size": [
+        1.789,
+        1.411,
+        4.38
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "garage",
+        "vehicle",
+        "car",
+        "cover"
+      ],
+      "bounds": {
+        "min": [
+          -0.894,
+          0,
+          -2.19
+        ],
+        "max": [
+          0.894,
+          1.411,
+          2.19
+        ]
+      },
+      "origin": "ground",
+      "tris": 12592,
+      "materials": 1,
+      "title": "Covered Car",
+      "source": "covered_car"
+    },
+    "fire_escape_kit": {
+      "src": "models/fire_escape_kit.glb",
+      "group": "late",
+      "size": [
+        4.894,
+        6.466,
+        1.657
+      ],
+      "collide": "mesh",
+      "tags": [
+        "kit",
+        "street",
+        "alley",
+        "rooftop",
+        "fire_escape",
+        "structure"
+      ],
+      "bounds": {
+        "min": [
+          -2.381,
+          -3.565,
+          -1.142
+        ],
+        "max": [
+          2.513,
+          2.901,
+          0.514
+        ]
+      },
+      "origin": "parts",
+      "parts": {
+        "railing_middle": {
+          "size": [
+            4.711,
+            0.984,
+            1.387
+          ],
+          "min": [
+            -2.354,
+            -0.635,
+            -1.112
+          ],
+          "max": [
+            2.358,
+            0.349,
+            0.274
+          ]
+        },
+        "platform_railing": {
+          "size": [
+            2.234,
+            0.986,
+            0.73
+          ],
+          "min": [
+            -0.686,
+            -0.904,
+            -0.25
+          ],
+          "max": [
+            1.548,
+            0.082,
+            0.48
+          ]
+        },
+        "platform_middle": {
+          "size": [
+            4.793,
+            0.772,
+            1.364
+          ],
+          "min": [
+            -2.319,
+            -0.7,
+            -0.85
+          ],
+          "max": [
+            2.474,
+            0.072,
+            0.514
+          ]
+        },
+        "stairs": {
+          "size": [
+            2.995,
+            4.006,
+            1.372
+          ],
+          "min": [
+            -1.662,
+            -2.403,
+            -1.142
+          ],
+          "max": [
+            1.333,
+            1.603,
+            0.229
+          ]
+        },
+        "ladder_bottom": {
+          "size": [
+            0.775,
+            6.466,
+            0.064
+          ],
+          "min": [
+            -0.387,
+            -3.565,
+            -0.039
+          ],
+          "max": [
+            0.388,
+            2.901,
+            0.026
+          ]
+        },
+        "railing_bottom": {
+          "size": [
+            4.711,
+            0.984,
+            1.408
+          ],
+          "min": [
+            -2.381,
+            -0.689,
+            -1.126
+          ],
+          "max": [
+            2.33,
+            0.295,
+            0.282
+          ]
+        },
+        "platform_bottom": {
+          "size": [
+            4.793,
+            0.772,
+            1.364
+          ],
+          "min": [
+            -2.28,
+            -0.695,
+            -0.892
+          ],
+          "max": [
+            2.513,
+            0.077,
+            0.472
+          ]
+        }
+      },
+      "tris": 11322,
+      "materials": 2,
+      "title": "Modular Fire Escape",
+      "source": "modular_fire_escape",
+      "note": "kit of loose parts, each at its own origin under a named node: take one with scene.getObjectByName(part). Do not place the whole scene."
+    },
+    "pipes_kit": {
+      "src": "models/pipes_kit.glb",
+      "group": "late",
+      "size": [
+        0.607,
+        1.955,
+        0.308
+      ],
+      "collide": "none",
+      "tags": [
+        "kit",
+        "industrial",
+        "substation",
+        "warehouse",
+        "pipes"
+      ],
+      "bounds": {
+        "min": [
+          -0.307,
+          -0.977,
+          -0.103
+        ],
+        "max": [
+          0.299,
+          0.977,
+          0.204
+        ]
+      },
+      "origin": "parts",
+      "parts": {
+        "pipe01": {
+          "size": [
+            0.207,
+            0.859,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.43,
+            -0.103
+          ],
+          "max": [
+            0.104,
+            0.43,
+            0.103
+          ]
+        },
+        "pipe02": {
+          "size": [
+            0.207,
+            1.955,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.977,
+            -0.103
+          ],
+          "max": [
+            0.104,
+            0.977,
+            0.103
+          ]
+        },
+        "pipe03": {
+          "size": [
+            0.599,
+            1.314,
+            0.206
+          ],
+          "min": [
+            -0.307,
+            -0.67,
+            -0.103
+          ],
+          "max": [
+            0.291,
+            0.644,
+            0.104
+          ]
+        },
+        "pipe05": {
+          "size": [
+            0.598,
+            0.433,
+            0.206
+          ],
+          "min": [
+            -0.299,
+            -0.216,
+            -0.103
+          ],
+          "max": [
+            0.299,
+            0.216,
+            0.103
+          ]
+        },
+        "pipe06": {
+          "size": [
+            0.309,
+            0.358,
+            0.206
+          ],
+          "min": [
+            -0.104,
+            -0.179,
+            -0.103
+          ],
+          "max": [
+            0.205,
+            0.179,
+            0.103
+          ]
+        },
+        "pipe07": {
+          "size": [
+            0.357,
+            0.411,
+            0.206
+          ],
+          "min": [
+            -0.178,
+            -0.206,
+            -0.103
+          ],
+          "max": [
+            0.178,
+            0.205,
+            0.103
+          ]
+        },
+        "pipe08": {
+          "size": [
+            0.266,
+            0.379,
+            0.308
+          ],
+          "min": [
+            -0.104,
+            -0.189,
+            -0.103
+          ],
+          "max": [
+            0.163,
+            0.19,
+            0.204
+          ]
+        },
+        "pipe04": {
+          "size": [
+            0.424,
+            0.445,
+            0.206
+          ],
+          "min": [
+            -0.297,
+            -0.19,
+            -0.103
+          ],
+          "max": [
+            0.127,
+            0.254,
+            0.103
+          ]
+        }
+      },
+      "tris": 12340,
+      "materials": 2,
+      "title": "Modular Industrial Pipes 01",
+      "source": "modular_industrial_pipes_01",
+      "note": "kit of loose pipe sections, bends and a valve, each at its own origin under a named node: take one with scene.getObjectByName(part). Do not place the whole scene."
+    },
+    "shutter_door_01": {
+      "src": "models/shutter_door_01.glb",
+      "group": "core",
+      "size": [
+        1.08,
+        2.4,
+        0.3
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "garage",
+        "door",
+        "shutter"
+      ],
+      "bounds": {
+        "min": [
+          -0.54,
+          0,
+          -0.001
+        ],
+        "max": [
+          0.54,
+          2.4,
+          0.299
+        ]
+      },
+      "origin": "source",
+      "tris": 552,
+      "materials": 1,
+      "title": "Rollershutter Door",
+      "source": "rollershutter_door"
+    },
+    "shutter_door_02": {
+      "src": "models/shutter_door_02.glb",
+      "group": "late",
+      "size": [
+        1.08,
+        2.4,
+        0.3
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "alley",
+        "door",
+        "shutter",
+        "graffiti"
+      ],
+      "bounds": {
+        "min": [
+          -0.54,
+          0,
+          -0.001
+        ],
+        "max": [
+          0.54,
+          2.4,
+          0.299
+        ]
+      },
+      "origin": "source",
+      "tris": 552,
+      "materials": 1,
+      "title": "Rollershutter Door",
+      "source": "rollershutter_door"
+    },
+    "bush_01": {
+      "src": "models/bush_01.glb",
+      "group": "late",
+      "size": [
+        1.025,
+        1.024,
+        0.716
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.512,
+          0,
+          -0.358
+        ],
+        "max": [
+          0.512,
+          1.024,
+          0.358
+        ]
+      },
+      "origin": "ground",
+      "tris": 13893,
+      "materials": 2,
+      "title": "Searsia Lucida",
+      "source": "searsia_lucida"
+    },
+    "bush_02": {
+      "src": "models/bush_02.glb",
+      "group": "late",
+      "size": [
+        0.382,
+        0.787,
+        0.325
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.191,
+          0,
+          -0.162
+        ],
+        "max": [
+          0.191,
+          0.787,
+          0.162
+        ]
+      },
+      "origin": "ground",
+      "tris": 6302,
+      "materials": 2,
+      "title": "Searsia Lucida",
+      "source": "searsia_lucida"
+    },
+    "potted_plant_01": {
+      "src": "models/potted_plant_01.glb",
+      "group": "late",
+      "size": [
+        0.701,
+        0.84,
+        0.656
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "office",
+        "storefront",
+        "vegetation",
+        "plant"
+      ],
+      "bounds": {
+        "min": [
+          -0.35,
+          0,
+          -0.328
+        ],
+        "max": [
+          0.35,
+          0.84,
+          0.328
+        ]
+      },
+      "origin": "ground",
+      "tris": 11972,
+      "materials": 2,
+      "title": "Potted Plant 02",
+      "source": "potted_plant_02"
+    },
+    "tyre_01": {
+      "src": "models/tyre_01.glb",
+      "group": "core",
+      "size": [
+        0.6,
+        0.6,
+        0.165
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "street",
+        "garage",
+        "tyre",
+        "rubber"
+      ],
+      "bounds": {
+        "min": [
+          -0.3,
+          0,
+          -0.082
+        ],
+        "max": [
+          0.3,
+          0.6,
+          0.082
+        ]
+      },
+      "origin": "ground",
+      "tris": 2880,
+      "materials": 1,
+      "title": "Old Tyre",
+      "source": "old_tyre"
+    },
+    "gas_cylinder_01": {
+      "src": "models/gas_cylinder_01.glb",
+      "group": "late",
+      "size": [
+        0.337,
+        0.554,
+        0.337
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "gas",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.169,
+          0,
+          -0.169
+        ],
+        "max": [
+          0.169,
+          0.554,
+          0.169
+        ]
+      },
+      "origin": "ground",
+      "tris": 5238,
+      "materials": 1,
+      "title": "Propane Tank",
+      "source": "propane_tank"
+    },
+    "gas_cylinder_02": {
+      "src": "models/gas_cylinder_02.glb",
+      "group": "late",
+      "size": [
+        0.41,
+        0.642,
+        0.409
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "gas",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.205,
+          0,
+          -0.205
+        ],
+        "max": [
+          0.205,
+          0.642,
+          0.205
+        ]
+      },
+      "origin": "ground",
+      "tris": 4500,
+      "materials": 1,
+      "title": "Small Lpg Tank",
+      "source": "small_lpg_tank"
+    },
+    "welding_cart_01": {
+      "src": "models/welding_cart_01.glb",
+      "group": "late",
+      "size": [
+        0.837,
+        1.563,
+        0.655
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "gas",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.418,
+          0,
+          -0.327
+        ],
+        "max": [
+          0.418,
+          1.563,
+          0.327
+        ]
+      },
+      "origin": "ground",
+      "tris": 9095,
+      "materials": 2,
+      "title": "Portable Welding Cart",
+      "source": "portable_welding_cart"
+    },
+    "jerrycan_01": {
+      "src": "models/jerrycan_01.glb",
+      "group": "late",
+      "size": [
+        0.35,
+        0.455,
+        0.172
+      ],
+      "collide": "box",
+      "tags": [
+        "garage",
+        "industrial",
+        "fuel",
+        "hazard"
+      ],
+      "bounds": {
+        "min": [
+          -0.175,
+          0,
+          -0.086
+        ],
+        "max": [
+          0.175,
+          0.455,
+          0.086
+        ]
+      },
+      "origin": "ground",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Metal Jerrycan",
+      "source": "metal_jerrycan"
+    },
+    "hand_truck_01": {
+      "src": "models/hand_truck_01.glb",
+      "group": "late",
+      "size": [
+        0.593,
+        1.402,
+        0.692
+      ],
+      "collide": "hull",
+      "tags": [
+        "warehouse",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.297,
+          0,
+          -0.346
+        ],
+        "max": [
+          0.297,
+          1.402,
+          0.346
+        ]
+      },
+      "origin": "ground",
+      "tris": 6000,
+      "materials": 1,
+      "title": "Hand Truck",
+      "source": "hand_truck"
+    },
+    "ladder_01": {
+      "src": "models/ladder_01.glb",
+      "group": "late",
+      "size": [
+        0.662,
+        2.134,
+        0.178
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "warehouse",
+        "ladder"
+      ],
+      "bounds": {
+        "min": [
+          -0.331,
+          0,
+          -0.089
+        ],
+        "max": [
+          0.331,
+          2.134,
+          0.089
+        ]
+      },
+      "origin": "ground",
+      "tris": 6989,
+      "materials": 1,
+      "title": "Ladder Sectioned 01",
+      "source": "ladder_sectioned_01"
+    },
+    "ladder_wood_01": {
+      "src": "models/ladder_wood_01.glb",
+      "group": "late",
+      "size": [
+        0.99,
+        1.722,
+        0.618
+      ],
+      "collide": "hull",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "ladder",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.495,
+          0,
+          -0.309
+        ],
+        "max": [
+          0.495,
+          1.722,
+          0.309
+        ]
+      },
+      "origin": "ground",
+      "tris": 6126,
+      "materials": 1,
+      "title": "Wooden Ladder 02",
+      "source": "wooden_ladder_02"
+    },
+    "toolbox_01": {
+      "src": "models/toolbox_01.glb",
+      "group": "late",
+      "size": [
+        0.4,
+        0.305,
+        0.271
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.2,
+          0,
+          -0.135
+        ],
+        "max": [
+          0.2,
+          0.305,
+          0.135
+        ]
+      },
+      "origin": "ground",
+      "tris": 4999,
+      "materials": 1,
+      "title": "Metal Toolbox",
+      "source": "metal_toolbox"
+    },
+    "tool_chest_01": {
+      "src": "models/tool_chest_01.glb",
+      "group": "late",
+      "size": [
+        0.685,
+        0.652,
+        0.407
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools"
+      ],
+      "bounds": {
+        "min": [
+          -0.343,
+          0,
+          -0.204
+        ],
+        "max": [
+          0.343,
+          0.652,
+          0.204
+        ]
+      },
+      "origin": "ground",
+      "tris": 5999,
+      "materials": 1,
+      "title": "Metal Tool Chest",
+      "source": "metal_tool_chest"
+    },
+    "tool_cart_01": {
+      "src": "models/tool_cart_01.glb",
+      "group": "late",
+      "size": [
+        1.273,
+        0.965,
+        0.753
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "tools",
+        "cart"
+      ],
+      "bounds": {
+        "min": [
+          -0.637,
+          0,
+          -0.376
+        ],
+        "max": [
+          0.637,
+          0.965,
+          0.376
+        ]
+      },
+      "origin": "ground",
+      "tris": 7999,
+      "materials": 1,
+      "title": "Tool Cart",
+      "source": "tool_cart"
+    },
+    "storage_cart_01": {
+      "src": "models/storage_cart_01.glb",
+      "group": "late",
+      "size": [
+        1.601,
+        1.377,
+        1.102
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "industrial",
+        "cart"
+      ],
+      "bounds": {
+        "min": [
+          -0.801,
+          0,
+          -0.551
+        ],
+        "max": [
+          0.801,
+          1.377,
+          0.551
+        ]
+      },
+      "origin": "ground",
+      "tris": 7000,
+      "materials": 1,
+      "title": "Industrial Storage Cart",
+      "source": "industrial_storage_cart"
+    },
+    "shelves_steel_01": {
+      "src": "models/shelves_steel_01.glb",
+      "group": "late",
+      "size": [
+        1.097,
+        2.141,
+        0.502
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "office",
+        "storefront",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.549,
+          0,
+          -0.251
+        ],
+        "max": [
+          0.549,
+          2.141,
+          0.251
+        ]
+      },
+      "origin": "ground",
+      "tris": 4348,
+      "materials": 1,
+      "title": "Steel Frame Shelves 01",
+      "source": "steel_frame_shelves_01"
+    },
+    "shelves_steel_02": {
+      "src": "models/shelves_steel_02.glb",
+      "group": "late",
+      "size": [
+        2.351,
+        2.312,
+        0.721
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -1.176,
+          0,
+          -0.361
+        ],
+        "max": [
+          1.176,
+          2.312,
+          0.361
+        ]
+      },
+      "origin": "ground",
+      "tris": 8396,
+      "materials": 2,
+      "title": "Steel Frame Shelves 03",
+      "source": "steel_frame_shelves_03"
+    },
+    "rack_metal_01": {
+      "src": "models/rack_metal_01.glb",
+      "group": "late",
+      "size": [
+        0.915,
+        1.9,
+        0.6
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "garage",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.458,
+          0,
+          -0.3
+        ],
+        "max": [
+          0.458,
+          1.9,
+          0.3
+        ]
+      },
+      "origin": "ground",
+      "tris": 6372,
+      "materials": 1,
+      "title": "Worn Metal Rack",
+      "source": "worn_metal_rack"
+    },
+    "crane_overhead_01": {
+      "src": "models/crane_overhead_01.glb",
+      "group": "late",
+      "size": [
+        12.492,
+        5.095,
+        4
+      ],
+      "collide": "none",
+      "tags": [
+        "warehouse",
+        "waterfront",
+        "industrial",
+        "crane",
+        "ceiling_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -6.246,
+          -3.884,
+          -0.955
+        ],
+        "max": [
+          6.246,
+          1.211,
+          3.045
+        ]
+      },
+      "origin": "source",
+      "tris": 15976,
+      "materials": 2,
+      "title": "Overhead Crane",
+      "source": "overhead_crane"
+    },
+    "flood_light_tripod_01": {
+      "src": "models/flood_light_tripod_01.glb",
+      "group": "late",
+      "size": [
+        0.778,
+        1.788,
+        1.282
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "industrial",
+        "street",
+        "light",
+        "work_light"
+      ],
+      "bounds": {
+        "min": [
+          -0.389,
+          0,
+          -0.641
+        ],
+        "max": [
+          0.389,
+          1.788,
+          0.641
+        ]
+      },
+      "origin": "ground",
+      "tris": 8997,
+      "materials": 2,
+      "title": "Flood Lights",
+      "source": "flood_lights"
+    },
+    "lamp_industrial_01": {
+      "src": "models/lamp_industrial_01.glb",
+      "group": "late",
+      "size": [
+        0.55,
+        1.355,
+        0.55
+      ],
+      "collide": "none",
+      "tags": [
+        "warehouse",
+        "garage",
+        "light",
+        "ceiling_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.275,
+          -1.34,
+          -0.275
+        ],
+        "max": [
+          0.275,
+          0.015,
+          0.275
+        ]
+      },
+      "origin": "source",
+      "tris": 5326,
+      "materials": 2,
+      "title": "Hanging Industrial Lamp",
+      "source": "hanging_industrial_lamp"
+    },
+    "lamp_wall_01": {
+      "src": "models/lamp_wall_01.glb",
+      "group": "core",
+      "size": [
+        0.273,
+        0.43,
+        0.14
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "warehouse",
+        "light",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.137,
+          -0.215,
+          0
+        ],
+        "max": [
+          0.137,
+          0.215,
+          0.14
+        ]
+      },
+      "origin": "source",
+      "tris": 4446,
+      "materials": 2,
+      "title": "Industrial Wall Lamp",
+      "source": "industrial_wall_lamp"
+    },
+    "security_camera_01": {
+      "src": "models/security_camera_01.glb",
+      "group": "core",
+      "size": [
+        0.17,
+        0.286,
+        0.554
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "substation",
+        "security",
+        "camera",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.085,
+          -0.025,
+          -0.303
+        ],
+        "max": [
+          0.085,
+          0.261,
+          0.25
+        ]
+      },
+      "origin": "source",
+      "tris": 5000,
+      "materials": 2,
+      "title": "Security Camera 01",
+      "source": "security_camera_01"
+    },
+    "security_camera_02": {
+      "src": "models/security_camera_02.glb",
+      "group": "late",
+      "size": [
+        0.141,
+        0.208,
+        0.394
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "garage",
+        "security",
+        "camera",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.07,
+          -0.044,
+          -0.152
+        ],
+        "max": [
+          0.07,
+          0.164,
+          0.241
+        ]
+      },
+      "origin": "source",
+      "tris": 5000,
+      "materials": 2,
+      "title": "Security Camera 02",
+      "source": "security_camera_02"
+    },
+    "fire_extinguisher_01": {
+      "src": "models/fire_extinguisher_01.glb",
+      "group": "late",
+      "size": [
+        0.28,
+        0.659,
+        0.367
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "office",
+        "warehouse",
+        "garage",
+        "safety"
+      ],
+      "bounds": {
+        "min": [
+          -0.14,
+          0,
+          -0.184
+        ],
+        "max": [
+          0.14,
+          0.659,
+          0.184
+        ]
+      },
+      "origin": "ground",
+      "tris": 5076,
+      "materials": 3,
+      "title": "Korean Fire Extinguisher 01",
+      "source": "korean_fire_extinguisher_01",
+      "note": "source labels were Korean: stand lettering, cylinder label and inspection card repainted in English by build-models.mjs"
+    },
+    "fire_alarm_01": {
+      "src": "models/fire_alarm_01.glb",
+      "group": "late",
+      "size": [
+        0.099,
+        0.144,
+        0.026
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "warehouse",
+        "safety",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.05,
+          -0.077,
+          0
+        ],
+        "max": [
+          0.05,
+          0.066,
+          0.027
+        ]
+      },
+      "origin": "source",
+      "tris": 2705,
+      "materials": 1,
+      "title": "Fire Alarm",
+      "source": "fire_alarm"
+    },
+    "wet_floor_sign_01": {
+      "src": "models/wet_floor_sign_01.glb",
+      "group": "late",
+      "size": [
+        0.3,
+        0.63,
+        0.359
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "garage",
+        "storefront",
+        "sign"
+      ],
+      "bounds": {
+        "min": [
+          -0.15,
+          0,
+          -0.179
+        ],
+        "max": [
+          0.15,
+          0.63,
+          0.179
+        ]
+      },
+      "origin": "ground",
+      "tris": 228,
+      "materials": 1,
+      "title": "Wet Floor Sign 01",
+      "source": "WetFloorSign_01"
+    },
+    "medical_box_01": {
+      "src": "models/medical_box_01.glb",
+      "group": "late",
+      "size": [
+        0.525,
+        0.098,
+        0.35
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "pickup",
+        "medical"
+      ],
+      "bounds": {
+        "min": [
+          -0.263,
+          0,
+          -0.175
+        ],
+        "max": [
+          0.263,
+          0.098,
+          0.175
+        ]
+      },
+      "origin": "ground",
+      "tris": 3718,
+      "materials": 1,
+      "title": "Medical Box",
+      "source": "medical_box"
+    },
+    "desk_metal_01": {
+      "src": "models/desk_metal_01.glb",
+      "group": "late",
+      "size": [
+        2,
+        0.788,
+        0.947
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "substation",
+        "furniture",
+        "desk"
+      ],
+      "bounds": {
+        "min": [
+          -1,
+          0,
+          -0.474
+        ],
+        "max": [
+          1,
+          0.788,
+          0.474
+        ]
+      },
+      "origin": "ground",
+      "tris": 6898,
+      "materials": 1,
+      "title": "Metal Office Desk",
+      "source": "metal_office_desk"
+    },
+    "table_wood_01": {
+      "src": "models/table_wood_01.glb",
+      "group": "late",
+      "size": [
+        1.134,
+        0.8,
+        0.706
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "table"
+      ],
+      "bounds": {
+        "min": [
+          -0.567,
+          0,
+          -0.353
+        ],
+        "max": [
+          0.567,
+          0.8,
+          0.353
+        ]
+      },
+      "origin": "ground",
+      "tris": 196,
+      "materials": 1,
+      "title": "Wooden Table 02",
+      "source": "wooden_table_02"
+    },
+    "picnic_table_01": {
+      "src": "models/picnic_table_01.glb",
+      "group": "late",
+      "size": [
+        2.241,
+        0.746,
+        3.022
+      ],
+      "collide": "box",
+      "tags": [
+        "waterfront",
+        "street",
+        "furniture",
+        "table",
+        "seating"
+      ],
+      "bounds": {
+        "min": [
+          -1.12,
+          0,
+          -1.511
+        ],
+        "max": [
+          1.12,
+          0.746,
+          1.511
+        ]
+      },
+      "origin": "ground",
+      "tris": 5998,
+      "materials": 2,
+      "title": "Wooden Picnic Table",
+      "source": "wooden_picnic_table"
+    },
+    "chair_plastic_01": {
+      "src": "models/chair_plastic_01.glb",
+      "group": "late",
+      "size": [
+        0.642,
+        0.88,
+        0.628
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "storefront",
+        "waterfront",
+        "furniture",
+        "chair"
+      ],
+      "bounds": {
+        "min": [
+          -0.321,
+          0,
+          -0.314
+        ],
+        "max": [
+          0.321,
+          0.88,
+          0.314
+        ]
+      },
+      "origin": "ground",
+      "tris": 3356,
+      "materials": 1,
+      "title": "Plastic Monobloc Chair 01",
+      "source": "plastic_monobloc_chair_01"
+    },
+    "chair_school_01": {
+      "src": "models/chair_school_01.glb",
+      "group": "late",
+      "size": [
+        0.566,
+        1.006,
+        0.675
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "furniture",
+        "chair"
+      ],
+      "bounds": {
+        "min": [
+          -0.283,
+          0,
+          -0.338
+        ],
+        "max": [
+          0.283,
+          1.006,
+          0.338
+        ]
+      },
+      "origin": "ground",
+      "tris": 5072,
+      "materials": 1,
+      "title": "School Chair 01",
+      "source": "SchoolChair_01"
+    },
+    "stool_metal_01": {
+      "src": "models/stool_metal_01.glb",
+      "group": "late",
+      "size": [
+        0.351,
+        0.882,
+        0.354
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "warehouse",
+        "storefront",
+        "furniture",
+        "stool"
+      ],
+      "bounds": {
+        "min": [
+          -0.175,
+          0,
+          -0.177
+        ],
+        "max": [
+          0.175,
+          0.882,
+          0.177
+        ]
+      },
+      "origin": "ground",
+      "tris": 3999,
+      "materials": 1,
+      "title": "Metal Stool 01",
+      "source": "metal_stool_01"
+    },
+    "sofa_01": {
+      "src": "models/sofa_01.glb",
+      "group": "late",
+      "size": [
+        1.807,
+        0.709,
+        0.818
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "sofa"
+      ],
+      "bounds": {
+        "min": [
+          -0.904,
+          0,
+          -0.409
+        ],
+        "max": [
+          0.904,
+          0.709,
+          0.409
+        ]
+      },
+      "origin": "ground",
+      "tris": 2728,
+      "materials": 1,
+      "title": "Sofa 02",
+      "source": "sofa_02"
+    },
+    "drawer_cabinet_01": {
+      "src": "models/drawer_cabinet_01.glb",
+      "group": "late",
+      "size": [
+        1.141,
+        1.881,
+        0.488
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "warehouse",
+        "furniture",
+        "cabinet"
+      ],
+      "bounds": {
+        "min": [
+          -0.571,
+          0,
+          -0.244
+        ],
+        "max": [
+          0.571,
+          1.881,
+          0.244
+        ]
+      },
+      "origin": "ground",
+      "tris": 6997,
+      "materials": 1,
+      "title": "Drawer Cabinet",
+      "source": "drawer_cabinet"
+    },
+    "bookshelf_01": {
+      "src": "models/bookshelf_01.glb",
+      "group": "late",
+      "size": [
+        1.374,
+        2.063,
+        0.581
+      ],
+      "collide": "box",
+      "tags": [
+        "office",
+        "storefront",
+        "furniture",
+        "shelves"
+      ],
+      "bounds": {
+        "min": [
+          -0.687,
+          0,
+          -0.291
+        ],
+        "max": [
+          0.687,
+          2.063,
+          0.291
+        ]
+      },
+      "origin": "ground",
+      "tris": 4999,
+      "materials": 1,
+      "title": "Wooden Bookshelf Worn",
+      "source": "wooden_bookshelf_worn"
+    },
+    "laptop_01": {
+      "src": "models/laptop_01.glb",
+      "group": "late",
+      "size": [
+        0.652,
+        0.543,
+        0.486
+      ],
+      "collide": "none",
+      "tags": [
+        "office",
+        "substation",
+        "electronics",
+        "terminal"
+      ],
+      "bounds": {
+        "min": [
+          -0.326,
+          0,
+          -0.243
+        ],
+        "max": [
+          0.326,
+          0.543,
+          0.243
+        ]
+      },
+      "origin": "ground",
+      "tris": 4997,
+      "materials": 2,
+      "title": "Classic Laptop",
+      "source": "classic_laptop"
+    },
+    "chalkboard_sign_01": {
+      "src": "models/chalkboard_sign_01.glb",
+      "group": "late",
+      "size": [
+        0.92,
+        1.509,
+        0.759
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "street",
+        "sign"
+      ],
+      "bounds": {
+        "min": [
+          -0.46,
+          0,
+          -0.379
+        ],
+        "max": [
+          0.46,
+          1.509,
+          0.379
+        ]
+      },
+      "origin": "ground",
+      "tris": 2372,
+      "materials": 2,
+      "title": "Standing Chalkboard 01",
+      "source": "standing_chalkboard_01"
+    },
+    "lifebuoy_01": {
+      "src": "models/lifebuoy_01.glb",
+      "group": "late",
+      "size": [
+        0.783,
+        0.841,
+        0.155
+      ],
+      "collide": "none",
+      "tags": [
+        "waterfront",
+        "safety",
+        "wall_mounted"
+      ],
+      "bounds": {
+        "min": [
+          -0.39,
+          -0.462,
+          -0.07
+        ],
+        "max": [
+          0.393,
+          0.379,
+          0.084
+        ]
+      },
+      "origin": "source",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Lifebuoy",
+      "source": "lifebuoy"
+    },
+    "buoy_01": {
+      "src": "models/buoy_01.glb",
+      "group": "late",
+      "size": [
+        1.066,
+        2.656,
+        0.952
+      ],
+      "collide": "cylinder",
+      "tags": [
+        "waterfront",
+        "water",
+        "marker"
+      ],
+      "bounds": {
+        "min": [
+          -0.533,
+          0,
+          -0.476
+        ],
+        "max": [
+          0.533,
+          2.656,
+          0.476
+        ]
+      },
+      "origin": "ground",
+      "tris": 7000,
+      "materials": 1,
+      "title": "Ocean Buoy",
+      "source": "ocean_buoy"
+    },
+    "chest_wood_01": {
+      "src": "models/chest_wood_01.glb",
+      "group": "core",
+      "size": [
+        0.529,
+        0.464,
+        1.166
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "street",
+        "container",
+        "crate",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.265,
+          0,
+          -0.583
+        ],
+        "max": [
+          0.265,
+          0.464,
+          0.583
+        ]
+      },
+      "origin": "ground",
+      "tris": 5176,
+      "materials": 1,
+      "title": "Wooden Crate 02",
+      "source": "wooden_crate_02"
+    },
+    "chest_wood_02": {
+      "src": "models/chest_wood_02.glb",
+      "group": "late",
+      "size": [
+        0.825,
+        0.35,
+        0.409
+      ],
+      "collide": "box",
+      "tags": [
+        "warehouse",
+        "container",
+        "crate",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.413,
+          0,
+          -0.204
+        ],
+        "max": [
+          0.413,
+          0.35,
+          0.204
+        ]
+      },
+      "origin": "ground",
+      "tris": 5000,
+      "materials": 1,
+      "title": "Wooden Crate 01",
+      "source": "wooden_crate_01"
+    },
+    "aircon_wall_01": {
+      "src": "models/aircon_wall_01.glb",
+      "group": "core",
+      "size": [
+        0.8,
+        0.928,
+        0.374
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "rooftop",
+        "wall_mounted",
+        "hvac"
+      ],
+      "bounds": {
+        "min": [
+          -0.393,
+          -0.32,
+          -0.216
+        ],
+        "max": [
+          0.407,
+          0.608,
+          0.158
+        ]
+      },
+      "origin": "source",
+      "tris": 5998,
+      "materials": 2,
+      "title": "Exterior Aircon Unit",
+      "source": "exterior_aircon_unit"
+    },
+    "hall_bench_01": {
+      "src": "models/hall_bench_01.glb",
+      "group": "late",
+      "size": [
+        1.165,
+        0.889,
+        0.497
+      ],
+      "collide": "box",
+      "tags": [
+        "storefront",
+        "seating",
+        "bench",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.582,
+          0,
+          -0.248
+        ],
+        "max": [
+          0.582,
+          0.889,
+          0.248
+        ]
+      },
+      "origin": "ground",
+      "tris": 630,
+      "materials": 1,
+      "title": "Painted Wooden Bench",
+      "source": "painted_wooden_bench"
+    },
+    "shrub_dry_01": {
+      "src": "models/shrub_dry_01.glb",
+      "group": "late",
+      "size": [
+        1.767,
+        1.315,
+        2.285
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.883,
+          0,
+          -1.143
+        ],
+        "max": [
+          0.883,
+          1.315,
+          1.143
+        ]
+      },
+      "origin": "ground",
+      "tris": 9234,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02"
+    },
+    "weeds_01": {
+      "src": "models/weeds_01.glb",
+      "group": "late",
+      "size": [
+        0.618,
+        0.46,
+        0.8
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "weeds"
+      ],
+      "bounds": {
+        "min": [
+          -0.309,
+          0,
+          -0.4
+        ],
+        "max": [
+          0.309,
+          0.46,
+          0.4
+        ]
+      },
+      "origin": "ground",
+      "tris": 2593,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02",
+      "note": "the dry shrub at 0.35 scale: pavement and kerb weeds"
+    },
+    "shrub_dry_02": {
+      "src": "models/shrub_dry_02.glb",
+      "group": "late",
+      "size": [
+        1.11,
+        1.506,
+        1.28
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "alley",
+        "waterfront",
+        "vegetation",
+        "shrub"
+      ],
+      "bounds": {
+        "min": [
+          -0.555,
+          0,
+          -0.64
+        ],
+        "max": [
+          0.555,
+          1.506,
+          0.64
+        ]
+      },
+      "origin": "ground",
+      "tris": 5242,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02"
+    },
+    "weeds_02": {
+      "src": "models/weeds_02.glb",
+      "group": "late",
+      "size": [
+        0.389,
+        0.527,
+        0.448
+      ],
+      "collide": "none",
+      "tags": [
+        "street",
+        "vegetation",
+        "weeds"
+      ],
+      "bounds": {
+        "min": [
+          -0.194,
+          0,
+          -0.224
+        ],
+        "max": [
+          0.194,
+          0.527,
+          0.224
+        ]
+      },
+      "origin": "ground",
+      "tris": 1798,
+      "materials": 1,
+      "title": "Shrub 02",
+      "source": "shrub_02",
+      "note": "the dry shrub at 0.35 scale: pavement and kerb weeds"
+    },
+    "planter_wood_01": {
+      "src": "models/planter_wood_01.glb",
+      "group": "late",
+      "size": [
+        0.913,
+        0.425,
+        0.414
+      ],
+      "collide": "box",
+      "tags": [
+        "street",
+        "storefront",
+        "planter",
+        "wood"
+      ],
+      "bounds": {
+        "min": [
+          -0.456,
+          0,
+          -0.207
+        ],
+        "max": [
+          0.456,
+          0.425,
+          0.207
+        ]
+      },
+      "origin": "ground",
+      "tris": 4000,
+      "materials": 1,
+      "title": "Planter Box 01",
+      "source": "planter_box_01"
+    },
+    "generator_portable_01": {
+      "src": "models/generator_portable_01.glb",
+      "group": "late",
+      "size": [
+        0.817,
+        0.575,
+        0.564
+      ],
+      "collide": "box",
+      "tags": [
+        "industrial",
+        "substation",
+        "electrical",
+        "machine"
+      ],
+      "bounds": {
+        "min": [
+          -0.408,
+          0,
+          -0.282
+        ],
+        "max": [
+          0.408,
+          0.575,
+          0.282
+        ]
+      },
+      "origin": "ground",
+      "tris": 9001,
+      "materials": 2,
+      "title": "Portable Generator",
+      "source": "portable_generator"
+    }
+  },
+  "hdri": {
+    "dusk": {
+      "src": "hdri/dusk_1k.hdr",
+      "bg": "hdri/dusk_bg.webp",
+      "group": "core",
+      "sunDir": [
+        -0.5728,
+        0.0399,
+        0.8187
+      ],
+      "sunColor": "#ff9e3f",
+      "medianLuminance": 0.933,
+      "bgExposure": 0.171,
+      "zenith": "#7d83a3",
+      "horizon": "#d6c3b0",
+      "source": "belfast_sunset_puresky",
+      "rotatedDeg": 88,
+      "clampedTo": 44.8
+    },
+    "night": {
+      "src": "hdri/night_1k.hdr",
+      "bg": "hdri/night_bg.webp",
+      "group": "late",
+      "sunDir": [
+        -0.2018,
+        0.6225,
+        0.7562
+      ],
+      "sunColor": "#c5edff",
+      "medianLuminance": 0.298,
+      "bgExposure": 0.117,
+      "zenith": "#282e36",
+      "horizon": "#2e3032",
+      "source": "kloppenheim_07_puresky",
+      "rotatedDeg": 69,
+      "clampedTo": 14.3
+    },
+    "dawn": {
+      "src": "hdri/dawn_1k.hdr",
+      "bg": "hdri/dawn_bg.webp",
+      "group": "late",
+      "sunDir": [
+        0.5727,
+        0.046,
+        0.8185
+      ],
+      "sunColor": "#ff3e01",
+      "medianLuminance": 0.819,
+      "bgExposure": 0.366,
+      "zenith": "#839fbd",
+      "horizon": "#e5ddd5",
+      "source": "qwantani_sunrise_puresky",
+      "rotatedDeg": 19,
+      "clampedTo": 39.3
+    }
+  },
   "audio": {},
-  "fonts": {},
-  "fragments": ["manifest.d/audio.json", "manifest.d/world.json", "manifest.d/characters.json", "manifest.d/ui.json"]
+  "fonts": {
+    "saira_condensed_500": {
+      "src": "fonts/saira-condensed-500.woff2",
+      "family": "Saira Condensed",
+      "weight": 500,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "saira_condensed_600": {
+      "src": "fonts/saira-condensed-600.woff2",
+      "family": "Saira Condensed",
+      "weight": 600,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "saira_condensed_700": {
+      "src": "fonts/saira-condensed-700.woff2",
+      "family": "Saira Condensed",
+      "weight": 700,
+      "style": "normal",
+      "use": "display: titles, HUD labels"
+    },
+    "barlow_400": {
+      "src": "fonts/barlow-400.woff2",
+      "family": "Barlow",
+      "weight": 400,
+      "style": "normal",
+      "use": "body text"
+    },
+    "barlow_500": {
+      "src": "fonts/barlow-500.woff2",
+      "family": "Barlow",
+      "weight": 500,
+      "style": "normal",
+      "use": "body text"
+    },
+    "barlow_600": {
+      "src": "fonts/barlow-600.woff2",
+      "family": "Barlow",
+      "weight": 600,
+      "style": "normal",
+      "use": "body text"
+    },
+    "jetbrains_mono_500": {
+      "src": "fonts/jetbrains-mono-500.woff2",
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "style": "normal",
+      "use": "numbers, terminals"
+    },
+    "css": {
+      "src": "fonts/fonts.css",
+      "note": "stylesheet with the @font-face rules for every entry above (font-display: swap)"
+    }
+  },
+  "fragments": [
+    "manifest.d/audio.json",
+    "manifest.d/world.json",
+    "manifest.d/characters.json",
+    "manifest.d/ui.json"
+  ]
 }
