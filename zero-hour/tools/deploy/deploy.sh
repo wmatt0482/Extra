@@ -38,4 +38,11 @@ curl -s -m 60 -X POST -H "x-deploy-key: $key" "$base/__deploy/commit?ver=$ver"; 
 curl -s -m 60 -H "x-deploy-key: $key" "$base/__deploy/status"; echo
 echo "== live checks"
 for p in / /play.html /src/main.js /assets/manifest.json; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code} %{size_download}' -m 60 "$base$p")" "$p"; done
+# byte-for-byte check of the five largest files and five picked at random
+bad=0
+for f in $( (cd "$root/dist" && find . -type f -printf '%s %p\n' | sort -rn | head -5 | cut -d' ' -f2-; find . -type f | shuf -n 5) ); do
+  want="$(sha1sum "$root/dist/$f" | cut -d' ' -f1)"; got="$(curl -s -m 180 "$base/${f#./}?v=$ver" | sha1sum | cut -d' ' -f1)"
+  [ "$want" = "$got" ] || { echo "MISMATCH ${f#.}"; bad=1; }
+done
+[ "$bad" = 0 ] && echo "content check: 10 files identical to the build" || { echo "content check FAILED"; exit 1; }
 echo "Live: $base/"
