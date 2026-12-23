@@ -2,7 +2,8 @@
 // office block. Ground floor: the shipping office (side door on Kessler, keypad m3.side) and the break room.
 // Upper floor: an open mezzanine deck under the open skylight, and the night crew's room with the supply
 // dispensary (m3.supplies). Stairs: steel ones from the warehouse floor, and an inside flight from the break room.
-import { C, SODIUM, shell, rack, load, forklift, wallAt, worker, cartons, battery } from './parts.js';
+import { C, SODIUM, shell, rack, load, forklift, wallAt, cartons, battery } from './parts.js';
+import { buildCrew } from './crew.js';
 
 export function buildA(kit, G, RECT) {
   const L = kit.LOT, F = kit.F, [x0, z0, x1, z1] = RECT, TOP = 8.4, rnd = kit.rng('pier9-a');
@@ -14,7 +15,7 @@ export function buildA(kit, G, RECT) {
     skylights: [
       { rect: [-38.2, 54.5, -35.8, 57.5] }, { rect: [-38.2, 65.5, -35.8, 68.5], shaft: true }, { rect: [-38.2, 76.5, -35.8, 79.5] },
       { rect: [-26.2, 54.5, -23.8, 57.5], shaft: true }, { rect: [-26.2, 65.5, -23.8, 68.5] }, { rect: [-26.2, 76.5, -23.8, 79.5], shaft: true },
-      { rect: [-14.2, 54.5, -11.8, 57.5], shaft: true }, { rect: [-14.2, 65.5, -11.8, 68.5], open: true, shaft: true, floor: DECK }, { rect: [-14.2, 76.5, -11.8, 79.5] },
+      { rect: [-14.2, 54.5, -11.8, 57.5], shaft: true }, { rect: [-14.2, 65.5, -11.8, 68.5], open: true, shaft: true, floor: DECK }, { rect: [-14.2, 76.5, -11.8, 79.5], light: false },   // over the crew room's own roof
     ],
     openings: {
       w: [{ z: 58, width: 4, height: 4.4 }, { z: 66, width: 4, height: 4.4 }, { z: 74, width: 4, height: 4.4 }],
@@ -50,7 +51,7 @@ export function buildA(kit, G, RECT) {
   kit.door({ id: 'warehouse.side', pos: [x1 - 0.12, L, 72], facing: 'e', width: 1.0, height: 2.1, type: 'swing', look: 'steel', needs: 'story.warehouse.side' });
   kit.terminal({ id: 'm3.side', pos: [x1 + 0.13, L + 1.32, 73.25], facing: 'e', mount: 'wall', puzzle: { type: 'sequence' }, label: 'SIDE DOOR' });
   kit.box({ size: [1.1, 0.08, 2.2], pos: [x1 + 0.5, L + 2.5, 72], mat: C.steel, collide: false }); kit.light({ kind: 'emergency', pos: [x1 + 0.3, L + 2.42, 72] });
-  kit.sign({ text: 'SHIPPING OFFICE\nDRIVERS · DELIVERIES', pos: [x1 + 0.02, L + 1.75, 70.3], facing: 'e', style: 'info', height: 0.42 });
+  kit.sign({ text: 'SHIPPING OFFICE\nDRIVERS · DELIVERIES', pos: [x1 + 0.07, L + 1.75, 70.3], facing: 'e', style: 'info', height: 0.42 });
   kit.sign({ text: 'PIER 9 · A', pos: [x1 + 0.02, L + 6.3, 60], facing: 'e', style: 'stencil', height: 1.1, color: '#d9d5c8' });
   kit.anchor('m3.side', [x1 + 0.75, L, 72.6], 90);
 
@@ -80,11 +81,12 @@ export function buildA(kit, G, RECT) {
   wallAt(kit, [OX + 0.1, iz1], [OX + 0.1, 68], WI, [{ z: 73, width: 1.0, height: 2.1, type: 'door' }, { z: 70.4, width: 2.0, height: 1.2, sill: 1.0, type: 'window' }, { z: 79.4, width: 1.0, height: 2.1, type: 'door' }, { z: 77, width: 1.6, height: 1.2, sill: 1.0, type: 'window' }]);
   wallAt(kit, [OX, 68.1], [ix1, 68.1], WI);
   wallAt(kit, [ix1, 76], [OX + 0.2, 76], { ...WI, mat: 'drywall' }, [{ x: -14, width: 1.0, height: 2.1, type: 'door' }]);
-  kit.slab({ rect: [OX + 0.2, 68.2, ix1, iz1], y: L + 0.012, thick: 0.012, mat: 'tiles_floor', faces: F.PY, collide: false, map: false, tile: 1 });
+  kit.slab({ shadow: false, rect: [OX + 0.2, 68.2, ix1, iz1], y: L + 0.012, thick: 0.012, mat: 'tiles_floor', faces: F.PY, collide: false, map: false, tile: 1 });
   kit.door({ id: 'warehouse.a.office', pos: [OX + 0.1, L, 73], facing: 'w', width: 1.0, height: 2.1, type: 'swing', look: 'steel' });
   kit.door({ id: 'warehouse.a.break', pos: [OX + 0.1, L, 79.4], facing: 'w', width: 1.0, height: 2.1, type: 'swing', look: 'wood' });
   kit.sign({ text: 'SHIPPING OFFICE', pos: [OX - 0.02, L + 2.4, 73], facing: 'w', style: 'plate', height: 0.2 }); kit.sign({ text: 'CREW ROOM  ↑', pos: [OX - 0.02, L + 2.4, 79.4], facing: 'w', style: 'plate', height: 0.2 });
   kit.zone('warehouse.a.office', [OX, 68, x1, z1], { label: 'Shipping Office', ambience: 'interior', y0: 0, y1: DECK - 0.2, mapLabel: false });
+  kit.slab({ shadow: false, rect: [OX + 0.2, 68.2, ix1, iz1], y: DECK - 0.31, thick: 0.02, mat: 'ceiling_tiles', faces: F.NY, collide: false, map: false, holes: [[-17.7, 82.35, -12.2, iz1]] });
   // shipping office
   kit.prop('table_wood_01', { pos: [-12.2, L, 69.4], rotY: 0 }); kit.prop('table_wood_01', { pos: [-13.4, L, 69.4], rotY: 0 }); kit.prop('chair_plastic_01', { pos: [-12.8, L, 70.4], rotY: 10 });
   kit.box({ size: [0.52, 0.36, 0.06], pos: [-12.4, L + 0.8, 69.2], rotY: -8, mat: C.dark, collide: false });
@@ -93,6 +95,7 @@ export function buildA(kit, G, RECT) {
   for (const z of [74.3, 75.22]) kit.prop('locker_01', { pos: [-18.45, L, z], rotY: -90 });
   kit.box({ size: [1.6, 1.1, 0.05], pos: [-15.5, L + 1.1, 68.24], mat: 'plywood', collide: false }); kit.sign({ text: 'BAY 1  CALDER FREIGHT  21:40\nBAY 2  HELD\nBAY 3  HELD', pos: [-15.5, L + 1.65, 68.28], facing: 's', style: 'info', height: 0.5 });
   kit.light({ kind: 'interior', pos: [-14.6, DECK - 0.36, 72], zone: 'warehouse' }); kit.light({ kind: 'emergency', pos: [-11, L + 2.5, 72.9] });
+  battery(kit, [-15, L + 2.6, 75.88], 'n', 0.3); battery(kit, [ix1 - 0.07, L + 2.6, 81.8], 'w', 0.3);
   // break room, with the inside stairs up to the crew room
   kit.prop('sofa_01', { pos: [-18.3, L, 81.6], rotY: -90 }); kit.prop('table_wood_01', { pos: [-15.2, L, 78.4], rotY: 90 }); kit.prop('hall_bench_01', { pos: [-14.1, L, 78.4], rotY: 90 }); kit.prop('hall_bench_01', { pos: [-16.3, L, 78.4], rotY: -90 });
   kit.prop('locker_01', { pos: [-10.9, L, 77.2], rotY: 90 }); kit.prop('locker_01', { pos: [-10.9, L, 78.12], rotY: 90 });
@@ -108,7 +111,7 @@ export function buildA(kit, G, RECT) {
 
   // ---- office block: upper floor ----------------------------------------------------------------------------
   kit.slab({ rect: [OX, 62.6, ix1, iz1], y: DECK, thick: 0.3, mat: 'concrete', holes: [[-17.7, 82.35, -12.2, iz1]], map: false });
-  kit.slab({ rect: [OX + 0.2, UZ + 0.2, ix1, iz1], y: DECK + 0.012, thick: 0.012, mat: 'carpet', faces: F.PY, collide: false, map: false, holes: [[-17.7, 82.35, -12.2, iz1]] });
+  kit.slab({ shadow: false, rect: [OX + 0.2, UZ + 0.2, ix1, iz1], y: DECK + 0.012, thick: 0.012, mat: 'carpet', faces: F.PY, collide: false, map: false, holes: [[-17.7, 82.35, -12.2, iz1]] });
   const st1 = kit.stairs({ from: [-24.42, L, 63.2], dir: 'e', height: DECK - L, width: 1.2, open: true, railing: 'both' });
   kit.railing({ path: [[OX + 0.04, DECK, 63.85], [OX + 0.04, DECK, UZ]] }); kit.railing({ path: [[OX, DECK, 62.64], [ix1, DECK, 62.64]] });
   kit.railing({ path: [[-17.75, DECK, iz1 - 0.02], [-17.75, DECK, 82.3], [-12.2, DECK, 82.3]] });
@@ -116,7 +119,7 @@ export function buildA(kit, G, RECT) {
   wallAt(kit, [OX, UZ + 0.1], [ix1, UZ + 0.1], WU, [{ x: -16.2, width: 1.0, height: 2.1, type: 'door' }, { x: -12.6, width: 2.2, height: 1.2, sill: 0.95, type: 'window' }]);
   wallAt(kit, [OX + 0.1, iz1], [OX + 0.1, UZ + 0.2], { ...WU, mat: 'concrete_block' }, [{ z: 74, width: 3.0, height: 1.3, sill: 0.9, type: 'window' }, { z: 79, width: 3.0, height: 1.3, sill: 0.9, type: 'window' }]);
   kit.slab({ rect: [OX, UZ, ix1, iz1], y: DECK + 3.2, thick: 0.2, mat: 'concrete', map: false });
-  kit.slab({ rect: [OX + 0.2, UZ + 0.2, ix1, iz1], y: DECK + 2.99, thick: 0.02, mat: 'ceiling_tiles', faces: F.NY, collide: false, map: false });
+  kit.slab({ shadow: false, rect: [OX + 0.2, UZ + 0.2, ix1, iz1], y: DECK + 2.99, thick: 0.02, mat: 'ceiling_tiles', faces: F.NY, collide: false, map: false });
   kit.door({ id: 'warehouse.a.crew', pos: [-16.2, DECK, UZ + 0.1], facing: 'n', width: 1.0, height: 2.1, type: 'swing', look: 'wood' });
   kit.sign({ text: 'CREW ROOM', pos: [-16.2, DECK + 2.4, UZ - 0.02], facing: 'n', style: 'plate', height: 0.2 });
   kit.zone('warehouse.a.crew', [OX, UZ, x1, z1], { label: 'Crew Room', ambience: 'interior', y0: DECK - 0.2, y1: DECK + 3.1, mapLabel: false });
@@ -134,20 +137,17 @@ export function buildA(kit, G, RECT) {
   kit.prop('crate', { standIn: true, pos: [-16.6, DECK, 79.6], size: 0.5, rotY: 12 }); kit.prop('crate', { standIn: true, pos: [-11.4, DECK, 73.4], size: 0.6, rotY: -8 });
   for (const [x, z, r] of [[-17.6, 72.2, 4], [-17.5, 73.4, -3]]) kit.box({ size: [0.75, 0.07, 1.9], pos: [x, DECK + 0.012, z], rotY: r + 90, mat: { name: 'fabric', color: '#4b5563' }, collide: false });
   kit.box({ size: [0.16, 0.26, 0.16], pos: [-15.4, DECK + 0.8, 76.4], mat: C.yellow, collide: false });                    // the lantern
-  kit.light({ kind: 'post', pos: [-15.4, DECK + 1.2, 76.4], always: true, fixture: false, color: 0xffc98a, intensity: 26, range: 9, pool: 2.6, flicker: 'buzz' });
+  kit.light({ kind: 'post', pos: [-15.4, DECK + 1.2, 76.4], always: true, fixture: false, color: 0xffc98a, intensity: 26, range: 9, pool: false, flicker: 'buzz' });
   kit.light({ kind: 'interior', pos: [-14.6, DECK + 2.94, 74], zone: 'warehouse' }); kit.light({ kind: 'interior', pos: [-14.6, DECK + 2.94, 80], zone: 'warehouse' });
   kit.anchor('m3.supplies', [-11.9, DECK, 78.8], -90); kit.anchor('m3.crew', [-15, DECK, 74.6]);
-  // the night crew: figures until the life stream draws G.world.civilians itself; they leave when their flags are set
+  // the night crew: they wait here, and run for the safehouse when their flags are set (crew.js)
   const CREW = [
     { id: 'warehouse.hale', name: 'Foreman Hale', pos: [-17.9, DECK, 78.6], yawDeg: 80, pose: 'stand', vest: '#d8771a', hat: '#e7e3d6' },
     { id: 'warehouse.priya', name: 'Priya', pos: [-18.25, DECK + 0.02, 76.3], yawDeg: -90, pose: 'sit', vest: '#c9c21f', skin: '#7a5238' },
     { id: 'warehouse.otto', name: 'Otto', pos: [-13.2, DECK + 0.02, 71.25], yawDeg: 180, pose: 'sit', vest: '#d8771a', skin: '#b58863', hat: '#3f6fb0' },
     { id: 'warehouse.beck', name: 'Beck', pos: [-13.4, DECK, 80.6], yawDeg: 40, pose: 'stand', vest: '#c9c21f', skin: '#9a6f52' },
   ];
-  for (const c of CREW) kit.civilian({ id: c.id, pos: c.pos, yawDeg: c.yawDeg, pose: c.pose, name: c.name });
-  const crew = kit.dynamic(() => { for (const c of CREW) worker(kit, { pos: c.pos, rotY: c.yawDeg, pose: c.pose, vest: c.vest, skin: c.skin, hat: c.hat }); });
-  crew.name = 'warehouse:crew';
-  kit.onUpdate((dt, g) => { const show = !g.life && !g.flags.get('civ.warehouse.hale'); if (crew.visible !== show) crew.visible = show; });
+  buildCrew(kit, { crew: CREW, from: [-20.6, L, 79.4], to: [[-22.6, L, 66], [-44, L, 66], [-59, L, 53], [-61, 0.05, 40], [-60.4, L, 33.4], [-59.5, L, 13]], doors: ['warehouse.a.break', 'warehouse.a.bay2', 'warehouse.gate'] });
 
   // ---- the roof ------------------------------------------------------------------------------------------
   kit.prop('ac_unit', { standIn: true, pos: [-30, TOP, 61], rotY: 0 }); kit.prop('ac_unit', { standIn: true, pos: [-30, TOP, 72.5], rotY: 90 }); kit.prop('ac_unit', { standIn: true, pos: [-19.5, TOP, 60.6], rotY: 0 });

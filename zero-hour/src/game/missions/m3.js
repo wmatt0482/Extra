@@ -17,7 +17,15 @@ const CREW = ['civ.warehouse.hale', 'civ.warehouse.priya', 'civ.warehouse.otto',
 const COUPLER = { name: 'Phase coupler', desc: 'Grey case, orange stripe. Dr. Venn needs three to bridge the substation.', kind: 'quest', max: 3 };
 const A_IN = [-45.7, 50.3, -10.3, 83.7], B_IN = [-110.7, 50.3, -78.3, 81.7];      // inside faces of the two warehouses
 const inside = (r, y1) => (ctx) => { const p = ctx.playerPos(); return !!p && p.x > r[0] && p.x < r[2] && p.z > r[1] && p.z < r[3] && p.y < y1; };
-const handoff = (ctx) => (ctx.anchor('safehouse') ? 'safehouse' : 'm3.handoff');
+const YARD = ['m3.yard1', 'm3.yard2'], CALM = new Set(['idle', 'patrol', 'suspicious', 'investigate', 'return']);
+/** Let the calm machines of some groups hear where the player is. Sound carries through walls for just over half its radius. */
+function rouse(ctx, groups) {
+  const at = ctx.playerPos(); let far = 0;
+  for (const e of ctx.G.enemies.list) if (e.alive && !e.friendly && groups.includes(e.group) && CALM.has(e.state)) far = Math.max(far, e.pos.distanceTo(at));
+  if (far) ctx.G.bus.emit('noise', { pos: at, radius: (far + 2) / 0.5, kind: 'impact', source: 'mission' });
+}
+// ctx.anchor() never returns null (a missing anchor resolves to the player), so ask the world itself.
+const handoff = (ctx) => (ctx.G.world?.anchors?.safehouse ? 'safehouse' : 'm3.handoff');
 
 export default {
   id: 'm3',
@@ -37,8 +45,9 @@ export default {
   },
 
   optional: [
-    { id: 'quiet', text: 'Get inside before the yard machines spot you', done: { any: [{ trigger: 'm3.inside' }, inside(A_IN, 8)] },
-      fail: { event: 'combat:state', where: { state: 'combat' } }, from: 'approach', until: 'crew', marker: null, reward: { credits: 80 } },
+    { id: 'quiet', text: 'Get inside before the yard machines spot you', done: { all: [(ctx) => ctx.stepIndex < 2, { any: [{ trigger: 'm3.inside' }, inside(A_IN, 8)] }] },
+      // settled by step 2 either way. No `until`: a resume past that step would turn a finished objective into a missed one.
+      fail: { any: [{ event: 'combat:state', where: { state: 'combat' } }, (ctx) => ctx.stepIndex > 1] }, from: 'approach', marker: null, reward: { credits: 80 } },
     { id: 'logs', text: 'Find both Pier 9 logs', done: { flag: ['log.warehouse.gate', 'log.warehouse.shift'] }, marker: null, reward: { credits: 40 } },
     { id: 'roofcache', text: 'Open the cache on the roof of Warehouse A', done: { flag: 'cache.warehouse.roof' }, marker: null, reward: { credits: 40 } },
   ],
@@ -98,6 +107,7 @@ export default {
       hint: 'The stores panel is on the east wall of the crew room. Every worker gets the same share.',
       hintAfter: 90,
       at: 'm3.crew',
+      skip(ctx) { ctx.flag('terminal.m3.supplies', true); },
     },
     {
       // 4. The yard: two small waves, and whatever is left of the gate guard. Then the crew runs.
@@ -113,25 +123,24 @@ export default {
       waves: {
         waves: ['m3.yard1', 'm3.yard2'], pause: 5, startDelay: 3, label: 'Group',
         radio: { 2: ['JUNO', 'Second group, from the west stacks. Watch the drones up high.'] },
-        onWave(n, ctx) {                                   // they come looking: nobody has to hunt for a hound behind a container
-          ctx.G.bus.emit('noise', { pos: ctx.playerPos(), radius: 70, kind: 'impact', source: 'mission' });
-        },
+        onWave(n, ctx) { rouse(ctx, YARD); },               // they come looking: nobody has to hunt for a hound behind a container
         onDone(ctx) { if (ctx.alive('m3.gate') > 0) ctx.radio('JUNO', 'The gate guard is still running. The crew cannot get past that turret.', { priority: 2 }); },
       },
-      done: { all: [{ waves: true }, { cleared: 'm3.gate' }] },
+      // both waves, and nothing left of the gate guard (a function: `cleared` would never pass for a group that was not spawned)
+      done: { all: [{ waves: true }, (ctx) => ctx.alive('m3.gate') === 0] },
+      enter(ctx) { ctx.every(9, () => rouse(ctx, YARD)); }, // and a machine that lost the trail picks it up again
       hint: 'The containers and the trailers are good cover. Hounds charge in a straight line: step aside.',
       hintAfter: 100,
       at: 'm3.crew',
-      sets: { 'civ.warehouse.hale': true, 'civ.warehouse.priya': true, 'civ.warehouse.otto': true, 'civ.warehouse.beck': true,
-        'story.warehouse.bkey': true, 'story.warehouse.side': true },
+      sets: { ...Object.fromEntries(CREW.map((k) => [k, true])), 'story.warehouse.bkey': true, 'story.warehouse.side': true },
       onDone(ctx) {
         ctx.music('explore');
         ctx.toast('Dock workers are heading for the safehouse', 'good');
         ctx.radioSeq([
           ['OTTO', 'Is it quiet? It sounds quiet.', { keep: true }],
-          ['FOREMAN HALE', 'Go, go. Side door, then north to Okafor\'s. Stay together.', { keep: true }],
-          ['BECK', 'Thanks, Relay. I owe you a coffee. A big one.', { keep: true }],
+          ['FOREMAN HALE', 'Go, go. Out through Bay Two, across the lane, north to Okafor\'s. Stay together.', { keep: true }],
           ['FOREMAN HALE', 'Relay, the code for Warehouse B is on your LINK. Cage Two has what your doctor wants.', { keep: true }],
+          ['BECK', 'Thanks, Relay. I owe you a coffee. A big one.', { keep: true }],
         ]);
       },
     },
@@ -147,7 +156,6 @@ export default {
       markerLabel: 'Warehouse B',
       done: { any: [{ trigger: 'm3.b.inside' }, inside(B_IN, 8)] },
       at: 'm3.yard',
-      skip(ctx) { for (const k of CREW) ctx.flag(k, true); ctx.flag('story.warehouse.bkey', true); ctx.flag('story.warehouse.side', true); },
     },
     {
       // 6. The second terminal: the cage's load limiter.
@@ -164,6 +172,7 @@ export default {
       hintAfter: 90,
       at: 'm3.b.entry',
       onDone(ctx) { ctx.openDoor('warehouse.b.cage'); ctx.toast('Cage 2 unlocked', 'good'); },
+      skip(ctx) { ctx.flag('terminal.m3.cage', true); ctx.openDoor('warehouse.b.cage'); },
     },
     {
       // 7. Three physical pickups: two on the cage shelves, one on the mezzanine bench.
@@ -176,7 +185,7 @@ export default {
       hint: 'The stairs to the mezzanine start inside the cage, in the far corner.',
       hintAfter: 100,
       at: 'm3.cage.gate',
-      skip(ctx) { ctx.flag('terminal.m3.cage', true); ctx.openDoor('warehouse.b.cage'); },
+      skip(ctx) { ctx.giveItem('coupler', 3 - (ctx.G.inventory?.count?.('coupler') || 0), COUPLER); for (const n of [1, 2, 3]) ctx.flag('pickup.m3.coupler_' + n, true); },
       enter(ctx) {
         ctx.openDoor('warehouse.b.cage');
         const marks = {};
@@ -209,12 +218,12 @@ export default {
       hint: 'Press {wrist} while the Aegis has its shield up. A solved problem switches the shield off for a few seconds.',
       hintAfter: 45,
       at: 'm3.cage.gate',
-      skip(ctx) { ctx.giveItem('coupler', 3 - (ctx.G.inventory?.count?.('coupler') || 0), COUPLER); for (const n of [1, 2, 3]) ctx.flag('pickup.m3.coupler_' + n, true); },
       enter(ctx) {
         ctx.flag('story.warehouse.bkey', false);                 // the yard doors stop answering until the fight is over
         ctx.door('warehouse.b.shutter').close(); ctx.door('warehouse.b.door').close();
         ctx.openDoor('warehouse.b.bay');
       },
+      skip(ctx) { ctx.flag('story.warehouse.bkey', true); ctx.openDoor('warehouse.b.bay'); },
       onDone(ctx) {
         ctx.flag('story.warehouse.bkey', true);
         ctx.door('warehouse.b.shutter').open();
@@ -235,7 +244,6 @@ export default {
       marker: false,
       done: (ctx) => ctx.near(handoff(ctx), 3.5),
       at: 'm3.b.door',
-      skip(ctx) { ctx.flag('story.warehouse.bkey', true); ctx.openDoor('warehouse.b.bay'); },
       enter(ctx) { ctx.flag('story.warehouse.bkey', true); ctx.addMarker(handoff(ctx), { label: 'Tess' }); },
       onDone(ctx) { ctx.takeItem('coupler', 3); },
     },

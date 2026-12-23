@@ -43,6 +43,8 @@ export function buildB(kit, G, RECT) {
   kit.cover([-90.9, L, 66.4]); kit.cover([-86.6, L, 78.6]); kit.cover([-81.4, L, 75.4]); kit.cover([-84.6, L, 68]); kit.cover([-90.6, L, 72.6]);
   kit.light({ kind: 'emergency', pos: [ix1 - 0.1, L + 4.7, 62] }); kit.light({ kind: 'emergency', pos: [-86, L + 4.6, iz1 - 0.1] });
   battery(kit, [ix1 - 0.07, L + 3.3, 66.4], 'w'); battery(kit, [-87, L + 3.3, iz1 - 0.07], 'n'); battery(kit, [ix0 + 0.07, L + 3.3, 58.6], 'e'); battery(kit, [ix0 + 0.07, DECK + 2.5, 74.6], 'e'); battery(kit, [-86, L + 3.3, iz0 + 0.07], 's'); battery(kit, [-100.5, L + 3.6, CZ - 0.1], 'n');
+  battery(kit, [-104, L + 3.6, iz0 + 0.07], 's'); battery(kit, [MX + 0.07, L + 2.75, 80.4], 'e'); battery(kit, [-101, DECK + 2.7, iz1 - 0.07], 'n'); battery(kit, [ix0 + 0.07, L + 3.3, 66.8], 'e');
+  battery(kit, [-90, L + 3.6, z1 + 0.09], 's'); battery(kit, [-103, L + 3.6, z1 + 0.09], 's');                 // on the south wall, over the container rows
   kit.anchor('m3.b.cells', [-80.6, L, 79.4]); kit.anchor('m3.b.medkit', [-81.2, L, 65.6]); kit.anchor('m3.b.floor', [-86, L, 72]);
 
   // ---- the cage -----------------------------------------------------------------------------------------------
@@ -55,6 +57,7 @@ export function buildB(kit, G, RECT) {
   kit.light({ kind: 'emergency', pos: [CX + 0.3, L + 4.2, 61.2] });
   kit.box({ size: [0.5, 0.9, 0.36], pos: [CX + 1.05, L, 64.0], mat: C.yellow, surface: 'metal' });                 // battery work lamp beside the limiter
   kit.light({ kind: 'flood', pos: [CX + 1.05, L + 1.05, 64.0], dir: [0.25, -0.5, -0.8], always: true, color: 0xffd9a0, intensity: 60, range: 14, pool: 3 });
+  kit.light({ kind: 'interior', pos: [CX - 3.4, L + 3.0, 59], always: true, fixture: false, color: 0xffdcae, intensity: 11, range: 10, pool: 0, glow: false, priority: 1 });   // its spill through the mesh
   kit.zone('warehouse.b.cage', [ix0, iz0, CX, CZ], { label: 'Cage 2', ambience: 'hall', y0: 0, y1: 4.6, mapLabel: false });
   kit.anchor('m3.cage', [CX + 2.0, L, 62.4], 90); kit.anchor('m3.cage.gate', [CX + 1.6, L, 59], 90);
   // parts shelving: three rows, an aisle by the gate, tall racking on the north wall
@@ -69,7 +72,7 @@ export function buildB(kit, G, RECT) {
 
   // ---- the mezzanine and the service dock under it ----------------------------------------------------------
   kit.slab({ rect: [ix0, MZ, MX, iz1], y: DECK, thick: 0.3, mat: 'concrete', map: false });
-  kit.slab({ rect: [ix0, MZ, MX, iz1], y: DECK + 0.012, thick: 0.012, mat: 'diamond_plate', faces: F.PY, collide: false, map: false });
+  kit.slab({ shadow: false, rect: [ix0, MZ, MX, iz1], y: DECK + 0.012, thick: 0.012, mat: 'diamond_plate', faces: F.PY, collide: false, map: false });
   kit.stairs({ from: [-110.1, L, 64.55], dir: 's', height: DECK - L, width: 1.2, open: true, railing: 'left' });
   kit.railing({ path: [[MX - 0.04, DECK, MZ + 0.04], [MX - 0.04, DECK, iz1]] });
   const WM = { y0: L, height: DECK - 0.3 - L, thick: 0.24, mat: 'concrete_block', matBack: 'concrete_block', ends: true, top: false };

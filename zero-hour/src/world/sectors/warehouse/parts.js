@@ -1,6 +1,6 @@
 // Pier 9 building blocks shared by the warehouse sector files: pallet racking and its loads, parts shelving,
 // a forklift, a semi trailer, shipping containers, the warehouse shell (walls, flat roof with skylights, roof
-// trusses, hanging lamps) and the dock-worker stand-in figures. Everything here is plain kit geometry.
+// trusses, hanging lamps). Everything here is plain kit geometry.
 import * as THREE from 'three';
 
 /** One shared painted-metal material: the colour is a vertex tint, so every paint below is a single draw call. */
@@ -15,10 +15,34 @@ export const SODIUM = 0xff9a3c;
 export const MOON = 0x8fb4ff;
 
 let shaftMat = null;
-/** Additive moonlight for the shafts under the skylights (one draw call for all of them). */
+/** Additive moonlight with soft sides that fades towards the floor (one material for every shaft). */
 function shaftMaterial() {
-  if (!shaftMat) { shaftMat = new THREE.MeshBasicMaterial({ color: 0x7f97c8, transparent: true, opacity: 0.011, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }); shaftMat.name = 'warehouse:moonshaft'; }
+  if (shaftMat) return shaftMat;
+  const W = 64, H = 128, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), im = x.createImageData(W, H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const u = Math.abs((i + 0.5) / W * 2 - 1), v = (j + 0.5) / H;                          // v 0 = top
+    const side = Math.max(0, 1 - u * u) ** 2.2, fall = Math.min(1, v * 14) * (1 - v) ** 1.35, k = Math.round(255 * side * fall), o = (j * W + i) * 4;
+    im.data[o] = im.data[o + 1] = im.data[o + 2] = k; im.data[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  shaftMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), color: 0x7f97c8, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  shaftMat.name = 'warehouse:moonshaft';
   return shaftMat;
+}
+/** Light shafts as one mesh: crossed cards per skylight, wider and shifted at the floor the way slanting moonlight falls. */
+function shafts(kit, list) {
+  if (!list.length) return;
+  const pos = [], uv = [], idx = [], N = 5;
+  for (const s of list) for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI + 0.3, cx = Math.cos(a), cz = Math.sin(a), rt = s.r, rb = s.r * 1.35, b = pos.length / 3;
+    pos.push(s.x - cx * rt, s.y1, s.z - cz * rt, s.x + cx * rt, s.y1, s.z + cz * rt, s.x + 0.7 + cx * rb, s.y0, s.z + 0.45 + cz * rb, s.x + 0.7 - cx * rb, s.y0, s.z + 0.45 - cz * rb);
+    uv.push(0, 1, 1, 1, 1, 0, 0, 0); idx.push(b, b + 3, b + 2, b, b + 2, b + 1);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
+  const m = new THREE.Mesh(g, shaftMaterial()); m.name = 'warehouse:shafts'; m.renderOrder = 5; kit.core.dynamic.add(m);
+  // the high-bay lamps drown them out
+  let k = 1; kit.onUpdate((dt, G) => { const to = G.flags.get('power.warehouse') ? 0.3 : 1; if (k !== to) { k += Math.sign(to - k) * Math.min(Math.abs(to - k), dt); shaftMat.opacity = 0.075 * k; } });
 }
 
 // ---- goods ---------------------------------------------------------------------------------------------
@@ -158,7 +182,7 @@ export function trailer(kit, o) {
   });
 }
 
-const CONT = ['#7a2e22', '#27506a', '#3d5a3a', '#8a6a1f', '#5a5e62', '#6d4a2a'];
+const CONT = ['#c2543f', '#4a86ad', '#6f9a68', '#d3a43a', '#a3a9ae', '#b5794a'];
 /** Shipping container at grid level `tier` (0 = on the ground). axis 'x' or 'z' is its long side. */
 export function container(kit, x, z, tier = 0, axis = 'z', color = 0, length = 6.06) {
   kit.prop('container', { standIn: true, pos: [x, kit.LOT + tier * 2.59, z], rotY: axis === 'x' ? 90 : 0, color: typeof color === 'number' ? CONT[color % CONT.length] : color, length });
@@ -184,7 +208,7 @@ function truss(kit, x, z0, z1, yTop, depth, steel) {
 /**
  * Warehouse shell: clad walls on a block dado that run up into a parapet, a flat roof with skylights, steel
  * trusses on wall columns, purlins and hanging high-bay lamps.
- * o { rect, top (roof surface), wall, wallIn, dado, trussX:[x...], lampZ:[z...], skylights:[{ rect, open, shaft, floor }],
+ * o { rect, top (roof surface), wall, wallIn, dado, trussX:[x...], lampZ:[z...], skylights:[{ rect, open, shaft, floor, light }],
  *     openings:{ n:[], e:[], s:[], w:[] } (world x or z, see wallAt), clerestory:{ n:[x...], e:[z...], s:[], w:[] }, zone }
  */
 export function shell(kit, o) {
@@ -198,6 +222,9 @@ export function shell(kit, o) {
   }
   kit.slab({ rect: o.rect, y: L, thick: 0.3, mat: o.floor || 'concrete_floor', map: 'interior' });
   kit.slab({ rect: [x0 + t, z0 + t, x1 - t, z1 - t], y: top, thick: 0.3, mat: 'roof_tar', holes: (o.skylights || []).map((s) => s.rect), map: false, shadow: true });
+  // the underside: pale galvanised decking, so the roof reads against the dark
+  kit.slab({ rect: [x0 + t, z0 + t, x1 - t, z1 - t], y: top - 0.3, thick: 0.02, mat: { name: 'corrugated_steel', color: '#aab4b8' }, holes: (o.skylights || []).map((s) => s.rect), faces: F.NY, collide: false, map: false });
+  const beams = [];
   // skylights: a curb, wired glass, and one propped open
   for (const s of o.skylights || []) {
     const [a, b, c, d] = s.rect, cx = (a + c) / 2, cz = (b + d) / 2, w = c - a, dp = d - b, yc = top + 0.32;
@@ -212,14 +239,14 @@ export function shell(kit, o) {
       kit._strut(steel, [c + 0.02, yh, b + dp * 0.8], [c + 0.02, yh + Math.sin(a65) * dp * 0.62, b + Math.cos(a65) * dp * 0.62], 0.03, 0.03, false);
     }
     if (s.shaft) {
-      const fl = s.floor ?? L, hgt = top - 0.3 - fl, m = shaftMaterial();
-      kit.core.flags({ shadow: false }, () => {
-        kit.box({ size: [w, hgt, dp], pos: [cx, fl, cz], mat: m, collide: false, faces: F.SIDES });
-      });
-      kit.light({ kind: 'interior', pos: [cx, fl + 2.6, cz], always: true, fixture: false, color: MOON, intensity: 8, range: 9, pool: Math.max(w, dp) * 0.8, glow: false, priority: 0 });
+      const fl = s.floor ?? L, hgt = top - 0.3 - fl;
+      beams.push({ x: cx, z: cz, y0: fl, y1: top - 0.1, r: Math.max(w, dp) * 0.62 });
       kit.emitter({ kind: 'dust', pos: [cx, fl + hgt * 0.45, cz], volume: 2.6, rate: 7, color: [0.5, 0.56, 0.7] });
     }
+    // moonlight: enough to read the room by. The ones with a shaft are the bright ones.
+    if (s.light !== false) kit.light({ kind: 'interior', pos: [cx + 0.4, (s.floor ?? L) + (s.floor ? 2.4 : 3.6), cz + 0.25], always: true, fixture: false, color: MOON, intensity: s.floor ? 12 : s.shaft ? 26 : 15, range: s.floor ? 8 : 14, pool: s.shaft ? Math.max(w, dp) * 0.8 : 0, glow: false, priority: 1 });
   }
+  shafts(kit, beams);
   // steel: wall columns, trusses, purlins, lamps
   const yTop = top - 0.3 - 0.08, depth = o.trussDepth ?? 1.25, zone = o.zone;
   for (const x of o.trussX || []) {
@@ -231,23 +258,6 @@ export function shell(kit, o) {
 }
 
 /** Battery-backed emergency light on a wall: dim, cold, always on. */
-export function battery(kit, pos, facing) {
-  kit.light({ kind: 'wall', pos, facing, always: true, color: 0xd2deff, intensity: 15, range: 11, pool: 2.6 });
-}
-
-// ---- people --------------------------------------------------------------------------------------------
-/** A dock worker in a high-visibility vest, built in the current frame. pose: 'stand' | 'sit'. */
-export function worker(kit, o) {
-  const F = kit.F, sit = o.pose === 'sit', vest = PAINT(o.vest || '#d8771a'), skin = PAINT(o.skin || '#8a6248'), cloth = PAINT(o.cloth || '#2c3540'), hat = PAINT(o.hat || '#d6b21a');
-  kit.at({ pos: o.pos, rotY: o.rotY || 0 }, () => {
-    const hip = sit ? 0.5 : 0.92;
-    if (sit) for (const sx of [-0.11, 0.11]) { kit.box({ size: [0.15, 0.15, 0.46], pos: [sx, hip - 0.08, -0.2], mat: cloth, collide: false }); kit.box({ size: [0.14, hip - 0.06, 0.15], pos: [sx, 0, -0.42], mat: cloth, collide: false }); }
-    else for (const sx of [-0.11, 0.11]) kit.box({ size: [0.16, hip, 0.18], pos: [sx, 0, 0], mat: cloth, collide: false });
-    kit.box({ size: [0.44, 0.56, 0.24], pos: [0, hip, 0], mat: vest, collide: false });
-    kit.box({ size: [0.45, 0.05, 0.25], pos: [0, hip + 0.2, 0], mat: C.white, collide: false, faces: F.SIDES });
-    for (const sx of [-0.28, 0.28]) kit.box({ size: [0.11, 0.5, 0.13], pos: [sx, hip + 0.04, sit ? -0.06 : 0], mat: cloth, collide: false });
-    kit.box({ size: [0.11, 0.08, 0.11], pos: [0, hip + 0.56, 0], mat: skin, collide: false, faces: F.SIDES });
-    kit.box({ size: [0.2, 0.22, 0.21], pos: [0, hip + 0.63, -0.005], mat: skin, collide: false });
-    kit.box({ size: [0.25, 0.1, 0.27], pos: [0, hip + 0.81, 0], mat: hat, collide: false }); kit.box({ size: [0.26, 0.02, 0.1], pos: [0, hip + 0.81, -0.17], mat: hat, collide: false });
-  });
+export function battery(kit, pos, facing, k = 1) {
+  kit.light({ kind: 'wall', pos, facing, always: true, color: 0xd2deff, intensity: 26 * k, range: 15 * Math.sqrt(k), pool: 2.6 });
 }

@@ -36,7 +36,7 @@ export function buildYard(kit, G, { A, B, GATEHOUSE }) {
   kit.prop('table_wood_01', { pos: [gx0 + 0.75, L, gz0 + 1.3], rotY: 90 }); kit.prop('locker_01', { pos: [gx1 - 0.5, L, gz0 + 0.6], rotY: 180 }); kit.prop('locker_01', { pos: [gx1 - 0.5, L, gz0 + 1.55], rotY: 90 });
   kit.box({ size: [0.5, 0.34, 0.08], pos: [gx0 + 0.55, L + 0.8, gz0 + 1.1], rotY: 60, mat: C.dark, collide: false }); kit.light({ kind: 'screen', pos: [gx0 + 0.9, L + 1.05, gz0 + 1.2], always: true, fixture: false });
   kit.log({ id: 'warehouse.gate', pos: [gx0 + 0.75, L + 0.8, gz0 + 1.75], title: 'Gatehouse log, Pier 9',
-    text: '21:10. Power went at the stroke of nine. The Castellan units did not stop with it.\n\nThey walked the yard twice, then one of them set a sentry down in the lane like it was placing a cone. Nobody told them to. I rang the Port Authority and got the hold tone.\n\nHale has the night crew up in the office over Warehouse A. I am locking the book in the desk and joining them. If you are reading this, the staff door code for B is on the foreman, not in here.' });
+    text: '18:20. Power went at eight minutes to six. The Castellan units did not stop with it.\n\nThey walked the yard twice, then one of them set a sentry down in the lane like it was placing a cone. Nobody told them to. I rang the Port Authority and got the hold tone.\n\nHale has the night crew up in the office over Warehouse A. I am locking the book in the desk and joining them. If you are reading this, the staff door code for B is on the foreman, not in here.' });
   kit.light({ kind: 'emergency', pos: [gx0 + 2, L + 2.5, gz0 + 2] });
   kit.sign({ text: 'GATEHOUSE', pos: [gx0 - 0.005, L + 2.35, gz0 + 2.9], facing: 'w', style: 'plate', height: 0.2 });
 
@@ -88,6 +88,18 @@ export function buildYard(kit, G, { A, B, GATEHOUSE }) {
   kit.prop('pallet', { standIn: true, pos: [-93.6, L, B[3] + 6.4], rotY: 30 }); kit.prop('tire_stack', { standIn: true, pos: [-90.9, L, B[3] + 5.7] });
   kit.scatter(['barrel', 'pallet', 'cardboard_box'], { area: [-110, B[3] + 1, -66, 95], count: 9, seed: 'pier9-apron', avoid: [[-108, B[3] + 2.2, -79, B[3] + 9.8]] });
   kit.cover([-66.5, L, 88]); kit.cover([-58, L, 86.5]); kit.cover([-67.5, L, 62]); kit.cover([-54.5, L, 62]); kit.cover([-75.2, L, 58.5]); kit.cover([-52.6, L, 79]); kit.cover([-61.5, L, 59.2]); kit.cover([-72, L, 82]);
+
+  // the open middle: a battery light tower by the generator, reels, drops nobody came back for
+  const TX = -75.2, TZ = 75.6;
+  kit.box({ size: [0.9, 0.5, 0.9], pos: [TX, L, TZ], mat: C.yellow, surface: 'metal' }); kit._strut(kit.mat(C.dark), [TX, L + 0.5, TZ], [TX, L + 5.4, TZ], 0.09, 0.09, false);
+  for (const s of [-1, 1]) kit._strut(kit.mat(C.dark), [TX + s * 0.9, L, TZ - s * 0.9], [TX, L + 0.6, TZ], 0.07, 0.07, false);
+  kit.box({ size: [0.16, 0.42, 1.3], pos: [TX + 0.08, L + 5.2, TZ], mat: C.steel, collide: false });
+  kit.light({ kind: 'flood', pos: [TX + 0.22, L + 5.3, TZ], dir: [0.82, -0.34, -0.12], always: true, color: 0xffe2b4, intensity: 150, range: 30, pool: 0 });
+  for (const [x, z, r] of [[-67.4, 83.6, 20], [-66.0, 84.8, 75], [-51.6, 87.0, 40]]) kit.prop('cable_reel', { standIn: true, pos: [x, L, z], rotY: r });
+  for (const [x, z] of [[-55.0, 71.8], [-54.2, 73.2], [-68.2, 66.2], [-84.6, 93.4], [-52.8, 92.8]]) load(kit, [x, L, z], rnd, { collide: true, maxH: 1.1 });
+  kit.fence({ type: 'jersey', path: [[-66.4, 76.4], [-63.6, 76.4]], stripe: true });
+  kit.prop('pallet', { standIn: true, pos: [-56.4, L, 81.4], rotY: 14 }); kit.prop('pallet', { standIn: true, pos: [-56.3, L + 0.14, 81.5], rotY: 32 }); kit.prop('cone', { standIn: true, pos: [-63.0, L, 77.4] }); kit.prop('cone', { standIn: true, pos: [-66.9, L, 77.2] });
+  for (const [t, x, z, s] of [['tiremarks', -61.5, 88, 6], ['tiremarks', -56, 69, 5], ['stain', -65, 80, 3.6], ['crack', -58, 83, 4], ['grime', -61, 72, 4], ['stain', -70, 92, 3.4]]) kit.decal(t, { pos: [x, L, z], size: s, rot: rnd() * 360, opacity: 0.85 });
 
   // ---- light: sodium lamps on the warehouse power zone, a little that is always there ---------------------
   for (const [x, z, r] of [[-66.2, 68, 'e'], [-53.8, 84.5, 'w'], [-77.2, 90.5, 'e'], [-100, 93.6, 'n'], [-30, 93.2, 'n']]) kit.streetLamp({ pos: [x, L, z], rotY: r, style: 'cobra', zone: 'warehouse', color: SODIUM, height: 7.6 });
