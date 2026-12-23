@@ -28,7 +28,7 @@ export function buildSite(kit, G) {
     kit.box({ size: [1.08, 0.12, z1 - z0 + 0.08], pos: [9.6, L + 3.6, (z0 + z1) / 2], mat: MAT.dark, collide: false });
     glow(kit, 'always', 0xbfe6ff, (em) => c.box(em, 9.08, L + 0.5, (z0 + z1) / 2, 0.03, 0.05, z1 - z0 - 0.3, 0, F.ALL));
     kit.light({ kind: 'sign', pos: [8.6, L + 1.2, (z0 + z1) / 2], always: true, color: 0xbfe6ff, intensity: 8, range: 6, fixture: false, pool: 2.4 });
-    kit.sign({ text: s < 0 ? 'HELIX' : 'CONTROL', pos: [9.085, L + 2.35, (z0 + z1) / 2], facing: 'w', style: 'neon', color: '#cfeaff', height: 0.62, width: 2.0, zone: 'always', light: false });
+    kit.sign({ text: s < 0 ? 'HELIX' : 'CONTROL', pos: [9.085, L + 2.35, (z0 + z1) / 2], facing: 'w', style: 'neon', color: '#7f9fb4', height: 0.62, width: 2.0, zone: 'always', light: false });
     kit.sign({ text: s < 0 ? 'PORT CALDER GRID AUTHORITY' : 'DISTRICT OPERATIONS CENTRE', pos: [9.085, L + 1.5, (z0 + z1) / 2], facing: 'w', style: 'plate', height: 0.16, width: 1.9 });
   }
   // bollards across the plaza mouth (people walk through, vehicles do not)
@@ -94,12 +94,12 @@ function plaza(kit, G) {
 
   // long planters and benches down both edges, and the lamps that come back with the power
   for (const z of [-107.6, -72.4]) {
-    for (const x of [16.5, 26, 35.5]) planter(kit, { pos: [x, L, z], size: [6.4, 1.5], h: 0.6, plants: [[-2.0, 0, 'bush_01'], [0.2, 0.1, 'bush_02'], [2.2, -0.1, 'bush_01']] });
+    for (const x of [16.5, 26, 35.5]) planter(kit, { pos: [x, L, z], size: [6.4, 1.5], h: 0.6 });
     for (const x of [21.2, 30.8]) benchSeat(kit, { pos: [x, L, z + (z < -90 ? 2.0 : -2.0)], w: 2.6, mat: MAT.wood });
   }
   for (const [x, z] of [[18, -103], [33, -103], [18, -77], [33, -77]]) kit.streetLamp({ pos: [x, L, z], style: 'post' });
-  for (const [x, z] of [[39.5, -96.5], [39.5, -83.5]]) planter(kit, { pos: [x, L, z], size: [1.4, 1.4], h: 0.9, plants: [[0, 0, 'potted_plant_01']], mat: MAT.dark });
-  kit.prop('trash_can', { pos: [15.4, L, -84.6] }); kit.prop('trash_can', { pos: [36.5, L, -95.6] });
+  for (const [x, z] of [[39.5, -96.5], [39.5, -83.5]]) planter(kit, { pos: [x, L, z], size: [1.4, 1.4], h: 0.9, mat: MAT.dark });
+  kit.prop('trash_can', { standIn: true, pos: [15.4, L, -84.6] }); kit.prop('trash_can', { standIn: true, pos: [36.5, L, -95.6] });
   kit.decal('leaves', { pos: [31, L + 0.01, -99], size: 3 }); kit.decal('stain', { pos: [15, L + 0.01, -93], size: 2.4 }); kit.decal('crack', { pos: [36, L + 0.01, -80], size: 2.8 });
   // a barricade the security units threw up inside the gate (cover on the heavy route)
   kit.prop('barrier', { pos: [14.5, L, -93.6], rotY: 80 }); kit.prop('barrier', { pos: [14.8, L, -86.2], rotY: 96 }); kit.prop('barrier', { pos: [31.5, L, -94.5], rotY: 70 }); kit.prop('barrier', { pos: [31.2, L, -85.5], rotY: 110 });
@@ -111,7 +111,7 @@ function plaza(kit, G) {
   kit.anchor('m5.fountain', [24, L, -84.5], -90);
   kit.anchor('m5.frontdoor', [40.4, L, -90], -90);
   // the mission start: Grid Response left a kit bag and a lantern on the Kessler sidewalk
-  kit.prop('medical_box_01', { pos: [6.6, L, -84.9], rotY: 20 }); kit.prop('toolbox_01', { pos: [7.4, L, -84.6], rotY: -30 }); kit.prop('cone', { pos: [6.2, L, -88.6] }); kit.prop('cone', { pos: [6.3, L, -91.4] });
+  kit.prop('crate', { pos: [7.0, L, -84.7], rotY: 12 }); kit.prop('cone', { pos: [6.2, L, -88.6] }); kit.prop('cone', { pos: [6.3, L, -91.4] });
   kit.light({ kind: 'hazard', pos: [6.9, L + 0.45, -84.8], always: true, intensity: 7, range: 6, glow: 0.4 });
 }
 
@@ -122,7 +122,7 @@ function lawn(kit, G) {
   kit.box({ size: [1.8, 0.02, 16], pos: [27, L, -118.5], mat: MAT.pave, collide: false, faces: F.NOBOTTOM });
   for (const [x, z] of [[14, -114.5], [21, -122], [33, -114], [38, -123], [15.5, -124.5]]) kit.prop('tree', { pos: [x, L, z] });
   for (const [x, z] of [[24.2, -116], [29.8, -121]]) benchSeat(kit, { pos: [x, L, z], rotY: 90, w: 2.2, mat: MAT.wood });
-  kit.prop('bush_02', { pos: [11.5, L, -119], collide: false }); kit.prop('bush_01', { pos: [36, L, -118.5], collide: false }); kit.prop('weeds', { pos: [19, L, -117], collide: false });
+  kit.prop('bush_02', { pos: [11.5, L, -119], collide: false });  kit.prop('weeds', { pos: [19, L, -117], collide: false });
   // staff memorial stone: something to read off the beaten path
   kit.box({ size: [1.6, 1.1, 0.4], pos: [27, L, -125.4], mat: MAT.shade });
   kit.sign({ text: 'HELIX GRID\nONE DISTRICT. ONE SWITCH.\nCOMMISSIONED BY THE PORT CALDER GRID AUTHORITY', pos: [27, L + 0.62, -125.19], facing: 's', style: 'plate', height: 0.62, width: 1.3 });
@@ -144,7 +144,7 @@ function yard(kit, G) {
   kit.streetLamp({ pos: [22, L, -57], style: 'post' }); kit.streetLamp({ pos: [36, L, -52], style: 'post' });
   // the lane from the gate to dock 1
   for (const x of [57.2, 62.8]) kit.box({ size: [0.12, 0.008, 12.4], pos: [x, L, -55.6], mat: paint, collide: false, faces: F.PY });
-  kit.sign({ text: 'DOCK 1', pos: [60, L + 0.012, -58], facing: 's', flat: true, style: 'stencil', height: 1.0, width: 3.6, color: '#cfcfc6' });
+  kit.sign({ text: 'DOCK 1', pos: [60, L + 0.012, -58], facing: 'n', flat: true, style: 'stencil', height: 1.0, width: 3.6, color: '#cfcfc6' });
   kit.vehicle('truck', { pos: [72.5, L, -55.4], rotY: 90, color: '#c9cdd0' });
   kit.vehicle('van', { pos: [49.5, L, -57.8], rotY: 96, color: '#e3e5e6', lights: 'hazard' });
   kit.prop('dumpster', { pos: [86, L, -60.4], rotY: 0 }); kit.prop('dumpster', { pos: [89.4, L, -60.4], rotY: 0 });

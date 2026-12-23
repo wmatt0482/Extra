@@ -70,3 +70,55 @@ export function drawCoreBoard(x, W, H, state) {
   text(x, 'MASTER CONSOLE   DEMAND TABLE', W / 2, H * 0.3, H * 0.26, dim, { align: 'center' });
   text(x, calm ? 'TABLE CORRECTED   GRID NORMAL' : down ? 'GUARDIAN OFFLINE   CONSOLE UNLOCKED' : 'SEALED   CORE GUARDIAN ACTIVE', W / 2, H * 0.68, H * 0.34, ink, { align: 'center' });
 }
+
+// ---- the monitors: one instanced mesh, one 1024 x 512 picture atlas -------------------------------------------------
+// Four columns by four rows. The left half of the atlas is what WARDEN shows, the right half is the calm set.
+const ROW = { cyan: 0, amber: 1, green: 2, white: 3 };
+function drawAtlas(x, W, H) {
+  const cw = W / 4, ch = H / 4;
+  for (let col = 0; col < 4; col++) for (let row = 0; row < 4; row++) {
+    const calm = col > 1, v = col % 2, X = col * cw, Y = row * ch;
+    const ink = calm ? ['#8fe0f2', '#ffc46a', '#7fe6a4', '#ffe9cf'][row] : ['#ff6a52', '#ff8a5c', '#ff5a44', '#ffb09f'][row], dim = calm ? 'rgba(150,200,210,0.4)' : 'rgba(255,90,68,0.42)', bg = calm ? '#0c171c' : '#1a0504';
+    x.save(); x.beginPath(); x.rect(X, Y, cw, ch); x.clip(); x.translate(X, Y);
+    x.fillStyle = bg; x.fillRect(0, 0, cw, ch); x.fillStyle = dim; x.fillRect(8, 8, cw - 16, 14);
+    x.fillStyle = ink; x.font = `700 12px ${MONO}`; x.textBaseline = 'middle'; x.fillText(calm ? ['BUS LOAD', 'COOLANT', 'ACCESS', 'HELIX'][row] : ['HOSTILE LOAD', 'LOCKDOWN', 'PERIMETER', 'WARDEN'][row], 12, 15.5);
+    x.strokeStyle = ink; x.lineWidth = 2.4;
+    if (row === 0) {                                       // load curves
+      for (let g = 0; g < 4; g++) { x.fillStyle = dim; x.fillRect(10, 38 + g * 22, cw - 20, 1); }
+      x.beginPath(); for (let i = 0; i <= 40; i++) { const f = i / 40, y = calm ? 74 - Math.sin(f * 9 + v * 2) * 12 - f * 6 : 104 - Math.pow(f, 2.2 + v) * 66 - Math.sin(f * 30) * 3; if (i) x.lineTo(10 + f * (cw - 20), y); else x.moveTo(10, y); } x.stroke();
+    } else if (row === 1) {                                // bars
+      for (let i = 0; i < 9; i++) { const h = calm ? 26 + ((i * 37 + v * 19) % 23) : 48 + ((i * 29 + v * 11) % 30); x.fillStyle = i % 4 === 3 ? ink : dim; x.fillRect(14 + i * ((cw - 28) / 9), 116 - h, (cw - 28) / 9 - 6, h); }
+    } else if (row === 2) {                                // status list
+      for (let i = 0; i < 6; i++) { x.fillStyle = dim; x.fillRect(30, 32 + i * 15, 60 + ((i * 53 + v * 31) % 110), 6); x.fillStyle = ink; x.fillRect(12, 31 + i * 15, 10, 8); }
+    } else {                                               // plan view with a ring: the core
+      x.beginPath(); x.arc(cw * 0.32, 74, 34, 0, 7); x.stroke(); x.lineWidth = 1.4; x.beginPath(); x.arc(cw * 0.32, 74, 22, 0, 7); x.stroke(); x.fillStyle = ink; x.beginPath(); x.arc(cw * 0.32, 74, 8, 0, 7); x.fill();
+      x.font = `700 ${calm ? 24 : 21}px ${FONT}`; x.fillText(calm ? 'STABLE' : 'SEALED', cw * 0.52, 62); x.fillStyle = dim; x.fillRect(cw * 0.52, 82, 86, 6); x.fillRect(cw * 0.52, 94, 58, 6);
+    }
+    x.fillStyle = 'rgba(0,0,0,0.22)'; for (let y = 0; y < ch; y += 3) x.fillRect(0, y, cw, 1);
+    x.restore();
+  }
+}
+/** Build every registered monitor face as one draw. Returns { set(calm) }. */
+export function buildScreens(kit, faces) {
+  if (!faces.length) return { set() {} };
+  const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 512; drawAtlas(canvas.getContext('2d'), 1024, 512);
+  const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const geo = new THREE.PlaneGeometry(1, 1), n = faces.length * 2, cell = new Float32Array(n * 2), uCalm = { value: 0 };
+  const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+  mat.onBeforeCompile = (s) => {
+    s.uniforms.uCalm = uCalm; s.vertexShader = 'attribute vec2 aCell; uniform float uCalm;\n' + s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vMapUv = ( aCell + vec2( uCalm * 2.0, 0.0 ) + mix( vec2( 0.02 ), vec2( 0.98 ), uv ) ) * 0.25;');
+  };
+  const mesh = new THREE.InstancedMesh(geo, mat, n), q = new THREE.Matrix4(), t = new THREE.Matrix4(), col = new THREE.Color();
+  faces.forEach((f, i) => {
+    for (const s of [0, 1]) {                               // both sides of the thin box; the inner one is hidden in the housing
+      const side = s ? -1 : 1, rot = f.axis === 0 ? side * Math.PI / 2 : f.axis === 2 ? (s ? Math.PI : 0) : 0;
+      if (f.axis === 1) q.makeRotationX(-side * Math.PI / 2); else q.makeRotationY(rot);
+      q.setPosition(f.axis === 0 ? side * 0.5 : 0, f.axis === 1 ? side * 0.5 : 0, f.axis === 2 ? side * 0.5 : 0);
+      mesh.setMatrixAt(i * 2 + s, t.multiplyMatrices(f.m, q)); mesh.setColorAt(i * 2 + s, col.setScalar(0.75 + 0.5 * Math.min(1.4, f.k)));
+      cell[(i * 2 + s) * 2] = (i * 7) % 2; cell[(i * 2 + s) * 2 + 1] = 3 - (ROW[f.kind] ?? 0);
+    }
+  });
+  geo.setAttribute('aCell', new THREE.InstancedBufferAttribute(cell, 2));
+  mesh.frustumCulled = false; mesh.name = 'control:screens'; kit.core.dynamic.add(mesh);
+  return { set(calm) { uCalm.value = calm ? 1 : 0; } };
+}
