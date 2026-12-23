@@ -17,7 +17,7 @@
 // The Kessler side gate opens from the inside and stays open. Power zone `comms`: everything cool and white
 // (yard floods, station fluorescents, the LED sign, screens and rack lights) waits for the UPS; the red tower
 // beacons, emergency lamps and amber hazards never go out.
-import { C, INT, wall, dish, chair, screens } from './comms/parts.js';
+import { C, INT, STANDBY, pickLamps, ceilingGlow, trim, wall, dish, chair, screens } from './comms/parts.js';
 import { buildStation, S_UPS } from './comms/station.js';
 import { buildTower } from './comms/tower.js';
 
@@ -30,7 +30,7 @@ export default {
   bounds: RECT,
   build(kit, G) {
     const L = kit.LOT, core = kit.core;
-    const S = { leds: [], cool: [], mainDish: null, dishFrom: [150, 8], dishTo: [-68, 24] };
+    const S = { leds: [], cool: [], lock: [], mainDish: null, dishFrom: [150, 8], dishTo: [-68, 24] };
 
     // ---- ground --------------------------------------------------------------------------------------------
     const gravel = { name: 'gravel', color: '#8d8a84' }, tarmac = 'asphalt_worn';
@@ -53,10 +53,16 @@ export default {
     // Screens and rack lights follow the UPS; the roof dish slews to its bearing when m2.dish is solved; the gate
     // opens with its keypad; the Kessler side gate opens to anyone leaving from inside.
     const rnd = kit.rng('comms.blink'), LED = [0x35e08a, 0x35e08a, 0x35e08a, 0x4fc3ff, 0xffb347];
-    let powered = null, tick = 0, gate = false, slew = 0;
+    let powered = null, tick = 0, gate = false, slew = 0, locked = null, cull = null;
     G.bus?.on?.('trigger:enter', (e) => { if (e?.id !== 'comms.side.inside') return; const d = G.world?.door?.('comms.side'); if (d && !d.isOpen) { d.unlock(); d.open(); G.bus.emit('ui:toast', { text: 'Side gate open: Kessler Avenue', kind: 'info' }); } });
     kit.onUpdate((dt, g) => {
       const on = !!g.flags.get('power.comms');
+      if (kit.fx.zoneOn(STANDBY) === on) kit.fx.setZone(STANDBY, !on, false);          // battery lamps indoors rest while the mains are on
+      const cam = g.camera?.position; if (cam) { pickLamps(cam); (cull ||= trim(kit, g, L + 6.4, [{ g: g.world?.caches?.get('comms.locker')?.lid, r: 14 }, { g: g.world?.caches?.get('comms.tower')?.lid, r: 30 }]))(cam); }
+      ceilingGlow(kit.core.zoneLevel('comms'));
+      S.wall?.set(kit.core.zoneLevel('comms'), !!g.flags.get('story.m2.uplink'));
+      const lock = !!g.flags.get('terminal.m2.dish') && slew >= 1;
+      if (lock !== locked) { locked = lock; for (const i of S.lock) core.setIndicator(i, lock ? 0x35e08a : 0xff3524, 2); }   // the dish's bearing lamp
       if (on !== powered) {
         powered = on;
         for (const s of screens) core.setIndicator(s.i, on ? s.hex : 0x05080a, on ? 1.5 : 1);
@@ -71,7 +77,10 @@ export default {
         if (on) for (let k = 0; k < 14; k++) { const i = S.leds[Math.floor(rnd() * S.leds.length)]; core.setIndicator(i, rnd() < 0.25 ? 0x000000 : LED[Math.floor(rnd() * LED.length)], 1.6); }
         else { const i = S.leds[Math.floor(rnd() * (S.leds.length / 9)) * 9]; core.setIndicator(i, 0xff9a2e, rnd() < 0.5 ? 0.15 : 0.9); }
       }
-      if (!gate && (g.flags.get('terminal.m2.gate') || on)) { gate = true; const d = g.world?.door?.('comms.gate'); if (d) { d.unlock(); if (g.flags.get('terminal.m2.gate')) d.open(); } }
+      // edge-triggered from the flags, so a restore or a replay (flags rewound) arms it again
+      const code = !!g.flags.get('terminal.m2.gate');
+      if (code !== gate) { gate = code; if (code) { const d = g.world?.door?.('comms.gate'); d?.unlock(); d?.open(); } }
+      if (on && !gate) { const d = g.world?.door?.('comms.gate'); if (d?.locked) d.unlock(); }
       if (S.mainDish) {
         const want = g.flags.get('terminal.m2.dish') ? 1 : 0;
         if (slew !== want) { slew = Math.max(0, Math.min(1, slew + Math.sign(want - slew) * dt / 5)); const k = slew * slew * (3 - 2 * slew), r = Math.PI / 180; S.mainDish.rotation.set((S.dishFrom[1] + (S.dishTo[1] - S.dishFrom[1]) * k) * r, (S.dishFrom[0] + (S.dishTo[0] - S.dishFrom[0]) * k) * r, 0); }
@@ -126,7 +135,8 @@ function buildPerimeter(kit, G, L) {
   // ---- Kessler side gate: opens from inside, stays open -------------------------------------------------------------
   kit.door({ id: 'comms.side', pos: [E, L, -90], facing: 'e', type: 'gate', width: 3.0, height: 2.4, locked: true, prompt: 'Open side gate' });
   kit.trigger({ id: 'comms.side.inside', box: [-15, L - 0.5, -92.4, -9.8, L + 3, -87.6] });
-  kit.sign({ text: 'EXIT\nKESSLER AVENUE', pos: [-9.6, L + 2.75, -90], facing: 'w', style: 'street', height: 0.5, width: 1.9, double: true, backing: true });
+  kit.sign({ text: 'EXIT\nKESSLER AVENUE', pos: [-9.66, L + 2.65, -90], facing: 'w', style: 'street', height: 0.5, width: 1.9, backing: true });
+  kit.sign({ text: 'MERIDIAN RELAY\nSIDE GATE', pos: [-9.54, L + 2.65, -90], facing: 'e', style: 'street', height: 0.5, width: 1.9, backing: true });
   kit.sign({ text: 'NO ENTRY\nOPENS FROM INSIDE', pos: [E + 0.06, L + 1.5, -87.2], facing: 'e', style: 'danger', height: 0.5, width: 1.5, backing: true });
   for (const z of [-91.6, -88.4]) kit.cylinder({ pos: [-9.6, L, z], radius: 0.06, height: 3.0, mat: C.steel, segs: 6 });
   kit.box({ size: [0.08, 0.08, 3.3], pos: [-9.6, L + 3.0, -90], mat: C.steel, collide: false });
@@ -161,7 +171,7 @@ function buildYard(kit, G, L) {
   kit.decal('tiremarks', { pos: [-60, L + 0.006, -66], size: [3.2, 9], opacity: 0.5 }); kit.decal('oil', { pos: [-85.4, L + 0.006, -63.2], size: [1.4, 1.1], opacity: 0.6 }); kit.decal('crack', { pos: [-70, L + 0.006, -60], size: [5, 3], opacity: 0.6 });
   kit.decal('crack', { pos: [-46, L + 0.006, -66], size: [4, 3], rot: 40, opacity: 0.6 }); kit.decal('stain', { pos: [-52, L + 0.006, -58], size: [4, 3], opacity: 0.4 }); kit.puddle({ pos: [-71, L, -79.4], size: [3.4, 1.6], rot: 8 }); kit.puddle({ pos: [-48.4, L, -56], size: [2.6, 1.8], rot: -20 });
   kit.prop('dumpster', { pos: [-84.2, L, -84.5], rotY: 90 }); kit.prop('pallet', { pos: [-84.3, L, -88.6], rotY: 10 }); kit.prop('trash_bag', { pos: [-83.3, L, -86.9] }); kit.prop('bike_rack', { pos: [-69.5, L, -80.6] });
-  kit.prop('utility_box', { pos: [-52.4, L, -81.4], rotY: 180 }); kit.prop('bollard', { pos: [-62.2, L, -78.2] }); kit.prop('bollard', { pos: [-57.8, L, -78.2] });
+  kit.prop('utility_box_01', { pos: [-52.4, L, -81.4], rotY: 180 }); kit.prop('bollard', { pos: [-62.2, L, -78.2] }); kit.prop('bollard', { pos: [-57.8, L, -78.2] });
   // yard floods on poles: dark until the UPS carries the station again
   for (const [x, z, d] of [[-90, -54, [0.55, -0.75, -0.4]], [-36, -54, [-0.5, -0.75, -0.45]], [-66, -75.5, [0.1, -0.8, 0.6]], [-22, -80, [-0.2, -0.8, 0.55]]]) {
     kit.cylinder({ pos: [x, L, z], radius: 0.09, height: 7.2, mat: C.steel, segs: 8 }); kit.box({ size: [0.5, 0.5, 0.5], pos: [x, L, z], mat: 'concrete', collide: false });
@@ -170,7 +180,7 @@ function buildYard(kit, G, L) {
 
   // ---- generator shed and the sentry breaker ----------------------------------------------------------------------
   kit.shed({ rect: [-104, -80, -96, -72], height: 3.6, roof: { height: 0.9 }, doors: [{ side: 'e', at: 4, width: 3, height: 2.9 }], lights: false, windows: false });
-  kit.prop('generator', { pos: [-101.4, L, -77.6], rotY: 0 }); kit.prop('generator', { pos: [-101.4, L, -74.4], rotY: 0 }); kit.prop('barrel', { pos: [-103.2, L, -72.8] }); kit.prop('barrel', { pos: [-102.4, L, -72.7] }); kit.prop('barrel', { pos: [-103.3, L, -79.3] });
+  kit.prop('generator', { pos: [-101.4, L, -77.6], rotY: 0 }); kit.prop('generator', { pos: [-101.4, L, -74.4], rotY: 0 }); kit.prop('barrel_03', { pos: [-103.2, L, -72.8] }); kit.prop('barrel_03', { pos: [-102.4, L, -72.7] }); kit.prop('barrel_03', { pos: [-103.3, L, -79.3] });
   kit.box({ size: [0.5, 1.6, 2.2], pos: [-96.5, L, -78.4], mat: C.grey }); kit.sign({ text: 'GENERATOR  G1  G2\nFUEL: EMPTY SINCE TUESDAY', pos: [-96.76, L + 1.2, -78.4], facing: 'w', style: 'info', height: 0.4, width: 1.5 });
   kit.light({ kind: 'emergency', pos: [-100, L + 3.3, -76] }); kit.light({ kind: 'hazard', pos: [-95.9, L + 3.4, -73.4] });
   kit.sign({ text: 'GENERATOR SHED', pos: [-95.94, L + 3.4, -76], facing: 'e', style: 'plate', height: 0.22, width: 2.2 });
@@ -185,8 +195,8 @@ function buildYard(kit, G, L) {
 
   // ---- west and north yard: stores, the tower compound -------------------------------------------------------------
   kit.prop('container', { pos: [-106.5, L, -100], rotY: 0 }); kit.prop('container', { pos: [-88.6, L, -121.5], rotY: 90 });
-  kit.prop('cable_reel', { pos: [-103, L, -93.6], scale: 1.1 }); kit.prop('pallet', { pos: [-88.5, L, -105.5], rotY: 30 }); kit.prop('crate', { pos: [-88.4, L, -104.6], rotY: 12 }); kit.prop('barrel', { pos: [-90.4, L, -112.4] });
-  kit.prop('utility_box', { pos: [-91, L, -109.2], rotY: -90 }); kit.prop('sandbags', { pos: [-108.8, L, -92.6], rotY: 60 }); kit.prop('pallet', { pos: [-109.2, L, -88], rotY: 80 });
+  kit.prop('cable_reel', { pos: [-103, L, -93.6], scale: 1.1 }); kit.prop('pallet', { pos: [-88.5, L, -105.5], rotY: 30 }); kit.prop('crate', { pos: [-88.4, L, -104.6], rotY: 12 }); kit.prop('barrel_03', { pos: [-90.4, L, -112.4] });
+  kit.prop('utility_box_01', { pos: [-91, L, -109.2], rotY: -90 }); kit.prop('sandbags', { pos: [-108.8, L, -92.6], rotY: 60 }); kit.prop('pallet', { pos: [-109.2, L, -88], rotY: 80 });
   kit.sign({ text: 'GENERATOR SHED  ➜\nSTAFF DOOR  ➜', pos: [-109.3, L + 1.5, -80.2], facing: 's', style: 'plate', height: 0.5, width: 1.9, double: true, backing: true }); kit.box({ size: [0.08, 1.8, 0.08], pos: [-109.3, L, -80.2], mat: C.steel, collide: false });
   kit.scatter(['weeds'], { area: [-111, -127, -93, -118], count: 12, seed: 'comms.w1', y: L }); kit.scatter(['weeds'], { area: [-111, -70, -106, -50.5], count: 9, seed: 'comms.w2', y: L }); kit.scatter(['weeds'], { area: [-33, -127, -10, -96], count: 14, seed: 'comms.w3', y: L });
   kit.decal('leaves', { pos: [-108, L + 0.006, -58], size: [5, 4], opacity: 0.6 }); kit.puddle({ pos: [-100, L, -88], size: [3.6, 2.2], rot: 30 }); kit.puddle({ pos: [-86.8, L, -97], size: [2.2, 3.8], rot: 0 });
@@ -201,21 +211,24 @@ function buildYard(kit, G, L) {
   for (let x = -37; x < -20; x += 1.25) kit.box({ size: [1.2, 0.05, 0.6], pos: [x + 0.6, L, -84.4], mat: 'metal_plate', collide: false });
   for (let z = -84; z < -67; z += 1.25) kit.box({ size: [0.6, 0.05, 1.2], pos: [-21.6, L, z + 0.6], mat: 'metal_plate', collide: false });
   kit.sign({ text: 'DISH FIELD\nRADIATION HAZARD WHEN LIT', pos: [-32.06, L + 0.75, -66], facing: 'w', style: 'warning', height: 0.5, width: 2.2 });
-  kit.prop('utility_box', { pos: [-22.6, L, -66.8], rotY: 90 }); kit.prop('utility_box', { pos: [-13, L, -61], rotY: -90 }); kit.prop('cable_reel', { pos: [-13.4, L, -80.6] }); kit.prop('crate', { pos: [-30.6, L, -86.9], rotY: 14 });
+  kit.prop('utility_box_01', { pos: [-22.6, L, -66.8], rotY: 90 }); kit.prop('utility_box_01', { pos: [-13, L, -61], rotY: -90 }); kit.prop('cable_reel', { pos: [-13.4, L, -80.6] }); kit.prop('crate', { pos: [-30.6, L, -86.9], rotY: 14 });
   kit.prop('container', { pos: [-15.5, L, -112], rotY: 0 }); kit.prop('tire_stack', { pos: [-12, L, -98.4] }); kit.prop('pallet', { pos: [-20, L, -96], rotY: 40 });
   kit.puddle({ pos: [-24, L, -90.4], size: [2.4, 1.4], rot: 5 }); kit.decal('stain', { pos: [-28, L + 0.006, -90.5], size: [4, 2.4], opacity: 0.4 });
   kit.light({ kind: 'emergency', pos: [-22.6, L + 1.5, -66.8] });
 }
 
 function buildEncounters(kit, L) {
-  // Mission 2 groups. The sentry watches the drive from beside the front door; the custodians hold the yard.
+  // Mission 2 groups. The sentry watches the drive from beside the front door; the mission itself places the two
+  // custodians (they walk in from behind the building, out of the player's sight).
   kit.spawn('m2.turret', 'turret', [-55.4, L + 0.3, -79.4], { yawDeg: 180 });
   kit.anchor('m2.yard.a', [-72, L, -68], 0); kit.anchor('m2.yard.b', [-70, L, -58], 0); kit.anchor('m2.yard.c', [-46, L, -68], 0); kit.anchor('m2.yard.d', [-50, L, -59], 0);
-  kit.spawn('m2.yard', 'trooper', [-71, L, -67], { yawDeg: 180, patrol: ['m2.yard.a', 'm2.yard.b'] });
-  kit.spawn('m2.yard', 'trooper', [-47, L, -67.5], { yawDeg: 180, patrol: ['m2.yard.c', 'm2.yard.d'] });
   kit.spawn('m2.hall', 'aegis', [-54, L, -105.5], { yawDeg: 180 });
   for (const p of [[-62.2, -57.9], [-58, -62.5], [-66, -70.2], [-50.6, -70.3], [-88.5, -60.6], [-82.5, -60.8], [-76, -75.2], [-45.5, -74.4], [-62.9, -78.6], [-94.4, -75], [-40.4, -60.8]]) kit.cover([p[0], L, p[1]]);
   kit.anchor('m2.yard', [-60, L, -56.5], 0); kit.anchor('m2.lobby', [-60, L, -85.5], 0); kit.anchor('m2.corridor', [-66, L, -91.5], 90); kit.anchor('m2.hall', [-54, L, -94.6], 0);
+  kit.anchor('m2.front', [-60, L, -80.9], 0); kit.anchor('m2.staff', [-83.2, L, -86], -90); kit.anchor('m2.halldoor', [-54, L, -91.6], 0); kit.anchor('m2.locker', [-71.3, L + 0.7, -82.9], 180);
+  kit.anchor('m2.cells.gate', [-53.5, L, -51.8]); kit.anchor('m2.cells.yard', [-62.0, L, -57.5]); kit.anchor('m2.cells.hall', [-57.4, L, -91.9]); kit.anchor('m2.medkit.hall', [-50.6, L, -92.1]);
+  kit.anchor('m2.cells.roof', [-68.4, L + 6.4, -103.6]); kit.anchor('m2.medkit.roof', [-66.9, L + 6.4, -103.4]);
+  for (const [g, x, y, z, yaw] of [['m2.wasps1', -63, 10.5, -121, 180], ['m2.wasps1', -44, 10.5, -122, 180], ['m2.wasps2', -87, 12, -97, -90], ['m2.wasps2', -74, 12.5, -122, -150]]) kit.spawn(g, 'drone', [x, L + y, z], { yawDeg: yaw, alert: true });
   kit.anchor('m2.hallstairs', [-68.8, L, -106.55], 90); kit.anchor('m2.roof', [-67, L + 6.4, -106.5], -90); kit.anchor('m2.roofdoor', [-70, L + 7.6, -106.55], 0);
   // free roam: Castellan patrols drift back while the station is dark
   kit.spawn('ambient.comms', 'drone', [-30, L + 3.2, -70], {}); kit.spawn('ambient.comms', 'drone', [-97, L + 4, -100], {}); kit.spawn('ambient.comms', 'hound', [-100, L, -60], {}); kit.spawn('ambient.comms', 'trooper', [-72, L, -66], { patrol: ['m2.yard.a', 'm2.yard.b'] }); kit.spawn('ambient.comms', 'hound', [-24, L, -100], {});

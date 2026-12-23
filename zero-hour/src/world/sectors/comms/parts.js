@@ -9,7 +9,7 @@ import * as THREE from 'three';
 const mp = (color) => ({ name: 'metal_painted', color, roughness: 0.6 });
 const pl = (color) => ({ name: 'plastic', color, roughness: 0.6 });
 export const C = {
-  steel: mp('#3b4148'), dark: mp('#1b1e23'), rack: mp('#15171b'), rackDoor: mp('#24282e'), white: mp('#c5c9cb'), cream: mp('#b9b4a2'), grey: mp('#7d8287'),
+  steel: mp('#3b4148'), dark: mp('#1b1e23'), rack: mp('#23272d'), rackDoor: mp('#3a4149'), white: mp('#c5c9cb'), cream: mp('#b9b4a2'), grey: mp('#7d8287'),
   yellow: mp('#c79a1c'), red: mp('#8f2a20'), blue: mp('#2c4a6a'), green: mp('#3c5a48'), desk: mp('#8a8c88'), lattice: mp('#a3382a'), latticeW: mp('#c9c6bd'),
   black: pl('#141518'), seat: pl('#22303c'), pale: pl('#cfcdc4'), wood: { name: 'wood_planks', color: '#8a6a48' },
 };
@@ -34,8 +34,60 @@ export function wall(kit, a, b, o = {}) {
 }
 
 /** Ceiling finish: a thin slab seen from below only. `y` is its underside. */
-export function ceiling(kit, rect, y, mat = 'ceiling_tiles') {
+export function ceiling(kit, rect, y, mat = tileMat()) {
   kit.slab({ rect, y: y + 0.03, thick: 0.03, mat, faces: kit.F.NY, collide: false, map: false, shadow: false });
+}
+let tiles = null;
+/** Lay-in ceiling tiles, flat enough to take light from a fitting right beside them. One shared material. */
+function tileMat() {
+  if (tiles) return tiles;
+  const n = 192, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
+  g.fillStyle = '#c3c6c6'; g.fillRect(0, 0, n, n);
+  let r = 7; for (let i = 0; i < 1500; i++) { r = (r * 16807) % 2147483647; const x = r % n; r = (r * 16807) % 2147483647; const y = r % n; g.fillStyle = r & 1 ? 'rgba(120,126,128,.35)' : 'rgba(255,255,255,.25)'; g.fillRect(x, y, 1, 1); }
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { g.strokeStyle = '#8f9698'; g.lineWidth = 3; g.strokeRect(i * 64, j * 64, 64, 64); g.strokeStyle = 'rgba(70,76,80,.55)'; g.lineWidth = 1; g.strokeRect(i * 64 + 2.5, j * 64 + 2.5, 59, 59); }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.anisotropy = 4;
+  return (tiles = new THREE.MeshStandardMaterial({ name: 'comms ceiling', map, roughness: 0.95, metalness: 0, emissive: 0xa9c4dc, emissiveMap: map, emissiveIntensity: 0 }));
+}
+/** Light bounced off the ceilings, 0..1 with the mains: rooms read as lit through the windows even when no real light reaches them. */
+export const ceilingGlow = (k) => { tileMat().emissiveIntensity = 0.2 * k; };
+
+/** Zone of the battery lamps indoors: on while the station has no mains, off once it does (comms.js switches it). */
+export const STANDBY = 'comms.standby';
+/** Red battery lamp inside the building. */
+export const standby = (kit, pos) => kit.light({ kind: 'emergency', pos, always: false, zone: STANDBY });
+// Rooms for the lamp picker: [x0, z0, x1, z1, y0, y1]. A camera on the first floor must not lose its lamps to the
+// ones under the floor, because nothing but distance decides which lamps get a real light.
+const F1Y = 3.0;
+const ROOMS = {
+  break: [-82, -90, -74, -82, 0, F1Y], sec: [-74, -90, -66, -82, 0, F1Y], lobby: [-66, -90, -54, -82, 0, F1Y], office: [-54, -90, -38, -82, 0, F1Y],
+  corridor: [-82, -93, -38, -90, 0, F1Y], ups: [-82, -105.5, -70, -93, 0, F1Y], hall: [-70, -110, -38, -93, 0, 9], stairs: [-82, -110, -70, -105.5, 0, 10],
+  landing: [-82, -105.5, -77, -93, F1Y, 6.5], upper: [-82, -93, -38, -90, F1Y, 6.5], control: [-72, -90, -50, -82, F1Y, 6.5],
+};
+const NEXT = {                                                      // rooms you can see into from a room
+  break: ['corridor'], sec: ['corridor', 'lobby'], lobby: ['corridor', 'sec'], office: ['corridor'], corridor: ['lobby', 'ups', 'office', 'break', 'sec', 'hall'], ups: ['corridor'],
+  hall: ['corridor', 'upper', 'stairs'], stairs: ['landing', 'hall'], landing: ['stairs', 'upper'], upper: ['control', 'hall', 'landing'], control: ['upper'],
+};
+const FRONT = new Set(['break', 'sec', 'lobby', 'office', 'control']);   // rooms with windows on the yard
+const roomLamps = [];
+/** Real light for a room (no fitting): only competes while the camera is in that room, a room beside it, or outdoors in front of it. */
+export function roomLight(kit, room, pos, { intensity = 34, range = 12, color = 0xd6e8ff } = {}) {
+  const rec = kit.light({ kind: 'interior', pos, color, intensity, range, fixture: false, glow: false, pool: false, priority: 2 });
+  roomLamps.push({ rec, room });
+}
+/** Ceiling panel: the fitting sits in the ceiling and its light hangs a little under it, so the ceiling is lit too. */
+export function lamp(kit, room, pos, o = {}) {
+  kit.light({ kind: 'interior', pos, color: o.color ?? 0xd6e8ff, virtual: false });
+  roomLight(kit, room, [pos[0], pos[1] - (o.drop ?? 0.4), pos[2]], o);
+}
+/** Give the real lights to the room the camera is in. `cam` world position. */
+export function pickLamps(cam) {
+  let here = null;
+  for (const k in ROOMS) { const r = ROOMS[k]; if (cam.x > r[0] && cam.x < r[2] && cam.z > r[1] && cam.z < r[3] && cam.y > r[4] && cam.y < r[5]) { here = k; break; } }
+  for (const { rec, room } of roomLamps) {
+    const h = rec.handle; if (!h) continue;
+    const near = here ? room === here || NEXT[here].includes(room) : FRONT.has(room);
+    h.enabled = near && rec.v > 0.02; h.priority = room === here ? 4 : 1;
+  }
 }
 
 // ---- dishes ------------------------------------------------------------------------------------------------
@@ -97,9 +149,11 @@ export function rackRow(kit, x, z0, z1, y, label, leds) {
       const fx = x + s * (D / 2 + 0.012);
       core.box(door, fx, y + H / 2 + 0.02, zc, 0.024, H - 0.14, w - 0.05, 0, (s < 0 ? F.NX : F.PX) | F.PZ | F.NZ | F.PY);
       core.box(trim, fx + s * 0.014, y + 1.05, zc + w * 0.36, 0.012, 0.16, 0.03, 0, s < 0 ? F.NX : F.PX);                 // handle
-      for (let k = 0; k < 3; k++) leds.push(core.indicator([fx + s * 0.014, y + 1.86 - k * 0.07, zc - w * 0.3], [0.012, 0.022, 0.05], 0, 0x000000, 0));
+      for (let k = 0; k < 3; k++) leds.push(core.indicator([fx + s * 0.014, y + [1.84, 1.74, 1.28][k], zc - w * [0.26, 0.26, 0.1][k]], [0.012, 0.03, [0.09, 0.09, 0.2][k]], 0, 0x000000, 0));
     }
   }
+  // a status strip up each end of the row: the hall reads as alive from the door
+  for (const zc of [z0 - 0.014, z1 + 0.014]) screens.push({ i: core.indicator([x - 0.4, y + 1.08, zc], [0.045, 1.7, 0.014], 0, 0, 0), hex: 0x3fb4e6 });
   for (const zc of [z0 - 0.012, z1 + 0.012]) kit.sign({ text: label, pos: [x, y + 1.75, zc], facing: zc < z0 ? 'n' : 's', style: 'plate', height: 0.16, width: 0.42 });
   // overhead cable ladder on hangers
   const tray = y + 2.62;
@@ -171,4 +225,80 @@ export function stool(kit, x, y, z, rot = 0) {
     kit.box({ size: [0.4, 0.04, 0.4], pos: [0, 0.44, 0], mat: C.red, collide: false }); kit.box({ size: [0.4, 0.4, 0.04], pos: [0, 0.5, 0.19], mat: C.red, collide: false });
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) kit.box({ size: [0.03, 0.44, 0.03], pos: [sx * 0.17, 0, sz * 0.17], mat: C.steel, collide: false });
   });
+}
+
+// ---- the control room video wall ------------------------------------------------------------------------------
+/** Draw one state of the wall: 'lost' (no carrier) or 'live' (Helix Control on the line). */
+function drawWall(state) {
+  const W = 1536, H = 352, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), live = state === 'live';
+  const ink = '#9fdcf5', dim = '#3d6f88', hot = live ? '#58e0a0' : '#ff6a4d', cw = W / 6;
+  const g0 = g.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, '#0c2230'); g0.addColorStop(1, '#081722'); g.fillStyle = g0; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(90,160,190,.14)'; g.lineWidth = 1; for (let x = 0; x < W; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  const text = (t, x, y, size, col = ink, align = 'left') => { g.fillStyle = col; g.font = `600 ${size}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`; g.textAlign = align; g.fillText(t, x, y); };
+  // left: the district feeder map, half of it shed
+  text('BREAKWATER FEEDERS', 22, 36, 24); const nodes = [[60, 90], [150, 70], [250, 110], [350, 80], [440, 130], [90, 190], [190, 170], [300, 200], [400, 210], [130, 270], [240, 280], [360, 290], [455, 260]];
+  const links = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 6], [2, 7], [4, 8], [5, 6], [6, 7], [7, 8], [5, 9], [6, 10], [7, 11], [8, 12], [9, 10], [10, 11], [11, 12]];
+  links.forEach(([a, b], i) => { g.strokeStyle = i % 3 ? dim : '#a8483a'; g.lineWidth = 4; g.beginPath(); g.moveTo(...nodes[a]); g.lineTo(nodes[b][0], nodes[a][1]); g.lineTo(...nodes[b]); g.stroke(); });
+  nodes.forEach(([x, y], i) => { g.fillStyle = [2, 7, 12].includes(i) ? '#58e0a0' : '#d8583f'; g.fillRect(x - 8, y - 8, 16, 16); });
+  text('10 OF 13 SHED BY WARDEN', 22, 334, 20, '#ff8a6a');
+  // middle: the carrier
+  const mx = cw * 2 + 20, mw = cw * 2 - 40; text('HELIX CONTROL  112\u00b0', mx, 36, 24); g.strokeStyle = hot; g.lineWidth = 3; g.beginPath();
+  for (let i = 0; i <= mw; i += 2) { const u = i / mw, e = live ? Math.sin(u * Math.PI) * (0.35 + 0.65 * Math.abs(Math.sin(u * 17) * Math.sin(u * 5.3))) : 0.05, y = 170 + Math.sin(i * 0.42) * e * 88 + (live ? 0 : Math.sin(i * 1.7) * 4); if (i) g.lineTo(mx + i, y); else g.moveTo(mx, y); } g.stroke();
+  text(live ? 'VOICE LINK OPEN' : 'NO CARRIER', mx + mw / 2, 322, 46, hot, 'center');
+  // right: who is on the line, and the clock everyone is watching
+  const rx = cw * 4 + 24; text(live ? 'ON THE LINE' : 'LAST CONTACT', rx, 36, 24); text(live ? 'DR. AMARA VENN' : '17:52', rx, 98, 52, live ? '#e6f6ff' : ink); text(live ? 'LEAD ENGINEER, HELIX CONTROL' : 'FIRMWARE UPDATE RECEIVED', rx, 132, 22, dim);
+  text('GRID RESTART', rx, 210, 24); text('00:00', rx, 288, 84, '#ffb224'); text('SCHEDULED BY WARDEN', rx, 322, 20, '#ffb224');
+  g.fillStyle = '#05080b'; for (let i = 1; i < 6; i++) g.fillRect(i * cw - 3, 0, 6, H); g.fillRect(0, H / 2 - 3, W, 6);   // panel joints
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+/** One lit plane facing south. Returns { set(level 0..1, live) }. */
+export function videoWall(kit, pos, w, h) {
+  const tex = { lost: drawWall('lost'), live: drawWall('live') };
+  const mat = new THREE.MeshBasicMaterial({ name: 'comms video wall', map: tex.lost, color: 0x000000 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); mesh.position.set(...pos); mesh.name = 'comms:videowall'; mesh.updateMatrixWorld(true); mesh.matrixAutoUpdate = false;
+  kit.core.root.add(mesh);
+  let lv = -1, on = null;
+  return { set(level, live) { if (on !== live) { on = live; mat.map = live ? tex.live : tex.lost; } if (lv !== level) { lv = level; mat.color.setScalar(level * 1.5); mesh.visible = level > 0.01; } } };
+}
+
+// ---- what the camera never sees -------------------------------------------------------------------------------
+const BLD = [-82, -110, -38, -80], FAR = 22;      // station footprint x0, z0, x1, z1, and how far outside the inner fittings stay drawn
+const INNER = ['sec', 'ups', 'stairs', 'hall'], FLOORS = /^kit:(carpet|tiles_floor|comms ceiling)$/;
+let cullNow = null;
+/** Show and hide for this camera position (the sector calls it every frame; the shot tools call it for theirs). */
+export function cullFor(cam) { cullNow?.(cam); }
+/**
+ * Draw call housekeeping, run once the sector is built. Door handles, kick plates and card readers cast no shadow and
+ * are drawn only close by; indoor floors and inner doors are not drawn from well outside the building or from its roof.
+ * @param {object} kit  @param {object} G  @param {number} RF roof level  @param {object[]} lids cache lids with the reach they are worth drawing at: [{ g, r }]
+ */
+export function trim(kit, G, RF, lids = []) {
+  const inner = [], small = [], c = new THREE.Vector3(), roof = [], side = [];      // roof: out of sight from any room; side: seen from indoors only through the east door
+  const door = (id) => G.world?.door?.(id) || null;
+  const ball = (o) => { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); return o.geometry.boundingSphere; };
+  for (const g of kit.core.dynamic.children) {
+    if (!g.name.startsWith('door:comms.')) continue;
+    if (g.name === 'door:comms.roof') roof.push(g); if (g.name === 'door:comms.side') side.push(g);
+    const ind = INNER.includes(g.name.slice(11)), at = new THREE.Vector3(); if (ind) inner.push(g);
+    g.updateWorldMatrix(true, true);
+    g.traverse((o) => { if (!o.isMesh) return; const b = ball(o); if (ind || b.radius < 0.5) o.castShadow = false; if (!ind && b.radius < 0.5) { small.push({ o, at, r: 16 }); at.copy(b.center).applyMatrix4(o.matrixWorld); } });
+  }
+  for (const { g, r } of lids) if (g) { const at = g.getWorldPosition(new THREE.Vector3()); small.push({ o: g, at, r }); g.traverse((o) => { if (o.isMesh) o.castShadow = false; }); }
+  for (const o of kit.core.root.children) {
+    if (!o.isMesh || !FLOORS.test(o.name)) continue;
+    const b = ball(o), r = Math.min(b.radius, 6); c.copy(b.center).applyMatrix4(o.matrixWorld);
+    if (c.x - r > BLD[0] - 8 && c.x + r < BLD[2] + 8 && c.z - r > BLD[1] - 14 && c.z + r < BLD[3] + 14) { o.castShadow = false; inner.push(o); }
+  }
+  for (const g of kit.core.dynamic.children) if (g.name === 'comms:dish') roof.push(g);
+  let shown = true;
+  cullNow = (cam) => {
+    const dx = Math.max(BLD[0] - cam.x, 0, cam.x - BLD[2]), dz = Math.max(BLD[1] - cam.z, 0, cam.z - BLD[3]);
+    const above = cam.y > RF + 0.9 && !(cam.x < -69.4 && cam.z < -104.6), show = !above && dx * dx + dz * dz < FAR * FAR;      // the stair head still looks down the well
+    const indoors = dx === 0 && dz === 0 && cam.y < RF + 0.9, well = cam.x < -69.4 && cam.z < -104.6;
+    for (const o of roof) o.visible = !indoors || well;
+    for (const o of side) o.visible = !indoors || !!door('comms.east')?.isOpen;
+    if (show !== shown) { shown = show; for (const o of inner) o.visible = show; }
+    for (const s of small) s.o.visible = s.at.distanceToSquared(cam) < s.r * s.r;
+  };
+  return cullNow;
 }

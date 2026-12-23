@@ -14,7 +14,7 @@
 //        x -82     -74       -66           -54                     -38
 //   Upper floor: hallway over the UPS room's west side, corridor with windows into the hall, CONTROL ROOM over
 //   the security office and lobby (x -72..-50) with a window band over the yard. The rest upstairs is closed.
-import { C, EXT, INT, BLK, wall, ceiling, dish, rackRow, desk, monitor, chair, cabinets, table, stool, screens } from './parts.js';
+import { C, EXT, INT, BLK, wall, ceiling, dish, rackRow, desk, monitor, chair, cabinets, table, stool, screens, videoWall, lamp, roomLight, standby } from './parts.js';
 
 export const B = [-82, -110, -38, -82];
 export const HALL = [-70, -110, -38, -93];
@@ -36,7 +36,7 @@ export function buildStation(kit, G, S) {
   floor([-72.4, -107.45, -70, -105.5], 'concrete_floor', RF, 0.25);
   // ceilings
   ceiling(kit, [-82, -93, -38, -82], L + 2.93); ceiling(kit, [-82, -93, -50, -82], RF - 0.32); ceiling(kit, [-82, -105.5, -77, -93], RF - 0.32);
-  ceiling(kit, HALL, RF - 0.32, { name: 'corrugated_steel', color: '#5d646a' });
+  ceiling(kit, HALL, RF - 0.32, { name: 'metal_painted', color: '#6b7278' });
 
   // ---- exterior shell ----------------------------------------------------------------------------------------
   const xw = -81.85, xe = -38.15, zn = -109.85, zs = -82.15, T = 0.3, base = { height: 0.55, mat: 'concrete', out: 0.04 }, cap = { mat: 'concrete', over: 0.05, height: 0.08 };
@@ -101,21 +101,24 @@ export function buildStation(kit, G, S) {
   kit.railing({ path: [[-72.4, RF, -107.5], [-70.15, RF, -107.5]], height: 1.05, collide: true });
   kit.sign({ text: 'ROOF ACCESS  ▲', pos: [-70.11, L + 2.45, -108.3], facing: 'w', style: 'plate', height: 0.22 });
   kit.sign({ text: '1  CONTROL ROOM', pos: [-80.5, F1 + 2.3, -105.61], facing: 'n', style: 'plate', height: 0.22 });
-  kit.light({ kind: 'emergency', pos: [-76, L + 2.7, -109.6] }); kit.light({ kind: 'emergency', pos: [-81.6, F1 + 2.5, -107.6] }); kit.light({ kind: 'emergency', pos: [-71.2, RF + 2.4, -105.7] });
-  kit.light({ kind: 'wall', pos: [-75, L + 5.6, -109.66], facing: 's', color: COOL });
-  kit.prop('crate', { pos: [-80.6, L, -109], rotY: 8 }); kit.prop('cardboard_box', { pos: [-79.4, L, -109.2], rotY: 30 }); kit.prop('cardboard_box', { pos: [-80.7, L, -107.6], rotY: -12 }); kit.prop('barrel', { pos: [-80.9, L, -106.3] });
+  standby(kit, [-76, L + 2.7, -109.6]); standby(kit, [-81.6, F1 + 2.5, -107.6]); standby(kit, [-71.2, RF + 2.4, -105.7]);
+  kit.light({ kind: 'wall', pos: [-75, L + 5.6, -109.66], facing: 's', color: COOL, virtual: false }); kit.light({ kind: 'wall', pos: [-80.4, L + 2.5, -109.66], facing: 's', color: COOL, virtual: false });
+  roomLight(kit, 'stairs', [-75, L + 5.4, -108.6], { intensity: 40 }); roomLight(kit, 'stairs', [-79.6, L + 2.3, -108.6], { intensity: 14, range: 8 });
+  kit.prop('crate', { pos: [-80.6, L, -109], rotY: 8 }); kit.prop('cardboard_box', { pos: [-79.4, L, -109.2], rotY: 30 }); kit.prop('cardboard_box', { pos: [-80.7, L, -107.6], rotY: -12 }); kit.prop('barrel_03', { pos: [-80.9, L, -106.3] });
 
   buildLobby(kit, L, lobbyWall); buildBreak(kit, L); buildSecurity(kit, L); buildOffices(kit, L); buildCorridor(kit, L);
-  buildUps(kit, L); buildHall(kit, L, RF, S); buildUpper(kit, F1, RF); buildRoof(kit, G, RF, S);
+  buildUps(kit, L); buildHall(kit, L, RF, S); buildUpper(kit, F1, RF, S); buildRoof(kit, G, RF, S);
 
   // ---- outside: canopy, facade lights, signs -------------------------------------------------------------------
   kit.box({ size: [6.4, 0.18, 2.6], pos: [-60, L + 2.75, -80.7], mat: C.steel, collide: false }); kit.box({ size: [6.5, 0.3, 0.08], pos: [-60, L + 2.66, -79.38], mat: C.dark, collide: false });
   for (const x of [-62.9, -57.1]) kit.cylinder({ pos: [x, L, -79.6], radius: 0.07, height: 2.75, mat: C.steel, segs: 8 });
   kit.sign({ text: 'MERIDIAN RELAY STATION', pos: [-60, L + 3.02, -79.34], facing: 's', style: 'led', height: 0.42, width: 5.6, color: '#8fd8ff' });
-  kit.sign({ text: 'HELIX GRID\nCOMMUNICATIONS', pos: [-44.3, F1 + 1.9, -81.98], facing: 's', style: 'stencil', height: 1.3, width: 6.4 });
+  // the station's name in lit letters on a dark fascia: off with the mains, the first thing to come back
+  kit.box({ size: [7.0, 1.7, 0.08], pos: [-44.3, F1 + 1.05, -81.94], mat: C.dark, collide: false });
+  kit.sign({ text: 'HELIX GRID\nCOMMUNICATIONS', pos: [-44.3, F1 + 1.9, -81.89], facing: 's', style: 'led', color: '#a9d8f2', bg: '#1b1e23', height: 1.4, width: 6.4, light: false });
   kit.light({ kind: 'interior', pos: [-60, L + 2.74, -80.7], color: COOL, intensity: 22, range: 9 });
   for (const [x, z, f] of [[-78, -81.9, 's'], [-46, -81.9, 's'], [-82.1, -94, 'w'], [-37.9, -96, 'e'], [-37.9, -86.5, 'e']]) kit.light({ kind: 'wall', pos: [x, L + 3.0, z], facing: f, color: COOL });
-  kit.light({ kind: 'emergency', pos: [-82.12, L + 2.55, -86] }); kit.light({ kind: 'emergency', pos: [-37.88, L + 2.55, -91.5] }); kit.light({ kind: 'emergency', pos: [-57.6, L + 2.55, -81.9] });
+  kit.light({ kind: 'emergency', pos: [-82.12, L + 2.55, -86], pool: false }); kit.light({ kind: 'emergency', pos: [-37.88, L + 2.55, -91.5], pool: false }); kit.light({ kind: 'emergency', pos: [-57.6, L + 2.55, -81.9], pool: false });
   kit.sign({ text: 'STAFF ONLY', pos: [-82.01, L + 1.6, -84.9], facing: 'w', style: 'plate', height: 0.2 });
   kit.sign({ text: 'EXIT TO KESSLER AVE  ➜', pos: [-37.99, L + 1.6, -90.2], facing: 'e', style: 'plate', height: 0.2 });
   for (const [x, z] of [[-76.5, -81.6], [-49, -81.6], [-43, -81.6]]) kit.prop('planter', { pos: [x, L, z], scale: 0.9 });
@@ -137,8 +140,8 @@ function buildLobby(kit, L, lobbyWall) {
   kit.sign({ text: '◀  SERVER HALL  ·  UPS ROOM\n▲  CONTROL ROOM  ·  ROOF', pos: [-54.11, L + 1.1, -88.4], facing: 'w', style: 'plate', height: 0.5, width: 2.3 });
   kit.prop('bench', { pos: [-54.75, L, -84.8], rotY: 90 }); kit.prop('planter', { pos: [-54.8, L, -82.9], scale: 0.8 }); kit.prop('planter', { pos: [-65.2, L, -82.9], scale: 0.8 });
   kit.box({ size: [2.4, 0.015, 1.5], pos: [-60, L, -83.3], mat: { name: 'rubber', color: '#1c1d1f' }, collide: false });
-  kit.light({ kind: 'interior', pos: [-60, L + 2.9, -86], color: COOL }); kit.light({ kind: 'interior', pos: [-60, L + 2.9, -83.4], color: COOL, intensity: 0 });
-  kit.light({ kind: 'emergency', pos: [-62.2, L + 2.6, -89.86] });
+  lamp(kit, 'lobby', [-60, L + 2.9, -86.4], { intensity: 38 }); kit.light({ kind: 'interior', pos: [-60, L + 2.9, -83.4], color: COOL, virtual: false });
+  standby(kit, [-62.2, L + 2.6, -89.86]);
   kit.decal('stain', { pos: [-58, L + 0.005, -87.5], size: [2.2, 1.6], opacity: 0.35 });
 }
 
@@ -154,7 +157,7 @@ function buildBreak(kit, L) {
   kit.sign({ text: 'SHIFT ROTA\nDAY  06 - 14\nSWING  14 - 22\nNIGHT  22 - 06', pos: [-81.69, L + 1.6, -88.6], facing: 'e', style: 'info', height: 0.9, width: 0.9 });
   kit.sign({ text: 'YOUR MUG\nIS NOT\nSELF CLEANING', pos: [-76, L + 1.7, -82.31], facing: 'n', style: 'info', height: 0.5, width: 0.6 });
   kit.prop('trash_can', { pos: [-81.3, L, -83.1], scale: 0.8 });
-  kit.light({ kind: 'interior', pos: [-78, L + 2.9, -86], color: COOL }); kit.light({ kind: 'emergency', pos: [-74.14, L + 2.6, -88.6] });
+  lamp(kit, 'break', [-78, L + 2.9, -86]); standby(kit, [-74.14, L + 2.6, -88.6]);
   kit.log({ id: 'comms.breaklog', pos: [-78.9, L + 0.8, -86.3], facing: 's', title: 'Night shift handover',
     text: 'Dev left this for the night crew at 18:10.\n\n"Uplink to Helix Control dropped a little after six. The roof dish has drifted off its bearing and I cannot hold a carrier.\n\nWARDEN keeps announcing an overload on the public address. Our meters read normal. Nobody upstairs can explain it.\n\nThe security machines just walked out of their charging bays on their own. I am taking the stairs, not the yard. If you read this: the UPS will carry the hall for hours, but somebody has to balance the battery strings first."' });
 }
@@ -170,7 +173,7 @@ function buildSecurity(kit, L) {
   kit.box({ size: [1.3, 0.75, 0.5], pos: [-68.2, L, -82.6], mat: C.grey }); kit.box({ size: [0.5, 0.3, 0.36], pos: [-68.2, L + 0.75, -82.6], mat: C.dark, collide: false });
   kit.cache({ id: 'comms.locker', pos: [-71.3, L, -82.62], facing: 'n', lock: 'math', title: 'Security locker', loot: [{ kind: 'weapon', weapon: 'carbine' }, { kind: 'cell', amount: 40 }] });
   kit.sign({ text: 'RESPONSE LOCKER', pos: [-71.3, L + 1.25, -82.31], facing: 'n', style: 'warning', height: 0.2 });
-  kit.light({ kind: 'interior', pos: [-70, L + 2.9, -86], color: COOL }); kit.light({ kind: 'emergency', pos: [-66.14, L + 2.6, -83.4] });
+  lamp(kit, 'sec', [-70, L + 2.9, -86]); standby(kit, [-66.14, L + 2.6, -83.4]);
 }
 
 function buildOffices(kit, L) {
@@ -182,19 +185,20 @@ function buildOffices(kit, L) {
   kit.sign({ text: 'RELAY SCHEDULE   WEEK 41\nMON  tower climb, beacon lamps\nTUE  dish bearing check\nWED  UPS battery test\nTHU  firmware window  17:30\nFRI  —', pos: [-46, L + 1.65, -89.89], facing: 's', style: 'info', height: 1.0, width: 2.4 });
   kit.prop('planter', { pos: [-52.6, L, -89.2], scale: 0.7 }); kit.prop('trash_can', { pos: [-47.7, L, -86.9], scale: 0.6 }); kit.prop('cardboard_box', { pos: [-39, L, -89.3], rotY: 20 }); kit.prop('cardboard_box', { pos: [-39.1, L + 0.5, -89.25], rotY: -10, scale: 0.8 });
   kit.box({ size: [0.5, 1.1, 0.5], pos: [-43.4, L, -89.55], mat: C.white }); kit.cylinder({ pos: [-43.4, L + 1.1, -89.55], radius: 0.14, height: 0.4, mat: { name: 'plastic', color: '#7fb6d9', roughness: 0.6 }, segs: 10, collide: false });
-  kit.light({ kind: 'interior', pos: [-50, L + 2.9, -86], color: COOL }); kit.light({ kind: 'interior', pos: [-42.5, L + 2.9, -86], color: COOL }); kit.light({ kind: 'emergency', pos: [-46, L + 2.6, -89.86] });
+  lamp(kit, 'office', [-50, L + 2.9, -86], { intensity: 38 }); lamp(kit, 'office', [-42.5, L + 2.9, -86], { intensity: 38 }); standby(kit, [-46, L + 2.6, -89.86]);
   kit.decal('stain', { pos: [-47.5, L + 0.005, -88], size: [1.8, 1.4], opacity: 0.3 });
 }
 
 function buildCorridor(kit, L) {
-  for (const [text, x] of [['BREAK ROOM', -78], ['LOBBY', -60], ['OFFICES', -50.5]]) kit.sign({ text, pos: [x, L + 2.5, -90.11], facing: 'n', style: 'plate', height: 0.2 });
+  for (const [text, x] of [['BREAK ROOM', -78], ['OFFICES', -50.5]]) kit.sign({ text, pos: [x, L + 2.5, -90.11], facing: 'n', style: 'plate', height: 0.2 });
+  kit.sign({ text: 'LOBBY', pos: [-60, L + 2.66, -90.13], facing: 'n', style: 'plate', height: 0.2, backing: true });
   kit.sign({ text: 'UPS ROOM', pos: [-76, L + 2.45, -92.89], facing: 's', style: 'plate', height: 0.22 });
   kit.sign({ text: 'DANGER\nBATTERY ROOM\nAUTHORISED STAFF ONLY', pos: [-74.4, L + 1.55, -92.89], facing: 's', style: 'danger', height: 0.55, width: 1.0 });
   kit.sign({ text: 'SERVER HALL', pos: [-54, L + 2.62, -92.89], facing: 's', style: 'plate', height: 0.24 });
   kit.sign({ text: 'DOOR HELD BY UPS POWER', pos: [-51.8, L + 1.5, -92.89], facing: 's', style: 'warning', height: 0.18 });
   kit.sign({ text: 'EXIT  ➜', pos: [-39.6, L + 2.5, -92.89], facing: 's', style: 'street', height: 0.22 });
-  for (const x of [-72, -58, -44]) kit.light({ kind: 'interior', pos: [x, L + 2.9, -91.5], color: COOL });
-  kit.light({ kind: 'emergency', pos: [-80, L + 2.6, -92.86] }); kit.light({ kind: 'emergency', pos: [-66, L + 2.6, -92.86] }); kit.light({ kind: 'emergency', pos: [-49, L + 2.6, -90.14] });
+  for (const x of [-76, -66, -54, -43]) lamp(kit, 'corridor', [x, L + 2.9, -91.5], { intensity: 17, range: 13, drop: 0.35 });
+  standby(kit, [-80, L + 2.6, -92.86]); standby(kit, [-66, L + 2.6, -92.86]); standby(kit, [-49, L + 2.6, -90.14]);
   kit.box({ size: [0.36, 1.05, 0.36], pos: [-67.3, L, -92.6], mat: C.white }); kit.cylinder({ pos: [-67.3, L + 1.05, -92.6], radius: 0.13, height: 0.36, mat: { name: 'plastic', color: '#7fb6d9', roughness: 0.6 }, segs: 10, collide: false });
   kit.box({ size: [0.3, 0.5, 0.16], pos: [-57.2, L + 1.1, -92.82], mat: C.red, collide: false }); kit.box({ size: [0.3, 0.5, 0.16], pos: [-81.2, L + 1.1, -90.2], mat: C.red, collide: false });
   kit.prop('cardboard_box', { pos: [-40, L, -92.5], rotY: 15 }); kit.prop('trash_can', { pos: [-81.3, L, -92.4], scale: 0.7 });
@@ -216,8 +220,8 @@ function buildUps(kit, L) {
   kit.sign({ text: 'UPS A  ·  STRING 1 - 10', pos: [-80.99, L + 2.2, -99.2], facing: 'e', style: 'plate', height: 0.2 }); kit.sign({ text: 'UPS B  ·  STRING 11 - 17', pos: [-76.4, L + 2.2, -104.64], facing: 's', style: 'plate', height: 0.2 });
   kit.sign({ text: 'DANGER\nHIGH VOLTAGE', pos: [-70.11, L + 1.6, -102.4], facing: 'w', style: 'danger', height: 0.5, width: 0.9 });
   kit.sign({ text: 'BALANCE THE STRINGS\nBEFORE CLOSING THE BUS', pos: [-74.0, L + 1.6, -93.11], facing: 'n', style: 'warning', height: 0.42, width: 1.6 });
-  kit.light({ kind: 'emergency', pos: [-76, L + 2.75, -97] }); kit.light({ kind: 'emergency', pos: [-72, L + 2.6, -105.36] });
-  kit.light({ kind: 'interior', pos: [-76, L + 2.93, -99.5], color: COOL, intensity: 34, range: 12 });
+  standby(kit, [-76, L + 2.75, -97]); standby(kit, [-72, L + 2.6, -105.36]);
+  lamp(kit, 'ups', [-76, L + 2.93, -99.5], { intensity: 52, range: 14, drop: 0.6 });
   kit.prop('cable_reel', { pos: [-72.2, L, -94.6], scale: 0.7 }); kit.prop('crate', { pos: [-80.9, L, -94.1], rotY: 5 }); kit.prop('cone', { pos: [-73.5, L, -100.4] });
   kit.decal('oil', { pos: [-78.6, L + 0.005, -97], size: [1.6, 1.2], opacity: 0.5 }); kit.decal('scorch', { pos: [-70.12, L + 1.2, -99.5], normal: [-1, 0, 0], size: [1.2, 1.2], opacity: 0.5 });
 }
@@ -229,8 +233,8 @@ function buildHall(kit, L, RF, S) {
   xs.forEach((x, i) => rackRow(kit, x, -107.5, -97.1, L, 'ROW ' + 'ABCDEFGH'[i], S.leds));
   // roof steel and high bays
   for (const z of [-106, -101.5, -97]) kit.beam({ from: [-69.9, RF - 0.62, z], to: [-38.3, RF - 0.62, z], size: [0.22, 0.5], profile: 'I', mat: C.steel });
-  for (const x of [-62.2, -54, -45.8]) for (const z of [-104, -97.5]) kit.light({ kind: 'highbay', pos: [x, RF - 1.5, z], color: COOL, intensity: 70, range: 17 });
-  for (const [x, z] of [[-69.86, -100], [-38.34, -100], [-54, -109.66], [-60, -93.14], [-46, -93.14]]) kit.light({ kind: 'emergency', pos: [x, L + 3.4, z] });
+  for (const x of [-54, -62.2, -45.8]) for (const z of [-97.5, -104]) { kit.light({ kind: 'highbay', pos: [x, RF - 1.5, z], color: COOL, virtual: false }); roomLight(kit, 'hall', [x, RF - 1.75, z], { intensity: 150, range: 22 }); }
+  for (const [x, z] of [[-69.86, -100], [-38.34, -100], [-54, -109.66], [-60, -93.14], [-46, -93.14]]) standby(kit, [x, L + 3.4, z]);
   // cooling units on the north wall, floor grilles down the central aisle
   for (const x of [-66, -58.5, -49.5, -42]) { kit.box({ size: [2.2, 2.3, 0.9], pos: [x, L, -109.2], mat: C.white }); kit.box({ size: [1.8, 0.6, 0.02], pos: [x, L + 1.5, -108.74], mat: C.dark, collide: false }); S.cool.push(kit.core.indicator([x + 0.8, L + 0.95, -108.74], [0.12, 0.06, 0.012], 0, 0, 0)); }
   for (const z of [-105.5, -102.5, -99.5]) kit.box({ size: [1.2, 0.012, 1.2], pos: [-54, L, z], mat: 'metal_grate', collide: false });
@@ -245,30 +249,32 @@ function buildHall(kit, L, RF, S) {
   for (const p of [[-62.2, -95.2], [-45.8, -95.2], [-54, -96.2], [-69, -95.4], [-39, -95.4], [-54, -108.6]]) kit.cover([p[0], L, p[1]]);
 }
 
-function buildUpper(kit, F1, RF) {
+function buildUpper(kit, F1, RF, S) {
   // hallway over the UPS room: the window looks straight at the tower
   kit.prop('bench', { pos: [-77.55, F1, -99], rotY: -90 }); kit.prop('planter', { pos: [-81.2, F1, -94.2], scale: 0.7 });
   kit.sign({ text: 'CONTROL ROOM  ➜', pos: [-77.11, F1 + 1.7, -95.2], facing: 'w', style: 'plate', height: 0.22 });
-  kit.light({ kind: 'interior', pos: [-79.5, RF - 0.33, -99], color: COOL }); kit.light({ kind: 'emergency', pos: [-77.14, F1 + 2.5, -103.5] });
-  for (const x of [-68, -58]) kit.light({ kind: 'interior', pos: [x, RF - 0.33, -91.5], color: COOL });
-  kit.light({ kind: 'emergency', pos: [-72, F1 + 2.5, -90.14] }); kit.light({ kind: 'emergency', pos: [-52, F1 + 2.5, -92.86] });
+  lamp(kit, 'landing', [-79.5, RF - 0.33, -99]); standby(kit, [-77.14, F1 + 2.5, -103.5]);
+  for (const x of [-70, -58]) lamp(kit, 'upper', [x, RF - 0.33, -91.5], { intensity: 17, range: 13, drop: 0.3 });
+  standby(kit, [-72, F1 + 2.5, -90.14]); standby(kit, [-52, F1 + 2.5, -92.86]);
   kit.sign({ text: 'CONTROL ROOM', pos: [-61, F1 + 2.5, -90.11], facing: 'n', style: 'plate', height: 0.24 });
   kit.prop('cardboard_box', { pos: [-51, F1, -92.4], rotY: 25 }); kit.prop('trash_can', { pos: [-81.3, F1, -90.6], scale: 0.7 });
   // control room: operator desks under the window band, the video wall behind them, the uplink console in the middle
   for (const [x, lit] of [[-69.3, 0x58c8ff], [-65.2, 0x7fe0b0], [-56.8, 0x58c8ff], [-52.7, 0xffb347]]) desk(kit, x, F1, -83.1, 180, { monitors: 2, lit, w: 2.6, chairRot: x * 7 });
-  kit.box({ size: [8.6, 2.0, 0.1], pos: [-66.6, F1 + 0.6, -89.82], mat: C.black, collide: false });
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) screens.push({ i: kit.core.indicator([-70.15 + i * 1.42, F1 + 1.13 + j * 0.96, -89.76], [1.34, 0.88, 0.012], 0, 0, 0), hex: [0x2f6f9a, 0x3f8fb0, 0x2a5a80, 0x4aa3c0, 0x356f8f][(i * 2 + j) % 5] });
-  kit.sign({ text: 'HELIX CONTROL UPLINK', pos: [-66.6, F1 + 2.72, -89.88], facing: 's', style: 'led', height: 0.2, width: 3.4, light: false });
-  // the uplink console: a wide sloped desk facing the window band
-  kit.box({ size: [2.6, 0.9, 0.9], pos: [-61, F1, -85.9], mat: C.steel }); kit._strut(kit.mat(C.dark), [-61, F1 + 0.9, -85.5], [-61, F1 + 1.25, -86.25], 2.6, 0.06);
-  for (let i = 0; i < 3; i++) { kit.core.push({ pos: [-61.8 + i * 0.8, F1 + 1.112, -85.875], rot: [25, 0, 0] }); screens.push({ i: kit.core.indicator([0, 0, 0], [0.7, 0.012, 0.5], 0, 0, 0), hex: [0x58c8ff, 0x7fe0b0, 0x58c8ff][i] }); kit.core.pop(); }
-  kit.sign({ text: 'UPLINK', pos: [-61, F1 + 0.5, -85.44], facing: 's', style: 'warning', height: 0.2 });
-  chair(kit, -61, F1, -84.9, 170);
-  kit.anchor('m2.uplink', [-61, F1 + 1.2, -85.6], 0);
+  kit.box({ size: [8.7, 2.1, 0.1], pos: [-66.6, F1 + 0.62, -89.84], mat: C.black, collide: false });
+  S.wall = videoWall(kit, [-66.6, F1 + 1.67, -89.775], 8.52, 1.94);
+  kit.sign({ text: 'HELIX CONTROL UPLINK', pos: [-66.6, F1 + 2.79, -89.88], facing: 's', style: 'plate', height: 0.16 });
+  // the uplink console: a wide sloped desk, its operator facing the video wall
+  const ux = -66.6, uz = -87.4;
+  kit.box({ size: [2.6, 0.9, 0.8], pos: [ux, F1, uz], mat: C.grey }); kit.box({ size: [2.7, 0.04, 0.9], pos: [ux, F1 + 0.88, uz], mat: C.dark, collide: false });
+  kit._strut(kit.mat(C.steel), [ux, F1 + 0.92, uz + 0.4], [ux, F1 + 1.2, uz - 0.35], 2.6, 0.05);
+  for (let i = 0; i < 3; i++) { kit.core.push({ pos: [ux - 0.8 + i * 0.8, F1 + 1.095, uz + 0.025], rot: [20.5, 0, 0] }); screens.push({ i: kit.core.indicator([0, 0, 0], [0.7, 0.012, 0.5], 0, 0, 0), hex: [0x1d5a78, 0x2a7355, 0x1d5a78][i] }); kit.core.pop(); }
+  kit.sign({ text: 'UPLINK', pos: [ux, F1 + 0.5, uz + 0.41], facing: 's', style: 'warning', height: 0.2 });
+  chair(kit, ux - 1.9, F1, uz + 0.9, 215);
+  kit.anchor('m2.uplink', [ux, F1 + 1.15, uz + 0.1], 0); kit.anchor('m2.uplink.stand', [ux, F1, uz + 1.2], 0);
   cabinets(kit, -50.45, F1, -86, -90, 6, { w: 0.6, h: 2.0, d: 0.6, vents: true, mat: C.dark }); cabinets(kit, -71.5, F1, -86.4, 90, 4, { drawers: 4 });
   kit.sign({ text: 'RELAY BEARINGS\nHELIX CONTROL   112°\nPIER 9 REPEATER   164°\nDISPATCH   248°', pos: [-71.89, F1 + 1.7, -83.6], facing: 'e', style: 'info', height: 0.8, width: 1.4 });
-  kit.light({ kind: 'interior', pos: [-66, RF - 0.33, -86], color: COOL }); kit.light({ kind: 'interior', pos: [-56, RF - 0.33, -86], color: COOL });
-  kit.light({ kind: 'emergency', pos: [-61, F1 + 2.5, -89.86] });
+  lamp(kit, 'control', [-66, RF - 0.33, -86], { intensity: 38, range: 13 }); lamp(kit, 'control', [-56, RF - 0.33, -86], { intensity: 38, range: 13 });
+  standby(kit, [-61, F1 + 2.5, -89.86]);
   kit.log({ id: 'comms.controllog', pos: [-56.2, F1 + 0.8, -83.3], facing: 'n', title: 'Control room console note',
     text: 'Typed into the duty log by the relay supervisor, 18:02.\n\n"Helix pushed a firmware update at 17:52. Two minutes later WARDEN declared the whole Breakwater an overload zone and started shedding feeders.\n\nI rang Dr. Venn at Helix Control. She said the numbers WARDEN is quoting are impossible, far too big for this district, and then the line dropped.\n\nThe Castellan units took the building at 18:00. They are not hurting anyone. They are just very sure we should not be here. We are leaving by the Kessler door."' });
 }
@@ -290,7 +296,9 @@ function buildRoof(kit, G, RF, S) {
   kit.light({ kind: 'beacon', pos: [-40, RF + 7.6, -84] }); kit.light({ kind: 'beacon', pos: [-76, RF + 2.95, -107.7] });
   for (const [x, z] of [[-69.5, -104.9], [-55.2, -98.6], [-39, -109]]) kit.light({ kind: 'emergency', pos: [x, RF + (x === -69.5 ? 2.2 : 0.35), z] });
   for (const [x, z] of [[-64, -96], [-48, -94]]) { kit.cylinder({ pos: [x, RF, z], radius: 0.05, height: 2.6, mat: C.steel, segs: 6 }); kit.light({ kind: 'flood', pos: [x, RF + 2.6, z], dir: x < -55 ? [0.5, -0.8, -0.3] : [-0.2, -0.8, -0.55], color: COOL, intensity: 120, range: 20 }); }
-  kit.sign({ text: 'DISH 1  ·  HELIX CONTROL', pos: [-50, RF + 0.5, -99.29], facing: 'n', style: 'plate', height: 0.2 });
+  kit.sign({ text: 'DISH 1  ·  HELIX CONTROL', pos: [-50, RF + 0.15, -99.285], facing: 's', style: 'plate', height: 0.2 });
+  // bearing lamp: red while the dish has drifted, green once it holds Helix Control
+  kit.cylinder({ pos: [-51.9, RF, -99.1], radius: 0.035, height: 1.7, mat: C.steel, segs: 6, collide: false }); S.lock.push(kit.core.indicator([-51.9, RF + 1.78, -99.1], [0.16, 0.2, 0.16], 0, 0, 0));
   kit.sign({ text: 'FALL HAZARD\nKEEP BACK FROM EDGE', pos: [-69.89, RF + 1.6, -108.6], facing: 'e', style: 'warning', height: 0.4, width: 1.2 });
   kit.decal('stain', { pos: [-60, RF + 0.005, -90], size: [4, 3], opacity: 0.35 }); kit.decal('leak', { pos: [-46, RF + 0.005, -100], size: [3, 2], opacity: 0.3 }); kit.puddle({ pos: [-66, RF + 0.004, -98], size: [2.6, 1.6], rot: 20 });
   for (const p of [[-66, -100], [-58, -96], [-45, -104.6], [-47, -90]]) kit.cover([p[0], RF, p[1]]);

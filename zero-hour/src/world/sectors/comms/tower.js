@@ -8,7 +8,9 @@ export const TOWER = [-97, -113];
 export function buildTower(kit, G) {
   const L = kit.LOT, [TX, TZ] = TOWER, TOP = 30, PY = L + 12, core = kit.core;
   const hw = (h) => 3.5 - 2.9 * (h / TOP), corner = (i, h) => [TX + (i === 0 || i === 3 ? -1 : 1) * hw(h), L + h, TZ + (i < 2 ? -1 : 1) * hw(h)];   // 0 NW, 1 NE, 2 SE, 3 SW
-  const red = kit.mat(C.lattice), white = kit.mat(C.latticeW), steel = kit.mat(C.steel);
+  const steel = kit.mat(C.steel);
+  // the paint carries a little light of its own, so the bands read against the lit skyline from three streets away
+  const red = kit.mat({ ...C.lattice, emissive: '#ff4a2e', emissiveIntensity: 0.22 }), white = kit.mat({ ...C.latticeW, emissive: '#dfe6ea', emissiveIntensity: 0.2 });
   for (let k = 0; k < 10; k++) {
     const h0 = k * 3, h1 = h0 + 3, m = k % 2 ? white : red, lw = 0.24 - k * 0.012, bw = 0.1 - k * 0.004;
     for (let i = 0; i < 4; i++) {
@@ -43,7 +45,7 @@ export function buildTower(kit, G) {
   for (const s of [-1.1, 1.1]) kit.beam({ from: [TX + s, PY - 0.2, TZ - R], to: [TX + s, PY - 0.2, TZ + R], size: [0.1, 0.2], profile: 'I', mat: C.steel });
   kit.railing({ path: [[TX - R + 0.05, PY, TZ - R + 0.05], [TX + R - 0.05, PY, TZ - R + 0.05], [TX + R - 0.05, PY, TZ + R - 0.05], [TX - R + 0.05, PY, TZ + R - 0.05]], closed: true, height: 1.1, collide: true, mat: C.yellow });
   kit.railing({ path: [[TX - 0.56, PY, TZ + 0.3], [TX - 0.56, PY, TZ + 1.1], [TX + 0.56, PY, TZ + 1.1], [TX + 0.56, PY, TZ + 0.3]], height: 1.0, collide: true, mat: C.yellow });
-  kit.cache({ id: 'comms.tower', pos: [TX - 1.9, PY, TZ - 2.5], facing: 's', lock: null, title: 'Rigger\'s kit box', loot: [{ kind: 'core', amount: 1 }, { kind: 'credits', amount: 60 }, { kind: 'cell', amount: 30 }, { kind: 'medkit', amount: 1 }] });
+  kit.cache({ id: 'comms.tower', pos: [TX - 1.9, PY, TZ - 2.5], facing: 's', lock: false, title: 'Rigger\'s kit box', loot: [{ kind: 'core', amount: 1 }, { kind: 'credits', amount: 60 }, { kind: 'cell', amount: 30 }, { kind: 'medkit', amount: 1 }] });
   kit.box({ size: [0.6, 0.5, 0.4], pos: [TX + 2.2, PY, TZ - 2.6], mat: C.yellow }); kit.prop('cable_reel', { pos: [TX + 2.3, PY, TZ + 2.2], scale: 0.55 });
   kit.light({ kind: 'emergency', pos: [TX + 3.2, PY + 2.4, TZ - 3.2] }); kit.box({ size: [0.06, 2.5, 0.06], pos: [TX + 3.2, PY, TZ - 3.2], mat: C.steel, collide: false });
   kit.light({ kind: 'emergency', pos: [TX, L + 3.1, TZ - 0.3] });
