@@ -117,6 +117,7 @@ async function main() {
   } else {
     await G.world.build((p, text) => boot.set(0.6 + 0.35 * p, text || 'Building the district'));
     if (!G.physics.ready) G.physics.build();
+    try { (await import('./world/patrols.js')).default(G); } catch (e) { console.error('[boot] street patrols failed', e); }
   }
   for (const s of G.loop.systems) { try { await s.ready?.(G); } catch (e) { console.error(`[boot] system "${s.name}" failed in ready()`, e); } }
 

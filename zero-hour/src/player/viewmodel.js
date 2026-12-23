@@ -34,7 +34,7 @@ export default {
   /** @param {object} G */
   init(G) {
     const bus = G.bus, viewScene = G.gfx?.viewScene;
-    const root = new THREE.Group(); root.name = 'viewmodel';
+    const root = new THREE.Group(); root.name = 'viewmodel'; root.visible = false; G.bus.on('game:mode', (e) => { if (e.mode === 'title' || e.mode === 'boot') root.visible = false; });
     const vm = G.viewmodel = {
       root, wristRaised: false, models: {},
       /** Raise or lower the LINK wrist computer. The weapon lowers out of the way while it is up. */
@@ -135,7 +135,7 @@ export default {
     this.update = (dt, G) => {
       const P = G.player, W = G.weapons, view = W?.view, dbg = vm.debug;
       if (!P || !view) { root.visible = false; return; }
-      root.visible = G.state.mode !== 'menu' && G.state.mode !== 'boot';
+      root.visible = G.state.mode !== 'menu' && G.state.mode !== 'boot' && G.state.mode !== 'title' && !!G.session?.active;
       const pdt = Math.min(P.dt || dt, 0.05), udt = Math.min(G.time.unscaledDt || dt, 0.05), set = G.settings;
       clk += pdt;
       if (!shown) show(view.id);
