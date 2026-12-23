@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "textures": {},
+  "materials": {},
+  "models": {},
+  "hdri": {},
+  "audio": {},
+  "fonts": {},
+  "fragments": ["manifest.d/audio.json", "manifest.d/world.json", "manifest.d/characters.json", "manifest.d/ui.json"]
+}

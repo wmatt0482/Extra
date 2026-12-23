@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERO HOUR</title>
+<meta name="description" content="ZERO HOUR is a first-person action game set in a blacked-out coastal city. Fight rogue security machines, restore the grid, and out-think the network.">
+<meta name="theme-color" content="#0a0d11">
+<link rel="icon" href="assets/ui/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/boot.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three-mesh-bvh": "./vendor/three-mesh-bvh.module.js" } }
+</script>
+</head>
+<body class="zh-game">
+<canvas id="gl" tabindex="0" aria-label="ZERO HOUR game view"></canvas>
+<div id="ui"></div>
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-logo" aria-label="ZERO HOUR">ZERO <span>HOUR</span></div>
+    <div class="boot-track"><div id="boot-bar"></div></div>
+    <div id="boot-status">Starting</div>
+    <div id="boot-error" hidden></div>
+  </div>
+</div>
+<noscript><div class="noscript">ZERO HOUR needs JavaScript. Turn it on and reload.</div></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
