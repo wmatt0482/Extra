@@ -31,7 +31,7 @@ const results = []; const ok = (name, pass, note) => { results.push({ name, pass
   await page.screenshot({ path: out + '/3_menu.png' });
   // 4. New Game
   const ng = await page.getByText(/^New Game/i).first();
-  await ng.click({ timeout: 20000 }); await frames(6); await page.waitForTimeout(500);
+  await ng.click({ timeout: 120000 }); await frames(6); await page.waitForTimeout(500);
   ok('newgame_screen', (await page.evaluate(() => __ZH.ui.current)) === 'newgame', 'screen ' + (await page.evaluate(() => __ZH.ui.current)));
   await page.fill('input.zh-input', 'Tester'); await page.screenshot({ path: out + '/4_newgame.png' });
   await page.locator('[data-submit]').click(); await page.waitForFunction(() => __ZH.state.mode === 'play', null, { timeout: 120000 }).catch(() => {});

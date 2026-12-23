@@ -14,7 +14,7 @@ for (let i = 0; i < argv.length; i += 2) args[argv[i].replace(/^--/, '')] = argv
 const NOVICE = !!+(args.novice || 0), COMBAT = args.combat || (NOVICE ? 'story' : 'standard');
 const URL = `dev=1&vlock=1&puzzledev=1&sectors=${args.sectors || 'streets,oldtown,comms'}&mission=m1`;
 const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:unlocked', 'mission:wave', 'objective', 'checkpoint', 'pickup', 'player:down', 'player:respawn', 'player:mantle',
-  'power:changed', 'cinematic:start', 'cinematic:end', 'credits:changed', 'ability:used', 'enemy:destroyed', 'weapon:fire', 'weapon:reloaded', 'interact:used', 'radio', 'cache:opened', 'log:found'];
+  'power:changed', 'cinematic:start', 'cinematic:end', 'credits:changed', 'ability:used', 'enemy:destroyed', 'weapon:fire', 'weapon:reloaded', 'interact:used', 'radio', 'cache:opened', 'log:found', 'ui:toast'];
 
 (async () => {
   const t = checker(), b = await launch({ width: 1280, height: 720 }), started = Date.now();
@@ -171,14 +171,14 @@ const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:un
   r = await ev(() => {
     const G = window.__ZH, T = window.__T, S = window.__S, out = { c0: G.economy.credits, m0: G.inventory.count('medkit') };
     out.go = S.go('safehouse', { radius: 1.2, timeout: 60, until: () => !G.missions.active }); T.adv(1.5);
-    out.complete = T.last('mission:complete'); out.credits = G.economy.credits; out.med = G.inventory.count('medkit'); out.m1 = G.missions.state('m1'); out.m2 = G.missions.state('m2'); out.unlocked = T.events.filter((e) => e[0] === 'mission:unlocked').map((e) => e[1].id);
+    out.complete = T.last('mission:complete'); out.credits = G.economy.credits; out.med = G.inventory.count('medkit'); out.m1 = G.missions.state('m1'); out.m2 = G.missions.state('m2'); out.unlocked = T.events.filter((e) => e[0] === 'mission:unlocked').map((e) => e[1].id); out.told = T.events.some((e) => e[0] === 'ui:toast' && /Mission 2 is not available yet/.test(e[1]?.text || ''));
     out.active = G.missions.active?.id ?? null; out.mode = G.state.mode; out.text = G.missions.objective?.text; out.flag = G.flags.get('mission.m1'); out.markers = G.missions.markers.filter((m) => m.visible).map((m) => [m.kind, +m.pos.x.toFixed(0), +m.pos.z.toFixed(0)]);
     out.shop = S.use('shop:tess', G.interact.get('shop:tess')?.pos?.clone?.() || G.world.anchor('safehouse').pos) || Object.keys(G.interact.target || {}).join(); out.target = G.interact.target?.id; T.adv(0.3); out.ui = G.ui?.current; out.modeShop = G.state.mode;
     return out;
   });
   t('mission complete: 400 credits and a medkit paid', r.complete?.id === 'm1' && r.complete.first && r.credits >= r.c0 + 400 && r.med === r.m0 + 1 && r.flag === 'done', r);
   if (r.m2 === 'available') t('Mission 2 is unlocked and offered in free roam', r.unlocked.includes('m2') && r.active === null && /Signal Lost/.test(r.text || ''), r);
-  else t('Mission 2 is not ready: the player is told so', false, r);
+  else t('Mission 2 is not ready: the player is told so', r.told, r);
   console.log(`   free roam: ${at([r.text, r.markers])}; shop: ${at([r.shop, r.target, r.ui, r.modeShop])}`);
   await shot('07-tess');
 

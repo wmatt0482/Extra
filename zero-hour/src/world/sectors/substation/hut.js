@@ -12,10 +12,11 @@ export function buildHut(kit, G, P) {
   const C = kit.core, F = kit.F, L = kit.LOT, M = (s) => kit.mat(s), [x0, z0, x1, z1] = HUT, top = L + HUT_H;
   const { STEEL, DARK, KIOSK, RED, GALV } = P.mats;
   const DESK = M({ name: 'metal_painted', color: '#7f8589', roughness: 0.6 }), CAB = M({ name: 'metal_painted', color: '#8d9588', roughness: 0.6 }), CAB2 = M({ name: 'metal_painted', color: '#73807a', roughness: 0.6 });
+  const GRID = M({ name: 'metal_painted', color: '#6f736e', roughness: 0.8 });
   const BOARD = M({ name: 'metal_painted', color: '#26322f', roughness: 0.8 }), LINE = M({ name: 'metal_painted', color: '#4f5c58', roughness: 0.8 }), SCREEN = M('screen'), RUBBER = M({ name: 'rubber', color: '#17181a' });
 
   kit.zone('substation.hut', HUT, { ambience: 'interior', label: 'Substation Control Hut', y0: L - 0.2, y1: top });
-  kit.room({ rect: HUT, height: HUT_H, wall: { out: 'concrete_block', in: 'plaster', thick: 0.25 }, floor: 'tiles_floor', ceil: 'ceiling_tiles', plinth: { height: 0.4, mat: 'concrete' },
+  kit.room({ rect: HUT, height: HUT_H, wall: { out: 'concrete_block', in: 'plaster', thick: 0.25 }, floor: 'tiles_floor', ceil: { name: 'metal_painted', color: '#a6a9a2', roughness: 0.92, metalness: 0 }, plinth: { height: 0.4, mat: 'concrete' },
     doors: [{ side: 'w', at: 4, id: 'sub.hut.w', width: 1.0 }, { side: 'n', at: 9, id: 'sub.hut.n', width: 1.0 }],
     windows: [{ side: 'w', at: 8.6, width: 2.6, height: 1.3, sill: 0.95 }, { side: 'n', at: 4, width: 2.4, height: 1.3, sill: 0.95 }] });
   // blinds half drawn behind both windows: they glow with the room lights, so the hut reads as lit from the yard
@@ -46,27 +47,29 @@ export function buildHut(kit, G, P) {
   C.box(BOARD, bx, L + 1.65, 20.5, 0.12, 2.1, 10.4, 0, F.ALL);
   C.box(STEEL, bx, L + 2.74, 20.5, 0.16, 0.08, 10.5, 0, F.ALL); C.box(STEEL, bx, L + 0.56, 20.5, 0.16, 0.08, 10.5, 0, F.ALL);
   const lamp = (zone, hex, y, z, h, w) => P.glow(zone, hex, face - 0.008, y, z, 0.012, h, w);
+  // board lettering is backlit from the bus: dull amber print until the bays hold it, then readable across the room
+  const label = (text, y, z, h, w) => kit.sign({ text, pos: [face - 0.004, y, z], facing: 'w', style: 'led', bg: '#0d0f11', color: '#dfe9e2', height: h, width: w, zone: 'substation.bus' });
   const dim = (y, z, h, w) => C.box(LINE, face - 0.003, y, z, 0.006, h + 0.03, w + 0.03, 0, F.NX);
   // incoming feeder and the main bus (lit once the three bays hold the bus)
   dim(L + 2.38, 20.5, 0.05, 8.6); lamp('substation.bus', 0xffc24a, L + 2.38, 20.5, 0.05, 8.6);
   dim(L + 2.52, 16.6, 0.24, 0.05); lamp('substation.bus', 0xffc24a, L + 2.52, 16.6, 0.24, 0.05);
-  kit.sign({ text: 'CONDUIT 7 INCOMER', pos: [face - 0.004, L + 2.56, 17.5], facing: 'w', style: 'plate', height: 0.09, width: 1.1 });
+  label('CONDUIT 7 INCOMER', L + 2.55, 17.6, 0.13, 1.5);
   // the three bays hang off the bus
   [['BAY 1', 'substation.bay1', 17.4], ['BAY 2', 'substation.bay2', 18.7], ['BAY 3', 'substation.bay3', 20.0]].forEach(([name, zone, z]) => {
     dim(L + 2.16, z, 0.4, 0.05); lamp(zone, 0x39ff7a, L + 2.16, z, 0.4, 0.05);
     dim(L + 1.86, z, 0.2, 0.2); lamp(zone, 0x39ff7a, L + 1.86, z, 0.2, 0.2);
-    kit.sign({ text: name, pos: [face - 0.004, L + 1.66, z], facing: 'w', style: 'plate', height: 0.09, width: 0.5 });
+    label(name, L + 1.62, z, 0.15, 0.62);
   });
   // district feeders: each lamp belongs to that district's power zone
-  [['YARD', 'substation', 21.9], ['KESSLER PARKING', 'garage', 22.8], ['STREET LIGHTING', 'streets', 23.7], ['PIER 9', 'warehouse', 24.6], ['BREAKWATER WORKS', 'waterfront', 25.2]].forEach(([name, zone, z], i) => {
+  [['YARD', 'substation', 21.9], ['KESSLER\nPARKING', 'garage', 22.8], ['STREET\nLIGHTING', 'streets', 23.7], ['PIER 9', 'warehouse', 24.6], ['BREAKWATER\nWORKS', 'waterfront', 25.2]].forEach(([name, zone, z], i) => {
     const y = i % 2 ? L + 1.5 : L + 1.86;
     dim((L + 2.36 + y) / 2, z, L + 2.36 - y, 0.05); lamp(zone, 0x39ff7a, (L + 2.36 + y) / 2, z, L + 2.36 - y, 0.05);
     dim(y - 0.08, z, 0.16, 0.16); lamp(zone, 0x39ff7a, y - 0.08, z, 0.16, 0.16);
-    kit.sign({ text: name, pos: [face - 0.004, y - 0.27, z], facing: 'w', style: 'plate', height: 0.075, width: 0.8 });
+    label(name, y - 0.33, z, name.includes('\n') ? 0.24 : 0.14, name.includes('\n') ? 0.8 : 0.5);
   });
   dim(L + 2.2, 16.0, 0.3, 0.05); P.glow('always', 0xff3a2a, face - 0.008, L + 1.98, 16.0, 0.012, 0.14, 0.14);
   kit.sign({ text: 'HELIX CONTROL\nWARDEN LOCKOUT', pos: [face - 0.004, L + 1.74, 16.0], facing: 'w', style: 'danger', height: 0.18, width: 0.62 });
-  kit.sign({ text: 'BREAKWATER 33 kV  -  SYSTEM MIMIC', pos: [face - 0.004, L + 2.63, 21.6], facing: 'w', style: 'plate', height: 0.1, width: 2.4 });
+  label('BREAKWATER 33 kV   SYSTEM MIMIC', L + 2.57, 22.3, 0.15, 3.0);
   // the master breaker: terminal, lever, striped surround
   C.box(M('hazard_stripes'), face - 0.004, L + 1.0, 20.5, 0.008, 0.1, 2.3, 0, F.NX, 0.4);
   kit.terminal({ id: 'm4.master', pos: [face - 0.12, L + 1.38, 20.5], facing: 'w', mount: 'wall', label: 'MASTER BREAKER', zone: 'substation.bus', puzzle: { type: 'sequence' }, prompt: 'Throw the master breaker' });
@@ -123,8 +126,18 @@ export function buildHut(kit, G, P) {
   C.cyl(RED, [x0 + 0.42, L + 0.1, z0 + 2.6], [x0 + 0.42, L + 0.62, z0 + 2.6], 0.08, 0.08, { segs: 8 }); C.cyl(DARK, [x0 + 0.42, L + 0.62, z0 + 2.6], [x0 + 0.42, L + 0.72, z0 + 2.6], 0.03, 0.03, { segs: 6 });
   kit.prop('cardboard_box', { pos: [x1 - 1.0, L, z0 + 1.0], rotY: 20 }); kit.prop('cardboard_box', { pos: [x1 - 1.1, L, z0 + 1.8], rotY: -10 });
 
+  // suspended ceiling: smooth panels in a thin grid (the lamps hang close under it, so a rough texture would glare)
+  C.flags({ shadow: false }, () => {
+    for (let x = x0 + 1.4; x < x1 - 0.4; x += 1.2) C.box(GRID, x, top - 0.055, (z0 + z1) / 2, 0.035, 0.012, z1 - z0 - 0.5, 0, F.NY | F.SIDES);
+    for (let z = z0 + 1.3; z < z1 - 0.4; z += 1.2) C.box(GRID, (x0 + x1) / 2, top - 0.055, z, x1 - x0 - 0.5, 0.012, 0.035, 0, F.NY | F.SIDES);
+  });
+
   // ---- light: full lighting with the yard supply, battery lamps and the board glow before that -------------
-  for (const [lx, lz] of [[99.6, 17.4], [106.2, 17.4], [99.6, 23.2], [106.2, 23.2]]) kit.light({ kind: 'interior', pos: [lx, top - 0.28, lz], intensity: 30, range: 11 });
+  // (the fitting hangs under the ceiling; its real light sits lower, so the ceiling catches some of it as well)
+  for (const [lx, lz] of [[99.6, 17.4], [106.2, 17.4], [99.6, 23.2], [106.2, 23.2]]) {
+    kit.light({ kind: 'interior', pos: [lx, top - 0.28, lz], intensity: 0, glow: 0.35, pool: 2.8 });
+    kit.light({ kind: 'interior', pos: [lx, top - 1.15, lz], intensity: 17, range: 12, fixture: false, glow: false, pool: false });
+  }
   kit.light({ kind: 'emergency', pos: [102.8, top - 0.2, 20.4] });
   kit.light({ kind: 'emergency', pos: [x1 - 3.3, top - 0.2, z1 - 1.6] });
 

@@ -30,7 +30,7 @@ const X0 = 56, Z0 = -31, X1 = 112, Z1 = 31, L = 0.15, WALL_H = 3.4;
 const PAD1 = [62, -6, 78, 10], PAD2 = [92, -8, 108, 8], PAD3 = [92, -28, 108, -13];
 const ROAD = [82.5, -24, 88.5, 30.6], LANE = [57, -11, 82.5, -9];
 const TRUNK = [80.4, -22, 81.9, 18], BR_A = [74, -0.75, 80.4, 0.75], BR_B = [81.9, 11.25, 96, 12.75], TRENCH = [TRUNK, BR_A, BR_B], TD = 1.45;
-const HATCHES = [[80.4, -22, 81.9, -20.2], [80.4, 16.2, 81.9, 18], [74, -0.75, 75.8, 0.75], [94.2, 11.25, 96, 12.75]];
+const HATCHES = [[80.4, -22, 81.9, -19.6], [80.4, 15.6, 81.9, 18], [74, -0.75, 76.4, 0.75], [93.6, 11.25, 96, 12.75]];
 const BUS_X = [81.5, 84, 86.5], BUS_Y = 6.5, PORTAL_Z = [-22, -8, 6, 20], COL_X = [79, 89];
 const BAY_ZONES = ['substation.bay1', 'substation.bay2', 'substation.bay3'], BUS_ZONE = 'substation.bus';
 const BAY_TERMINALS = ['m4.bay1', 'm4.bay2', 'm4.bay3'];
@@ -152,9 +152,9 @@ function bus(kit, P) {
 /** One transformer bay: units, firewall(s), disconnect stand(s), kiosk, flood masts, droppers. Returns arc point pairs. */
 function bay(kit, P, n, o) {
   const C = kit.core, F = kit.F, zone = BAY_ZONES[n - 1], arcs = [], HAZ = P.mats.HAZ;
-  const units = o.units.map((u, i) => P.transformer({ pos: [u[0], L, u[1]], rotY: o.rotY, zone, name: `T${n}${o.units.length > 1 ? 'AB'[i] : ''}  33/11 kV`, }));
-  if (o.scale) units.length = 0;
+  const units = [];
   if (o.scale) kit.at({ pos: [o.units[0][0], L, o.units[0][1]], scale: o.scale }, () => units.push(P.transformer({ pos: [0, 0, 0], rotY: o.rotY, zone, name: `T${n}  132/33 kV` })));
+  else o.units.forEach((u, i) => units.push(P.transformer({ pos: [u[0], L, u[1]], rotY: o.rotY, zone, name: `T${n}${'AB'[i]}  33/11 kV` })));
   for (const w of o.firewalls) {
     const [x0, z0, x1, z1] = w, h = o.wallH ?? 4.4, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, alongX = x1 - x0 > z1 - z0;
     kit.box({ size: [x1 - x0, h, z1 - z0], pos: [cx, L, cz], mat: 'concrete' });
@@ -186,7 +186,7 @@ function bay(kit, P, n, o) {
   kit.light({ kind: 'hazard', pos: [o.kiosk[0] + (west ? -0.5 : 0.5), L + 2.48, o.kiosk[1]], zone, always: false, glow: 0.7 });
   kit.cover([o.kiosk[0] + (west ? -0.5 : 0.5), L, o.kiosk[1] + 2.0]); kit.cover([o.kiosk[0] + (west ? -0.5 : 0.5), L, o.kiosk[1] - 2.0]);
   // flood masts on the spine side, throwing light back onto the equipment
-  for (const m of o.masts) P.floodMast({ pos: [m[0], L, m[1]], H: 7.2, zone, yaw: Math.PI / 2, aims: [aim([m[0], 7.2, m[1]], [m[2], 1.6, m[3]]), aim([m[0], 7.2, m[1]], [m[4], 0.4, m[5]])], range: 26 });
+  for (const m of o.masts) P.floodMast({ pos: [m[0], L, m[1]], H: 7.2, zone, yaw: Math.PI / 2, aims: [aim([m[0], 7.2, m[1]], [m[2], 1.6, m[3]]), aim([m[0], 7.2, m[1]], [m[4], 0.4, m[5]])], range: 26, intensity: 58, color: 0xffeed8, pool: 5.5 });
   // the sparking contact: particles and their sound only while the bay is live
   const sp = units[0].horn[1];
   kit.emitter({ kind: 'sparks', pos: [sp.x, sp.y, sp.z], zone, burst: [2.5, 8, 10], sound: null });
@@ -212,21 +212,21 @@ function trench(kit, P) {
     const alongZ = z1 - z0 > x1 - x0, len = alongZ ? z1 - z0 : x1 - x0, n = Math.max(1, Math.round(len / 1.5));
     for (let i = 0; i <= n; i++) { const t = i / n; if (alongZ) C.box(STEEL, (x0 + x1) / 2, L - 0.04, z0 + len * t, x1 - x0, 0.07, 0.06, 0, F.ALL); else C.box(STEEL, x0 + len * t, L - 0.04, (z0 + z1) / 2, 0.06, 0.07, z1 - z0, 0, F.ALL); }
   }
-  // hatches: a step to climb out by, a yellow border, the lifted grate lying beside it
-  const hatch = (h, step, lay) => {
+  // hatches: concrete stairs you can simply walk down and up, a yellow border, the lifted grate lying beside it
+  const hatch = (h, foot, dir, lay) => {
     const [x0, z0, x1, z1] = h;
-    kit.box({ size: step.slice(3), pos: [step[0], fl, step[2]], mat: 'concrete_dirty' });
+    kit.stairs({ from: [foot[0], fl, foot[1]], dir, width: 1.2, height: TD, steps: 5, run: 0.34, mat: 'concrete_dirty' });
     kit.roadBox({ rect: [x0 - 0.18, z0 - 0.18, x1 + 0.18, z1 + 0.18], color: 'yellow', width: 0.12, y: L });
     C.flags({ shadow: false }, () => C.quad(GRATE, [lay[0], L + 0.05, lay[3]], [lay[2], L + 0.05, lay[3]], [lay[2], L + 0.05, lay[1]], [lay[0], L + 0.05, lay[1]], { double: true }));
     C.box(STEEL, (lay[0] + lay[2]) / 2, L + 0.025, (lay[1] + lay[3]) / 2, lay[2] - lay[0], 0.05, lay[3] - lay[1], 0, F.SIDES);
   };
-  hatch(HATCHES[0], [81.15, 0, -21.5, 1.2, 0.72, 0.7], [78.6, -21.9, 80.0, -20.2]);
-  hatch(HATCHES[1], [81.15, 0, 17.5, 1.2, 0.72, 0.7], [78.7, 16.3, 80.1, 18.0]);
-  hatch(HATCHES[2], [74.5, 0, 0, 0.7, 0.72, 1.2], [74.1, -2.6, 75.8, -1.2]);
-  hatch(HATCHES[3], [95.5, 0, 12, 0.7, 0.72, 1.2], [94.2, 9.4, 95.9, 10.8]);
+  hatch(HATCHES[0], [81.15, -20.15], 'n', [78.6, -21.9, 80.0, -20.2]);
+  hatch(HATCHES[1], [81.15, 16.15], 's', [78.7, 16.3, 80.1, 18.0]);
+  hatch(HATCHES[2], [75.85, 0], 'w', [74.1, -2.6, 75.8, -1.2]);
+  hatch(HATCHES[3], [94.15, 12], 'e', [94.2, 9.4, 95.9, 10.8]);
   kit.sign({ text: 'CABLE TRENCH', pos: [79.3, L, -19.2], facing: 'e', style: 'stencil', flat: true, height: 0.4, width: 2.0, color: '#d8c24a' });
   kit.sign({ text: 'CABLE TRENCH', pos: [79.4, L, 15.4], facing: 'e', style: 'stencil', flat: true, height: 0.4, width: 2.0, color: '#d8c24a' });
-  kit.prop('cone', { pos: [79.9, L, -19.6] }); kit.prop('cone', { pos: [82.2, L, 18.5] }); kit.prop('cone', { pos: [76.1, L, 1.1] }); kit.prop('cone', { pos: [93.9, L, 13.1] });
+  kit.prop('cone', { pos: [79.9, L, -19.6] }); kit.prop('cone', { pos: [82.2, L, 18.5] }); kit.prop('cone', { pos: [76.7, L, 1.1] }); kit.prop('cone', { pos: [93.3, L, 13.1] });
   // cable runs on brackets down one side, and the red lamps that show through the grates
   C.flags({ shadow: false }, () => {
     for (let i = 0; i < 3; i++) {
@@ -346,7 +346,7 @@ function yard(kit, P) {
   C.box(CONC, 78.2, L + 0.1, -27.8, 2.6, 0.2, 1.2, 0, F.NOBOTTOM); for (const dx of [-0.7, 0.7]) { C.box(KIOSK, 78.2 + dx, L + 0.95, -27.8, 1.1, 1.5, 0.7, 0, F.NOBOTTOM); P.glow(BUS_ZONE, 0x39ff7a, 78.2 + dx - 0.3, L + 1.5, -27.445, 0.05, 0.05, 0.012); }
   C.colBox(78.2, L + 0.85, -27.8, 2.6, 1.7, 0.8, 0, 'metal');
   kit.prop('crate', { pos: [90.4, L, -14.6], rotY: 15 }); kit.prop('crate', { pos: [109.8, L, -2.2], rotY: 30 }); kit.prop('barrel', { pos: [110.4, L, 2.4] }); kit.prop('barrel', { pos: [109.6, L, 3.1] });
-  kit.prop('utility_box', { pos: [57.4, L, -15.4], rotY: 90 }); kit.prop('utility_box', { pos: [110.6, L, 28.4], rotY: -90 }); kit.prop('pallet', { pos: [109.6, L, 22], rotY: 10 }); kit.prop('cable_reel', { pos: [91.4, L, 26.6], rotY: 30 });
+  kit.prop('utility_box', { pos: [57.4, L, -15.4], rotY: 90 }); kit.prop('utility_box', { pos: [110.6, L, 28.4], rotY: -90 }); kit.prop('pallet', { pos: [94.9, L, 25.2], rotY: 10 }); kit.prop('cable_reel', { pos: [91.4, L, 26.6], rotY: 30 });
   kit.prop('sandbags', { pos: [79.8, L, 26.4], rotY: 0 }); kit.prop('sandbags', { pos: [91.2, L, -8.6], rotY: 90 }); kit.prop('barrier', { pos: [60.4, L, -7.6], rotY: 80 }); kit.prop('barrier', { pos: [90.6, L, 20.2], rotY: 5 });
   kit.cover([80, L, 27.2]); kit.cover([92, L, -8.6]); kit.cover([91.8, L, 27.2]);
 }
@@ -409,8 +409,14 @@ function runtime(kit, G, bays, busParts) {
       // rules on the kit's interactables: bay terminals answer only to Mission 4, the main gate names its release
       for (const id of BAY_TERMINALS) {
         const h = G.interact?.get('terminal:' + id); if (!h) continue;
-        h.locked = () => (flag('terminal.' + id) || G.missions?.active?.id === 'm4' || !G.missions ? '' : 'WARDEN lockout');
+        h.locked = () => {
+          if (flag('terminal.' + id) || !G.missions) return '';
+          if (G.missions.active?.id !== 'm4') return 'WARDEN lockout';
+          return flag('story.m4.hold') ? 'Clear the yard first' : '';                 // Mission 4 holds the bays while a wave is running
+        };
       }
+      const mh = G.interact?.get('terminal:m4.master'), supply = mh?.locked;
+      if (mh) mh.locked = (h) => (flag('story.m4.hold') && G.missions?.active?.id === 'm4' ? 'Clear the yard first' : typeof supply === 'function' ? supply(h) : supply || '');
       const gh = G.interact?.get('door:sub.maingate'), d = G.world?.door?.('sub.maingate');
       if (gh && d) gh.locked = () => (d.isOpen ? '' : d.locked ? 'Sealed. The release is inside the yard' : d.blocked());
     }

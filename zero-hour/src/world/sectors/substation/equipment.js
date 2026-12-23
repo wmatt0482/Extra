@@ -17,7 +17,9 @@ export function createParts(kit) {
   const RED = M({ name: 'metal_painted', color: '#a5281c', roughness: 0.6 });
   const PORC = M({ name: 'ceramic', color: '#70493a' });                                              // brown glazed porcelain
   const PORC_G = M({ name: 'ceramic', color: '#9aa3a0' });                                            // grey composite housings
-  const CONC = M('concrete'), COPPER = M('copper'), ALU = M('steel_brushed'), HAZ = M('hazard_stripes');
+  // bright metal shares the galvanised finish (colour only), so it all merges into one draw
+  const COPPER = M({ name: 'metal_painted', color: '#b0683f', roughness: 0.4, metalness: 0.5 }), ALU = M({ name: 'metal_painted', color: '#c2c8cd', roughness: 0.4, metalness: 0.5 });
+  const CONC = M('concrete'), HAZ = M('hazard_stripes');
   const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   /** Glowing box that follows a power zone. */
   const glow = (zone, hex, cx, cy, cz, sx, sy, sz, faces = F.ALL) => { C.color(hex); C.flags({ shadow: false }, () => C.box(C.own.emissive(zone), cx, cy, cz, sx, sy, sz, 0, faces)); C.color(null); };
@@ -104,7 +106,7 @@ export function createParts(kit) {
       C.cyl(TANK, [-1.25, cy, cz], [1.25, cy, cz], 0.36, 0.36, { segs: 14 });
       for (const x of [-0.85, 0.85]) { C.box(TANK_D, x, lid + 0.33, cz, 0.09, 0.66, 0.5, 0, F.SIDES); C.box(TANK_D, x, cy, cz, 0.06, 0.05, 0.78, 0, F.ALL); }
       C.cyl(TANK_D, [1.05, cy - 0.3, cz + 0.2], [1.05, lid, 0.05], 0.04, 0.04, { segs: 6, caps: 0 });
-      C.cyl(M('chrome'), [1.25, cy, cz], [1.29, cy, cz], 0.13, 0.13, { segs: 10 });
+      C.cyl(ALU, [1.25, cy, cz], [1.29, cy, cz], 0.13, 0.13, { segs: 10 });
       C.cyl(TANK_D, [-1.0, cy - 0.36, cz], [-1.0, cy - 0.75, cz - 0.2], 0.03, 0.03, { segs: 5, caps: 0 }); C.cyl(M('glass_dirty'), [-1.0, cy - 0.98, cz - 0.2], [-1.0, cy - 0.75, cz - 0.2], 0.07, 0.07, { segs: 8 });
       // HV bushings: turret, porcelain, cap. The outer two fan out.
       for (const k of [-1, 0, 1]) {
@@ -143,7 +145,7 @@ export function createParts(kit) {
       // canopy on two posts with a work lamp that follows the bay
       C.box(STEEL, 0, 2.36, -0.15, 2.9, 0.07, 2.4, 0, F.ALL);
       for (const x of [-1.38, 1.38]) C.box(STEEL, x, 1.16, -1.28, 0.07, 2.32, 0.07, 0, F.SIDES);
-      kit.light({ kind: 'interior', pos: [0, 2.3, -0.6], zone: o.zone, intensity: 34, range: 9, color: 0xdfeaff });
+      kit.light({ kind: 'interior', pos: [0, 2.3, -0.6], zone: o.zone, intensity: 13, range: 7, priority: 4, color: 0xf2f0ea, pool: 1.8, glow: 0.4 });
       glow('always', 0xffb02e, 0, 2.02, -0.008, 0.9, 0.035, 0.012, F.ALL);
       glow(o.zone, 0x39ff7a, -0.95, 1.86, -0.012, 0.07, 0.07, 0.012); glow(o.zone, 0x39ff7a, -0.83, 1.86, -0.012, 0.07, 0.07, 0.012); glow('always', 0xff3a2a, 0.95, 1.86, -0.012, 0.07, 0.07, 0.012);
       kit.sign({ text: String(o.n ?? ''), pos: [-1.205, 1.3, 0.5], facing: 'w', style: 'stencil', height: 1.0, width: 0.6, color: '#20252a' });
@@ -220,7 +222,7 @@ export function createParts(kit) {
     if (o.aims) {
       const fy = o.floodY ?? 12;
       C.box(STEEL, x, y + fy - 0.1, z, 1.5, 0.08, 1.5, 0, F.ALL);
-      for (const d of o.aims) { const l = Math.hypot(d[0], d[2]) || 1; kit.light({ kind: 'flood', pos: [x + (d[0] / l) * 0.7, y + fy, z + (d[2] / l) * 0.7], dir: d, zone: o.zone, range: o.range ?? 44, intensity: o.intensity ?? 210, color: o.color, pool: 11, priority: 3 }); }
+      for (const d of o.aims) { const l = Math.hypot(d[0], d[2]) || 1; kit.light({ kind: 'flood', pos: [x + (d[0] / l) * 0.7, y + fy, z + (d[2] / l) * 0.7], dir: d, zone: o.zone, range: o.range ?? 44, intensity: o.intensity ?? 130, color: o.color, pool: 8, priority: 3 }); }
     }
   }
 
