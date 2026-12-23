@@ -48,7 +48,7 @@ export default {
     const fx = { trauma: 0, damage: 0, damageT: 0, slowmo: 0, slowmoT: 0, vignette: 0, flashA: 0, flashT: 0, flashDur: 0.2, exposureMul: 1 };
     const flashCol = new THREE.Color(1, 1, 1), tmpCol = new THREE.Color(), tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler();
     const saved = { p: new THREE.Vector3(), rx: 0, ry: 0, rz: 0 };
-    const st = { fps: 60, ms: 16.7, calls: 0, tris: 0, frame: 0 };
+    const st = { fps: 60, ms: 16.7, calls: 0, tris: 0, meanCalls: 0, n: 0, c: [0, 0, 0, 0, 0, 0], t: [0, 0, 0, 0, 0, 0], frame: 0 };
     let lost = false, P = PRESETS.medium, dyn = 1, pixelRatio = 1, lastW = 0, lastH = 0, lastScale = 0, lastPR = 0, appliedName = '';
     const guess = guessQuality(renderer.getContext());
 
@@ -142,7 +142,9 @@ export default {
         renderer.setRenderTarget(null); renderer.clear(true, true, false); renderer.render(scene, camera);
         renderer.clearDepth(); renderer.render(viewScene, viewCamera);
       }
-      st.calls = renderer.info.render.calls; st.tris = renderer.info.render.triangles;
+      // Shadows are drawn every second or third frame, so one frame says little: keep the heaviest and the mean of the last six.
+      const k = st.n++ % 6; st.c[k] = renderer.info.render.calls; st.t[k] = renderer.info.render.triangles;
+      st.calls = Math.max(...st.c); st.tris = Math.max(...st.t); st.meanCalls = st.c.reduce((x, y) => x + y, 0) / Math.min(6, st.n);
       if (shaking) { camera.position.copy(saved.p); camera.rotation.set(saved.rx, saved.ry, saved.rz); camera.updateMatrixWorld(); }
     }
 
@@ -181,7 +183,7 @@ export default {
       /** Frame statistics: { fps, ms, calls, tris, lights, virtualLights, quality, auto, pixelRatio, scale, width, height, timeOfDay, programs, textures, geometries, view }. */
       stats() {
         return {
-          fps: Math.round(st.fps), ms: +st.ms.toFixed(2), calls: st.calls, tris: st.tris, lights: lights.active, virtualLights: lights.count, pool: lights.pool,
+          fps: Math.round(st.fps), ms: +st.ms.toFixed(2), calls: st.calls, meanCalls: Math.round(st.meanCalls), tris: st.tris, lights: lights.active, virtualLights: lights.count, pool: lights.pool,
           quality: api.quality, auto: quality.state.auto, pixelRatio: +pixelRatio.toFixed(3), scale: dyn, width: post?.size.w || lastW, height: post?.size.h || lastH,
           timeOfDay: api.timeOfDay, programs: renderer.info.programs?.length || 0, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries,
           view: !!post?.scenePass.viewActive, post: !!post, contextLost: lost,

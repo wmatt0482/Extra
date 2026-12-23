@@ -502,8 +502,8 @@ export function createSky(G, { renderer, scene, viewScene, camera }) {
       viewSun.position.copy(v2).multiplyScalar(10); viewSun.target.position.set(0, 0, 0); viewSun.target.updateMatrixWorld();
       viewSun.intensity = cur.sunIntensity * sunVis;
       v3.set(0, 1, 0).applyQuaternion(camQ); viewHemi.position.copy(v3);
-      // shadow frustum follows the camera in whole texels
-      if (sun.castShadow && frame % shadowCfg.every === 0) {
+      // shadow frustum follows the camera in whole texels; indoors only the light through the windows needs it
+      if (sun.castShadow && frame % (interior > 0.95 ? shadowCfg.every + 2 : shadowCfg.every) === 0) {
         const S = shadowCfg.dist, texel = (2 * S) / shadowCfg.map;
         camera.getWorldDirection(viewDir); viewDir.y = 0; if (viewDir.lengthSq() < 1e-4) viewDir.set(0, 0, -1); viewDir.normalize();
         centre.copy(camera.position).addScaledVector(viewDir, S * 0.62);

@@ -16,19 +16,19 @@ export const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 export const PRESETS = {
   low: {
     maxPixelRatio: 1, renderScale: 0.75, msaa: 0, fxaa: true, ao: 'off', aoSamples: 8, bloomMips: 4,
-    shadowMap: 1024, shadowDist: 34, shadowEvery: 2, shadowSoft: false,
+    shadowMap: 1024, shadowDist: 34, shadowEvery: 3, shadowSoft: false,
     points: 2, spots: 1, shadowSpots: 0, spotShadowMap: 512, viewLights: 1,
     anisotropy: 2, stars: 700, skyBg: 2048, envSteps: 1,
   },
   medium: {
     maxPixelRatio: 1, renderScale: 1, msaa: 0, fxaa: true, ao: 'off', aoSamples: 8, bloomMips: 5,
-    shadowMap: 2048, shadowDist: 46, shadowEvery: 1, shadowSoft: true,
+    shadowMap: 2048, shadowDist: 46, shadowEvery: 2, shadowSoft: true,
     points: 3, spots: 2, shadowSpots: 0, spotShadowMap: 512, viewLights: 2,
     anisotropy: 4, stars: 1200, skyBg: 4096, envSteps: 2,
   },
   high: {
     maxPixelRatio: 1.5, renderScale: 1, msaa: 4, fxaa: false, ao: 'half', aoSamples: 12, bloomMips: 6,
-    shadowMap: 2048, shadowDist: 58, shadowEvery: 1, shadowSoft: true,
+    shadowMap: 2048, shadowDist: 58, shadowEvery: 2, shadowSoft: true,
     points: 4, spots: 3, shadowSpots: 1, spotShadowMap: 1024, viewLights: 2,
     anisotropy: 8, stars: 1800, skyBg: 4096, envSteps: 4,
   },
