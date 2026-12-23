@@ -275,6 +275,11 @@ export function createMissions(C) {
     s.active = null; s.checkpoint = null; s.start = null;
     G.bus.emit('mission:complete', result);
     for (const d of registry.values()) if (before.get(d.id) === 'locked' && api.state(d.id) === 'available') G.bus.emit('mission:unlocked', { id: d.id, title: d.title });
+    // A build can ship before every mission is written. Say so once instead of leaving the player without a marker.
+    if (first && !def.side && !def.dev) {
+      const after = [...registry.values()].filter((d) => !d.side && !d.dev && d.order > def.order).sort((x, y) => x.order - y.order)[0];
+      if (after && !after.ready) G.bus.emit('ui:toast', { text: `Mission ${after.order} is not available yet. The district is open to explore.`, kind: 'info' });
+    }
     G.audio?.music?.setState?.('victory', { fade: 0.5 });
     C.timers.after(9, () => { if (!run) G.audio?.music?.setState?.('explore', { fade: 3 }); }, 'music');
     for (const k of Object.keys(armed)) armed[k] = false;

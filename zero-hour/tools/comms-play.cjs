@@ -97,6 +97,7 @@ const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:un
     t('the station lights come back, seen from the yard', r.power === true && r.mode === 'cutscene' && r.step === 'hall', r);
 
     t.section('6. optional: the security locker');
+    const cines = await ev(() => window.__T.count('cinematic:start'));      // the way to the locker passes the hall doors, so step 7 may begin here
     r = await ev(() => { const W = window.__W, G = window.__ZH, o = {}; W.go([-70, 0.15, -91.3], { radius: 0.4, timeout: 25 }); o.door = W.door('comms.sec'); W.go([-71.3, 0.15, -83.9], { radius: 0.4, timeout: 15 }); o.box = W.lockbox('comms.locker', [-71.3, 1.1, -82.7]); o.grab = W.grab('weapon'); o.has = G.weapons.has('carbine'); o.opt = window.__T.state().optional; return o; });
     await dump();
     t('two problems open the locker and the PULSE carbine is inside', r.box.open && r.box.solved === 2 && r.has, r);
@@ -104,7 +105,7 @@ const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:un
 
     t.section('7. the Aegis');
     r = await ev(() => { const W = window.__W, G = window.__ZH, o = {}; o.a = W.go([-54, 0.15, -91.5], { radius: 0.5, timeout: 40, until: () => W.step() === 'aegis' || W.step() === null }); window.__T.adv(1.2); o.mode = G.state.mode; W.watch(); o.st = window.__T.state(); o.shield = G.enemies.list.filter((e) => e.type === 'aegis').map((e) => e.shielded); o.door = W.door('comms.hall'); W.go([-54, 0.15, -94.4], { radius: 0.5, timeout: 10, direct: true }); return o; });
-    t('step "aegis": checkpoint, camera move, one shielded Aegis', r.st.step === 'aegis' && r.st.last.id === 'm2:aegis' && r.mode === 'cutscene' && r.shield.join() === 'true', r);
+    t('step "aegis": checkpoint, camera move, one shielded Aegis', r.st.step === 'aegis' && r.st.last.id === 'm2:aegis' && await ev((n) => window.__T.count('cinematic:start') === n + 1, cines) && r.shield.join() === 'true', r);
     await shot('07-aegis');
     r = await ev(() => { const W = window.__W; const n0 = W.stats.decrypts; const f = W.fight('m2.hall', { timeout: 200, hold: [-57, 0.15, -95.6], leash: 9 }); window.__T.adv(1.2); return { f, dec: W.stats.decrypts - n0, st: window.__T.state(), said: window.__T.count('radio', (e) => /to decrypt/.test(e.text)) }; });
     await dump();

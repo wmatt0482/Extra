@@ -316,7 +316,7 @@ export class Robot {
     _v3.setFromMatrixPosition(this.root.matrixWorld); _v3.y += this.height * 0.45 - this.groundOffset;
     for (const d of this.bp.debris) {
       const bone = this.bones[d.bone], mesh = new THREE.Mesh(d.geometry, this.lib.wreck);
-      mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = `debris:${this.type}:${d.name}`;
+      mesh.castShadow = d.radius > 0.34; mesh.receiveShadow = true; mesh.name = `debris:${this.type}:${d.name}`;
       bone.matrixWorld.decompose(mesh.position, mesh.quaternion, _v2); mesh.scale.set(1, 1, 1);
       _v.copy(d.center).applyMatrix4(bone.matrixWorld).sub(_v3);
       _v.y *= 0.3; const len = _v.length() || 1; _v.multiplyScalar((1.1 + this.rand() * 2.1) * pw / len); _v.y += 1.0 + this.rand() * 1.9 * pw;

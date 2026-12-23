@@ -365,6 +365,5 @@ export default {
       ]),
     ], { priority: 2 });
     if (next?.ready) ctx.toast(`Mission 2 is ready: ${next.title}`, 'good');
-    else ctx.toast('Mission 2 is not available yet. Old Town is open to explore.', 'info');
   },
 };
