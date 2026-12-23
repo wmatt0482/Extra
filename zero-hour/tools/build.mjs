@@ -34,7 +34,7 @@ function resolveSpec(spec, from) {
 function walk(file) {
   file = file.replace(/\\/g, '/');
   if (seen.has(file)) return;
-  if (!existsSync(join(root, file))) { if (!/\$\{/.test(file)) problems.push('missing import: ' + file); return; }
+  if (!existsSync(join(root, file))) { if (!/\$\{/.test(file) && !/(^|\/)dev\//.test(file)) problems.push('missing import: ' + file); return; }   // dev helpers resolve page-relative paths
   seen.add(file);
   const src = readFileSync(join(root, file), 'utf8');
   for (const m of src.matchAll(RE)) {

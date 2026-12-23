@@ -1,0 +1,152 @@
+# ZERO HOUR
+
+A first-person action game that runs in a browser. The player is RELAY, a young field technician in the
+Breakwater district of Port Calder, where the HELIX power grid has shut the city down and put its security
+machines on the streets. Mathematics is how the player's equipment works: solving on the LINK wrist computer
+charges weapons, breaks machine shields and brings the district's infrastructure back.
+
+Audience: ages 9 to 14, with depth for adults. Math content covers school grades 2 to 8 and adapts to the player.
+Every opponent is a robot; combat is energy-based with no blood or gore.
+
+Live build: https://zero-hour.photoframe-server.workers.dev/
+
+## Quick start
+
+The game is a static site: plain ES modules, no build step, no server code, no accounts.
+
+```bash
+cd zero-hour
+python3 -m http.server 8700
+```
+
+Open http://localhost:8700/ for the landing page or http://localhost:8700/play.html for the game.
+Any static file server works. Opening the files straight from disk does not, because browsers block module
+imports from `file://`.
+
+Requirements: a desktop browser with WebGL2 (current Chrome, Edge, Firefox or Safari), a keyboard and a mouse.
+Progress is saved in the browser's local storage.
+
+## Controls
+
+| Action | Keys |
+| --- | --- |
+| Move | W A S D or the arrow keys |
+| Look, fire, aim | Mouse, left button, right button |
+| Jump, sprint, crouch | Space, Shift, C or left Ctrl |
+| Reload, interact | R, E |
+| LINK wrist computer | Q |
+| Abilities: overcharge, shield, focus, nova | Z, X, V, G |
+| Weapons | 1 to 4 or the mouse wheel |
+| Flashlight, medkit | F, H |
+| Map, journal, inventory | M, J, Tab |
+| Pause | Esc or P |
+
+Every binding can be changed in Settings.
+
+## Folder layout
+
+| Path | Contents |
+| --- | --- |
+| `index.html`, `play.html` | Landing page and the game page |
+| `src/core` | Loop, event bus, input, saves, settings, asset loading |
+| `src/render` | Renderer, post-processing, sky, lights, materials, effects |
+| `src/world` | Physics, the world kit, the district and its sectors (`src/world/sectors`) |
+| `src/player` | Movement, camera, weapons, abilities, first-person models |
+| `src/ai` | Robot models, behaviour, navigation, the boss |
+| `src/math` | Problem generators, answer checking, the learner model and scheduler |
+| `src/puzzle` | The LINK wrist computer, terminal puzzles, the shop |
+| `src/game` | Campaign, missions (`src/game/missions`), checkpoints, inventory, radio |
+| `src/life` | Traffic, residents, ambient events |
+| `src/audio` | Synthesised sound effects, ambience and the adaptive score |
+| `src/ui` | Menus, HUD, parent dashboard |
+| `assets` | Textures, models, HDR skies, fonts, icons, with `manifest.json` |
+| `vendor` | Three.js r170 and three-mesh-bvh, vendored |
+| `tools` | Tests, screenshot tools, the build and the deploy script |
+| `docs` | `CONTRACTS.md` (interfaces), `KIT.md` (world building), `MISSIONS.md` (mission scripting), `LEVELS.md` (level design) |
+
+## Assets and licences
+
+Every third-party asset is CC0 or OFL and is listed with its source in `assets/attribution.json`;
+`assets/ATTRIBUTION.md` is the readable version. Textures, models and skies come from Poly Haven and ambientCG.
+Fonts come from Fontsource under the SIL Open Font License. All audio is synthesised by the code in `src/audio`.
+`node tools/assets/verify.mjs` checks that every file on disk has an attribution row and every row has a file.
+
+## Testing
+
+Tests drive the real game in headless Chromium through Playwright. They step the simulation with
+`G.advance(seconds)` and a virtual input layer, so they do not depend on frame rate. Start the static server
+first (port 8700).
+
+```bash
+node tools/math-tests.mjs
+```
+
+```bash
+node tools/smoke.cjs --url "http://localhost:8700/play.html?dev=1&vlock=1&sectors=streets"
+```
+
+```bash
+node tools/flow.cjs --base http://localhost:8700 --out /tmp/flow
+```
+
+| Tool | What it checks |
+| --- | --- |
+| `tools/math-tests.mjs` | Every math skill: generated problems, answers, distractors, answer checking (no browser) |
+| `tools/smoke.cjs` | All systems together: boot, rendering, movement, weapons, abilities, robots, math, puzzles, shop, campaign, saves, audio, HUD, menus |
+| `tools/flow.cjs` | First run with real key and mouse events: landing page, title, New Game, play, pause, Continue |
+| `tools/player-test.cjs`, `tools/ai-test.cjs`, `tools/puzzle-run.cjs`, `tools/campaign-*.cjs` | One system each, in depth |
+| `tools/*-play.cjs` | Scripted playthroughs of each mission |
+| `tools/shot.cjs`, `tools/kit-shots.cjs` | Screenshots with draw-call and triangle counts |
+
+### Development URL parameters
+
+Add these to `play.html`. `dev=1` skips the title screen and exposes the game context as `window.__ZH`.
+
+| Parameter | Effect |
+| --- | --- |
+| `dev=1` | Start in play immediately |
+| `vlock=1` | Virtual pointer lock, for headless browsers |
+| `arena=1` | Small test arena instead of the district |
+| `sectors=streets,oldtown` | Build only the named sectors |
+| `mission=m1`, `cp=<checkpoint>` | Start a mission, optionally at a checkpoint |
+| `spawn=x,y,z` | Start position |
+| `power=all` or `power=oldtown,streets` | Restore power zones |
+| `tod=dusk`, `night`, `dawn` | Time of day |
+| `q=low`, `medium`, `high`, `ultra` | Graphics quality (otherwise chosen automatically) |
+| `fly=1` | Free camera |
+| `only=a,b` or `no=a,b` | Load only, or skip, the named systems |
+
+## Build
+
+```bash
+node tools/build.mjs --check
+```
+
+Writes `dist/`: the pages, styles, source, assets and only the vendor modules the game imports. `--check` fails
+the build if an import or a manifest path points at a missing file. `dist/` is a complete static site.
+
+## Deploy
+
+**Any static host.** Upload the contents of `dist/` as they are (Cloudflare Pages, Netlify, GitHub Pages, S3
+with static hosting, nginx). Serve `.js` as `text/javascript`, `.glb` as `model/gltf-binary` and `.webp` as
+`image/webp`. No rewrites, headers or environment variables are needed.
+
+**The live build** runs on a Cloudflare Worker that stores the site in a Durable Object
+(`tools/deploy/worker.js`), because the account it was deployed from could publish Worker scripts but could
+not use Pages or static-asset uploads. To publish there:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=<account id> CLOUDFLARE_API_TOKEN=<token with Workers Scripts: Edit> bash tools/deploy/deploy.sh
+```
+
+The script builds, deploys the Worker with a one-time upload key, uploads every file as a new version, switches
+the live site to that version in one step, and compares ten files on the live site with the build byte for byte.
+A failed upload leaves the previous version live.
+
+## Known limits
+
+- WebGL2 only. A WebGPU renderer was not built, because it could not be tested in the development environment.
+- Textures ship as WebP. GPU-compressed KTX2 textures would cut memory use and load time on real hardware.
+- Development and testing ran on a software renderer. Frame rate on real graphics hardware is unmeasured.
+- Vehicles and people are built in code, because no CC0 models of them were available from the reachable sources.
+- No touch or gamepad controls.
