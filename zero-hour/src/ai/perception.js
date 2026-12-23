@@ -61,7 +61,7 @@ export function createPerception(A) {
      */
     tick(e, dt) {
       const t = e.target, cfg = e.cfg;
-      if (!t || !t.alive || !G.physics) { e.vis = e.sees = false; if (e.state !== 'combat') e.aware = Math.max(0, e.aware - 0.4 * dt); return; }
+      if (!t || !t.alive || !G.physics || A.blind) { e.vis = e.sees = false; if (e.state !== 'combat') e.aware = Math.max(0, e.aware - 0.4 * dt); return; }
       const dx = t.pos.x - e.pos.x, dz = t.pos.z - e.pos.z, dy = t.pos.y + t.aimY - (e.pos.y + cfg.eye);
       const flat = Math.hypot(dx, dz), dist = Math.hypot(flat, dy);
       const engaged = e.state === 'combat' || e.state === 'search' || e.state === 'alert';
@@ -104,6 +104,7 @@ export function createPerception(A) {
     hear(pos, radius, kind, source) {
       const strong = kind === 'shot' || kind === 'explosion' || kind === 'impact';
       if (kind === 'shot') shotT = A.now;
+      if (A.blind) return;                                                  // a cutscene is playing: nobody reacts
       for (let i = 0; i < A.list.length; i++) {
         const e = A.list[i];
         if (source === 'enemy' && e.state === 'combat') continue;

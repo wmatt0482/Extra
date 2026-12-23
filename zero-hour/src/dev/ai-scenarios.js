@@ -448,6 +448,85 @@ export function install(G) {
     h.invariantChecks();
   };
 
+  // 12. A machine that simulates itself (the boss) joins hit detection through G.enemies.register().
+  S.external_target = (h) => {
+    h.setup({ player: [0, 0, 30], fake: { silent: true } });
+    const root = new THREE.Group(), core = new THREE.Object3D(), plate = new THREE.Object3D();
+    root.position.set(0, 0, 20); core.position.set(0, 2, 0); plate.position.set(0, 1, 0.6); root.add(core, plate); G.scene.add(root);
+    const calls = [];
+    const boss = E.register({
+      id: 'warden-test-01', unit: 1, type: 'warden', pos: root.position, alive: true, hp: 500, maxHp: 500, shielded: true, radius: 1.5, height: 4, root,
+      hitboxes: [{ node: core, shape: 'sphere', radius: 0.4, mult: 2.5, part: 'core' }, { node: plate, shape: 'box', half: new THREE.Vector3(1, 1, 0.1), mult: 1, part: 'body' }],
+      damage(amount, o) { calls.push('damage ' + amount); this.hp -= amount; return { dealt: amount, shielded: false, destroyed: false, crit: !!o.crit }; },
+      stun(sec) { calls.push('stun ' + sec); return true; },
+      decrypt(sec) { calls.push('decrypt ' + sec); this.shielded = false; return true; },
+    });
+    const eye = new THREE.Vector3(0, 1, 30), dir = new THREE.Vector3(0, 0, -1);
+    let hit = E.raycast(eye, dir, 60);
+    h.check('raycast finds the registered machine: front plate first', !!hit && hit.enemy === boss && hit.part === 'body' && Math.abs(hit.distance - 9.3) < 0.05, hit ? `${hit.part} x${hit.mult} at ${f2(hit.distance)} m` : 'miss');
+    hit = E.raycast(eye.set(0, 2.2, 30), dir, 60);
+    h.check('a ray over the plate reaches the core with its own multiplier', !!hit && hit.enemy === boss && hit.part === 'core' && hit.mult === 2.5, hit ? `${hit.part} x${hit.mult}` : 'miss');
+    h.check('it is not in list and alive() does not count it', !E.list.includes(boss) && E.alive() === 0);
+    h.check('inRadius and shieldedTarget see it', E.inRadius(new THREE.Vector3(0, 1, 22), 3).includes(boss) && E.shieldedTarget() === boss);
+    const r = E.damage(boss, 40, { crit: true });
+    h.check('damage, stun and decrypt are handed to the machine itself', r.dealt === 40 && boss.hp === 460 && E.stun(boss, 2) && E.decrypt(boss, 6) && !boss.shielded && calls.join(',') === 'damage 40,stun 2,decrypt 6', calls.join(','));
+    h.check('hack is refused', E.hack(boss, 5) === false);
+    const tr = h.spawn('trooper', [3, 0, 20], { group: 'x' }); h.run(0.2);
+    hit = E.raycast(eye.set(3, 1.3, 30), dir, 60);
+    h.check('ordinary machines are still hit beside it', !!hit && hit.enemy === tr);
+    E.unregister(boss); G.scene.remove(root);
+    h.check('after unregister the ray passes through', E.raycast(eye.set(0, 1, 30), dir, 60) === null);
+    // the other way in: the machine answers the ray itself
+    const own = E.register({ id: 'warden-test-02', type: 'warden', pos: new THREE.Vector3(0, 0, 20), alive: true, hp: 10, maxHp: 10,
+      raycast: (o, d, max) => (Math.abs(o.x) < 1 && d.z < 0 && o.z - 20 < max ? { distance: o.z - 20, part: 'core', mult: 3 } : null),
+      damage(amount) { this.hp -= amount; if (this.hp <= 0) this.alive = false; return { dealt: amount, shielded: false, destroyed: !this.alive, crit: false }; } });
+    hit = E.raycast(eye.set(0, 1, 30), dir, 60);
+    h.check('a machine with its own raycast() is hit through G.enemies.raycast', !!hit && hit.enemy === own && hit.part === 'core' && hit.mult === 3 && Math.abs(hit.distance - 10) < 1e-6);
+    h.check('and is skipped once it reports alive = false', E.damage(own, 10).destroyed === true && E.raycast(eye, dir, 60) === null);
+    E.unregister(own);
+  };
+
+  // 13. Cutscenes: nobody fires or closes in while G.state.mode is 'cutscene'; calm patrols carry on; the fight resumes after.
+  S.cutscene = (h) => {
+    h.setup({ player: [-0.5, 0, 9], fake: { silent: true } });
+    const units = [h.spawn('trooper', [-5, 0, -9], { group: 'c', alert: true }), h.spawn('trooper', [4, 0, -10], { group: 'c', alert: true }),
+      h.spawn('drone', [6, 0, -2], { group: 'c', alert: true }), h.spawn('hound', [-9, 0, -3], { group: 'c', alert: true }), h.spawn('turret', [8, 0, 0], { group: 'c', yaw: -Math.PI / 2 })];
+    const walker = h.spawn('trooper', [-12, 0, -30], { group: 'far', patrol: [[-12, 0, -30], [12, 0, -30]] });
+    h.run(12, () => count('enemy:fire') > 6 && count('enemy:leap') > 0);
+    const fire0 = count('enemy:fire'), wind0 = count('enemy:windup'), leap0 = count('enemy:leap'), hits0 = fake.hits, mode0 = G.state.mode;
+    h.check('the fight is on before the cutscene', fire0 > 0 && units.some((e) => e.state === 'combat'), `${fire0} shots, ${fake.hits} hits`);
+    G.setMode('cutscene');
+    h.run(0.5);                                                            // anything already in the air has landed
+    const at = units.map((e) => e.pos.clone()), wx = walker.pos.x, hitsA = fake.hits;
+    let maxMove = 0, shots = 0;
+    h.run(8, () => { for (let i = 0; i < units.length; i++) maxMove = Math.max(maxMove, Math.hypot(units[i].pos.x - at[i].x, units[i].pos.z - at[i].z)); shots = Math.max(shots, E._.shots.count); });
+    h.check('no shot, wind-up or leap during the cutscene', count('enemy:fire') === fire0 && count('enemy:windup') === wind0 && count('enemy:leap') === leap0, `${count('enemy:fire') - fire0} shots, ${count('enemy:windup') - wind0} wind-ups`);
+    h.check('nothing in the air and the target took no damage', shots === 0 && fake.hits === hitsA, `${shots} bolts in flight, ${fake.hits - hitsA} hits`);
+    h.check('machines in the fight held their ground', maxMove < 1.2, `moved at most ${f2(maxMove)} m`);
+    h.check('a calm patrol in the background kept walking and noticed nothing', Math.abs(walker.pos.x - wx) > 4 && walker.state === 'patrol' && walker.aware === 0, `walked ${f1(Math.abs(walker.pos.x - wx))} m`);
+    G.bus.emit('noise', { pos: walker.pos.clone(), radius: 30, kind: 'shot' }); h.run(1);
+    h.check('a shot fired during the cutscene draws no reaction', walker.state === 'patrol');
+    G.setMode(mode0);
+    const t0 = G.time.now; let first = -1;
+    h.run(10, () => { if (first < 0 && count('enemy:fire') > fire0) first = G.time.now - t0; return first >= 0; });
+    h.check('the fight resumes after the cutscene, with a beat first', first > 0.9, `first shot ${f1(first)} s after control returns`);
+    h.invariantChecks();
+  };
+
+  // 14. Combat difficulty follows the settings screen.
+  S.prefs_difficulty = (h) => {
+    h.setup({ player: [0, 0, 30] });
+    G.bus.emit('prefs:changed', { prefs: { combat: 'veteran' } });
+    const v = E.difficulty, hpV = h.spawn('trooper', [0, 0, -30], { group: 'd' }).maxHp;
+    G.bus.emit('prefs:changed', { prefs: { combat: 'story' } });
+    const st = E.difficulty, hpS = h.spawn('trooper', [4, 0, -30], { group: 'd' }).maxHp;
+    G.bus.emit('prefs:changed', { prefs: { combat: 'nonsense' } });
+    h.check("'prefs:changed' switches the difficulty", v === 'veteran' && st === 'story', `${v}, ${st}`);
+    h.check('new machines use it at once', hpV === 150 && hpS === 96, `${hpV} / ${hpS}`);
+    h.check('an unknown name falls back to standard', E.difficulty === 'standard', E.difficulty);
+    E.difficulty = 'standard';
+  };
+
   const T = G.aiTest = {
     list: Object.keys(S), scenarios: S, events: evLog,
     /** Added to every scenario's random seed: run the suite again with another value to vary the fights. */

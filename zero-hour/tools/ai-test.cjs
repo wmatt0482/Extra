@@ -12,7 +12,7 @@ const fs = require('fs');
 const args = {}; for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
 const base = args.base || 'http://localhost:8700';
 const url = `${base}/play.html?dev=1&arena=1&vlock=1&aifake=1&aitest=1&navdebug=0${args.full ? '' : '&only=nav,enemies'}`;
-const AI = /\/src\/ai\/(?!models\/)|\/src\/dev\/ai-|\[nav\]|\[enemies\]|ai-scenarios|ai-fakeplayer/;
+const AI = /\/src\/ai\/(?!models\/|boss)|\/src\/dev\/ai-|\[nav\]|\[enemies\]|ai-scenarios|ai-fakeplayer/;   // models and the boss are other streams' files
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });

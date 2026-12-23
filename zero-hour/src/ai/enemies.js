@@ -28,8 +28,8 @@ const CEILING = Object.assign(Object.create(TYPES.turret), { eye: -0.55, aimY: -
 
 /** @param {object} G game context */
 function createEnemies(G) {
-  const list = [], wrecks = [], noModel = {};
-  let createRobot = null, uid = 0, diffName = 'standard', diffForced = false;
+  const list = [], wrecks = [], noModel = {}, externals = [];
+  let createRobot = null, uid = 0, diffName = 'standard', diffForced = false, prefDiff = null;
   let combat = 'calm', combatHold = 0, combatT = 0, hostiles = 0, frame = 0;
   const rayHit = { enemy: null, point: new THREE.Vector3(), distance: 0, part: 'body', mult: 1 };
   const animP = { speed: 0, turn: 0, aim: null, alert0to1: 0 };
@@ -38,7 +38,7 @@ function createEnemies(G) {
   // the thing the machines fight: an adapter over G.player (or the dev stand-in)
   const target = { isPlayer: true, ref: null, pos: NOWHERE, vel: ZERO, alive: false, aimY: 1.1, eyeY: 1.65, crouched: false, sprinting: false, radius: 0.35 };
   const A = {
-    G, list, target, now: 0, rnd: mulberry32(0x2e0a0), diff: DIFFICULTY.standard, mercy: false, friendlies: 0, pathBudget: 2, fake: null, api: null,
+    G, list, target, now: 0, rnd: mulberry32(0x2e0a0), diff: DIFFICULTY.standard, mercy: false, friendlies: 0, pathBudget: 2, fake: null, api: null, blind: false, viewer: null,
     rand: (a, b) => a + (b - a) * A.rnd(),
     emit(type, e, extra) { const p = { enemy: e, type: e.type, pos: e.pos, group: e.group }; if (extra) Object.assign(p, extra); G.bus.emit(type, p); },
     syncRoot(e) { const r = e.robot.root; r.position.copy(e.pos); r.rotation.y = e.cfg.fixed ? e.homeYaw : e.yaw; },
@@ -65,9 +65,11 @@ function createEnemies(G) {
     target.eyeY = h > 0.4 && h < 2.2 ? h : 1.65; target.aimY = target.eyeY * 0.68;
     A.mercy = diffName !== 'veteran' && target.alive && p.health !== undefined && p.health <= (p.maxHealth || 100) * 0.3;
   }
-  function refreshDifficulty() {
+  /** Re-read the combat difficulty. `fresh`: also drop a value set through `G.enemies.difficulty = ...` (session start). */
+  function refreshDifficulty(fresh) {
+    if (fresh) { diffForced = false; prefDiff = null; }
     if (!diffForced) {
-      let n = params.get('combat') || G.prefs?.combat;
+      let n = params.get('combat') || prefDiff || G.prefs?.combat;       // dev override, the last settings event, the live settings
       if (!n && G.save?.active?.()) { try { n = G.save.slice('prefs', { combat: 'standard' }).combat; } catch { /* storage blocked */ } }
       diffName = DIFFICULTY[n] ? n : 'standard';
     }
@@ -133,6 +135,26 @@ function createEnemies(G) {
         if (t < 0 || t >= best) continue;
         best = t; found = true;
         rayHit.enemy = e; rayHit.part = hbs[k].part || 'body'; rayHit.mult = hbs[k].mult ?? PART_MULT[rayHit.part] ?? 1;
+      }
+    }
+    for (let i = 0; i < externals.length; i++) {                             // machines that simulate themselves (the boss)
+      const x = externals[i];
+      if (!x.alive || (shooter && !shooter.friendly)) continue;
+      if (x.raycast) {                                                       // it tests the ray itself
+        const h = x.raycast(origin, dir, best);
+        if (h && h.distance >= 0 && h.distance < best) { best = h.distance; found = true; rayHit.enemy = x; rayHit.part = h.part || 'body'; rayHit.mult = h.mult ?? PART_MULT[rayHit.part] ?? 1; }
+        continue;
+      }
+      if (!x.hitboxes) continue;
+      const R = Math.max(x.height * 0.5, x.radius) + 0.9, ox = x.pos.x - origin.x, oy = x.pos.y + x.height * 0.5 - origin.y, oz = x.pos.z - origin.z;
+      const along = ox * dir.x + oy * dir.y + oz * dir.z;
+      if (along < -R || along > best + R || ox * ox + oy * oy + oz * oz - along * along > R * R) continue;
+      if (x.root && x.matFrame !== frame) { x.matFrame = frame; x.root.updateMatrixWorld(true); }
+      for (let k = 0; k < x.hitboxes.length; k++) {
+        const hb = x.hitboxes[k], t = rayBox(hb, origin, dir, best);
+        if (t < 0 || t >= best) continue;
+        best = t; found = true;
+        rayHit.enemy = x; rayHit.part = hb.part || 'body'; rayHit.mult = hb.mult ?? PART_MULT[rayHit.part] ?? 1;
       }
     }
     if (!found) return null;
@@ -270,6 +292,7 @@ function createEnemies(G) {
     inRadius(pos, r) {
       const out = [];
       for (let i = 0; i < list.length; i++) { const e = list[i]; _v.set(e.pos.x, e.pos.y + (e.cfg.fly ? 0 : e.cfg.height * 0.5), e.pos.z); if (_v.distanceTo(pos) <= r + e.cfg.radius) out.push(e); }
+      for (let i = 0; i < externals.length; i++) { const x = externals[i]; if (x.alive && _v.set(x.pos.x, x.pos.y + x.height * 0.5, x.pos.z).distanceTo(pos) <= r + x.radius) out.push(x); }
       return out;
     },
     /**
@@ -281,6 +304,7 @@ function createEnemies(G) {
     damage(e, amount, opts = {}) {
       const res = { dealt: 0, shielded: false, destroyed: false, crit: !!opts.crit };
       if (!e || !e.alive || !(amount > 0)) return res;
+      if (e.external) return e.damage?.(amount, opts) || res;
       e.lastHitT = A.now; e.lastHitBy = opts.source || null;
       // whoever was hit knows roughly where it came from
       if (!e.friendly && e.state !== 'combat' && e.state !== 'alert' && e.state !== 'stunned') {
@@ -307,6 +331,7 @@ function createEnemies(G) {
     /** Freeze a machine for `seconds` (arc hits, nova). */
     stun(e, seconds) {
       if (!e || !e.alive || !(seconds > 0)) return false;
+      if (e.external) return !!e.stun?.(seconds);
       A.shots.cancel(e, 0.5); A.squads.release(e); e.leaping = false;
       brain.stun(e, seconds);
       A.emit('enemy:servo', e); G.bus.emit('enemy:stunned', { enemy: e, type: e.type, pos: e.pos, seconds });
@@ -314,6 +339,7 @@ function createEnemies(G) {
     },
     /** Drop a machine's encrypted shield for `seconds`. Returns false for machines without one. */
     decrypt(e, seconds) {
+      if (e && e.external) return !!(e.alive && e.decrypt?.(seconds));
       if (!e || !e.alive || !e.cfg.shield) return false;
       e.shieldT = Math.max(seconds, e.shielded ? 0 : e.shieldT);
       if (e.shielded) { A.setShield(e, false); e.flinchT = 1; A.shots.cancel(e, 1.2); }
@@ -321,7 +347,7 @@ function createEnemies(G) {
     },
     /** Turn a machine against its own side for `seconds`. */
     hack(e, seconds) {
-      if (!e || !e.alive || !(seconds > 0)) return false;
+      if (!e || !e.alive || !(seconds > 0) || e.external) return false;
       if (!e.friendly) A.friendlies++;
       e.friendly = true; e.hackT = Math.max(e.hackT, seconds); e.target = null; e.order = null; e.aware = 0; e.retargetT = 0;
       A.shots.cancel(e, 0.4); A.squads.release(e);
@@ -344,18 +370,37 @@ function createEnemies(G) {
       const p = target.ref; if (!p || !target.alive) return null;
       const fwd = p.forward && p.forward.isVector3 ? p.forward : null;
       let best = null, bs = Infinity;
-      for (let i = 0; i < list.length; i++) {
-        const e = list[i];
-        if (!e.shielded || e.friendly) continue;
-        _v.set(e.pos.x - p.pos.x, e.pos.y + e.cfg.aimY - (p.pos.y + target.eyeY), e.pos.z - p.pos.z);
+      for (let i = 0; i < list.length + externals.length; i++) {
+        const e = i < list.length ? list[i] : externals[i - list.length];
+        if (!e.shielded || e.friendly || !e.alive) continue;
+        _v.set(e.pos.x - p.pos.x, e.pos.y + (e.external ? e.height * 0.6 : e.cfg.aimY) - (p.pos.y + target.eyeY), e.pos.z - p.pos.z);
         const d = _v.length(); if (d > 45 || d < 0.01) continue;
         const dot = fwd ? _v.dot(fwd) / d : 0.5;
-        if (dot < 0.2 && !(e.state === 'combat' && d < 14)) continue;
+        if (dot < 0.2 && !((e.external || e.state === 'combat') && d < 14)) continue;
         const s = d * (1.6 - dot);
         if (s < bs) { bs = s; best = e; }
       }
       return best;
     },
+    /**
+     * Let a machine that simulates itself (the boss) be hit through this API: raycast() tests its hitboxes (or asks
+     * its own raycast()), inRadius() and shieldedTarget() see it, and damage / stun / decrypt are handed to its own
+     * functions. It is not put in `list`, alive() does not count it, clear() leaves it alone, and it is skipped
+     * while its `alive` is false. Hitboxes use the robot format of contract 5.8; `pos` is the feet position.
+     * @param {{ id:string, unit?:number, type:string, pos:THREE.Vector3, alive:boolean, hp:number, maxHp:number,
+     *   shielded?:boolean, radius?:number, height?:number, root?:THREE.Object3D,
+     *   hitboxes?:{ node:THREE.Object3D, shape:'box'|'sphere', half?:THREE.Vector3, radius?:number, mult?:number, part?:string }[],
+     *   raycast?(origin:THREE.Vector3, dir:THREE.Vector3, maxDist:number):{ distance:number, part?:string, mult?:number }|null,
+     *   damage(amount:number, opts:object):{ dealt:number, shielded:boolean, destroyed:boolean, crit:boolean },
+     *   stun?(seconds:number):boolean, decrypt?(seconds:number):boolean }} machine
+     */
+    register(machine) {
+      if (!machine || externals.includes(machine)) return machine;
+      machine.external = true; machine.radius ??= 1; machine.height ??= 2;
+      externals.push(machine); return machine;
+    },
+    /** Take a registered machine out again. */
+    unregister(machine) { const i = externals.indexOf(machine); if (i >= 0) externals.splice(i, 1); },
     /** 'story' | 'standard' | 'veteran'. Follows the profile slice 'prefs' unless set here. */
     get difficulty() { return diffName; },
     set difficulty(v) { if (DIFFICULTY[v]) { diffName = v; diffForced = true; A.diff = DIFFICULTY[v]; } },
@@ -394,13 +439,39 @@ function createEnemies(G) {
   }
 
   // ---- per-frame update ------------------------------------------------------
+  /** Cutscene: stop whatever attack is under way and stand still. */
+  function holdFire(e) {
+    A.shots.cancel(e, 0.5); A.squads.release(e); A.fx.hide(e);
+    if (e.leaping) e.leapHit = true;                                        // a hound already in the air lands without biting
+    if (!brain.isCalm(e)) A.mover.stop(e);
+  }
+  /** One frame for a machine that is waiting out a cutscene: no thinking, it settles and keeps its pose. */
+  function holdStep(e, dt) {
+    const cfg = e.cfg;
+    if (e.atk || (e.hasGoal && !e.leaping)) holdFire(e);
+    if (e.leaping) brain.tactics.frame(e, dt);
+    else if (cfg.fixed) A.mover.stepFixed(e, dt);
+    else if (cfg.fly) A.mover.stepDrone(e, Math.min(dt, 0.05));
+    else if (e.stunT <= 0) A.mover.stepGround(e, Math.min(dt, 0.05));
+    A.syncRoot(e);
+    animP.speed = e.speed; animP.turn = e.turn; animP.alert0to1 = 1; animP.aim = null;
+    e.robot.animate(dt, animP);
+  }
   function update(dt) {
     frame++; A.now = G.time.now; A.pathBudget = 2;
     if (A.fake) A.fake.update(dt);
     syncTarget();
+    // a cutscene is playing: nobody fires, notices anything or closes in; calm patrols carry on in the background
+    const cine = G.state?.mode === 'cutscene';
+    if (cine !== A.blind) {
+      A.blind = cine;
+      if (cine) { A.shots.clear(); G.projectiles?.clear?.(); for (let i = 0; i < list.length; i++) holdFire(list[i]); }   // bolts in the air go too
+      else for (let i = 0; i < list.length; i++) { const e = list[i]; e.cooldown = Math.max(e.cooldown, 1.5); e.thinkAcc = 0; }   // a beat before the fight resumes
+    }
     const cam = A.viewer || G.camera?.position || target.pos;   // A.viewer: a test can stand in for the camera
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
+      if (cine && !brain.isCalm(e)) { holdStep(e, dt); continue; }
       // full rate near the camera or near whatever the machines are fighting (the same place, outside dev tools)
       const dx = e.pos.x - cam.x, dz = e.pos.z - cam.z, tx = e.pos.x - target.pos.x, tz = e.pos.z - target.pos.z, d2 = Math.min(dx * dx + dz * dz, tx * tx + tz * tz);
       const lod = e.lod = d2 < LOD_NEAR * LOD_NEAR ? 0 : d2 < LOD_MID * LOD_MID ? 1 : 2;
@@ -456,7 +527,8 @@ function createEnemies(G) {
   G.bus.on('noise', (p) => { if (p && p.pos) A.perception.hear(p.pos, p.radius || 10, p.kind || 'impact', p.source); });
   G.bus.on('weapon:fire', (p) => { if (p && p.pos && G.time.now - A.perception.lastShotT > 0.05) A.perception.hear(p.pos, 36, 'shot'); });
   G.bus.on('hit:world', (p) => { if (p && p.point && p.source === 'player') A.perception.hear(p.point, 9, 'impact'); });
-  G.bus.on('profile:changed', () => { diffForced = false; refreshDifficulty(); });
+  G.bus.on('profile:changed', () => { diffForced = false; prefDiff = null; refreshDifficulty(); });
+  G.bus.on('prefs:changed', (p) => { const c = p?.prefs?.combat; diffForced = false; prefDiff = DIFFICULTY[c] ? c : null; refreshDifficulty(); });   // the settings screen
 
   return {
     api, A, update,
@@ -466,6 +538,17 @@ function createEnemies(G) {
         const m = await import('./models/index.js');
         createRobot = m.createRobot || m.default?.createRobot || (typeof m.default === 'function' ? m.default : null);
         A.stepDebris = m.stepDebris || null;
+        // build every type's shared geometry and textures now, one per task, so the first spawn in play does not hitch
+        if (createRobot && m.preloadRobots && !params.has('nopreload')) {
+          const t0 = performance.now();                                     // load-time bookkeeping only
+          for (const type of m.ROBOT_TYPES || Object.keys(TYPES)) {
+            if (!TYPES[type]) continue;
+            try { m.preloadRobots(G, [type]); }
+            catch (err) { noModel[type] = true; console.warn(`[enemies] no model for "${type}" yet, using the stand-in (${err.message})`); }
+            await new Promise((r) => setTimeout(r, 0));                     // loading screen, real time: not gameplay
+          }
+          A.preloadMs = Math.round(performance.now() - t0);
+        }
       } catch { createRobot = null; }
       return !!createRobot;
     },
@@ -479,7 +562,7 @@ export default {
   init(G) { sys = createEnemies(G); G.enemies = sys.api; },
   async ready(G) {
     const real = await sys.loadModels();
-    if (G.dev && !real) console.info('[enemies] robot models not loaded: using stand-ins');
+    if (G.dev) console.info(real ? `[enemies] robot models ready${sys.A.preloadMs != null ? ` (preloaded in ${sys.A.preloadMs} ms)` : ''}` : '[enemies] robot models not loaded: using stand-ins');
     const fake = params.has('aifake') || params.has('aitest');
     if (G.dev && (fake || !G.player)) {
       try { const m = await import('../dev/ai-fakeplayer.js'); sys.A.fake = m.create(G); sys.A.forceFake = fake; }
@@ -489,7 +572,7 @@ export default {
       try { (await import('../dev/ai-scenarios.js')).install(G); } catch (e) { console.warn('[enemies] test scenarios not loaded', e); }
     }
   },
-  start(G) { G.enemies.clear(); sys.refreshDifficulty(); G.enemies.reseed(); },
+  start(G) { G.enemies.clear(); sys.refreshDifficulty(true); G.enemies.reseed(); },
   reset(G) { G.enemies.clear(); },
   update(dt, G) { if (dt > 0) sys.update(dt); },
 };

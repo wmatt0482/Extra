@@ -404,3 +404,44 @@ anything the integrator must wire or another stream must change.
 
 Dev helpers: each stream may also create `src/dev/<stream>-*.js`, `dev/<stream>*.html` and `tools/<stream>-*`.
 Load a dev helper from your own system behind a URL parameter (for example `?gallery=1`); never from `main.js`.
+
+## 9. Additions made during integration
+
+What the streams added beyond sections 3 to 5. The source file headers are the reference; this is the index.
+
+**Levels.** Roads sit at y = 0. Sidewalks, the quay and every lot sit at `kit.LOT` (0.15).
+
+**`G.enemies`** also has `register(machine)` / `unregister(machine)` (a machine that simulates itself, such as
+the boss, takes hits, stuns and shield decryption through the normal API; see the doc comment in
+`src/ai/enemies.js`), `spawnGroup(group)`, `detection`, `combatState`, `target`, `unhack`, `reseed`, `types`.
+`damage(e, amount)` takes the final amount and returns `{ dealt, shielded, destroyed, crit }`. Machines hold
+fire and stop while `G.state.mode === 'cutscene'`; projectiles in flight are cleared at the cut.
+Combat difficulty follows `G.prefs.combat` and the events `prefs:changed` and `profile:changed`.
+
+**`G.nav`** also has `warm(budgetMs)` and `info`. It reads `G.physics.bvh`, `geometry` and `SURFACES`.
+
+**`G.boss`** (`src/ai/boss.js`): `spawn({ center, radius, pylons, onStage, onDefeated })`, `active`. See `docs/LEVELS.md`.
+
+**`G.world`** also has `stairwells` and `signals.auto`. `G.kit` adds `road, sidewalk, roadLine, crosswalk, roadBox,
+manhole, drain, trafficSignal, utilityPole, wires, cable, busStop, water, streetLamp, barrelFire, collider,
+onUpdate, dynamic, at` (see `docs/KIT.md`).
+
+**`G.gfx`** also has `setInterior`, `setExposure`, `whenReady()`, `sky.preload`, and `lights.pooled`.
+`G.mats` adds `variant()` (use it in place of `.clone()`), `variations`, `power`, `setWetness`.
+
+**`G.weapons`** also has `scoped`, `reserveOf(id)`, `state(id)`; `spread` is in degrees.
+
+**`G.hud`**: `visible`, `card(...)`, `boss.show({ name, sub, value, shielded })`, `boss.set(value, {...})`, `boss.hide()`.
+
+**`G.wrist.prompt`** tells the HUD what the wrist key would do now. Solved terminals set the flags
+`terminal.<id>` and `terminal.<id>.result`.
+
+**Events added.** `enemy:windup { enemy, type, pos, kind, duration }`, `enemy:leap`, `enemy:calm`, `enemy:stunned`,
+`enemy:hacked`, `enemy:step`, `enemy:servo`, `nav:built`, `nav:changed`, `gfx:quality`, `gfx:timeofday`,
+`gfx:contextlost`, `gfx:contextrestored`, `prefs:changed { prefs }`, `ambient:patrol { zone, size }`,
+`boss:stage { stage }`, `boss:defeated {}`. `door:opened` and `door:closed` carry `{ id, pos }`.
+
+**`math:answered`** carries `first, skill, level, mastery, streak`. `G.math.check(...).close` is a string that
+means the value is right and the form is wrong; treat it as "try again", never as a miss.
+
+**Free roam.** `src/world/patrols.js` registers the spawn group `ambient.streets`; `src/game/ambient.js` runs the patrols.

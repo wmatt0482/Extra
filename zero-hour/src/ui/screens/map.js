@@ -86,8 +86,9 @@ export function mapPanel({ G }) {
     const small = Math.max(9, em * 0.62), big = Math.max(11, em * 0.78);
     const places = info?.labels?.length ? info.labels : DISTRICT.sectors.map((s) => ({ text: s.name, x: (s.rect[0] + s.rect[2]) / 2, z: (s.rect[1] + s.rect[3]) / 2, zone: s.id, span: s.rect[2] - s.rect[0] }));
     boxes.length = 0;
-    const plan = [];
+    const plan = [], streetNames = new Set(DISTRICT.streets.map((s) => s.name.toLowerCase()));
     for (const p of places) {
+      if (streetNames.has(String(p.text).toLowerCase())) continue;   // streets are named along their length below
       const x = sx(p.x), y = sy(p.z);
       if (x < -200 || x > w + 200 || y < -50 || y > h + 50) continue;
       const size = p.kind === 'minor' ? small : big;
