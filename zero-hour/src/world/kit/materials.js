@@ -17,6 +17,8 @@ export function installMaterials(core) {
     m.onBeforeCompile = (s, r) => { prev?.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\t#ifdef USE_COLOR_ALPHA\n\t\troughnessFactor = clamp( roughnessFactor * vColor.a, 0.03, 1.0 );\n\t#endif'); };
     m.customProgramCacheKey = () => key + '.vr';
   }
+  /** Would this metalness change the material at all? With a packed map it multiplies the material's own value, so on a non-metal it does nothing. */
+  const idleMetalness = (name, v) => { const m = G.mats?.has?.(name) ? G.mats.get(name) : null; return !!m && (m.metalness === v || (m.metalness === 0 && !!m.metalnessMap)); };
   const VAR_KEYS = ['color', 'emissive', 'emissiveIntensity', 'roughness', 'metalness', 'opacity'];
 
   /**
@@ -37,10 +39,11 @@ export function installMaterials(core) {
     // colours do not become fifty draw calls. Pass noTint:true to force a separate material.
     if (opts && opts.color !== undefined && !opts.noTint && !name.startsWith('decal_')) {
       const rest = { ...opts }; delete rest.color; delete rest.roughness; delete rest.tile;      // roughness travels with the vertices too, tile with the UVs
+      if (rest.metalness !== undefined && idleMetalness(name, rest.metalness)) delete rest.metalness;
       const skey = name + '#tint' + JSON.stringify(rest);
       let shared = cache.get(skey);
       if (shared === undefined) {
-        const v = {}; for (const k of VAR_KEYS) if (k !== 'color' && k !== 'roughness' && opts[k] !== undefined) v[k] = opts[k];
+        const v = {}; for (const k of VAR_KEYS) if (k !== 'color' && k !== 'roughness' && rest[k] !== undefined) v[k] = rest[k];
         let m, tile, surface;
         if (G.mats?.has?.(name)) { m = G.mats.variant(name, { ...v, kitTint: 1 }); tile = G.mats.tile?.(name); surface = G.mats.surface?.(name); }
         else {

@@ -7,11 +7,11 @@ import * as THREE from 'three';
 import { mulberry32, hashStr } from '../../core/util.js';
 
 export const CHUNK = 32;
-const SMALL_GROUP = 2500;   // triangles: below this a material group is merged into a single mesh
+const SMALL_GROUP = 5000;   // triangles: below this a material group is merged into a single mesh
 /** Box face bits. */
 export const F = { PX: 1, NX: 2, PY: 4, NY: 8, PZ: 16, NZ: 32, ALL: 63, SIDES: 51, NOBOTTOM: 55, NOTOP: 59, TOP: 4 };
 const DEG = Math.PI / 180;
-const MERGE_LIMIT = 14000;      // triangles: chunks below this merge upward into bigger cells
+const MERGE_LIMIT = 26000;      // triangles: chunks below this merge upward into bigger cells
 
 /** Yaw in degrees from a number or a compass letter ('n' 0, 'w' 90, 's' 180, 'e' -90). */
 export function yawOf(v) {
@@ -311,15 +311,15 @@ export function createCore(G) {
       if (!whole.idx.length) continue;
       for (const b of whole.mr.global || !rooms.length ? [whole] : splitInside(whole, rooms)) {
         const tw = !b.col && twin(b.mr); if (tw) { b.mr = tw; b.col = new Array(b.n * 4).fill(1); }      // a tinted version of this material exists: join it, in white
-        const k = b.mr.mat.uuid + '|' + (b.mr.noReceive ? 1 : 0) + '|' + b.fl + '|' + (b.order || b.mr.order || 0) + (!b.mr.global && b.inside ? '|' + b.sector : ''); let g = groups.get(k); if (!g) groups.set(k, (g = [])); g.push(b);
-        if (b.fl & 1) castInto(b);
+        if (b.fl & 1) castInto(b); const fl = b.cast ? b.fl & ~1 : b.fl;      // its shadow is drawn by a caster mesh: the picture need not keep it apart
+        const k = b.mr.mat.uuid + '|' + (b.mr.noReceive ? 1 : 0) + '|' + fl + '|' + (b.order || b.mr.order || 0) + (!b.mr.global && b.inside ? '|' + b.sector : ''); let g = groups.get(k); if (!g) groups.set(k, (g = [])); g.push(b);
       }
     }
     let meshes = 0, tris = 0;
     for (const list of groups.values()) {
       // bottom-up quadtree merge: sibling cells whose total stays small become one mesh
       let nodes = list.map((b) => ({ cx: b.cx, cz: b.cz, list: [b], tris: b.idx.length / 3, done: false }));
-      const detail = !!(list[0].fl & 2), cast = list.every((b) => b.cast);
+      const detail = !!(list[0].fl & 2), cast = list.every((b) => b.cast || !(b.fl & 1));
       const limit = detail ? 5000 : MERGE_LIMIT;
       if (list[0].mr.global) nodes = [{ cx: 0, cz: 0, list, tris: 0, done: true }];
       for (let level = 1; level <= (detail ? 2 : 5); level++) {
