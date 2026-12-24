@@ -8,7 +8,7 @@ export const GROUPS = [
   { id: 'offers', name: 'Tess\u2019s specials', blurb: 'One of each. When they are gone, they are gone.' },
   { id: 'weapons', name: 'Weapons', blurb: 'Salvaged, rebuilt and test-fired out the back.' },
   { id: 'supplies', name: 'Supplies', blurb: 'Cells, shells and patches. Cases cost less per pack.' },
-  { id: 'upgrades', name: 'Suit upgrades', blurb: 'Fitted while you wait. Each one has two stages.' },
+  { id: 'upgrades', name: 'Gear', blurb: 'A helper drone and suit upgrades. Each one has two stages.' },
   { id: 'link', name: 'LINK displays', blurb: 'New colours for the wrist screen. Looks only.' },
 ];
 
@@ -38,6 +38,7 @@ export const STOCK = [
   { id: 'cells.scatter.case', group: 'supplies', kind: 'ammo', weapon: 'scatter', n: 36, name: 'Arc shell case', desc: 'Three boxes: 36 shells for the ARC scattergun.', price: 180, unit: 60, packs: 3, per: 'box', deal: 'bundle', icon: 'ammo' },
   { id: 'cells.lance', group: 'supplies', kind: 'ammo', weapon: 'lance', n: 4, name: 'Rail slugs', desc: 'Four slugs for the RAIL lance.', price: 90, deal: 'change', qty: true, icon: 'ammo' },
 
+  { id: 'porter', group: 'upgrades', kind: 'upgrade', upgrade: 'porter', name: 'Porter drone', desc: 'A utility drone that flies at your shoulder and fetches what machines drop. Stage 2 flies further and brings supplies too.', prices: [280, 480], deal: 'discount', icon: 'drone' },
   { id: 'core_rack', group: 'upgrades', kind: 'upgrade', upgrade: 'core_rack', name: 'Core rack', desc: 'Carry one more charge core.', prices: [300, 550], deal: 'discount', icon: 'core' },
   { id: 'plating', group: 'upgrades', kind: 'upgrade', upgrade: 'plating', name: 'Suit plating', desc: '+20 maximum health.', prices: [350, 650], deal: 'discount', icon: 'shield' },
   { id: 'capacitor', group: 'upgrades', kind: 'upgrade', upgrade: 'capacitor', name: 'Shield capacitor', desc: '+20 maximum shield.', prices: [350, 650], deal: 'discount', icon: 'shield' },

@@ -22,6 +22,7 @@ export const UPGRADES = {
     apply(G, lv) { const p = G.player; if (p && 'maxShield' in p) { try { p.maxShield = 100 + 20 * lv; } catch { /* read-only on this build */ } } } },
   magnet: { id: 'magnet', name: 'Salvage Magnet', desc: 'Pickups fly to you from further away.', max: 2, cost: [150, 300] },
   scanner: { id: 'scanner', name: 'Salvage Scanner', desc: 'Machines drop 25% more credits.', max: 2, cost: [250, 450] },
+  porter: { id: 'porter', name: 'Porter Drone', desc: 'A small drone that fetches salvage for you.', max: 2, cost: [280, 480] },
 };
 
 const fresh = () => ({ credits: 0, earned: 0, spent: 0, items: {}, upgrades: {}, defs: {} });

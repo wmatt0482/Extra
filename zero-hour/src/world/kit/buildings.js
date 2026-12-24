@@ -10,7 +10,7 @@ const DARK = { name: 'metal_painted', color: '#25282c', roughness: 0.5 };
 export const FACADES = {
   facade_brick_apartments: { wall: 'brick_red', trim: 'concrete', bay: 2.9, win: [1.1, 1.7], sill: 0.85, row: 0, cornice: 0.2, quoins: true, ac: 0.14 },
   facade_brick_old: { wall: 'brick_dark', trim: 'concrete_dirty', bay: 3.2, win: [1.05, 1.85], sill: 0.8, row: 0, cornice: 0.28, quoins: true, ac: 0.08 },
-  facade_office_glass: { wall: { name: 'metal_painted', color: '#2d3640', roughness: 0.35, metalness: 0.6 }, trim: { name: 'metal_painted', color: '#1c2026', roughness: 0.4 }, bay: 1.8, win: [1.62, 2.5], sill: 0.45, row: 1, cornice: 0.05, depth: 0.05, lintel: false, sillTrim: false },
+  facade_office_glass: { wall: { name: 'metal_painted', color: '#8c959c', roughness: 0.5, metalness: 0.1 }, trim: { name: 'metal_painted', color: '#4c545b', roughness: 0.45, metalness: 0.2 }, bay: 1.8, win: [1.62, 2.5], sill: 0.45, row: 1, cornice: 0.05, depth: 0.05, lintel: false, sillTrim: false },
   facade_office_concrete: { wall: 'concrete_panel', trim: 'concrete', bay: 3.4, win: [2.5, 1.6], sill: 0.95, row: 1, cornice: 0.1, depth: 0.2 },
   facade_industrial: { wall: 'brick_dark', trim: 'concrete_dirty', bay: 4.2, win: [2.6, 2.0], sill: 1.0, row: 2, cornice: 0.1 },
   facade_stucco: { wall: 'plaster', trim: 'plaster_worn', bay: 3.3, win: [1.25, 1.5], sill: 0.95, row: 0, cornice: 0.12, ac: 0.1 },

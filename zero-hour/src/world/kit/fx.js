@@ -148,7 +148,9 @@ export function createFx(core) {
         if (L.pool > 0) {
           const hit = G.physics?.groundAt?.(L.pos.x, L.pos.z, L.pos.y - 0.25, 16);
           if (hit) {
-            const a = pool.geometry.attributes, y = hit.y + 0.035, r = L.pool, k0 = 0.42; L.pi = pi;
+            let low = hit.y;                                     // over a doorstep the pool belongs on the pavement around it, not at step height over people's shoes
+            for (let k = 0; k < 4; k++) { const g = G.physics.groundAt(L.pos.x + C[k * 2] * L.pool * 0.5, L.pos.z + C[k * 2 + 1] * L.pool * 0.5, L.pos.y - 0.25, 16); if (g && g.y < low && hit.y - g.y < 0.45) low = g.y; }
+            const a = pool.geometry.attributes, y = low + 0.035, r = L.pool, k0 = 0.42; L.pi = pi;
             const P = [[-r, r], [r, r], [r, -r], [-r, -r]], U = [0, 0, 1, 0, 1, 1, 0, 1];
             for (let k = 0; k < 4; k++) { a.position.setXYZ(pi * 4 + k, L.pos.x + P[k][0], y, L.pos.z + P[k][1]); a.uv.setXY(pi * 4 + k, U[k * 2], U[k * 2 + 1]); a.aColor.setXYZ(pi * 4 + k, L.color.r * k0, L.color.g * k0, L.color.b * k0); }
             pi++;

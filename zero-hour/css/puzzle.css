@@ -493,6 +493,7 @@ button.zp-df-row:hover { border-color: var(--cy); }
 [data-icon="core"] > .zp-shop-ico::before { inset: 27%; background: var(--am); transform: rotate(45deg); box-shadow: 0 0 .5em rgba(255, 178, 36, .5); }
 [data-icon="screen"] > .zp-shop-ico::before { inset: 16%; border-radius: .14em; border: 1px solid var(--sw, var(--am)); background: linear-gradient(var(--sw, var(--am)), var(--sw, var(--am))) 22% 30% / 56% 14% no-repeat, linear-gradient(var(--sw, var(--am)), var(--sw, var(--am))) 22% 66% / 34% 14% no-repeat, var(--swbg, #1c1206); box-shadow: 0 0 .5em color-mix(in srgb, var(--sw, var(--am)) 45%, transparent); }
 [data-icon="credits"] > .zp-shop-ico::before { border: .2em solid var(--ac); border-radius: 50%; }
+[data-icon="drone"] > .zp-shop-ico::before { inset: 14%; background: radial-gradient(circle at 50% 50%, var(--cy) 0 24%, transparent 26%), radial-gradient(circle at 18% 22%, transparent 9%, var(--cy) 11% 17%, transparent 19%), radial-gradient(circle at 82% 22%, transparent 9%, var(--cy) 11% 17%, transparent 19%), radial-gradient(circle at 18% 78%, transparent 9%, var(--cy) 11% 17%, transparent 19%), radial-gradient(circle at 82% 78%, transparent 9%, var(--cy) 11% 17%, transparent 19%); }
 /* the till */
 .zp-shop-till { border-left: 1px solid var(--wood); background: linear-gradient(180deg, rgba(26, 20, 13, .92), rgba(10, 11, 13, .95)); padding: 1em 1.2em 1em; display: flex; flex-direction: column; gap: .7em; min-height: 0; overflow: hidden; }
 .zp-shop-item { display: flex; gap: .9em; align-items: flex-start; }

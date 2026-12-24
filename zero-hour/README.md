@@ -38,10 +38,12 @@ Progress is saved in the browser's local storage.
 | Abilities: overcharge, shield, focus, nova | Z, X, V, G |
 | Weapons | 1 to 4 or the mouse wheel |
 | Flashlight, medkit | F, H |
+| Shove a machine back | T |
 | Map, journal, inventory | M, J, Tab |
 | Pause | Esc or P |
 
 Every binding can be changed in Settings.
+Fullscreen is in Settings and in the pause menu.
 
 ## Folder layout
 

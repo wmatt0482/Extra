@@ -29,7 +29,7 @@ const MAX_LIVE = 96, MAX_DROPS = 40, COLLECT_R = 0.95, VIEW_R = 70;
 const _p = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _m = new THREE.Matrix4(), _e = new THREE.Euler(), _c = new THREE.Color(), _dir = new THREE.Vector3();
 
 // ---- procedural models: vertex colour is the albedo, the `glow` attribute scales self-illumination ---------------
-function tint(geo, hex, glow = 0) {
+export function tint(geo, hex, glow = 0) {
   const g = geo.index ? geo.toNonIndexed() : geo;
   const n = g.attributes.position.count, c = new THREE.Color(hex);
   const col = new Float32Array(n * 3), gl = new Float32Array(n).fill(glow);
@@ -39,6 +39,16 @@ function tint(geo, hex, glow = 0) {
   return g;
 }
 const box = (w, h, d, x, y, z, hex, glow) => tint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), hex, glow);
+/** Vertex-coloured metal whose `glow` attribute lights itself. */
+export function glowMaterial() {
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.35 });
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * vGlow;');
+  };
+  mat.customProgramCacheKey = () => 'zh-pickup';
+  return mat;
+}
 function buildGeometry(kind) {
   const DARK = 0x23282e, STEEL = 0x6b737c, parts = [];
   if (kind === 'cell') {
@@ -84,12 +94,7 @@ export function createPickups(G, deps) {
   function ensureVisuals() {
     if (vis || !G.scene) return vis;
     const root = new THREE.Group(); root.name = 'pickups'; G.scene.add(root);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.35 });
-    mat.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlow = glow;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * vGlow;');
-    };
-    mat.customProgramCacheKey = () => 'zh-pickup';
+    const mat = glowMaterial();
     const bodies = {};
     for (const kind of Object.keys(PICKUP_KINDS)) {
       const im = new THREE.InstancedMesh(buildGeometry(kind), mat, PICKUP_KINDS[kind].cap);
@@ -240,6 +245,10 @@ export function createPickups(G, deps) {
     },
     /** Seed the drop dice (tests, session start). */
     seed(n) { rnd = mulberry32(n >>> 0); },
+    /** True when collecting `p` would do something for the player. */
+    wanted,
+    /** Collect `p` for the player from wherever it is (the Porter's delivery). */
+    take: (p) => { if (live.includes(p)) collect(p); },
     update(dt) {
       time += dt; if (fullToast > 0) fullToast -= dt;
       if (!live.length) { if (vis) hideAll(); return; }
@@ -247,7 +256,7 @@ export function createPickups(G, deps) {
       const reach = 2.3 + 1.1 * deps.inventory.upgradeLevel('magnet');
       for (let i = live.length - 1; i >= 0; i--) {
         const p = live[i];
-        p.age += dt;
+        p.age += dt; if (p.carried) continue;                    // hanging under the Porter
         if (p.vel) {                                             // tossed: fall to the ground, one soft bounce
           p.pos.addScaledVector(p.vel, dt); p.vel.y -= 15 * dt;
           if (p.pos.y <= p.rest) { p.pos.y = p.rest; if (p.vel.y < -2.5) { p.vel.y *= -0.3; p.vel.x *= 0.4; p.vel.z *= 0.4; } else p.vel = null; }
@@ -283,14 +292,15 @@ export function createPickups(G, deps) {
       if (cam && p.pos.distanceToSquared(cam) > VIEW_R * VIEW_R) continue;
       const body = vis.bodies[p.kind], n = counts[p.kind];
       if (n >= K.cap) continue;
-      const grounded = !p.vel && p.pull === 0;
+      const grounded = !p.vel && p.pull === 0 && !p.carried;
       const pulse = 0.5 + 0.5 * Math.sin(time * 3 + p.n * 1.7);
-      if (K.hover) { _p.set(p.pos.x, p.pos.y + 0.55 + (grounded ? Math.sin(time * 2 + p.n) * 0.05 : 0), p.pos.z); _q.setFromEuler(_e.set(0, p.yaw + time * 1.6, 0)); }
+      if (K.hover && !p.carried) { _p.set(p.pos.x, p.pos.y + 0.55 + (grounded ? Math.sin(time * 2 + p.n) * 0.05 : 0), p.pos.z); _q.setFromEuler(_e.set(0, p.yaw + time * 1.6, 0)); }
       else { _p.copy(p.pos); if (p.vel) _q.setFromEuler(_e.set(p.age * 7, p.yaw, p.age * 5)); else _q.setFromEuler(_e.set(0, p.yaw, 0)); }
       const sc = Math.min(1, p.age * 5) * (p.kind === 'item' ? 1.5 : 1);
       body.setMatrixAt(n, _m.compose(_p, _q, _s.set(sc, sc, sc)));
       counts[p.kind] = n + 1;
       // ground glow at the resting height, and a beacon for the important kinds
+      if (p.carried) continue;
       const r = (K.beacon ? 1.5 : 1.05) * (0.9 + pulse * 0.2);
       _p.set(p.pos.x, p.rest + 0.03, p.pos.z); _q.identity();
       vis.disc.setMatrixAt(nd, _m.compose(_p, _q, _s.set(r, 1, r))); vis.disc.setColorAt(nd, _c.set(K.color)); nd++;

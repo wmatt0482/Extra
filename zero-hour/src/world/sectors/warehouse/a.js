@@ -133,7 +133,7 @@ export function buildA(kit, G, RECT) {
   kit.terminal({ id: 'm3.supplies', pos: [ix1 - 0.13, DECK + 1.35, 78.8], facing: 'w', mount: 'wall', puzzle: { type: 'distribute', names: ['Hale', 'Priya', 'Otto', 'Beck'] }, label: 'EMERGENCY STORES' });
   for (const z of [77.3, 80.0]) kit.prop('locker_01', { pos: [ix1 - 0.32, DECK, z], rotY: 90 });
   kit.sign({ text: 'PORT AUTHORITY\nEMERGENCY STORES\nFAIR SHARES ONLY', pos: [ix1 - 0.02, DECK + 2.3, 78.8], facing: 'w', style: 'danger', height: 0.5 });
-  kit.prop('hall_bench_01', { pos: [-18.3, DECK, 76.6], rotY: -90 }); kit.prop('hall_bench_01', { pos: [-13.2, DECK, 71.0], rotY: 180 }); kit.prop('table_wood_01', { pos: [-15.4, DECK, 76.4], rotY: 90 });
+  kit.prop('hall_bench_01', { pos: [-18.3, DECK, 76.6], rotY: 90 }); kit.prop('hall_bench_01', { pos: [-13.2, DECK, 71.0], rotY: 0 }); kit.prop('table_wood_01', { pos: [-15.4, DECK, 76.4], rotY: 90 });
   kit.prop('crate', { standIn: true, pos: [-16.6, DECK, 79.6], size: 0.5, rotY: 12 }); kit.prop('crate', { standIn: true, pos: [-11.4, DECK, 73.4], size: 0.6, rotY: -8 });
   for (const [x, z, r] of [[-17.6, 72.2, 4], [-17.5, 73.4, -3]]) kit.box({ size: [0.75, 0.07, 1.9], pos: [x, DECK + 0.012, z], rotY: r + 90, mat: { name: 'fabric', color: '#4b5563' }, collide: false });
   kit.box({ size: [0.16, 0.26, 0.16], pos: [-15.4, DECK + 0.8, 76.4], mat: C.yellow, collide: false });                    // the lantern

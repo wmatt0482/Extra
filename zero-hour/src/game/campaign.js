@@ -7,6 +7,7 @@ import { createTimers, resolvePos, resolveYaw } from './lib.js';
 import { createRadio } from './radio.js';
 import { createInventory } from './inventory.js';
 import { createPickups } from './pickups.js';
+import { createPorter } from './porter.js';
 import { createJournal } from './journal.js';
 import { createAchievements } from './achievements.js';
 import { createMissions } from './missions.js';
@@ -61,6 +62,7 @@ export default {
     C.journal = createJournal(C);
     C.radio = createRadio(G, { onLine: (line) => C.journal.logRadio(line) });
     C.pickups = createPickups(G, { inventory: C.inventory, economy: C.economy });
+    C.porter = createPorter(G, { inventory: C.inventory, pickups: C.pickups });
     C.achievements = createAchievements(G);
     C.missions = createMissions(C);
     C.checkpoints = createCheckpoints(C);
@@ -77,7 +79,7 @@ export default {
       return null;
     };
 
-    G.radio = C.radio; G.economy = C.economy; G.inventory = C.inventory; G.pickups = C.pickups; G.journal = C.journal;
+    G.radio = C.radio; G.economy = C.economy; G.inventory = C.inventory; G.pickups = C.pickups; G.porter = C.porter; G.journal = C.journal;
     G.achievements = C.achievements; G.missions = C.missions; G.checkpoints = C.checkpoints; G.ambient = C.ambient;
     // per-profile options: always the active profile's slice
     Object.defineProperty(G, 'prefs', { configurable: true, get: () => G.save.slice('prefs', PREF_DEFAULTS) });
@@ -125,7 +127,7 @@ export default {
   reset(G) {
     if (!C.missions._run() && G.player?.alive !== false && !C.checkpoints.rebooting && C.slice().roam) C.checkpoints.saveRoam('quit');
     C.cinematic?.stop(true);
-    C.missions.reset(); C.pickups.reset(); C.radio.clear(); C.timers.clear(); C.checkpoints.reset(); C.ambient.clear(); C.ambient.reset();
+    C.missions.reset(); C.porter.reset(); C.pickups.reset(); C.radio.clear(); C.timers.clear(); C.checkpoints.reset(); C.ambient.clear(); C.ambient.reset();
     G.save.flush();
   },
 
@@ -137,6 +139,7 @@ export default {
     C.missions.update(dt);
     C.ambient.update(dt);
     C.pickups.update(dt);
+    C.porter.update(dt, !!C.cinematic);
     if (C.healKey || G.input.pressed('heal')) { C.healKey = false; if (G.state.mode === 'play' && G.input.context === 'game') C.inventory.use('medkit'); }
   },
 
