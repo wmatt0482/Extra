@@ -63,6 +63,8 @@ export function createPhysics() {
     setDynamicEnabled(id, enabled) { const d = dyn.get(id); if (d) d.enabled = !!enabled; },
     setDynamicBox(id, box) { const d = dyn.get(id); if (d) d.box.copy(box); },
     removeDynamic(id) { dyn.delete(id); },
+    /** Enabled dynamic boxes within `r` metres of a point, written into `out` (an array). Returns out. */
+    dynamicsNear(pos, r, out = []) { out.length = 0; for (const d of dyn.values()) if (d.enabled && d.box.distanceToPoint(pos) <= r) out.push(d); return out; },
 
     /**
      * Closest hit along a ray, or null. `dir` must be normalised.

@@ -14,9 +14,9 @@ import { params, mulberry32 } from '../core/util.js';
 import { createNavGrid, CELL, F_LOW, F_OPEN, DIRX, DIRZ } from './nav-grid.js';
 
 const EAGER_AREA = 170 * 170;       // m²: below this the whole grid is built at ready()
-const BG_BUDGET_MS = 3;             // background build slice per frame while playing
+const BG_BUDGET_MS = 2;             // background build slice per frame while playing
 const BG_IDLE_MS = 9;               // ... and on the title screen, in menus and while paused
-const WARM_MAX_MS = 3000;           // longest the loading screen waits for the grid
+const WARM_MAX_MS = 6000;           // longest the loading screen waits for the grid
 const DISTRICT = { x0: -136, z0: -158, x1: 136, z1: 148 };   // contract section 7, with the Skyway and the piers
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _eye = new THREE.Vector3();
 const rtime = () => (typeof performance !== 'undefined' ? performance.now() : 0);   // build timing only
@@ -26,20 +26,26 @@ export function createNav(G) {
   let grid = null, bvhRef = null;
   const rnd = mulberry32(0x7a3f01);
   const sites = new Map();          // door id (or bump key) -> { x, y, z }
-  let siteTimer = 0, bgRect = null, bgDone = false, bgRadius = 24, doorsShut = false;
+  let siteTimer = 0, siteIter = null, siteNext = null, bgRect = null, bgDone = false, bgRadius = 24, doorsShut = false;
   const cand = { n: new Int32Array(32), s: new Float32Array(32), len: 0 };
 
+  const near = [], _nray = new THREE.Ray();          // the dynamic boxes around the site being re-tested
   function dynBlocked(ax, ay, az, bx, by, bz) {
+    if (!near.length) return false;
     for (let k = 0; k < 2; k++) {
       const h = k ? 1.3 : 0.5;
       _a.set(ax, ay + h, az); _d.set(bx - ax, by - ay, bz - az);
       const len = _d.length(); _d.multiplyScalar(1 / len);
+      _nray.origin.copy(_a); _nray.direction.copy(_d);
+      let touch = false; for (const d of near) { const p = _nray.intersectBox(d.box, _b); if (p && p.distanceTo(_a) < len) { touch = true; break; } }
+      if (!touch) continue;                          // the full raycast only decides whether a wall stands in front of the door
       const hit = G.physics.raycast(_a, _d, len);
       if (hit && hit.dynamic) return true;
     }
     return false;
   }
   function recheckSite(s) {
+    if (grid) G.physics.dynamicsNear(_b.set(s.x, s.y, s.z), 6.5, near);
     const changed = grid ? grid.recheck(s.x, s.y, s.z, 3, dynBlocked) : 0;
     if (changed) doorsShut = grid.blockedLinks > 0;
     if (changed) { nav.doorVersion++; G.bus.emit('nav:changed', { pos: _b.set(s.x, s.y, s.z) }); }
@@ -98,7 +104,8 @@ export function createNav(G) {
       if (G.physics?.bvh !== bvhRef) { nav.build(); return; }
       if (!grid) return;
       if (!bgDone) nav.warm(G.state?.mode === 'play' || G.state?.mode === 'cutscene' ? BG_BUDGET_MS : BG_IDLE_MS);
-      if (sites.size && (siteTimer += dt) > 2) { siteTimer = 0; for (const s of sites.values()) recheckSite(s); }
+      // one known door per tick, each about every two seconds
+      if (sites.size && (siteTimer += dt) * sites.size > 2) { siteTimer = 0; if (!siteIter || (siteNext = siteIter.next()).done) { siteIter = sites.values(); siteNext = siteIter.next(); } if (!siteNext.done) recheckSite(siteNext.value); }
     },
 
     /**

@@ -170,17 +170,30 @@ export function createNavGrid(bvh, cfg) {
     LINK[a * 4 + dir] = b; LINK[b * 4 + ((dir + 2) & 3)] = a;
     union(a, b);
   }
+  /**
+   * Sample a chunk's columns (nearly all of its cost) into a side buffer, stopping at `deadline`. Returns true when every
+   * column is in; the next call goes on where this one stopped. Nodes appear only when buildChunk() commits the buffer.
+   */
+  function sampleChunk(c, deadline) {
+    const p = (c.pend ||= { at: 0, n: new Uint8Array(CH * CH), y: [], flag: [] });
+    while (p.at < CH * CH) {
+      const i = p.at++, n = columnLayers((c.cx * CH + (i % CH)) * CELL + OFFX, (c.cz * CH + Math.floor(i / CH)) * CELL + OFFZ);
+      p.n[i] = n; for (let k = 0; k < n; k++) { p.y.push(layY[k]); p.flag.push(layFlag[k]); }
+      if ((i & 3) === 3 && now() > deadline) return p.at >= CH * CH;
+    }
+    return true;
+  }
   function buildChunk(c) {
     if (c.built) return;
     const t0 = now();
-    c.start = count;
-    for (let lz = 0; lz < CH; lz++) for (let lx = 0; lx < CH; lx++) {
-      const x = (c.cx * CH + lx) * CELL + OFFX, z = (c.cz * CH + lz) * CELL + OFFZ;
-      const n = columnLayers(x, z), i = lz * CH + lx;
+    sampleChunk(c, Infinity);
+    const p = c.pend; c.pend = null; c.start = count;
+    for (let i = 0, s = 0; i < CH * CH; i++) {
+      const x = (c.cx * CH + (i % CH)) * CELL + OFFX, z = (c.cz * CH + Math.floor(i / CH)) * CELL + OFFZ, n = p.n[i];
       c.first[i] = n ? count : -1; c.cnt[i] = n;
-      for (let k = 0; k < n; k++) {
+      for (let k = 0; k < n; k++, s++) {
         if (count === cap) grow();
-        NX[count] = x; NY[count] = layY[k]; NZ[count] = z; FLAG[count] = layFlag[k]; BLOCK[count] = 0; CHUNK[count] = c.index; UF[count] = count;
+        NX[count] = x; NY[count] = p.y[s]; NZ[count] = z; FLAG[count] = p.flag[s]; BLOCK[count] = 0; CHUNK[count] = c.index; UF[count] = count;
         count++;
       }
     }
@@ -432,7 +445,7 @@ export function createNavGrid(bvh, cfg) {
       // build the neighbourhood one chunk at a time, so a time-sliced caller never pays for nine chunks in one go
       for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
         const n = chunkAt(c.cx + dx, c.cz + dz);
-        if (n && !n.built) { buildChunk(n); if (now() - t0 > budgetMs) return false; }
+        if (n && !n.built) { if (budgetMs !== Infinity && !sampleChunk(n, t0 + budgetMs)) return false; buildChunk(n); if (now() - t0 > budgetMs) return false; }
       }
       seal(c);
       if (now() - t0 > budgetMs) return false;
