@@ -63,8 +63,8 @@ export function ring(kit, mat, c, R, r, o = {}) {
 
 /** Ball drawn as four frustum bands (buoys, floats, a gull's body). sy squashes or stretches it vertically. */
 export function ball(kit, mat, c, r, o = {}) {
-  const mr = kit.mat(mat), segs = o.segs || 8, sy = o.sy ?? 1, lat = [-90, -48, 0, 48, 90];
-  for (let i = 0; i < 4; i++) {
+  const mr = kit.mat(mat), segs = o.segs || 8, sy = o.sy ?? 1, lat = o.fine ? [-90, -62, -32, 0, 32, 62, 90] : [-90, -48, 0, 48, 90];
+  for (let i = 0; i < lat.length - 1; i++) {
     const a0 = (lat[i] * Math.PI) / 180, a1 = (lat[i + 1] * Math.PI) / 180;
     kit.core.cyl(mr, [c[0], c[1] + Math.sin(a0) * r * sy, c[2]], [c[0], c[1] + Math.sin(a1) * r * sy, c[2]], Math.max(0.001, Math.cos(a0) * r), Math.max(0.001, Math.cos(a1) * r), { segs, caps: 0 });
   }
@@ -138,7 +138,7 @@ export function potStack(kit, pos, o = {}) {
 /** Pot buoy with its stick and flag, lying or standing. */
 export function potBuoy(kit, pos, o = {}) {
   const mat = o.mat || PAL.orange, r = o.r ?? 0.17, [x, y, z] = pos;
-  ball(kit, mat, [x, y + r, z], r, { segs: 7 });
+  ball(kit, mat, [x, y + r, z], r, { segs: 10 });
   if (o.stick !== false) { kit.core.cyl(kit.mat(PAL.tar), [x, y + r * 1.9, z], [x + (o.lean || 0), y + r * 1.9 + 0.8, z], 0.012, 0.012, { segs: 4, caps: 0 }); }
 }
 
@@ -158,7 +158,7 @@ export function netHeap(kit, pos, o = {}) {
   const [x, y, z] = pos, w = o.size ?? 1.4, r = kit.rng(`net${x},${z}`);
   ball(kit, PAL.net, [x, y + 0.02, z], w * 0.5, { sy: 0.42, segs: 9 });
   ball(kit, { name: 'fabric', color: '#1f3832' }, [x + w * 0.3, y + 0.02, z + w * 0.18], w * 0.32, { sy: 0.5, segs: 7 });
-  for (let i = 0; i < (o.floats ?? 5); i++) { const a = r() * 6.28, d = r() * w * 0.38; ball(kit, r() < 0.5 ? PAL.orange : PAL.yellow, [x + Math.cos(a) * d, y + w * 0.2 * (1 - d / w) + 0.03, z + Math.sin(a) * d], 0.07, { segs: 6 }); }
+  for (let i = 0; i < (o.floats ?? 5); i++) { const a = r() * 6.28, d = r() * w * 0.38; ball(kit, r() < 0.5 ? PAL.orange : PAL.yellow, [x + Math.cos(a) * d, y + w * 0.2 * (1 - d / w) + 0.03, z + Math.sin(a) * d], 0.07, { segs: 9 }); }
   if (o.collide !== false) kit.collider({ size: [w * 0.8, w * 0.18, w * 0.8], pos: [x, y, z], surface: 'carpet' });
 }
 
@@ -213,6 +213,16 @@ export function gateValve(kit, c, r, axis = 'z') {
   handwheel(kit, [x, y + r * 3.9, z], Math.max(0.2, r * 1.15));
 }
 
+/** Battery storm lantern somebody left burning: works with the yard power off. pos = its base. o: light options. */
+export function lantern(kit, pos, o = {}) {
+  const [x, y, z] = pos, st = kit.mat(PAL.steel), core = kit.core;
+  core.cyl(st, [x, y, z], [x, y + 0.05, z], 0.085, 0.085, { segs: 10 }); core.cyl(st, [x, y + 0.23, z], [x, y + 0.3, z], 0.09, 0.03, { segs: 10 });
+  lens(kit, 'always', 0xffb45e, [x, y + 0.14, z], [0.07, 0.17, 0.07]);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.78, c = Math.cos(a) * 0.075, s = Math.sin(a) * 0.075; core.cyl(st, [x + c, y + 0.05, z + s], [x + c, y + 0.23, z + s], 0.006, 0.006, { segs: 3, caps: 0 }); }
+  ring(kit, PAL.steel, [x, y + 0.31, z], 0.07, 0.007, { plane: 'x', segs: 8, tube: 3, arc: 0.5 });
+  kit.light({ kind: 'interior', pos: [x, y + 0.42, z + 0.12], always: true, color: 0xffb45e, intensity: 12, range: 8, fixture: false, pool: false, glow: 0.35, ...o });
+}
+
 /** Old tyre hung as a fender. c = centre; plane 'x' hangs flat against a north-south side, 'z' against an east-west one. */
 export function tyre(kit, c, plane = 'x', R = 0.3) { ring(kit, PAL.rubber, c, R, R * 0.36, { plane, segs: 10, tube: 6 }); }
 
@@ -223,3 +233,6 @@ export function lens(kit, zone, hex, c, size, yawRad = 0) {
   kit.core.flags({ shadow: false }, () => kit.core.box(em, c[0], c[1], c[2], size[0], size[1], size[2], yawRad, kit.F.ALL));
   kit.core.color(null);
 }
+
+/** Small moving things are dropped at about 38 m (kit/cull.js). A landmark light or figure opts out here; use it sparingly. */
+export function seenFromAfar(group) { group.traverse((m) => { if (m.isMesh) m.frustumCulled = false; }); }

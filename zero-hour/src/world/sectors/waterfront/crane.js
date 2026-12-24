@@ -10,6 +10,7 @@ export const CRANE = {
   deck: 12.95,                                    // walkway and landing level
   z0: 67.5, z1: 121.5, zBreak: 97.5,              // boom: rear end, tip, where the top chord starts to taper
   trussX: [58.5, 61.5],
+  cab: [63.05, 10.05, 87.75],                     // operator's cab, floor centre
 };
 
 /**
@@ -129,7 +130,7 @@ export function buildCrane(kit, G) {
   }
 
   // ---- operator's cab under the boom (Nell is sitting the night out in here) --------------------------
-  const cb = [63.05, 10.05, 87.75], cw = 2.3, ch = 2.3, cd = 2.5;
+  const cb = C.cab, cw = 2.3, ch = 2.3, cd = 2.5;
   kit.box({ size: [cw, ch, cd], pos: cb, mat: PAL.crane });
   kit.box({ size: [cw + 0.16, 0.1, cd + 0.16], pos: [cb[0], cb[1] + ch, cb[2]], mat: PAL.craneDark, collide: false });
   for (const z of [cb[2] - 0.9, cb[2] + 0.9]) { S([C.trussX[1], botY - 0.1, z], [cb[0] + 1.25, botY - 0.1, z], 0.16, 0.2, dark); S([cb[0] + 1.0, botY - 0.1, z], [cb[0] + 1.0, cb[1] + ch, z], 0.1, 0.1, dark); S([cb[0] - 0.9, botY - 0.1, z], [cb[0] - 0.9, cb[1] + ch, z], 0.1, 0.1, dark); }

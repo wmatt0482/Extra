@@ -16,10 +16,12 @@
 // Power zone `waterfront`: sodium yard lamps, crane floods, pier lanterns and the pump-house bays are dark
 // until High Tide is done. Always lit: the red aircraft lamps on the crane, the cab where Nell is sitting the
 // night out, the Petrel's riding lights, the office stove, the loft shutter, the channel marks.
-import { PAL, SODIUM, NAV_RED, NAV_GREEN, face, ring, ball, ropeCoil, lifebuoy, lifebuoyPost, lobsterPot, potStack, potBuoy, mooringBuoy, netHeap, fishBoxes, gull, handwheel, gateValve, lens } from './waterfront/parts.js';
-import { buildCrane, CRANE } from './waterfront/crane.js';
+import { PAL, SODIUM, NAV_RED, NAV_GREEN, face, ring, ball, ropeCoil, lifebuoy, lifebuoyPost, lobsterPot, potStack, potBuoy, mooringBuoy, netHeap, lantern, fishBoxes, gull, handwheel, gateValve, lens } from './waterfront/parts.js';
+import { buildCrane } from './waterfront/crane.js';
 import { buildPumpHouse, PUMP } from './waterfront/pumphouse.js';
 import { buildLowYard, buildSlipway, buildPier, buildWorkboat, LOWYARD, PIER } from './waterfront/harbour.js';
+import { yardGround, yardProps } from './waterfront/yard.js';
+import { buildJobs } from './waterfront/jobs.js';
 
 export const RECT = [9, 49, 112, 96];
 export const OFFICE = [68, 52, 77, 58.5];
@@ -42,6 +44,13 @@ function gate(kit) {
     kit.sign({ text: 'BREAKWATER WORKS', pos: [60, L + 5.2, z + dz], facing: f, style: 'shop', height: 0.56, width: 8.2, color: '#e6dcc0', bg: '#20382f' });
     kit.sign({ text: 'PORT CALDER HARBOUR BOARD   ·   PUMP HOUSE No. 2   ·   CRANE No. 2   ·   WORKS PIER', pos: [60, L + 4.74, z + dz], facing: f, style: 'shop', height: 0.2, width: 8.6, color: '#c9bf9f', bg: '#20382f' });
   }
+  // two lamps on brackets over the name board (yard power)
+  for (const x of [57.6, 62.4]) {
+    kit._strut(kit.mat(PAL.steel), [x, L + 5.6, z - 0.05], [x, L + 5.95, z - 0.62], 0.04, 0.04, false);
+    kit.box({ size: [0.34, 0.1, 0.2], pos: [x, L + 5.9, z - 0.68], mat: PAL.steel, collide: false });
+    lens(kit, 'waterfront', 0xffd9a0, [x, L + 5.89, z - 0.68], [0.28, 0.02, 0.14]);
+  }
+  kit.light({ kind: 'flood', pos: [60, L + 6.1, z - 1.5], dir: [0, -0.62, 0.78], color: 0xffd0a0, intensity: 40, range: 7, angle: 1.1, fixture: false, pool: false, glow: false });
   // sliding gate, run back along the fence and left open at 17:52
   kit.fence({ path: [[46.9, z + 0.5], [55.1, z + 0.5]], height: 2.3, type: 'chainlink' });
   kit.box({ size: [17.6, 0.03, 0.08], pos: [55.6, L, z + 0.5], mat: PAL.rust, collide: false });
@@ -62,7 +71,7 @@ function gate(kit) {
   kit.light({ kind: 'wall', pos: [65.3, L + 2.38, z - 0.3], facing: 'n', always: true, color: 0xcfe2ff, intensity: 7, range: 5.5, flicker: 'buzz' });
   kit.anchor('waterfront.gate', [60, L, 52.5], 180);
   kit.anchor('waterfront.gate.street', [60, L, 47.6], 180);
-  kit.anchor('waterfront.gate.call', [64.9, L, 47.9], 180);
+  kit.anchor('waterfront.gate.call', [64.45, L + 0.1, 48.74], 180);
 }
 
 function office(kit) {
@@ -75,7 +84,7 @@ function office(kit) {
   kit.roof({ rect: OFFICE, y: L + H, type: 'gable', height: 1.15, axis: 'x', mat: 'corrugated_steel', gable: paint, overhang: 0.45 });
   kit.box({ size: [9.5, 0.16, 7.0], pos: [(x0 + x1) / 2, L - 0.02, (z0 + z1) / 2], mat: 'concrete', collide: false, faces: kit.F.SIDES });   // the slab it stands on
   // outside
-  kit.sign({ text: 'HARBOUR OFFICE', pos: [72.5, L + 2.5, z1 + 0.012], facing: 's', style: 'shop', height: 0.3, width: 3.0, color: '#e6dcc0', bg: '#2a3d39' });
+  kit.sign({ text: 'HARBOUR OFFICE', pos: [72.6, L + 2.31, z1 + 0.012], facing: 's', style: 'shop', height: 0.27, width: 2.6, color: '#e6dcc0', bg: '#2a3d39' });
   kit.light({ kind: 'wall', pos: [70.2, L + 2.42, z1 + 0.08], facing: 's', always: true, color: 0xffc98a, intensity: 16, range: 9 });
   kit.sign({ text: 'TIDES AT PORT CALDER\nHIGH WATER  23:40   5.9 m\nLOW WATER   05:55   0.8 m', pos: [75.9, L + 1.5, z1 + 0.012], facing: 's', style: 'info', height: 0.6, width: 1.5 });
   kit.prop('bench', { pos: [74, L, z1 + 0.5], rotY: 180 });
@@ -95,13 +104,13 @@ function office(kit) {
   kit.sign({ text: 'VHF 14', pos: [72.14, L + 0.86, dz + 0.056], facing: 's', style: 'plate', height: 0.06, width: 0.2 });
   kit.cylinder({ pos: [70.75, L + 0.79, dz + 0.1], radius: 0.045, height: 0.1, mat: 'ceramic', segs: 8, collide: false });
   kit.log({ id: 'waterfront.log.office', pos: [71.4, L + 0.79, dz + 0.08], facing: 180, title: 'Harbour watch log',
-    text: 'Watch log, Works Pier. 17:52 shore power and the leading light both lost. 18:10 radio dish on the pier head is off its bearing, so the fleet cannot raise us: six boats standing off the breakwater with nowhere to come in. 18:25 Petrel\'s crew left their stores on the quay and went up to the net loft with the Lunds. 19:00 Nell says she is staying in the cab of Crane 2 and will not be told otherwise. Somebody steady those boats before the ebb.' });
+    text: 'Watch log, Works Pier. 17:52 shore power and the leading light both lost. 18:10 radio dish on the pier head is off its bearing, so the fleet cannot raise us: six boats standing off the breakwater with nowhere to come in. 18:25 Mattie off the Petrel left three crates of stores on the quay and went up to the net loft with Sol and the Lunds. 19:00 Nell says she is staying in the cab of Crane 2 and will not be told otherwise. Somebody steady those boats before the ebb.' });
   kit.pickup('cell', { id: 'waterfront.office.cell', pos: [70.9, L + 0.84, dz - 0.12], amount: 8 });
   kit.box({ size: [0.44, 0.44, 0.44], pos: [71.6, L, dz + 0.9], mat: { name: 'wood_planks', color: '#4a3a2c' }, collide: false });                  // chair
   kit.box({ size: [0.44, 0.5, 0.05], pos: [71.6, L + 0.44, dz + 1.1], mat: { name: 'wood_planks', color: '#4a3a2c' }, collide: false });
   kit.cylinder({ pos: [x1 - 0.5, L, z0 + 0.7], radius: 0.3, height: 0.85, mat: { name: 'metal_painted', color: '#1c1d1f', roughness: 0.6 }, segs: 10 });   // stove
   kit.cylinder({ pos: [x1 - 0.5, L + 0.85, z0 + 0.7], radius: 0.09, height: H - 0.85, mat: PAL.galv, segs: 6, collide: false });
-  lens(kit, 'always', 0xff7a2a, [x1 - 0.5, L + 0.42, z0 + 1.0], [0.22, 0.16, 0.02]);
+  lens(kit, 'always', 0xb84a14, [x1 - 0.5, L + 0.42, z0 + 0.99], [0.16, 0.12, 0.012]);
   kit.light({ kind: 'fire', pos: [x1 - 0.55, L + 0.6, z0 + 1.25], intensity: 16, range: 7, fixture: false });
   kit.cylinder({ pos: [x1 - 0.5, L + 0.86, z0 + 0.62], radius: 0.1, height: 0.16, mat: PAL.galv, segs: 8, collide: false });                         // kettle
   kit.sign({ text: 'TIDES   PORT CALDER\nHW 23:40   5.9 m\nLW 05:55   0.8 m\nSPRINGS · WIND SW 4', pos: [x0 + 0.145, L + 1.6, 53.3], facing: 'e', style: 'info', height: 0.72, width: 1.3 });
@@ -113,7 +122,8 @@ function office(kit) {
   kit.decal('grime', { pos: [72.5, L + 0.004, 56], size: 3 });
   kit.anchor('waterfront.office', [70.2, L, z1 + 1.6], 0);
   kit.anchor('waterfront.office.desk', [71.5, L, dz + 1.6], 0);
-  kit.zone('waterfront.office', OFFICE, { ambience: 'interior', label: 'Harbour Office', power: 'waterfront', y1: L + H + 1.2, mapLabel: false });
+  kit.anchor('waterfront.office.vhf', [72.3, L - 0.18, dz + 0.02], 0);
+  kit.zone('waterfront.office', OFFICE, { ambience: 'interior', label: 'Harbour Office', power: 'waterfront', y1: L + H, mapLabel: false });      // up to the eaves (see the pump house)
 }
 
 function containers(kit) {
@@ -146,14 +156,14 @@ function fuelDock(kit) {
   // two horizontal tanks on saddles
   const R = 1.45, yc = L + 0.55 + R, xa = 95.2, xb = 105.4;
   [64.4, 71.3].forEach((z, i) => {
-    kit.cylinder({ pos: [(xa + xb) / 2, L + 0.55, z], radius: R, height: xb - xa, axis: 'x', mat: { name: 'metal_painted', color: '#b3b0a2', roughness: 0.6 }, segs: 18, caps: 0 });
-    core.cyl(tank, [xa, yc, z], [xa - 0.42, yc, z], R, R * 0.55, { segs: 18, caps: 2 }); core.cyl(tank, [xb, yc, z], [xb + 0.42, yc, z], R, R * 0.55, { segs: 18, caps: 2 });
-    for (const x of [96.4, 100.3, 104.2]) { kit.box({ size: [0.5, 1.25, 2.5], pos: [x, L, z], mat: conc, collide: false }); core.cyl(band, [x - 0.05, yc, z], [x + 0.05, yc, z], R + 0.02, R + 0.02, { segs: 18, caps: 0 }); }
+    kit.cylinder({ pos: [(xa + xb) / 2, L + 0.55, z], radius: R, height: xb - xa, axis: 'x', mat: { name: 'metal_painted', color: '#b3b0a2', roughness: 0.6 }, segs: 28, caps: 0 });
+    core.cyl(tank, [xa, yc, z], [xa - 0.42, yc, z], R, R * 0.55, { segs: 28, caps: 2 }); core.cyl(tank, [xb, yc, z], [xb + 0.42, yc, z], R, R * 0.55, { segs: 28, caps: 2 });
+    for (const x of [96.4, 100.3, 104.2]) { kit.box({ size: [0.5, 1.25, 2.5], pos: [x, L, z], mat: conc, collide: false }); core.cyl(band, [x - 0.05, yc, z], [x + 0.05, yc, z], R + 0.02, R + 0.02, { segs: 28, caps: 0 }); }
     core.cyl(tank, [99, yc + R - 0.05, z], [99, yc + R + 0.22, z], 0.34, 0.34, { segs: 10, caps: 2 });                                 // manway
     core.cyl(steel, [102.5, yc + R - 0.05, z], [102.5, yc + R + 0.9, z], 0.045, 0.045, { segs: 5, caps: 0 }); ring(kit, PAL.steel, [102.5, yc + R + 0.9, z + 0.1], 0.1, 0.045, { plane: 'x', segs: 6, arc: 0.5, tube: 5 });   // vent
-    core.cyl(kit.mat('glass'), [xa - 0.5, yc - 1.0, z + 0.5], [xa - 0.5, yc + 1.0, z + 0.5], 0.025, 0.025, { segs: 5, caps: 0 });       // sight glass
+    core.cyl(kit.mat('glass'), [xa - 0.42, yc - 0.75, z + 1.0], [xa - 0.42, yc + 0.75, z + 1.0], 0.025, 0.025, { segs: 5, caps: 0 });       // sight glass
     kit.sign({ text: i ? 'GAS OIL' : 'DIESEL', pos: [100.3, yc + 0.1, z + (i ? R + 0.02 : -R - 0.02)], facing: i ? 's' : 'n', style: 'stencil', height: 0.62, width: i ? 3.6 : 3.2, color: '#2b2f33' });
-    kit.sign({ text: 'No. ' + (i + 1) + '\n40 000 L', pos: [xa - 0.44, yc + 0.1, z], facing: 'w', style: 'stencil', height: 0.7, width: 1.2, color: '#2b2f33' });
+    kit.sign({ text: 'No. ' + (i + 1) + '\n40 000 L', pos: [xa - 0.44, yc + 0.1, z], facing: 'w', style: 'stencil', height: 0.62, width: 1.1, color: '#2b2f33' });
     kit.decal('leak', { pos: [98 + i * 4, yc - 0.3, z + (i ? R + 0.012 : -R - 0.012)], normal: [0, 0, i ? 1 : -1], size: [1.2, 2.2] });
     // outlet at the east end: valve, then down to the bund floor and along to the manifold
     kit.pipe({ path: [[xb + 0.42, yc - 0.9, z], [107.3, yc - 0.9, z], [107.3, L + 0.4, z], [107.3, L + 0.4, 73.6]], radius: 0.09, mat: i ? PAL.yellow : PAL.valve, collide: false });
@@ -205,7 +215,7 @@ function netStore(kit) {
   for (const x of posts) { kit.box({ size: [0.2, eave + rise - L - 0.14, 0.2], pos: [x, L, z1 - 0.12], mat: PAL.tar }); if (x > x0 + 1 && x < x1 - 1) kit.box({ size: [0.16, 2.7, 0.16], pos: [x, L, z0 + 0.24], mat: PAL.tar, collide: false }); }
   kit._strut(tar, [x0, eave + rise - 0.2, z1 - 0.12], [x1, eave + rise - 0.2, z1 - 0.12], 0.16, 0.22);
   for (const x of posts.slice(1, -1)) { kit._strut(tar, [x, eave + rise - 0.26, z1 - 0.12], [x, eave - 0.1, z0 + 0.24], 0.12, 0.16); for (const s of [-1, 1]) kit._strut(tar, [x, eave + rise - 0.9, z1 - 0.12], [x + s * 0.7, eave + rise - 0.24, z1 - 0.12], 0.08, 0.08); }
-  kit.sign({ text: 'NET & BUOY STORE', pos: [84.7, eave + rise + 0.05, z1 - 0.01], facing: 's', style: 'shop', height: 0.34, width: 3.6, color: '#e6dcc0', bg: '#2a2622' });
+  kit.sign({ text: 'NET & BUOY STORE', pos: [84.7, eave + rise - 0.62, z1 + 0.05], facing: 's', style: 'shop', height: 0.4, width: 3.8, color: '#e6dcc0', bg: '#2a2622', backing: PAL.tar });
   kit.slab({ rect: [x0 + 0.14, z0 + 0.14, x1 - 0.14, z1 + 0.2], y: L + 0.03, thick: 0.05, mat: { name: 'wood_planks', color: '#4d443a' }, surface: 'wood', faces: kit.F.PY | kit.F.SIDES, map: false });
   const fl = L + 0.03, back = z0 + 0.16;
 
@@ -218,13 +228,13 @@ function netStore(kit) {
     }
   });
   netHeap(kit, [79.6, fl, 82.6], { size: 1.7, floats: 7 }); netHeap(kit, [81.4, fl, 84.3], { size: 1.2 });
-  for (let i = 0; i < 5; i++) ball(kit, i % 2 ? PAL.orange : PAL.white, [78.7 + i * 0.32, L + 2.2 - (i % 3) * 0.12, z0 + 0.5], 0.11, { segs: 6 });
+  for (let i = 0; i < 5; i++) ball(kit, i % 2 ? PAL.orange : PAL.white, [78.7 + i * 0.32, L + 2.2 - (i % 3) * 0.12, z0 + 0.5], 0.11, { segs: 10 });
   // bay 2: buoy racks and two harbour mooring buoys
   for (const y of [0.55, 1.2, 1.85]) { kit.box({ size: [4.0, 0.04, 0.5], pos: [84.7, fl + y, back + 0.3], mat: { name: 'wood_planks', color: '#6b5d4c' }, collide: false }); }
   for (const x of [82.8, 84.7, 86.6]) kit.box({ size: [0.07, 2.0, 0.5], pos: [x, fl, back + 0.3], mat: PAL.tar, collide: false });
   kit.collider({ size: [4.0, 2.0, 0.55], pos: [84.7, fl, back + 0.3], surface: 'wood' });
   const cols = [PAL.orange, PAL.yellow, PAL.white, PAL.red, PAL.blue, PAL.green], rr = kit.rng('buoys');
-  for (const y of [0.59, 1.24, 1.89]) for (let i = 0; i < 9; i++) { if (rr() < 0.18) continue; const r = 0.13 + rr() * 0.06; ball(kit, cols[Math.floor(rr() * cols.length)], [83.0 + i * 0.42, fl + y + r, back + 0.3 + (rr() - 0.5) * 0.1], r, { segs: 7 }); }
+  for (const y of [0.59, 1.24, 1.89]) for (let i = 0; i < 9; i++) { if (rr() < 0.18) continue; const r = 0.13 + rr() * 0.06; ball(kit, cols[Math.floor(rr() * cols.length)], [83.0 + i * 0.42, fl + y + r, back + 0.3 + (rr() - 0.5) * 0.1], r, { segs: 12, fine: true }); }
   mooringBuoy(kit, [83.5, fl, 82.9], { r: 0.6 }); mooringBuoy(kit, [85.3, fl, 83.5], { r: 0.5, mat: { name: 'metal_painted', color: '#c9a21f', roughness: 0.8 } });
   potBuoy(kit, [86.3, fl, 82.4], { lean: 0.25 }); potBuoy(kit, [86.5, fl, 82.0], { mat: PAL.yellow, lean: -0.15 }); potBuoy(kit, [86.2, fl, 81.7], { mat: PAL.white, lean: 0.1 });
   // bay 3: the store scale and the HELIX console that prints the tally
@@ -233,15 +243,17 @@ function netStore(kit) {
   kit.box({ size: [1.56, 0.06, 1.56], pos: [sx, fl, sz], mat: PAL.steel, collide: false, faces: kit.F.SIDES });
   kit.box({ size: [0.2, 1.5, 0.16], pos: [sx, fl, sz - 0.86], mat: { name: 'metal_painted', color: '#2f4b46', roughness: 0.6 } });
   core.cyl(kit.mat({ name: 'metal_painted', color: '#2f4b46', roughness: 0.6 }), [sx, fl + 1.72, sz - 0.9], [sx, fl + 1.72, sz - 0.78], 0.34, 0.34, { segs: 14, caps: 0 });
-  core.cyl(kit.mat('ceramic'), [sx, fl + 1.72, sz - 0.8], [sx, fl + 1.72, sz - 0.775], 0.31, 0.31, { segs: 14, caps: 2 });
-  kit._strut(kit.mat(PAL.red), [sx, fl + 1.72, sz - 0.77], [sx + 0.17, fl + 1.9, sz - 0.77], 0.02, 0.012, false);
+  core.cyl(kit.mat({ name: 'ceramic', color: '#a39c88' }), [sx, fl + 1.72, sz - 0.8], [sx, fl + 1.72, sz - 0.775], 0.31, 0.31, { segs: 14, caps: 2 });
+  for (let i = 0; i <= 10; i++) { const a = (-135 + i * 27) * Math.PI / 180, r0 = i % 5 ? 0.255 : 0.225, P = (r) => [sx + Math.sin(a) * r, fl + 1.72 + Math.cos(a) * r, sz - 0.768]; kit._strut(kit.mat(PAL.steel), P(r0), P(0.295), i % 5 ? 0.008 : 0.016, 0.006, false); }
+  for (const [t, dx, dy] of [['0', -0.12, -0.115], ['250', 0, 0.16], ['500', 0.1, -0.115]]) kit.sign({ text: t, pos: [sx + dx, fl + 1.72 + dy, sz - 0.776], facing: 's', style: 'stencil', height: 0.07, width: 0.13, color: '#1b1d20' });
   kit.sign({ text: 'MAX 500 kg', pos: [sx, fl + 1.25, sz - 0.775], facing: 's', style: 'plate', height: 0.08, width: 0.36 });
   kit.terminal({ id: 'side.scale', pos: [89.9, fl, sz - 0.55], facing: 's', label: 'STORE SCALE', prompt: 'Use the store scale', puzzle: { type: 'distribute', title: 'Fair Shares', names: ['Bram', 'Ingrid', 'Sol', 'Mattie'], item: 'ration tins', briefing: 'Four people are sitting the night out in the net loft, and one haul of stores has to do for all of them. Share everything fairly. The scale prints whatever you tell it.' } });
   kit.box({ size: [1.9, 0.05, 0.8], pos: [89.3, fl + 0.8, back + 0.5], mat: { name: 'wood_planks', color: '#6b5d4c' } });
   for (const x of [88.45, 90.15]) kit.box({ size: [0.07, 0.8, 0.7], pos: [x, fl, back + 0.5], mat: PAL.tar, collide: false });
   kit.box({ size: [0.5, 0.2, 0.34], pos: [88.9, fl + 0.85, back + 0.45], mat: { name: 'wood_crate' }, collide: false });
+  lantern(kit, [90.05, fl + 0.85, back + 0.55], { intensity: 14, range: 9 });
   // bay 4: rope
-  for (const [x, y, R] of [[92.0, 1.75, 0.34], [92.9, 1.8, 0.4], [93.9, 1.7, 0.3], [94.8, 1.78, 0.36]]) { for (let k = 0; k < 3; k++) ring(kit, k === 1 ? PAL.ropeOld : PAL.rope, [x, fl + y, back + 0.07 + k * 0.07], R - k * 0.02, 0.035, { plane: 'z', segs: 10, tube: 5 }); kit.box({ size: [0.06, 0.06, 0.3], pos: [x, fl + y + R - 0.06, back + 0.12], mat: PAL.tar, collide: false }); }
+  for (const [x, y, R] of [[92.0, 1.75, 0.34], [92.9, 1.8, 0.4], [93.9, 1.7, 0.3], [94.8, 1.78, 0.36]]) { for (let k = 0; k < 3; k++) ring(kit, k === 1 ? PAL.ropeOld : PAL.rope, [x, fl + y, back + 0.07 + k * 0.07], R - k * 0.02, 0.035, { plane: 'z', segs: 18, tube: 6 }); kit.box({ size: [0.06, 0.06, 0.3], pos: [x, fl + y + R - 0.06, back + 0.12], mat: PAL.tar, collide: false }); }
   ropeCoil(kit, [92.4, fl, 81.2], { radius: 0.55, turns: 4, rope: 0.05, collide: true }); ropeCoil(kit, [93.9, fl, 80.7], { old: true, tail: 120 }); ropeCoil(kit, [94.9, fl, 82.0], { radius: 0.36, turns: 2 });
   kit.prop('cable_reel', { pos: [93.3, fl, 83.9], rotY: 10 });
   // the anchor leaning in the corner of bay 4
@@ -273,6 +285,7 @@ function netStore(kit) {
   kit.anchor('waterfront.store', [88.8, L, 88.2], 0);
   kit.anchor('waterfront.store.scale', [89.9, L, 83.4], 0);
   kit.anchor('waterfront.store.hatch', [96.9, L, 86.9], 0);
+  kit.anchor('waterfront.store.knock', [96.5, ly - 1.4, z1 - 0.8], 0);
   kit.cover([87.2, L, 86.6]); kit.cover([95.7, L, 86.8]);
 }
 
@@ -298,10 +311,8 @@ function quayClutter(kit) {
   mooringBuoy(kit, [29.6, L, 90.6], { r: 0.62 }); mooringBuoy(kit, [31.2, L, 91.4], { r: 0.5, mat: { name: 'metal_painted', color: '#2f5d5a', roughness: 0.8 } });
   // crates the Petrel's crew left where they stood (set dressing; the Fair Shares job spawns the ones that matter)
   kit.prop('crate', { pos: [79.6, L, 97.5 - 2.6], rotY: 30, scale: 0.8 });
-  // wet cobbles: the lamps lie in these
-  for (const [x, z, w, h, r] of [[62.5, 89.5, 5, 3, 10], [52, 93.5, 4, 2.4, -20], [72.5, 90.5, 3.6, 2.6, 40], [86, 93.8, 4.4, 2.2, 5], [36, 89.6, 5, 2.6, -8], [19.5, 92, 4, 3, 30], [60, 62, 4.6, 2.6, 80], [59, 78, 3.6, 5, 5], [70, 66, 3, 2, -30], [106, 90.5, 3, 2, 12], [47, 68, 3.4, 2.2, 50]]) kit.puddle({ pos: [x, L, z], size: [w, h], rot: r });
   kit.decal('tiremarks', { pos: [60, L + 0.006, 58], size: [3, 9], rot: 4 }); kit.decal('tiremarks', { pos: [61, L + 0.006, 82], size: [3, 8], rot: -6 }); kit.decal('oil', { pos: [58.3, L + 0.006, 70], size: 2.2 });
-  kit.decal('crack', { pos: [48, L + 0.006, 60], size: 4 }); kit.decal('crack', { pos: [80, L + 0.006, 70], size: 5, rot: 60 }); kit.decal('stain', { pos: [72, L + 0.006, 84], size: 4 }); kit.decal('grime', { pos: [25, L + 0.006, 88.5], size: 5 });
+  kit.decal('stain', { pos: [72, L + 0.006, 84], size: 4 }); kit.decal('grime', { pos: [25, L + 0.006, 88.5], size: 5 });
   kit.decal('stain', { pos: [100, L + 0.006, 80.5], size: 3 }); kit.decal('manhole', { pos: [60, L + 0.006, 67], size: 0.9 }); kit.decal('crack', { pos: [18, L + 0.006, 69.5], size: 3 });
   for (const [x, y, z, yaw] of [[54, L + 0.72, 103.05, 170], [78, L + 0.72, 103.05, 200], [30, L + 0.72, 103.05, 150], [44.2, L + 0.69, 74, 90], [75.8, L + 0.69, 93, 240]]) gull(kit, [x, y, z], yaw);
 }
@@ -332,7 +343,7 @@ function lampsAndMarks(kit) {
 }
 
 function spawns(kit) {
-  const L = kit.LOT, D = CRANE.deck;
+  const L = kit.LOT;
   // free roam: Castellan units that drift back into the Works until its power returns
   kit.spawn('ambient.waterfront', 'drone', [98, 5, 78], { patrol: ['waterfront.fuel', 'waterfront.store', 'waterfront.office'] });
   kit.spawn('ambient.waterfront', 'drone', [44, 5, 88], { patrol: ['waterfront.lowyard.ramp', 'waterfront.slip', 'waterfront.crane.base'] });
@@ -341,10 +352,10 @@ function spawns(kit) {
   kit.spawn('ambient.waterfront', 'trooper', [70, L, 86], { patrol: ['waterfront.store', 'waterfront.pier', 'waterfront.gate'] });
   kit.spawn('ambient.waterfront', 'drone', [86, 5, 126], { patrol: ['waterfront.pier.mid', 'waterfront.pier.head'] });
   // High Tide: the Wasps nesting on Crane 2, and the second flight that comes in off the water
-  kit.spawn('side.hightide.nest', 'drone', [57.2, 16.6, 79.5], { yawDeg: 0 });
-  kit.spawn('side.hightide.nest', 'drone', [62.8, 16.9, 84.5], { yawDeg: 0 });
-  kit.spawn('side.hightide.nest', 'drone', [60, 18.2, 91], { yawDeg: 0 });
-  kit.spawn('side.hightide.nest', 'drone', [57.4, 16.4, 100], { yawDeg: 0 });
+  kit.spawn('side.hightide.nest', 'drone', [55.6, 16.4, 79.5], { yawDeg: 0 });
+  kit.spawn('side.hightide.nest', 'drone', [64.6, 16.2, 84.5], { yawDeg: 0 });
+  kit.spawn('side.hightide.nest', 'drone', [55.2, 17.0, 90], { yawDeg: 0 });
+  kit.spawn('side.hightide.nest', 'drone', [64.9, 15.6, 97], { yawDeg: 0 });
   kit.spawn('side.hightide.flight', 'drone', [52, 9, 108], { yawDeg: 0, alert: true });
   kit.spawn('side.hightide.flight', 'drone', [68, 9, 110], { yawDeg: 0, alert: true });
   kit.spawn('side.hightide.flight', 'drone', [60, 11, 116], { yawDeg: 0, alert: true });
@@ -360,18 +371,14 @@ function spawns(kit) {
   kit.anchor('waterfront.salvage.pier', [86.9, PIER.deck, 111.2], 180);
   kit.anchor('waterfront.yard', [60, L, 66], 180);
   kit.anchor('waterfront.quay', [60, L, 99], 180);
-  void D;
 }
 
 export default {
   id: 'waterfront',
   bounds: RECT,
   build(kit, G) {
-    kit.ground({ rect: [56, 49, 64, 96], mat: 'asphalt_worn' });
-    kit.ground({ rect: [9, 49, 56, 86], mat: 'concrete_dirty', holes: [PUMP.rect, LOWYARD.rect] });
-    kit.ground({ rect: [64, 49, 112, 86], mat: 'concrete_dirty', holes: [OFFICE] });
-    kit.ground({ rect: [9, 86, 56, 96], mat: 'cobble' });
-    kit.ground({ rect: [64, 86, 112, 96], mat: 'cobble' });
+    const L = kit.LOT;
+    yardGround(kit, { office: OFFICE });
     kit.zone('waterfront', RECT, { label: 'Breakwater Works', ambience: 'waterfront' });
     gate(kit);
     buildPumpHouse(kit, G);
@@ -385,7 +392,9 @@ export default {
     buildPier(kit, G);
     buildWorkboat(kit, G);
     quayClutter(kit);
+    yardProps(kit);
     lampsAndMarks(kit);
     spawns(kit);
+    buildJobs(kit, G, { scale: [88.2, L + 0.03, 82.2] });
   },
 };

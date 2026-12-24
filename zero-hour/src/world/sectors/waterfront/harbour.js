@@ -1,7 +1,7 @@
 // Breakwater Works: everything that touches the water. The low yard (a sunken repair slip that floods when the
 // pumps stop), the slipway with a skiff hauled out on it, the timber Works Pier out to z = 140, the moored
 // workboat Petrel (boardable, a cache on deck), and the leading light on the pier head.
-import { PAL, SODIUM, NAV_RED, NAV_GREEN, RIDING, face, facePoly, ring, ball, ropeCoil, lifebuoyPost, lobsterPot, fishBoxes, netHeap, tyre, lens, gull, handwheel, potBuoy } from './parts.js';
+import { seenFromAfar, PAL, SODIUM, NAV_RED, NAV_GREEN, RIDING, face, facePoly, ring, ball, ropeCoil, lifebuoyPost, lobsterPot, fishBoxes, netHeap, tyre, lens, gull, handwheel, potBuoy } from './parts.js';
 
 export const LOWYARD = { rect: [13.5, 71, 40.5, 85], drop: 0.7, flood: 0.5 };
 export const PIER = { x0: 84, x1: 88, z0: 104, z1: 136, hx0: 80, hx1: 92, hz1: 140, deck: 0.35 };
@@ -243,19 +243,9 @@ export function buildPier(kit, G) {
   kit.box({ size: [0.24, 0.34, 0.12], pos: [lx - 0.5, D + 1.1, lz - 0.46], mat: { name: 'metal_painted', color: '#c9a21f', roughness: 0.6 }, collide: false });      // harbour VHF handset box
   lens(kit, 'always', 0x38e07a, [lx - 0.5, D + 1.38, lz - 0.525], [0.03, 0.03, 0.01]);
   kit.sign({ text: 'VHF 14', pos: [lx - 0.5, D + 1.52, lz - 0.52], facing: 'n', style: 'plate', height: 0.08 });
-  // the lantern itself and the fleet it calls home: only once `terminal.side.dish` is solved
-  const lit = kit.dynamic(() => {
-    lens(kit, 'always', 0xfff1c8, [lx, D + lh + 0.57, lz], [0.34, 0.44, 0.34]);
-    const rr = kit.rng('fleet');
-    for (let i = 0; i < 6; i++) {
-      const bx = 20 + i * 26 + rr() * 12, bz = 176 + rr() * 46, len = 9 + rr() * 5;
-      core.box(kit.mat({ name: 'metal_painted', color: '#14181b' }), bx, WATER + 0.6, bz, 3.2, 1.4, len, 0.3 + rr(), kit.F.ALL);
-      core.box(kit.mat({ name: 'metal_painted', color: '#23282c' }), bx, WATER + 2.0, bz + 1, 2.2, 1.6, 3, 0.3, kit.F.ALL);
-      lens(kit, 'always', RIDING, [bx, WATER + 4.6, bz], [0.3, 0.3, 0.3]); lens(kit, 'always', NAV_RED, [bx - 1.5, WATER + 2.6, bz], [0.24, 0.24, 0.24]); lens(kit, 'always', NAV_GREEN, [bx + 1.5, WATER + 2.6, bz], [0.24, 0.24, 0.24]);
-      lens(kit, 'always', 0xffc070, [bx + 0.4, WATER + 2.3, bz + 1.2], [0.8, 0.35, 0.05]);
-    }
-  });
-  lit.name = 'waterfront.fleet'; lit.visible = false;
+  // the lantern burns once the dish is on its bearing; the six boats it calls home come in after the call (see jobs.js)
+  const lit = kit.dynamic(() => { lens(kit, 'always', 0xfff1c8, [lx, D + lh + 0.57, lz], [0.34, 0.44, 0.34]); });
+  lit.name = 'waterfront.lantern'; lit.visible = false; seenFromAfar(lit);
   kit.onUpdate((dt, G2) => { lit.visible = !!(G2 || G).flags.get('terminal.side.dish'); });
 
   kit.anchor('waterfront.pier', [xc, L, 101.4], 180);
@@ -280,7 +270,7 @@ export function buildWorkboat(kit, G) {
     wall([wx, wz0], [wx, wz1], [{ at: 1.5, width: 2.0, height: 0.72, sill: 1.12, type: 'window' }]);
     wall([-wx, wz1], [-wx, wz0], [{ at: 1.7, width: 2.0, height: 0.72, sill: 1.12, type: 'window' }]);
     wall([wx, wz1], [-wx, wz1], [{ at: 0.75, width: 0.85, height: 1.9, sill: 0, type: 'open' }, { at: 1.95, width: 0.8, height: 0.6, sill: 1.2, type: 'window' }]);
-    const g = kit.mat('glass_dirty');
+    const g = kit.mat('glass');
     core.flags({ shadow: false }, () => {
       core.quad(g, [-1, dk + 1.12, wz0], [1, dk + 1.12, wz0], [1, dk + 1.84, wz0], [-1, dk + 1.84, wz0], { double: true });
       for (const s of [-1, 1]) core.quad(g, [s * wx, dk + 1.12, wz0 + 0.5], [s * wx, dk + 1.12, wz0 + 2.7], [s * wx, dk + 1.84, wz0 + 2.7], [s * wx, dk + 1.84, wz0 + 0.5], { double: true });
@@ -291,12 +281,13 @@ export function buildWorkboat(kit, G) {
     kit.box({ size: [2.2, 0.95, 0.55], pos: [0, dk, wz0 + 0.38], mat: { name: 'wood_planks', color: '#4b3a2a' } });
     handwheel(kit, [0.35, dk + 1.12, wz0 + 0.72], 0.26, 'z', { name: 'wood_planks', color: '#8a6a44' });
     core.cyl(kit.mat(PAL.steel), [0.35, dk + 1.12, wz0 + 0.72], [0.35, dk + 1.0, wz0 + 0.5], 0.03, 0.03, { segs: 5, caps: 0 });
-    lens(kit, 'always', 0x1f8a55, [-0.55, dk + 1.02, wz0 + 0.5], [0.4, 0.26, 0.02]);
+    lens(kit, 'always', 0x1c6b47, [-0.55, dk + 1.03, wz0 + 0.562], [0.38, 0.23, 0.01]);
     kit.box({ size: [0.46, 0.32, 0.06], pos: [-0.55, dk + 0.86, wz0 + 0.53], mat: PAL.steel, collide: false });
     kit.cylinder({ pos: [0.9, dk + 0.95, wz0 + 0.4], radius: 0.045, height: 0.24, mat: PAL.red, segs: 6, collide: false });
-    kit.light({ kind: 'screen', pos: [0, dk + 1.5, wz0 + 1.2], always: true, color: 0x39d98a, fixture: false });
-    kit.sign({ text: 'PETREL', pos: [wx + 0.045, dk + 0.72, -2.3], facing: 'w', style: 'stencil', height: 0.3, width: 1.3, color: '#1f3a44' });
-    kit.sign({ text: 'PETREL', pos: [-wx - 0.045, dk + 0.72, -2.3], facing: 'e', style: 'stencil', height: 0.3, width: 1.3, color: '#1f3a44' });
+    kit.light({ kind: 'interior', pos: [0.2, dk + wh - 0.16, wz0 + 1.7], always: true, color: 0xffb266, intensity: 5, range: 4.5, fixture: false, pool: false, glow: 0.25 });      // chart lamp
+    lens(kit, 'always', 0xc98a4a, [0.2, dk + wh - 0.04, wz0 + 1.7], [0.12, 0.04, 0.12]);
+    kit.sign({ text: 'PETREL', pos: [wx + 0.045, dk + 0.72, -2.3], facing: 'e', style: 'stencil', height: 0.3, width: 1.3, color: '#1f3a44' });
+    kit.sign({ text: 'PETREL', pos: [-wx - 0.045, dk + 0.72, -2.3], facing: 'w', style: 'stencil', height: 0.3, width: 1.3, color: '#1f3a44' });
     kit.sign({ text: 'PETREL   PORT CALDER', pos: [0, gy - 0.34, B.len / 2 + 0.02], facing: 's', style: 'stencil', height: 0.26, width: 2.6, color: '#e4decb' });
     // mast, crosstree, lights (self-powered: the boat has its own batteries)
     const mz = wz1 - 0.5, my = dk + wh + 0.07;
@@ -307,8 +298,10 @@ export function buildWorkboat(kit, G) {
     for (const s of [-1, 1]) kit.cable({ from: [0, my + 3.1, mz], to: [s * (h.hb - 0.1), gy + 0.02, mz + 0.9], sag: 0.02, radius: 0.008 });
     kit.cable({ from: [0, my + 3.15, mz], to: [0, h.gunY(1) + 0.05, -B.len / 2 + 0.35], sag: 0.05, radius: 0.008 });
     kit.light({ kind: 'beacon', pos: [0, my + 3.3, mz], always: true, color: RIDING, flicker: 'buzz' });
-    kit.light({ kind: 'beacon', pos: [-wx - 0.12, dk + wh + 0.16, wz0 + 0.5], always: true, color: NAV_RED, flicker: 'buzz' });
-    kit.light({ kind: 'beacon', pos: [wx + 0.12, dk + wh + 0.16, wz0 + 0.5], always: true, color: NAV_GREEN, flicker: 'buzz' });
+    // side lights on brackets ahead of the wheelhouse: a glow is drawn 0.35 m nearer the camera and must not cut into the cabin
+    for (const s of [-1, 1]) kit._strut(kit.mat(PAL.steel), [s * wx, dk + wh + 0.08, wz0], [s * wx, dk + wh + 0.08, wz0 - 0.5], 0.03, 0.03, false);
+    kit.light({ kind: 'beacon', pos: [-wx, dk + wh + 0.2, wz0 - 0.46], always: true, color: NAV_RED, flicker: 'buzz', virtual: false, glow: 0.8 });
+    kit.light({ kind: 'beacon', pos: [wx, dk + wh + 0.2, wz0 - 0.46], always: true, color: NAV_GREEN, flicker: 'buzz', virtual: false, glow: 0.8 });
     kit.light({ kind: 'wall', pos: [0, dk + wh - 0.2, wz1 + 0.1], facing: 'n', always: true, color: 0xffc98a, intensity: 10, range: 7 });        // deck lamp over the door
     // working deck aft: hatch, winch, samson post, gear
     kit.box({ size: [1.5, 0.28, 1.3], pos: [0.15, dk, 1.7], mat: { name: 'wood_planks', color: '#55493a' } });

@@ -2,7 +2,7 @@
 // manifold along the south wall, discharge risers into an overhead header, valve wheels, an overhead hoist,
 // the old gauge board and, bolted in front of it, the HELIX console `side.pumps`. The yard feeder breaker that
 // brings the waterfront back is on the north wall. The pumps keep the low yard dry: see lowyard in harbour.js.
-import { PAL, ring, handwheel, gateValve, lens } from './parts.js';
+import { PAL, lantern, ring, handwheel, gateValve, lens } from './parts.js';
 
 export const PUMP = { rect: [13, 52, 37, 68], H: 5.4, pumps: [18.5, 24.5, 30.5], pz: 58.5 };
 
@@ -112,8 +112,9 @@ export function buildPumpHouse(kit, G) {
   kit.box({ size: [0.5, 0.42, 0.44], pos: [bx - 1.3, L, 58.9], mat: { name: 'metal_painted', color: '#3f4a45' }, collide: false });                    // stool
   kit.box({ size: [0.3, 0.2, 0.22], pos: [bx - 0.42, L + 0.79, 57.75], mat: { name: 'metal_painted', color: '#7c2d22' }, collide: false });            // tool tin
   kit.cylinder({ pos: [bx - 0.6, L + 0.79, 58.75], radius: 0.045, height: 0.1, mat: 'ceramic', segs: 8, collide: false });                           // mug
+  lantern(kit, [bx - 0.62, L + 0.79, 59.0], { intensity: 7, range: 10, glow: 0.3 });                                                               // Sol's lamp, still burning
   kit.log({ id: 'waterfront.log.pumps', pos: [bx - 0.55, L + 0.79, 58.25], facing: 100, title: 'Pump house night book',
-    text: 'Night book, Pump House No. 2. 17:40 all three sets running sweet, sump at one third. 17:52 lights gone, sets tripped, every panel on the HELIX box asking me for a ratio I do not set. Low yard takes the tide through the old culvert when we are not pumping, so it will be over the stocks by ten. Machines on the crane. I have gone to sit with the Lunds in the net loft. If you can read this and you can do sums, prime 1 to 3 and throw the yard feeder. O.' });
+    text: 'Night book, Pump House No. 2. 17:40 all three sets running sweet, sump at one third. 17:52 lights gone, sets tripped, every panel on the HELIX box asking me for a ratio I do not set. Low yard takes the tide through the old culvert when we are not pumping, so it will be over the stocks by ten. Machines on the crane. I have gone to sit with the Lunds in the net loft. If you can read this and you can do sums, prime 1 to 3 and throw the yard feeder. Sol.' });
   // yard feeder breaker on the north wall
   kit.box({ size: [1.3, 2.1, 0.42], pos: [31, L, z0 + 0.52], mat: { name: 'metal_painted', color: '#59616a', roughness: 0.6 } });
   kit.box({ size: [1.32, 0.22, 0.44], pos: [31, L + 1.85, z0 + 0.52], mat: 'hazard_stripes', collide: false, faces: F.SIDES });
@@ -156,6 +157,6 @@ export function buildPumpHouse(kit, G) {
   kit.anchor('waterfront.pump.desk', [33.9, L, 54.9], -90);
   kit.anchor('waterfront.pump.breaker', [31, L, z0 + 1.5], 0);
   kit.anchor('waterfront.pump.floor', [26, L, 56], 90);
-  kit.zone('waterfront.pumphouse', PUMP.rect, { ambience: 'hall', label: 'Pump House No. 2', power: 'waterfront', y1: L + H + 2.6 });
+  kit.zone('waterfront.pumphouse', PUMP.rect, { ambience: 'hall', label: 'Pump House No. 2', power: 'waterfront', y1: L + H });      // up to the eaves: what is in the zone is not drawn from afar, and the roof has to be
   kit.cover([20.6, L, 56.6]); kit.cover([26.6, L, 60.2]); kit.cover([33.0, L, 63.5]);
 }
