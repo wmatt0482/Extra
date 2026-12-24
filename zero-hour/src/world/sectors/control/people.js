@@ -27,7 +27,7 @@ export function buildVenn(kit) {
   kit.anchor('m5.venn', DAWN.pos, DAWN.yawDeg);
   let t = 0;
   kit.onUpdate((dt, G) => {
-    const f = G.flags, out = !!f.get('story.m5.dawn'), at = out ? DAWN : VENN, show = !f.get('civ.' + VENN.id) && !(G.life?.people && !out);
+    const f = G.flags, out = !!f.get('story.m5.dawn'), at = out ? DAWN : VENN, show = !f.get('civ.' + VENN.id) && !G.life?.people;
     if (g.visible !== show) g.visible = show;
     if (!show) return;
     t += dt; g.position.set(at.pos[0], at.pos[1] + Math.sin(t * 1.5) * 0.004, at.pos[2]); g.rotation.y = (at.yawDeg * Math.PI) / 180 + Math.sin(t * 0.37) * 0.09;

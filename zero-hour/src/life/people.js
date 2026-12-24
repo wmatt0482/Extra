@@ -8,7 +8,7 @@ import { makeDesign, dress } from './outfits.js';
 import { pose, mix, Rig, N, ACTIONS } from './moves.js';
 import { angleDelta, mulberry32 } from '../core/util.js';
 
-const NEAR = 12, NEAR_OUT = 14, SHADOW = 20, FADE = 0.4;      // metres: detailed body, back to the light one, casts a shadow; seconds
+const NEAR = 10, NEAR_OUT = 12, SHADOW = 20, FADE = 0.4;      // metres: detailed body, back to the light one, casts a shadow; seconds
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const _a = new Float32Array(N), _b = new Float32Array(N), _v = new THREE.Vector3();
 const newAct = (seed) => ({ name: 'idle', idle: 'rest', speaking: undefined, phase: 0, stride: 1.3, run: 0, moving: 0, seed });
@@ -58,7 +58,7 @@ export class Person {
     this.x = 0; this.y = 0; this.z = 0; this.yaw = 0; this.speed = 0; this._want = 0;
     this.act = newAct(this.seed); this.old = newAct(this.seed); this.fade = 1; this.frame = design.seed % 7; this.dist = 1e9; this.skip = 0;
     /** World point to look at, or null. */
-    this.lookAt = null; this._blink = 2 + this.seed % 3; this._t = 0; this._first = true;
+    this.lookAt = null; this._blink = 2 + this.seed % 3; this._t = 0; this._first = true; this._dart = 0; this._dy = 0; this._dp = 0; this._gaze = new THREE.Vector3();
     this.rnd = mulberry32(design.seed * 77 + 5);
     this.update(0, 0);
   }
@@ -92,7 +92,11 @@ export class Person {
     // look: towards a point, or wherever the pose is looking
     const L = this.rig.look; let ly = 0, lp = 0;
     if (this.lookAt) { const dx = this.lookAt.x - this.x, dz = this.lookAt.z - this.z, dy = this.lookAt.y - (this.y + 1.6 * this.h), l = Math.hypot(dx, dz); ly = clamp(angleDelta(this.yaw, Math.atan2(-dx, -dz)), -1.15, 1.15); lp = clamp(-Math.atan2(dy, l), -0.6, 0.5); if (Math.abs(angleDelta(this.yaw, Math.atan2(-dx, -dz))) > 2.1) ly = lp = 0; }
-    const kl = 1 - Math.exp(-5 * dt); L.yaw += (ly - L.yaw) * kl; L.pitch += (lp - L.pitch) * kl;
+    // the eyes go first and the head follows
+    const R = this.rig; R.gaze = null; if (this.lookAt && (ly || lp)) { const c = Math.cos(this.yaw), n = Math.sin(this.yaw), dx = (this.lookAt.x - this.x) / this.h, dz = (this.lookAt.z - this.z) / this.h; R.gaze = this._gaze.set(dx * c - dz * n, (this.lookAt.y - this.y) / this.h, dx * n + dz * c); }
+    if ((this._dart -= dt) <= 0) { const g = R.gaze ? 0.05 : 0.26; this._dart = R.gaze ? 0.5 + this.rnd() * 1.8 : 0.7 + this.rnd() * 2.6; this._dy = (this.rnd() - 0.5) * 2 * g; this._dp = (this.rnd() - 0.4) * g; } const kd = 1 - Math.exp(-28 * dt); R.dart.yaw += (this._dy - R.dart.yaw) * kd; R.dart.pitch += (this._dp - R.dart.pitch) * kd;
+    const tt = now + this.seed; R.breath = Math.sin(tt * 1.55 + this.seed * 3); const words = a.speaking === true || (a.name === 'talk' && a.speaking !== false) ? clamp(Math.sin(tt * 0.9 + 1) * 2.4 + 1.5, 0, 1) : 0; const mouth = words * clamp(0.45 * Math.sin(tt * 14.3) + 0.35 * Math.sin(tt * 9.1 + 1.3) + 0.3 * Math.sin(tt * 21.7) + 0.25, 0, 1) * 0.13; R.jaw += (mouth - R.jaw) * (1 - Math.exp(-24 * dt));
+    const kl = 1 - Math.exp(-3.4 * dt); L.yaw += (ly - L.yaw) * kl; L.pitch += (lp - L.pitch) * kl;
     this._blink -= dt; if (this._blink < -0.16) this._blink = 1.6 + this.rnd() * 4.2; this.rig.blink = this._blink < 0 ? Math.sin(clamp(-this._blink / 0.16, 0, 1) * Math.PI) : 0;
     pose(_a, a, now + this.seed);
     if (this.fade < 1) { this.fade = Math.min(1, this.fade + dt / FADE); const o = this.old; o.moving = a.moving; o.run = a.run; o.stride = a.stride; o.phase = a.phase; pose(_b, o, now + this.seed); const e = this.fade * this.fade * (3 - 2 * this.fade); mix(_a, _b, 1 - e); }
