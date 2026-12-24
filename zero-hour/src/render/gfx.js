@@ -139,14 +139,16 @@ export default {
       fx.trauma = Math.max(0, fx.trauma - dt * 1.5);
       const sh = fx.trauma * fx.trauma * clamp(S.get('screenShake') ?? 1, 0, 2);
       const shaking = sh > 0.0004;
+      saved.p.copy(camera.position); saved.rx = camera.rotation.x; saved.ry = camera.rotation.y; saved.rz = camera.rotation.z;
       if (shaking) {
         const t = real * 34;
-        saved.p.copy(camera.position); saved.rx = camera.rotation.x; saved.ry = camera.rotation.y; saved.rz = camera.rotation.z;
         tmpE.set(sh * 0.02 * sn(t, 1), sh * 0.022 * sn(t * 1.1, 2), sh * 0.032 * sn(t * 0.9, 3), 'YXZ');
         camera.quaternion.multiply(tmpQ.setFromEuler(tmpE));
         tmpV.set(sn(t * 1.2, 4), sn(t * 1.3, 5), 0).multiplyScalar(sh * 0.03).applyQuaternion(camera.quaternion); camera.position.add(tmpV);
-        camera.updateMatrixWorld();
       }
+      // The city is built on whole metres. A camera on a whole metre at a right angle (every checkpoint) has polygon corners exactly in its
+      // own plane, and such a triangle can smear across the picture. A millimetre off the grid rules that out.
+      camera.position.x += 0.0011; camera.position.z += 0.0013; camera.updateMatrixWorld();
       renderer.info.reset();
       if (post) post.render(dt);
       else {
@@ -156,7 +158,7 @@ export default {
       // Shadows are drawn every second or third frame, so one frame says little: keep the heaviest and the mean of the last six.
       const k = st.n++ % 6; st.c[k] = renderer.info.render.calls; st.t[k] = renderer.info.render.triangles;
       st.calls = Math.max(...st.c); st.tris = Math.max(...st.t); st.meanCalls = st.c.reduce((x, y) => x + y, 0) / Math.min(6, st.n);
-      if (shaking) { camera.position.copy(saved.p); camera.rotation.set(saved.rx, saved.ry, saved.rz); camera.updateMatrixWorld(); }
+      camera.position.copy(saved.p); camera.rotation.set(saved.rx, saved.ry, saved.rz); camera.updateMatrixWorld();
     }
 
     // ---- public API -------------------------------------------------------------------------------------
