@@ -104,7 +104,9 @@ node tools/flow.cjs --base http://localhost:8700 --out /tmp/flow
 | `tools/smoke.cjs` | All systems together: boot, rendering, movement, weapons, abilities, robots, math, puzzles, shop, campaign, saves, audio, HUD, menus |
 | `tools/flow.cjs` | First run with real key and mouse events: landing page, title, New Game, play, pause, Continue |
 | `tools/player-test.cjs`, `tools/ai-test.cjs`, `tools/puzzle-run.cjs`, `tools/campaign-*.cjs` | One system each, in depth |
-| `tools/*-play.cjs` | Scripted playthroughs of each mission |
+| `tools/*-play.cjs` | Scripted playthroughs: `oldtown` (Mission 1), `comms` (2), `warehouse` (3), `substation` (4), `control` (5), `waterfront` (the side jobs) |
+| `tools/campaign-links.cjs` | Every mission handing over to the next, the ending, and a save reloaded afterwards |
+| `tools/life-check.cjs` | Residents, traffic, signals and street events (`--part all`) |
 | `tools/shot.cjs`, `tools/kit-shots.cjs` | Screenshots with draw-call and triangle counts |
 
 ### Development URL parameters
@@ -155,7 +157,11 @@ A failed upload leaves the previous version live.
 ## Known limits
 
 - WebGL2 only. A WebGPU renderer was not built, because it could not be tested in the development environment.
-- Textures ship as WebP. GPU-compressed KTX2 textures would cut memory use and load time on real hardware.
-- Development and testing ran on a software renderer. Frame rate on real graphics hardware is unmeasured.
+- Textures ship as WebP and are reduced on the Low and Medium presets. GPU-compressed KTX2 textures would cut memory
+  use further.
+- Development and testing ran on a software renderer. Frame rate on real graphics hardware is unmeasured. The full
+  district draws at most about 500 calls and 1.6 million triangles per frame on High.
+- The sound was checked by measurement (levels, spectra, timing). Nobody has listened to it.
+- Combat difficulty was tuned with scripted players of different skill, not with children.
 - Vehicles and people are built in code, because no CC0 models of them were available from the reachable sources.
 - No touch or gamepad controls.
