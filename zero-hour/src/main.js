@@ -40,7 +40,8 @@ const boot = {
   bar: document.getElementById('boot-bar'),
   status: document.getElementById('boot-status'),
   error: document.getElementById('boot-error'),
-  set(p, text) { if (this.bar) this.bar.style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`; if (text && this.status) this.status.textContent = text; G.bus?.emit('boot:progress', { p, text }); },
+  p: 0,
+  set(to, text) { const p = (this.p = Math.max(this.p, to)); if (this.bar) this.bar.style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`; if (text && this.status) this.status.textContent = text; G.bus?.emit('boot:progress', { p, text }); },
   fail(msg) { if (this.error) { this.error.hidden = false; this.error.textContent = msg; } if (this.status) this.status.textContent = ''; },
   done() { this.root?.classList.add('done'); setTimeout(() => this.root?.remove(), 900); },
 };
@@ -80,9 +81,22 @@ function compatible() {
   return null;
 }
 
+/** On a phone or tablet: say what is missing before 50 MB of game are fetched. Resolves if the player goes on anyway. */
+function touchOnly() {
+  if (DEV || !matchMedia('(hover: none) and (pointer: coarse)').matches) return null;
+  boot.fail('');
+  boot.error.classList.add('note');
+  const p = document.createElement('p'), back = document.createElement('a'), go = document.createElement('button');
+  p.textContent = 'ZERO HOUR is played with a keyboard and a mouse. Open this page on a desktop or laptop computer.';
+  back.href = './'; back.textContent = 'About the game'; go.type = 'button'; go.textContent = 'I have both connected';
+  boot.error.append(p, back, go);
+  return new Promise((resolve) => go.addEventListener('click', () => { boot.error.hidden = true; boot.error.replaceChildren(); resolve(); }));
+}
+
 async function main() {
   const bad = compatible();
   if (bad) { boot.fail(bad); return; }
+  await touchOnly();
   boot.set(0.02, 'Reading manifest');
   await G.assets.init();
 

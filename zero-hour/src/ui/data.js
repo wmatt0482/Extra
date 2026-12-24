@@ -83,7 +83,7 @@ export function missions(G) {
     return { id, index: side ? null : i + 1, title: o.title || o.name || title(id), side: !!o.side, dev: !!o.dev,
       clock: CLOCK.test(o.clock || '') ? o.clock : CLOCK.test(o.time || '') ? o.time : MISSION_CLOCK[i] || '',
       location: o.location || o.place || (o.sector ? zoneName(G, o.sector) : ''), brief: o.brief || o.description || o.desc || o.summary || '',
-      state: o.canContinue && missionState(G, o, id) === 'available' ? 'active' : missionState(G, o, id),
+      state: (o.canContinue || o.held) && missionState(G, o, id) === 'available' ? 'active' : missionState(G, o, id), held: !!o.held,
       completions: num(o.completions), optional: arr(o.optional).map((x) => ({ text: x.text || '', done: !!x.done })).filter((x) => x.text), canContinue: !!o.canContinue };
   });
 }

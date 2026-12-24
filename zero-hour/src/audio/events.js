@@ -177,6 +177,7 @@ export function bindEvents(G, A) {
   on('weapon:reloaded', (e) => { reload = null; flat(WEAPONS[e?.id] ? `wpn_${e.id}_reloaded` : 'wpn_sidearm_reloaded'); });
   on('weapon:switch', () => { reload = stopLoop(reload, 0.04); charge = stopLoop(charge, 0.04); flat('wpn_switch'); });
   on('weapon:empty', () => flat('wpn_empty'));
+  on('weapon:shove', () => { reload = stopLoop(reload, 0.04); flat('plr_mantle', 0.75, 1.35); flat('wpn_ads_in', 0.9, 0.75); });
   on('weapon:ads', (e) => flat(e?.on === false ? 'wpn_ads_out' : 'wpn_ads_in', 0.7));
   on('weapon:charge', (e) => { charge = stopLoop(charge, 0.06); if (e?.on) charge = flat('wpn_lance_charge'); });
   on('hit:world', (e) => {

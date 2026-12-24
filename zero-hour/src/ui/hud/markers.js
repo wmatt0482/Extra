@@ -18,7 +18,11 @@ export function createMarkers(G) {
   /** Relative bearings of the visible markers, filled each update for the compass: [rel degrees, kind] pairs. */
   const bearings = { n: 0, rel: new Float32Array(MAX), kind: new Array(MAX).fill('') };
 
-  function update(pose) {
+  /**
+   * @param {{ x, y, z, yaw }} pose the player's place and heading
+   * @param {number[][]} [panels] screen boxes [x0, y0, x1, y1] of HUD panels that markers must not cover
+   */
+  function update(pose, panels = null) {
     const cam = G.camera, n = cam ? Math.min(MAX, markerCount(G)) : 0;
     const W = innerWidth, H = innerHeight;
     let used = 0;
@@ -49,6 +53,12 @@ export function createMarkers(G) {
         const k = Math.min(Math.abs(ox) > 1e-3 ? hx / Math.abs(ox) : 1e9, Math.abs(oy) > 1e-3 ? (oy < 0 ? hyT : hyB) / Math.abs(oy) : 1e9);
         x = W / 2 + ox * k; y = H / 2 + oy * k;
         rot = Math.atan2(ox, -oy) * 180 / Math.PI;
+      }
+      if (panels) for (let j = 0; j < panels.length; j++) {        // slide out of a panel by the shortest way that stays on screen
+        const b = panels[j], x0 = b[0] - 34, y0 = b[1] - 30, x1 = b[2] + 34, y1 = b[3] + 22;
+        if (x <= x0 || x >= x1 || y <= y0 || y >= y1) continue;
+        const l = x0 > mx * 0.6 ? x - x0 : 1e9, r = x1 < W - mx * 0.6 ? x1 - x : 1e9, u = y0 > top * 0.8 ? y - y0 : 1e9, w = y1 < H - bottom * 0.5 ? y1 - y : 1e9, m = Math.min(l, r, u, w);
+        if (m === l) x = x0; else if (m === r) x = x1; else if (m === u) y = y0; else y = y1;
       }
       if (!s.on) { s.on = true; s.node.hidden = false; }
       if (s.kind !== mk.kind) { s.kind = mk.kind; s.node.className = 'zh-hud-mark ' + mk.kind + (s.edge ? ' edge' : ''); }

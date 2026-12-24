@@ -275,6 +275,7 @@ export function createMissions(C) {
       if (roamTod) C.setTimeOfDay(roamTod, { fade: 2 });
     } else { G.flags.set(`mission.${def.id}`, 'done'); if (def.timeAfter) C.setTimeOfDay(def.timeAfter, { fade: 6 }); }
     s.active = null; s.checkpoint = null; s.start = null;
+    if (s.held) keepGains(s.held);
     G.bus.emit('mission:complete', result);
     for (const d of registry.values()) if (before.get(d.id) === 'locked' && api.state(d.id) === 'available') G.bus.emit('mission:unlocked', { id: d.id, title: d.title });
     // A build can ship before every mission is written. Say so once instead of leaving the player without a marker.
@@ -287,7 +288,26 @@ export function createMissions(C) {
     for (const k of Object.keys(armed)) armed[k] = false;
     C.checkpoints.saveRoam('mission');
     syncObjective();
+    if (s.held) C.timers.after(9, () => { if (!run && s.held) C.checkpoints.returnToHeld(registry.get(s.held.active.id)?.title || 'your mission'); }, 'held');
     return result;
+  }
+
+  /** Carry what was found and earned in the meantime over to the saves of the mission that was set aside. */
+  function keepGains(h) {
+    const from = h.from; if (!from) return;
+    const flags = G.flags.all(), inv = C.inventory.snapshot(), owned = G.weapons?.owned || [], changed = Object.keys(flags).filter((k) => flags[k] !== from.flags[k]);
+    for (const snap of [h.checkpoint, h.start]) {
+      if (!snap) continue;
+      snap.flags ||= {}; for (const k of changed) snap.flags[k] = flags[k];
+      const to = snap.inv; if (to) {
+        const credits = inv.credits - from.inv.credits; to.credits = Math.max(0, to.credits + credits); if (credits > 0) to.earned += credits;
+        for (const k of Object.keys(inv.upgrades)) to.upgrades[k] = Math.max(to.upgrades[k] || 0, inv.upgrades[k]);
+        for (const k of Object.keys(inv.items)) { const n = inv.items[k] - (from.inv.items[k] || 0); if (n > 0) to.items[k] = Math.min(C.inventory.max(k), (to.items[k] || 0) + n); }
+        to.defs = { ...inv.defs, ...to.defs };
+      }
+      if (snap.weapons?.owned) for (const w of owned) if (!from.owned.includes(w) && !snap.weapons.owned.includes(w)) snap.weapons.owned.push(w);
+    }
+    h.from = null;
   }
 
   const nextStory = () => { let best = null; for (const d of registry.values()) if (!d.dev && !d.side && d.ready && api.state(d.id) === 'available' && (!best || d.order < best.order)) best = d; return best; };
@@ -353,12 +373,12 @@ export function createMissions(C) {
     },
     /** Normalised definition by id. */
     def(id) { return registry.get(id) || null; },
-    /** Missions for the select screen, in story order: [{ id, title, brief, order, state, time, clock, sector, side, dev, ready, completions, best, reward, optional: [{ id, text, done }], canContinue }]. */
+    /** Missions for the select screen, in story order: [{ id, title, brief, order, state, time, clock, sector, side, dev, ready, completions, best, reward, optional: [{ id, text, done }], canContinue, held }]. `held`: set aside while another mission is played. */
     list() {
       const s = C.slice();
       return Array.from(registry.values()).sort((a, b) => a.order - b.order).map((d) => ({ id: d.id, title: d.title, brief: d.brief, order: d.order, state: api.state(d.id), time: d.time, clock: d.clock || null,
         sector: d.sector || null, side: d.side, dev: d.dev, ready: d.ready, completions: completions(d.id), best: s.missions[d.id]?.best ?? null, reward: d.reward,
-        optional: d.optional.map((o) => ({ id: o.id, text: o.text, done: !!s.missions[d.id]?.optional?.[o.id] })), canContinue: !!(s.checkpoint && s.active && s.checkpoint.mission === d.id && s.active.id === d.id) }));
+        optional: d.optional.map((o) => ({ id: o.id, text: o.text, done: !!s.missions[d.id]?.optional?.[o.id] })), canContinue: !!(s.checkpoint && s.active && s.checkpoint.mission === d.id && s.active.id === d.id), held: s.held?.active?.id === d.id }));
     },
     /** 'locked' | 'available' | 'active' | 'done'. */
     state(id) {
@@ -385,7 +405,11 @@ export function createMissions(C) {
       if (api.state(id) === 'locked' && !o.force && !G.dev) return false;
       const s = C.slice();
       if ((checkpoint === true || checkpoint === 'last') && s.checkpoint?.mission === id && s.active?.id === id) return C.checkpoints.apply(s.checkpoint, { replayRadio: true });
+      if (s.held?.active?.id === id) { if (run) api.abort({ silent: true }); return api.resumeHeld(); }
+      // Another mission is under way: set it aside with its checkpoint. finish() brings the player back to it.
+      const held = !o.force && !s.held && s.active && !s.active.replay && s.active.id !== id && s.checkpoint?.mission === s.active.id ? clone({ active: s.active, checkpoint: s.checkpoint, start: s.start }) : null;
       if (run) api.abort({ silent: true });
+      if (held) { s.held = held; held.from = { flags: G.flags.all(), inv: C.inventory.snapshot(), owned: (G.weapons?.owned || []).slice() }; }
       if (G.dev) for (const m of missingPlaces(def)) console.warn(`[campaign] ${id}: the world has no "${m}"`);
       const r = rec(id), replay = r.completions > 0;
       let roamFlags = null, roamTod = null;
@@ -453,6 +477,12 @@ export function createMissions(C) {
       for (const k of Object.keys(armed)) armed[k] = false;
       if (!o.silent) { G.bus.emit('mission:abort', { id: def.id }); C.checkpoints.saveRoam('abort'); }
       return true;
+    },
+    /** Go back to the mission that was set aside when another one was started, at its last checkpoint. */
+    resumeHeld() {
+      const s = C.slice(), h = s.held; if (!h) return false;
+      s.held = null; s.active = h.active; s.checkpoint = h.checkpoint; s.start = h.start;
+      return C.checkpoints.apply(h.checkpoint, { replayRadio: true });
     },
     /** Dev: complete the current step. */
     skip() { if (run) run.forceDone = true; },

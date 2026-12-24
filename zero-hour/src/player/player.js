@@ -56,6 +56,7 @@ export default {
       },
     });
     const m = motor.state;
+    let wade = 0;                                                             // seconds spent on the harbour bed
 
     const player = G.player = {
       pos: m.pos, vel: m.vel, yaw: 0, pitch: 0, eye: rig.eye, forward: rig.forward,
@@ -239,6 +240,14 @@ export default {
 
       const px = m.pos.x, pz = m.pos.z;
       motor.update(pdt, inp);
+      // nobody swims out to sea: after a while in the harbour, or well out from where they fell in, the player is back on dry land
+      if (m.grounded && m.surface === 'water' && m.pos.y > -3 && m.pos.y < -2) {
+        wade += pdt;
+        if (m.hasSafe && (wade > 14 || (wade > 1 && m.pos.distanceToSquared(m.lastSafe) > 256))) {
+          wade = 0; motor.teleport(m.lastSafe); bus.emit('player:fell', { pos: evPos.copy(m.pos) });
+          bus.emit('ui:toast', { text: 'The current is too strong out there. Back on dry land.', kind: 'info' });
+        }
+      } else if (m.grounded || m.climbing) wade = 0;
       player.stats.distance += Math.hypot(m.pos.x - px, m.pos.z - pz);
       sync(pdt);
 

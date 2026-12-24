@@ -6,7 +6,7 @@ import { keyName } from './dom.js';
 /** Display groups for the controls screen. Actions missing from G.input.bindings() are skipped. */
 export const BINDING_GROUPS = [
   ['Movement', [['moveF', 'Move forward'], ['moveB', 'Move back'], ['moveL', 'Strafe left'], ['moveR', 'Strafe right'], ['jump', 'Jump and climb'], ['sprint', 'Sprint'], ['crouch', 'Crouch']]],
-  ['Combat', [['fire', 'Fire'], ['ads', 'Aim'], ['reload', 'Reload'], ['melee', 'Melee'], ['weapon1', 'Weapon 1'], ['weapon2', 'Weapon 2'], ['weapon3', 'Weapon 3'], ['weapon4', 'Weapon 4'], ['weaponNext', 'Next weapon'], ['weaponPrev', 'Previous weapon']]],
+  ['Combat', [['fire', 'Fire'], ['ads', 'Aim'], ['reload', 'Reload'], ['melee', 'Shove'], ['weapon1', 'Weapon 1'], ['weapon2', 'Weapon 2'], ['weapon3', 'Weapon 3'], ['weapon4', 'Weapon 4'], ['weaponNext', 'Next weapon'], ['weaponPrev', 'Previous weapon']]],
   ['LINK and abilities', [['wrist', 'LINK wrist computer'], ['abilityOvercharge', 'Overcharge'], ['abilityShield', 'Shield'], ['abilityFocus', 'Focus'], ['abilityNova', 'Nova'], ['interact', 'Interact'], ['flashlight', 'Flashlight'], ['heal', 'Use medkit']]],
   ['Interface', [['map', 'Map'], ['journal', 'Journal'], ['inventory', 'Inventory'], ['pause', 'Pause']]],
 ];

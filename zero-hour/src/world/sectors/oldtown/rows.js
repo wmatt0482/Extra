@@ -23,7 +23,7 @@ export function buildRows(kit) {
     shops: [shop('s', 4.6, 7, 'NIGHTJAR RECORDS', AWN.plum, true)] });
   // ---- Harbor Street, east of the alley ---------------------------------------------------------------
   shell(kit, 'S5', [-58, 17, -46, 31], 4, OLD, { sides: { e: 'blank' },
-    shops: [shop('s', 6.5, 8, 'GOLDEN KOI NOODLES', AWN.ochre, true)] });
+    shops: [shop('s', 6.5, 8, 'GOLDEN KOI NOODLES', AWN.ochre, true)], doors: [{ side: 'w', at: 3.4 }] });
   shell(kit, 'S6', [-46, 17, -32, 31], 3, STU, { sides: { w: false, e: false, n: false },
     shops: [shop('s', 4.6, 7, 'BREAKWATER PHARMACY', AWN.teal)], doors: [{ side: 's', at: 11 }] });
   shell(kit, 'S7', [-32, 17, -20, 31], 5, APT, { sides: { w: 'blank', e: 'blank' },

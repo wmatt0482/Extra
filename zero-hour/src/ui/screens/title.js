@@ -51,7 +51,7 @@ export default {
       const c = next?.clock || MISSION_CLOCK[0];
       clock.textContent = `${c} \u00a0/\u00a0 Zero hour in ${toZeroHour(c)}`;
       chip.replaceChildren(...(profile
-        ? [el('span', null, 'Operative ', el('b', null, profile.name)), el('i', { class: 'sep' }), el('span', null, `Grade ${pf.mathGrade}${pf.mathAuto ? ' \u00b7 Adaptive' : ''}`), el('i', { class: 'sep' }), el('span', null, pf.combat), el('i', { class: 'sep' })]
+        ? [el('span', null, /^operative$/i.test(profile.name) ? 'Callsign ' : 'Operative ', el('b', null, profile.name)), el('i', { class: 'sep' }), el('span', null, `Grade ${pf.mathGrade}${pf.mathAuto ? ' \u00b7 Adaptive' : ''}`), el('i', { class: 'sep' }), el('span', null, pf.combat), el('i', { class: 'sep' })]
         : []), el('span', { class: 'zh-num' }, 'v' + (G.version || '0')));
     }
     function openGate() {

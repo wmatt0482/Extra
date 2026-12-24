@@ -2,9 +2,9 @@
 // Gameplay reads actions only: input.down('sprint'), input.pressed('jump'), input.look() -> {dx, dy}.
 export const DEFAULT_BINDINGS = {
   moveF: ['KeyW', 'ArrowUp'], moveB: ['KeyS', 'ArrowDown'], moveL: ['KeyA', 'ArrowLeft'], moveR: ['KeyD', 'ArrowRight'],
-  jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC', 'ControlLeft'],
+  jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC'],                     // never Ctrl by default: Ctrl + W would close the tab
   fire: ['Mouse0'], ads: ['Mouse2'], reload: ['KeyR'], interact: ['KeyE'], flashlight: ['KeyF'], heal: ['KeyH'],
-  wrist: ['KeyQ'], melee: ['Mouse1'],
+  wrist: ['KeyQ'], melee: ['KeyT', 'Mouse1'],
   weapon1: ['Digit1'], weapon2: ['Digit2'], weapon3: ['Digit3'], weapon4: ['Digit4'],
   weaponNext: ['WheelDown'], weaponPrev: ['WheelUp'],
   abilityOvercharge: ['KeyZ'], abilityShield: ['KeyX'], abilityFocus: ['KeyV'], abilityNova: ['KeyG'],
@@ -67,7 +67,8 @@ export function createInput(canvas, bus, settings) {
     locked = document.pointerLockElement === canvas;
     bus.emit('input:lock', { locked });
   });
-  document.addEventListener('pointerlockerror', () => bus.emit('input:lock', { locked: false, error: true }));
+  let swallow = 0;                 // a refused request for raw input is not the end of it: lock() asks again without
+  document.addEventListener('pointerlockerror', () => { if (swallow > 0) { swallow--; return; } bus.emit('input:lock', { locked: false, error: true }); });
 
   const api = {
     get context() { return context; },
@@ -94,10 +95,12 @@ export function createInput(canvas, bus, settings) {
     async lock() {
       if (virtualLock || locked) return true;
       try {
+        swallow = 1;
         const p = canvas.requestPointerLock({ unadjustedMovement: true });
-        if (p && p.catch) await p.catch(() => canvas.requestPointerLock());
-      } catch { try { await canvas.requestPointerLock(); } catch { return false; } }
-      return true;
+        if (!p?.then) { swallow = 0; return true; }              // older browsers answer with events only
+        await p; swallow = 0; return true;
+      } catch { /* no raw mouse input here (some Linux desktops, remote sessions): the ordinary kind will do */ }
+      try { await canvas.requestPointerLock(); return true; } catch { swallow = 0; bus.emit('input:lock', { locked: false, error: true }); return false; }
     },
     unlock() { virtualLock = false; if (document.pointerLockElement) document.exitPointerLock(); },
     /** Raw key events for text entry (wrist computer, keypads). Returns an unsubscribe. */

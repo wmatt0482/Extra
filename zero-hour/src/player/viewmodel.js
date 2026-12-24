@@ -206,6 +206,12 @@ export default {
       py -= 0.3 * lowerW; rx -= 0.6 * lowerW; px += 0.06 * lowerW; ry += 0.3 * lowerW;
       py -= 0.2 * W.scope;
 
+      // shove: a short draw back, then the weapon goes out sideways and forward
+      if (view.shove >= 0) {
+        const t = view.shove, back = Math.sin(clamp(t / 0.2, 0, 1) * Math.PI) * 0.6, out = t < 0.12 ? 0 : t < 0.3 ? smooth((t - 0.12) / 0.18) : 1 - smooth(clamp((t - 0.36) / 0.64, 0, 1));
+        pz += 0.05 * back - 0.17 * out; px += 0.03 * back - 0.11 * out; py += 0.05 * out; ry += 0.75 * out - 0.15 * back; rz += 0.5 * out; rx += 0.12 * back + 0.1 * out;
+      }
+
       // reload choreography
       const u = dbg?.reload ?? view.reload, R = model.reload;
       let partV = 0;

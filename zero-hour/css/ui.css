@@ -219,7 +219,7 @@ button.zh-hint:hover, button.zh-hint:focus-visible { color: var(--zh-text); }
 /* in play they stack at the top right, clear of the compass and the boss bar; over a menu, bottom centre */
 #ui > .zh-toasts { position: absolute; top: 5.2em; right: 2.5em; display: grid; gap: .5em; justify-items: end; pointer-events: none; z-index: 30;
   font-size: calc(var(--zh-u) * var(--zh-text-scale)); font-family: var(--zh-body); }
-#ui > .zh-toasts.in-menu { top: auto; right: auto; bottom: 6.4em; left: 50%; transform: translateX(-50%); justify-items: center; }
+#ui > .zh-toasts.in-menu { top: auto; right: auto; bottom: 5.4em; left: auto; right: 2.5em; justify-items: end; }
 :root.zh-boss-on #ui > .zh-toasts:not(.in-menu) { top: 11em; }   /* clear of the boss bar */
 .zh-toast { display: flex; align-items: center; gap: .9em; padding: .7em 1.3em .7em 1.1em; background: rgba(9, 12, 16, .86); border-left: 2px solid var(--zh-dim); color: var(--zh-text);
   font: 500 .875em/1.25 var(--zh-body); letter-spacing: .02em; max-width: 34em; animation: zh-toast-in .32s var(--zh-ease) both; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }

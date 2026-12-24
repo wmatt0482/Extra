@@ -85,11 +85,16 @@ export function createCheckpoints(C) {
     if (run && kind === 'down') { run.downs++; const a = C.slice().active; if (a) { a.downs = run.downs; a.elapsed = run.elapsed; } }
     C.cinematic?.stop(true);
     G.bus.emit('checkpoint:reboot', { seconds: reboot.total, kind, text: text || null });
-    if (text) G.bus.emit('ui:toast', { text, kind: 'warn' });
+    if (text && kind !== 'held') G.bus.emit('ui:toast', { text, kind: 'warn' });
   }
   function respawn() {
     const kind = reboot.kind; reboot = null;
     const s = C.slice(), run = C.missions._run();
+    if (kind === 'held' && s.held) {                  // back to the mission that was set aside
+      C.missions._freeze(false); C.missions.resumeHeld();
+      G.bus.emit('player:respawn', { pos: playerPos(G, _p), kind });
+      return;
+    }
     if (run) {
       const snap = (s.checkpoint?.mission === run.id && s.checkpoint) || s.start;
       if (snap) apply(snap, { respawn: true }); else { C.missions._freeze(false); restorePlayer(capture('here'), true); }
@@ -126,14 +131,15 @@ export function createCheckpoints(C) {
       const s = C.slice();
       if (s.active && s.checkpoint && s.checkpoint.mission === s.active.id && C.missions.def(s.active.id)?.ready) return apply(s.checkpoint, { replayRadio: true });
       if (s.active) { s.active = null; s.checkpoint = null; s.start = null; }
+      if (s.held) return C.missions.resumeHeld();
       if (s.roam) return apply(s.roam, {});
       return false;
     },
     /** True when Continue has something to load. */
-    hasSave() { const s = C.slice(); return !!(s.roam || (s.active && s.checkpoint)); },
+    hasSave() { const s = C.slice(); return !!(s.roam || s.held || (s.active && s.checkpoint)); },
     /** For the Continue button: { mission, title, step, text, at } of what load() would restore, or null. */
     summary() {
-      const s = C.slice();
+      const l = C.slice(), s = !l.active && l.held ? { ...l.held, roam: l.roam } : l;
       if (s.active && s.checkpoint) { const d = C.missions.def(s.active.id); return { mission: s.active.id, title: d?.title || s.active.id, step: s.checkpoint.run?.step ?? 0, text: d?.steps[s.checkpoint.run?.step ?? 0]?.text || '', at: s.checkpoint.at }; }
       if (s.roam) return { mission: null, title: 'Free roam', step: 0, text: '', at: s.roam.at };
       return null;
@@ -146,6 +152,8 @@ export function createCheckpoints(C) {
     get rebootProgress() { return reboot ? Math.min(1, reboot.t / reboot.total) : 0; },
     /** Fail the current objective: a short rewind, then the last checkpoint. */
     rewind(text) { startReboot('fail', text || 'Objective failed'); },
+    /** Fade out and go back to the mission that was set aside ('checkpoint:reboot' with kind 'held'). */
+    returnToHeld(title) { startReboot('held', `Back to ${title}, where you left it.`); },
     /** @private */ apply, /** @private */ capture,
     /** Ask for a free-roam autosave soon (events call this). */
     touch() { if (!autosave) autosave = 2; },

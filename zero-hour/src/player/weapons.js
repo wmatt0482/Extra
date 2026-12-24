@@ -9,6 +9,9 @@ const RAD = Math.PI / 180;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const smooth = (t) => t * t * (3 - 2 * t);
 const OVER_COLOR = 0xfff2b0;
+/** The close-quarters shove: `hit` is when it lands and `time` when the hands are free again (seconds). */
+const SHOVE = { id: 'shove', range: 2.5, damage: 40, stun: 0.9, hit: 0.13, time: 0.5, rest: 0.25, mode: 'semi', color: 0x9fe8ff };
+const SHOVE_RAYS = [[0, 0], [0, -0.22], [0, 0.18], [-0.24, 0], [0.24, 0], [-0.2, -0.24], [0.2, -0.24], [0, -0.45], [-0.42, -0.1], [0.42, -0.1]];
 
 export default {
   name: 'weapons', always: false,
@@ -19,12 +22,13 @@ export default {
     const owned = [];
     let cur = 'sidearm', pending = null, phase = 'none', switchT = 0, reloadT = -1, cooldown = 0, bloom = 0, sinceShot = 9;
     let heat = 0, charge = 0, charging = false, adsT = 0, adsOn = false, adsLatch = false, fireBuf = 0, burst = 0, sprintBlock = 0, autoReload = -1, enabled = true;
+    let shoveT = -1, shoveRest = 0, shoveHit = false;
     const _dir = new THREE.Vector3(), _right = new THREE.Vector3(), _up = new THREE.Vector3(), _muz = new THREE.Vector3(), _end = new THREE.Vector3();
     const _pt = new THREE.Vector3(), _n = new THREE.Vector3(), _o = new THREE.Vector3(), _aim = new THREE.Vector3(), _try = new THREE.Vector3(), _vel = new THREE.Vector3();
     const UPV = new THREE.Vector3(0, 1, 0);
     const pop = { enemy: null, sum: 0, crit: false, t: 0, point: new THREE.Vector3(), shielded: false, streakOn: null, streak: 0, streakT: -10 };
     const info = { id: cur, name: '', kind: '', slot: 1, ammo: 0, magSize: 0, reserve: 0, reloading: false, heat: 0, charge: 0, color: 0xffffff, scoped: false };
-    const view = { id: cur, phase: 'none', switchT: 0, next: null, reload: -1, ads: 0, charge: 0, heat: 0, ammo: 0, magSize: 1, overcharged: false, shots: 0 };
+    const view = { id: cur, phase: 'none', switchT: 0, next: null, reload: -1, ads: 0, charge: 0, heat: 0, ammo: 0, magSize: 1, overcharged: false, shots: 0, shove: -1 };
     const stats = { shots: 0, hits: 0, crits: 0, destroyed: 0, damage: 0 };
     let lastEncrypted = -9;
 
@@ -142,6 +146,25 @@ export default {
       if (deg <= 0) return out.copy(axis);
       const r = Math.tan(deg * RAD) * Math.sqrt(Math.random()), a = Math.random() * Math.PI * 2;
       return out.copy(axis).addScaledVector(_right, Math.cos(a) * r).addScaledVector(_up, Math.sin(a) * r).normalize();
+    }
+
+    /** The shove lands: the first machine within arm's reach of the centre of the view takes it. */
+    function shoveLands(P) {
+      const o = P.eye;
+      _right.crossVectors(P.forward, UPV).normalize(); _up.crossVectors(_right, P.forward).normalize();
+      for (const [x, y] of SHOVE_RAYS) {
+        _aim.copy(P.forward).addScaledVector(_right, x).addScaledVector(_up, y).normalize();
+        const e = G.enemies?.raycast?.(o, _aim, SHOVE.range); if (!e?.enemy || e.enemy.friendly) continue;
+        const w = G.physics?.raycast?.(o, _aim, e.distance); if (w) continue;
+        const en = e.enemy;
+        if (trace(o, _aim, SHOVE, SHOVE.damage / (e.mult || 1), SHOVE.color, null, 0) === 2) {
+          if (en.alive !== false && !en.shielded && en.type !== 'aegis' && !en.external) G.enemies.stun(en, SHOVE.stun);
+          G.gfx?.shake?.(0.22); return true;
+        }
+      }
+      const w = G.physics?.raycast?.(o, P.forward, 1.5);
+      if (w) { bus.emit('hit:world', { point: w.point, normal: w.normal, surface: w.surface, source: 'player', weapon: SHOVE.id }); G.gfx?.shake?.(0.1); }
+      return false;
     }
 
     /**
@@ -294,12 +317,24 @@ export default {
       // reload
       if (reloadT >= 0) { reloadT += pdt; if (reloadT >= def.reload) finishReload(); }
       if (autoReload >= 0 && reloadT < 0) { autoReload -= pdt; if (autoReload < 0) { autoReload = -1; if (s.ammo <= 0 && !busy) tryReload(); } }
-      if (live && input.pressed('reload')) tryReload();
+      if (live && input.pressed('reload') && shoveT < 0) tryReload();
+
+      // shove: works with an empty weapon and breaks off a reload
+      if (shoveRest > 0) shoveRest -= pdt;
+      if (live && input.pressed('melee') && shoveT < 0 && shoveRest <= 0 && !busy && !blocked) {
+        cancelReload(); stopCharge(false); fireBuf = 0; shoveT = 0; shoveHit = false;
+        bus.emit('weapon:shove', { id: cur });
+      }
+      if (shoveT >= 0) {
+        shoveT += pdt;
+        if (!shoveHit && shoveT >= SHOVE.hit) { shoveHit = true; if (P.alive) shoveLands(P); }
+        if (shoveT >= SHOVE.time) { shoveT = -1; shoveRest = SHOVE.rest; }
+      }
 
       // aim down sights
       if (set.get('toggleAds')) { if (live && input.pressed('ads')) adsLatch = !adsLatch; if (!live || busy || reloadT >= 0) adsLatch = false; }
       else adsLatch = false;
-      const wantAds = live && (set.get('toggleAds') ? adsLatch : input.down('ads')) && !busy && reloadT < 0 && !blocked;
+      const wantAds = live && (set.get('toggleAds') ? adsLatch : input.down('ads')) && !busy && reloadT < 0 && shoveT < 0 && !blocked;
       if (wantAds !== adsOn) { adsOn = wantAds; bus.emit('weapon:ads', { id: cur, on: adsOn, scoped: !!def.scoped }); }
       adsT = clamp(adsT + (wantAds ? pdt : -pdt * 1.25) / def.adsTime, 0, 1);
       P.ads = smooth(adsT); P.adsZoom = def.adsZoom;
@@ -314,7 +349,7 @@ export default {
 
       // fire
       const fireDown = live && input.down('fire'), firePressed = live && input.pressed('fire');
-      const canFire = live && !busy && reloadT < 0 && !blocked;
+      const canFire = live && !busy && reloadT < 0 && shoveT < 0 && !blocked;
       if (def.mode === 'charge') {
         if (canFire && s.ammo > 0 && cooldown <= 0) {
           if (fireDown) { if (!charging) { charging = true; charge = 0; bus.emit('weapon:charge', { id: cur, on: true }); } charge = Math.min(1, charge + pdt / def.chargeTime); }
@@ -343,7 +378,7 @@ export default {
       weapons.moveScale = (1 + (def.adsMove - 1) * P.ads) * (charging ? 0.86 : 1) * (sprintBlock > 0 || fireDown ? 0.89 : 1);
 
       view.id = cur; view.phase = phase; view.switchT = phase === 'holster' ? switchT / WEAPONS[cur].holster : phase === 'draw' ? switchT / def.draw : 0; view.next = pending;
-      view.reload = reloadT >= 0 ? reloadT / def.reload : -1; view.ads = P.ads; view.charge = charge; view.heat = heat; view.ammo = s.ammo; view.magSize = def.magSize; view.overcharged = !!G.abilities?.overcharged;
+      view.reload = reloadT >= 0 ? reloadT / def.reload : -1; view.ads = P.ads; view.charge = charge; view.heat = heat; view.ammo = s.ammo; view.magSize = def.magSize; view.overcharged = !!G.abilities?.overcharged; view.shove = shoveT >= 0 ? shoveT / SHOVE.time : -1;
     };
 
     if (!G.viewmodel) { viewmodel.init(G); G.loop.add(viewmodel); }

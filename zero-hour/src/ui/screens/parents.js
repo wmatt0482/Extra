@@ -8,7 +8,7 @@ import { meter, columns } from '../charts.js';
 
 let unlocked = false;          // stays open until the page is reloaded
 
-const STATUS = { mastered: ['Mastered', 'check', 'good'], learning: ['On track', 'chevron', ''], practice: ['Needs practice', 'warning', 'warn'], new: ['Not started', '', 'none'] };
+const STATUS = { mastered: ['Mastered', 'check', 'good'], learning: ['Learning', 'chevron', ''], practice: ['Needs practice', 'warning', 'warn'], new: ['Not started', '', 'none'] };
 
 /** The last `n` calendar days ending today, joined with whatever day rows the engine reported. */
 function lastDays(days, n = 14) {

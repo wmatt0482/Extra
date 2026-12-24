@@ -83,3 +83,17 @@
   #boot::before, #boot .boot-logo { animation: none; }
   #boot #boot-bar { transition: none; }
 }
+
+/* phones and narrow windows; the keyboard-and-mouse note */
+@media (max-width: 760px) {
+  #boot .boot-inner { left: 1.8em; right: 1.8em; }
+  #boot::after { left: 1.8em; right: 1.8em; }
+  #boot .boot-logo { font-size: min(4.6em, 12vw); letter-spacing: .18em; }
+}
+#boot-error.note { color: var(--zh-text); display: grid; gap: 1em; justify-items: start; font-size: max(1em, 16px); line-height: 1.5; }
+#boot-error.note[hidden] { display: none; }
+#boot #boot-error.note { border-color: var(--zh-line); border-left-color: var(--zh-amber); }
+#boot #boot-error.note::before { content: "Before you start"; color: var(--zh-amber); }
+#boot-error.note p { margin: 0; }
+#boot-error.note a, #boot-error.note button { font: 600 max(.85em, 14px)/1 var(--zh-display); letter-spacing: .14em; text-transform: uppercase; padding: 1em 1.3em; border: 1px solid var(--zh-amber); background: none; color: var(--zh-text); text-decoration: none; cursor: pointer; }
+#boot-error.note a { background: var(--zh-amber); color: #14100a; }

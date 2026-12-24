@@ -87,13 +87,14 @@ export default {
         setTimeout(() => { Promise.resolve(G.input.lock()).then(() => { if (isLocked()) finish(true); }); }, wait);
       });
     }
+    let gaveUp = false;                    // the last request for the mouse timed out; it may still be granted late
     /** Close every menu and return to gameplay, if the mouse can be captured; otherwise land on the pause screen. */
     async function resume() {
       if (resuming || !G.session.active) return false;
       resuming = true;
       top()?.inst.setHint?.('Capturing the mouse');
       const ok = await acquireLock();
-      resuming = false;
+      resuming = false; gaveUp = !ok;
       if (!G.session.active) return false;
       if (!ok) {
         if (top()?.id !== 'pause') { clear(); pushScreen('pause', { hint: true }); } else top().inst.setHint?.('Click Resume or press Enter to capture the mouse');
@@ -206,7 +207,7 @@ export default {
           starting = false;
           root.classList.remove('leaving');
           requestAnimationFrame(() => { fade.classList.remove('on'); setTimeout(() => { fade.style.transitionDuration = ''; }, 500); });
-          locking.then((ok) => { if (!ok && G.state.mode === 'play' && !G.dev) pushScreen('pause', { hint: true }); });
+          locking.then((ok) => { gaveUp = !ok; if (!ok && G.state.mode === 'play' && !G.dev) pushScreen('pause', { hint: true }); });
         }, 420);
       },
       /** Leave the game for the title screen. */
@@ -224,12 +225,19 @@ export default {
     G.bus.on('session:start', (opts) => { titleCam.stop(); if (top()?.id === 'title') clear(); if (opts?.newGame) data.radioLog.length = 0; });
     G.bus.on('radio', (p) => { if (p?.text && p.id !== 'resident') data.pushRadio(p.who, p.text, data.activeMission(G)?.clock); });
     G.bus.on('input:lock', ({ locked, error }) => {
-      if (locked) { wasLocked = true; return; }
+      if (locked) {
+        wasLocked = true;
+        // the browser handed the mouse over after we had given up waiting: carry on instead of sitting on a menu without a pointer
+        if (gaveUp && !resuming && !starting && !dialog && G.state.mode === 'paused' && top()?.id === 'pause') { gaveUp = false; ui.resume(); }
+        return;
+      }
       if (wasLocked) lastUnlock = performance.now();
       // Esc (or the browser) released the mouse mid-game: that is the pause key
       if (G.state.mode === 'play' && !stack.length && !resuming && (wasLocked || (error && !G.dev))) pushScreen('pause');
       wasLocked = false;
     });
+    // closing the tab in the middle of play (Ctrl + W, a stray click) asks first; saves are written on the way out
+    addEventListener('beforeunload', (e) => { if (G.session.active && !G.dev && !params.has('vlock')) { G.save.flush?.(); e.preventDefault(); e.returnValue = ''; } });
     document.addEventListener('visibilitychange', () => { if (document.hidden && G.state.mode === 'play' && !stack.length && !G.dev) pushScreen('pause'); });
     G.bus.on('input:action', ({ action }) => {
       if (action === 'pause') {

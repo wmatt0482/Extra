@@ -6,6 +6,7 @@ import { frame, hints, caps, row, toggle, slider, segmented, tabs, button, fill,
 import { GRADES, COMBAT, PREF_DEFAULTS, prefs, setPrefs } from '../data.js';
 import { resetBindings } from '../bindings.js';
 import { buildKeys } from './settings-keys.js';
+import { fullscreen } from '../fullscreen.js';
 
 const P = (v) => pct(v);
 const X = (v) => v.toFixed(2) + '\u00d7';
@@ -13,6 +14,7 @@ const T = { type: 'toggle' };
 /** [key, label, help, control spec]. Help text is shown in the side panel while the row has focus. */
 const TABS = [
   { id: 'graphics', label: 'Graphics', items: [
+    ['fullscreen', 'Fullscreen', 'Fills the whole screen with the game. Esc leaves fullscreen and pauses. It has to be switched on again on each visit, because browsers only allow it after a click.', { type: 'live', src: fullscreen }],
     ['quality', 'Quality preset', 'Auto starts from a guess about your graphics card, then watches the frame rate and adjusts to hold 60 frames a second. Texture detail follows the preset the next time the game loads.', { type: 'seg', options: [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] }],
     ['resolutionScale', 'Render resolution', 'Draws the world at a lower resolution and scales it up. The first thing to lower if the game stutters. Menus and the HUD stay sharp.', { type: 'range', min: 0.5, max: 1, step: 0.05, fmt: P }],
     ['fov', 'Field of view', 'How wide the camera sees. Higher shows more to the sides and makes movement feel faster.', { type: 'range', min: 60, max: 100, step: 1, fmt: (v) => v + '\u00b0' }],
@@ -58,11 +60,17 @@ const TABS = [
 function control(G, [key, label, , spec]) {
   const get = () => G.settings.get(key), set = (v) => G.settings.set(key, v);
   if (spec.type === 'toggle') return toggle(get, set, label);
+  if (spec.type === 'live') {                                  // the browser owns this one: follow it instead of a saved value
+    const b = toggle(() => spec.src.on, (v) => spec.src.set(v).then(() => b.sync()), label);
+    const off = spec.src.watch(() => { if (b.isConnected) b.sync(); else off(); });
+    return b;
+  }
   if (spec.type === 'range') return slider({ ...spec, get, set, label });
   return segmented({ ...spec, get, set, label });
 }
 function defaultText(G, [key, , , spec]) {
   const d = G.settings.defaults[key];
+  if (spec.type === 'live') return 'Off';
   if (spec.type === 'toggle') return d ? 'On' : 'Off';
   if (spec.type === 'range') return spec.fmt(d);
   return (spec.options.find(([v]) => v === d) || [0, String(d)])[1];
@@ -121,7 +129,7 @@ export default {
       synced = []; keys?.destroy(); keys = null;
       if (tab.profile) fill(pane, el('div', { class: 'zh-rows' }, gamePane()));
       else {
-        const rows = tab.items.filter(([key]) => key in G.settings.defaults).map((item) => {
+        const rows = tab.items.filter(([key, , , spec]) => (spec.type === 'live' ? spec.src.available : key in G.settings.defaults)).map((item) => {
           const ctl = control(G, item); synced.push(ctl);
           const r = row(item[1], ctl); r.dataset.help = item[2]; r.dataset.def = defaultText(G, item);
           return r;

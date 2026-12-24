@@ -61,7 +61,7 @@ export class Terminal {
       h('div', { class: 'zp-brand' }, h('span', { class: 'zp-brand-mark', 'aria-hidden': 'true' }), 'HELIX GRID'),
       h('div', { class: 'zp-head-sys' }, def.system),
       h('h1', { class: 'zp-title' }, title),
-      h('div', { class: 'zp-head-id' }, String(this.id).toUpperCase().slice(0, 18)),
+      h('div', { class: 'zp-head-id' }, 'UNIT ' + String(this.id).replace(/^[a-z]+\d*\./i, '').replace(/[._-]+/g, ' ').toUpperCase().slice(0, 18)),
       this.lamp, this.xBtn);
 
     const b = typeof model.briefing === 'string' ? { who: 'JUNO', text: model.briefing } : model.briefing || { who: 'JUNO', text: '' };

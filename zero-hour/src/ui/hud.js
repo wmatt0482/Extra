@@ -24,6 +24,8 @@ const PICKUP = { credits: ['credits', 'Credits'], ammo: ['ammo', 'Ammo'], medkit
 const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
 const scale = (node, v, axis = 'X') => { node.style.transform = `scale${axis}(${Math.max(0, Math.min(1, v)).toFixed(3)})`; };
 
+const SPENT = /^(Empty|Terminal restored)$/;      // nothing left to do there: no key, no hold bar
+
 export default {
   name: 'hud',
   always: true,
@@ -197,9 +199,9 @@ export default {
     bus.on('objective', (e) => { if (e && !e.done && !e.optional && !e.task) { obj.classList.remove('flash'); void obj.offsetWidth; obj.classList.add('flash'); } });
     bus.on('checkpoint:reboot', (e) => {
       S.reboot = true; root.classList.add('rebooting');
-      const fail = e?.kind && e.kind !== 'down';
-      downK.textContent = fail ? 'Objective failed' : 'System down';
-      downT.textContent = fail ? 'Rewinding' : 'Rebooting';
+      const back = e?.kind === 'held', fail = e?.kind && e.kind !== 'down';
+      downK.textContent = back ? 'Mission waiting' : fail ? 'Objective failed' : 'System down';
+      downT.textContent = back ? 'Returning' : fail ? 'Rewinding' : 'Rebooting';
       downP.textContent = fail ? (e.text || 'Back to the last checkpoint.') : 'Restoring from the last checkpoint.';
     });
     bus.on('player:down', () => { if (!G.checkpoints) { S.reboot = true; root.classList.add('rebooting'); downK.textContent = 'System down'; downT.textContent = 'Rebooting'; downP.textContent = ''; } });
@@ -269,9 +271,9 @@ export default {
         S.promptSig = sig; prompt.classList.toggle('on', !!t);
         if (t) {
           const k = t.key || G.input.label('interact') || 'E';
-          promptKey.textContent = k; promptKey.hidden = !!t.locked; promptIcon.hidden = !t.locked;
-          promptText.textContent = (t.hold > 0 && !t.locked ? 'Hold: ' : '') + (t.prompt || 'Use');
-          prompt.classList.toggle('locked', !!t.locked); hold.hidden = !(t.hold > 0) || !!t.locked; S.promptP = -1;
+          promptKey.textContent = k; promptKey.hidden = !!t.locked || SPENT.test(t.prompt); promptIcon.hidden = !t.locked;
+          promptText.textContent = (t.hold > 0 && !t.locked && !SPENT.test(t.prompt) ? 'Hold: ' : '') + (t.prompt || 'Use');
+          prompt.classList.toggle('locked', !!t.locked); hold.hidden = !(t.hold > 0) || !!t.locked || SPENT.test(t.prompt); S.promptP = -1;
         }
       }
       if (t && t.hold > 0) { const p = Math.round((t.progress || 0) * 100); if (p !== S.promptP) { S.promptP = p; scale(holdFill, p / 100); } }
@@ -287,7 +289,19 @@ export default {
     }
 
     // ---- ten times a second -----------------------------------------------------------------------------------------
+    /** Screen boxes of the corner panels [x0, y0, x1, y1], so that world markers can keep out of them. Measured twice a second. */
+    const panels = []; let panelT = 0;
+    function measure() {
+      let n = 0;
+      for (const node of [mini.root, obj, bl, br]) {
+        if (node.hidden) continue;
+        const r = node.getBoundingClientRect(); if (!(r.width > 4)) continue;
+        const b = panels[n] ||= [0, 0, 0, 0]; b[0] = r.left; b[1] = r.top; b[2] = r.right; b[3] = r.bottom; n++;
+      }
+      panels.length = n;
+    }
     function slow() {
+      if (--panelT <= 0) { panelT = 5; measure(); }
       // objective
       const o = G.missions?.objective || null;
       let sig = '';
@@ -321,7 +335,7 @@ export default {
       // zone name under the minimap
       const z = G.world?.zoneAt ? G.world.zoneAt(pose) : null, zn = z ? zoneName(G, z) : '', clock = G.missions?.clock || '';
       const zsig = zn + '|' + clock;
-      if (zsig !== S.zone) { S.zone = zsig; zone.replaceChildren(zn, clock ? el('small', { class: 'num' }, clock) : ''); }
+      if (zsig !== S.zone) { S.zone = zsig; zone.replaceChildren(el('span', null, zn), clock ? el('small', { class: 'num' }, clock) : ''); }
       // medkits, credits, cores, abilities
       const med = G.inventory?.count ? G.inventory.count('medkit') : G.inventory?.items?.medkit ?? -1;
       if (med !== S.med) { S.med = med; kitMed.hidden = med < 0; kitMed.querySelector('b').textContent = Math.max(0, med); kitMed.classList.toggle('none', med === 0); }
@@ -382,7 +396,7 @@ export default {
     this._late = () => {
       if (!S.visible || S.cine || S.reboot) return;
       // after the player has placed the camera for this frame
-      marks.update(pose);
+      marks.update(pose, panels);
       const b = marks.bearings;
       for (let i = 0; i < b.n && i < compass.max; i++) compass.pip(i, b.rel[i], b.kind[i]);
       compass.trim(Math.min(b.n, compass.max));

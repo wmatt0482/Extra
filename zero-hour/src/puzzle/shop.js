@@ -58,6 +58,9 @@ export default {
     const patchNeeded = () => { const p = G.player; return !p || p.health < p.maxHealth || p.shield < p.maxShield; };
     const stockKey = (it) => `${it.id}@${chapter()}`;
 
+    /** Would this part of a pack do anything for the player right now? */
+    const useful = (g) => (g.item ? itemSpace(g.item) > 0 : g.ammo ? hasWeapon(g.ammo) && ammoRoom(g.ammo) > 0 : patchNeeded());
+
     /** Why an item cannot be bought right now, or 'ok'. */
     function stateOf(it, n = 1) {
       if (it.kind === 'weapon' && hasWeapon(it.weapon)) return 'owned';
@@ -71,7 +74,7 @@ export default {
       if (it.kind === 'pack') {
         if ((slice().stock[stockKey(it)] || 0) >= (it.stock || 1)) return 'gone';
         if (it.needsAny && !it.needsAny.some(hasWeapon)) return 'need';
-        return 'ok';
+        return it.gives.some((g) => (g.item || g.ammo) && useful(g)) ? 'ok' : 'full';
       }
       return 'ok';
     }

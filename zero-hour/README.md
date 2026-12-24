@@ -32,7 +32,7 @@ Progress is saved in the browser's local storage.
 | --- | --- |
 | Move | W A S D or the arrow keys |
 | Look, fire, aim | Mouse, left button, right button |
-| Jump, sprint, crouch | Space, Shift, C or left Ctrl |
+| Jump, sprint, crouch | Space, Shift, C |
 | Reload, interact | R, E |
 | LINK wrist computer | Q |
 | Abilities: overcharge, shield, focus, nova | Z, X, V, G |

@@ -27,7 +27,7 @@ function south(kit) {
   kit.prop('cardboard_box_01', { pos: [AX1 - 0.45, L, 24.5], rotY: 12 }); kit.prop('cardboard_box_01', { pos: [AX1 - 0.42, L, 23.8], rotY: 70 }); kit.prop('pallet_01', { pos: [AX1 - 0.3, L, 22.7], rotY: 90, collide: false });
   wallUnit(kit, [AX1, L + 3.1, 26.2], 'w'); kit.pipe({ path: [[AX1 - 0.07, L + 2.7, 30.4], [AX1 - 0.07, L + 2.7, 17.2]], radius: 0.05, collide: false });
   kit.sign({ text: 'GOLDEN KOI\nKITCHEN DOOR', style: 'plate', pos: [AX1 - 0.04, L + 2.45, 20.4], facing: 'w', height: 0.3, width: 0.75 });
-  kit.box({ size: [0.05, 2.15, 1.0], pos: [AX1 - 0.03, L, 20.4], mat: { name: 'metal_painted', color: '#4a2622' } }); kit.box({ size: [0.5, 0.14, 1.3], pos: [AX1 - 0.25, L, 20.4], mat: 'concrete' });
+  kit.box({ size: [0.5, 0.14, 1.3], pos: [AX1 - 0.25, L, 20.4], mat: 'concrete' });
   lantern(kit, [AX1 - 0.3, L + 0.14, 20.95], { intensity: 7, range: 5.5, pool: 1.7 });
   // lamps (out until the power is back) and the one red light that shows the way
   wallLamp(kit, AX0 + 0.07, 3.3, 28.0, 'e'); wallLamp(kit, AX1 - 0.07, 3.3, 22.0, 'w'); wallLamp(kit, AX0 + 0.07, 3.3, 16.4, 'e');

@@ -203,7 +203,7 @@ class BloomPass extends Pass {
 const GRADE_FRAG = /* glsl */`
 uniform sampler2D tScene; uniform sampler2D tBloom;
 uniform float uExposure, uBloom, uContrast, uSaturation, uLift, uVignette, uDamage, uSlowmo, uGrain, uTime, uCa, uGrainScale;
-uniform vec3 uTint, uShadowTint, uHighlightTint; uniform vec2 uLook; uniform vec4 uFlash; uniform float uAspect;
+uniform vec3 uTint, uShadowTint, uHighlightTint; uniform vec2 uLook; uniform vec4 uFlash; uniform float uAspect; uniform vec2 uMotion;
 varying vec2 vUv;
 float hash12( vec2 p ) { vec3 p3 = fract( vec3( p.xyx ) * 0.1031 ); p3 += dot( p3, p3.yzx + 33.33 ); return fract( ( p3.x + p3.y ) * p3.z ); }
 const mat3 R2020 = mat3( vec3( 0.6274, 0.0691, 0.0164 ), vec3( 0.3293, 0.9195, 0.0880 ), vec3( 0.0433, 0.0113, 0.8956 ) );
@@ -242,6 +242,13 @@ void main() {
   #else
     col = texture2D( tScene, vUv ).rgb;
   #endif
+  // motion blur along the turn of the view; it leaves the weapon in the lower right of the frame sharp
+  if ( abs( uMotion.x ) + abs( uMotion.y ) > 0.0004 ) {
+    vec2 step1 = uMotion * smoothstep( 0.12, 0.5, length( ( vUv - vec2( 0.7, 0.08 ) ) * vec2( 1.0, 0.85 ) ) ) / 8.0;
+    vec3 sum = col; float jit = hash12( gl_FragCoord.xy ) - 0.5;
+    for ( int i = 1; i <= 4; i ++ ) { vec2 d = step1 * ( float( i ) + jit * 0.8 ); sum += min( texture2D( tScene, vUv + d ).rgb, vec3( 64.0 ) ) + min( texture2D( tScene, vUv - d ).rgb, vec3( 64.0 ) ); }
+    col = sum / 9.0;
+  }
   col = min( max( col, 0.0 ), vec3( 4096.0 ) );
   #ifdef USE_BLOOM
     col += texture2D( tBloom, vUv ).rgb * uBloom / max( uExposure, 1e-3 );
@@ -289,7 +296,7 @@ class GradePass extends Pass {
         tScene: { value: null }, tBloom: { value: null },
         uExposure: { value: 1 }, uBloom: { value: 0.1 }, uContrast: { value: 1 }, uSaturation: { value: 1 }, uLift: { value: 0 },
         uVignette: { value: 0.25 }, uDamage: { value: 0 }, uSlowmo: { value: 0 }, uGrain: { value: 0.03 }, uTime: { value: 0 }, uCa: { value: 0 },
-        uGrainScale: { value: 1 }, uAspect: { value: 1.78 },
+        uGrainScale: { value: 1 }, uAspect: { value: 1.78 }, uMotion: { value: new THREE.Vector2() },
         uTint: { value: new THREE.Vector3(1, 1, 1) }, uShadowTint: { value: new THREE.Vector3() }, uHighlightTint: { value: new THREE.Vector3() },
         uLook: { value: new THREE.Vector2(1.2, 1.2) }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) },
       },

@@ -1,7 +1,7 @@
 /* ZERO HOUR in-game HUD (stream UI). Built by src/ui/hud.js inside #ui. One unit drives every size: 16px at
    1080p, scaled by the hudScale setting, so the same layout reads from 1280x720 to 4K. Amber is the player's
    tech, cyan the shield, red only hostile machines and damage. Nothing here takes pointer input. */
-:root { --zh-u: clamp(14px, min(1.4815vh, 0.8333vw), 34px); --zh-hud-scale: 1; --zh-faint: #5d6874; --zh-line-2: #3b4652; --zh-ease: cubic-bezier(.2, .7, .2, 1); }
+:root { --zh-u: clamp(12px, min(1.4815vh, 0.8333vw), 34px); --zh-hud-scale: 1; --zh-faint: #5d6874; --zh-line-2: #3b4652; --zh-ease: cubic-bezier(.2, .7, .2, 1); }
 
 #ui > .zh-hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; font-size: calc(var(--zh-u) * var(--zh-hud-scale)); font-family: var(--zh-body); color: var(--zh-text); line-height: 1.3;
   opacity: 1; transition: opacity .35s ease; user-select: none; -webkit-user-select: none; contain: strict; }
@@ -20,7 +20,11 @@
 .zh-hud .zh-hud-game::before { content: ""; position: absolute; inset: 0; background:
   radial-gradient(ellipse 34em 17em at 0% 100%, rgba(6, 9, 13, .6), transparent 72%), radial-gradient(ellipse 26em 14em at 100% 100%, rgba(6, 9, 13, .58), transparent 72%),
   radial-gradient(ellipse 36em 24em at 0% 0%, rgba(6, 9, 13, .55), transparent 72%); }
-.zh-hud.wrist .zh-hud-cross, .zh-hud.wrist .zh-hud-prompt, .zh-hud.wrist .zh-hud-link { opacity: 0; }
+.zh-hud.wrist .zh-hud-cross, .zh-hud.wrist .zh-hud-prompt, .zh-hud.wrist .zh-hud-link, .zh-hud.wrist .zh-hud-marks { opacity: 0; }
+.zh-hud .zh-hud-obj { transition: opacity .2s ease; }
+.zh-hud.wrist .zh-hud-obj { opacity: 0; }
+:root.zh-large .zh-hud .zh-hud-bl { transition: opacity .2s ease; }
+:root.zh-large .zh-hud.wrist .zh-hud-bl, :root.zh-large .zh-hud.wrist .zh-hud-boss { opacity: 0; }   /* the large LINK panel sits there */
 
 /* ---------- crosshair --------------------------------------------------------------------------------- */
 .zh-hud-cross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --gap: 6px; transition: opacity .15s ease; }
@@ -80,6 +84,7 @@
 .zh-hud-mini::before { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .zh-hud-mini::after { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
 .zh-hud-zone { position: absolute; left: 0; right: 0; bottom: 0; padding: .5em .6em .45em; display: flex; justify-content: space-between; gap: .6em; background: rgba(10, 13, 17, .78); white-space: nowrap; overflow: hidden; color: #fff; font-size: .625em !important; }
 .zh-hud-zone:empty { display: none; }
+.zh-hud-zone span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .zh-hud-zone small { flex: none; }
 .zh-hud-zone small { color: var(--zh-amber); font-size: 1em; }
 .zh-hud-obj { display: grid; gap: .4em; padding: .6em 2.4em .65em .9em; background: linear-gradient(90deg, rgba(10, 13, 17, .62), rgba(10, 13, 17, .4) 60%, transparent); border-left: 2px solid var(--zh-amber); max-width: 23em; transition: opacity .3s ease; }
 .zh-hud-obj .hd { color: var(--zh-amber); display: flex; gap: .9em; }
@@ -168,6 +173,7 @@
 .zh-hud-subs.on { opacity: 1; }
 .zh-hud-subs p { margin: 0; padding: .5em 1em .55em; background: rgba(10, 13, 17, .68); font: 500 1.125em/1.4 var(--zh-body); color: #fff; text-align: center; text-wrap: balance; }
 .zh-hud-subs b { font: 600 .78em/1 var(--zh-display); letter-spacing: .2em; margin-right: .8em; color: var(--zh-amber); white-space: nowrap; }
+.zh-hud.wrist .zh-hud-subs { bottom: 2em; }                            /* below the LINK screen */
 .zh-hud.cine .zh-hud-subs { bottom: 13.5%; width: min(46em, 70%); }
 
 /* ---------- world markers, damage arcs ------------------------------------------------------------------- */
@@ -247,4 +253,5 @@
   .zh-hud *, .zh-hud *::before, .zh-hud *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
   .zh-hud-feed div { animation: none; }
 }
+@media (max-height: 640px) { .zh-hud-obj li.opt { display: none; } }      /* small windows: optional goals are in the journal */
 @media (max-aspect-ratio: 4/3) { .zh-hud-top { width: 20em; } .zh-hud-compass { width: 18em; } .zh-hud-boss { width: 20em; } }

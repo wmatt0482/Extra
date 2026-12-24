@@ -236,7 +236,7 @@ function stairwells(kit, G, U) {
 function sealedEnds(kit) {
   // north: one fence line under the Skyway, with barriers and a parked rig across each street
   kit.fence({ path: [[-142, N - 0.8], [142, N - 0.8]], height: 3.2, type: 'chainlink', barbed: true, y: 0 });
-  kit.collider({ size: [290, 16, 0.6], pos: [0, 0, N - 1.1] });
+  kit.collider({ size: [290, 16, 1.2], pos: [0, 0, N - 0.5] });            // reaches over the last 10 cm of road: behind it there is no ground
   for (const [cx, half] of [[0, WIDE], [-118, NARROW], [118, NARROW]]) {
     kit.fence({ path: [[cx - half - 0.2, N + 1.6], [cx + half + 0.2, N + 1.6]], type: 'jersey', stripe: true, y: 0 });
     kit.sign({ text: 'ROAD CLOSED', pos: [cx, 1.5, N + 1.2], facing: 's', style: 'danger', width: 2.2, height: 0.7, backing: true });

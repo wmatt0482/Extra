@@ -47,6 +47,7 @@ export default {
     const resizers = new Set();
     const fx = { trauma: 0, damage: 0, damageT: 0, slowmo: 0, slowmoT: 0, vignette: 0, flashA: 0, flashT: 0, flashDur: 0.2, exposureMul: 1 };
     const flashCol = new THREE.Color(1, 1, 1), tmpCol = new THREE.Color(), tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler();
+    const look = { y: 0, p: 0, on: false };      // where the camera looked last frame (motion blur)
     const saved = { p: new THREE.Vector3(), rx: 0, ry: 0, rz: 0 };
     const st = { fps: 60, ms: 16.7, calls: 0, tris: 0, meanCalls: 0, n: 0, c: [0, 0, 0, 0, 0, 0], t: [0, 0, 0, 0, 0, 0], frame: 0 };
     let lost = false, P = PRESETS.medium, dyn = 1, pixelRatio = 1, lastW = 0, lastH = 0, lastScale = 0, lastPR = 0, appliedName = '';
@@ -123,6 +124,15 @@ export default {
         const ca = fx.damage * 0.012 + fx.slowmo * 0.007;
         if ((ca > 0.0005) !== post.grade.caOn) { post.grade.caOn = ca > 0.0005; post.grade.features({ bloom: post.bloom.enabled, ca: post.grade.caOn, aces: params.has('aces') }); }
         u.uCa.value = ca;
+        // motion blur: how far the view turned per 60th of a second, as a part of the picture (a 180 degree shutter)
+        camera.getWorldDirection(tmpV);
+        const yw = Math.atan2(-tmpV.x, -tmpV.z), pt = Math.asin(clamp(tmpV.y, -1, 1));
+        if (S.get('motionBlur') && look.on && dt > 0 && G.state.mode === 'play') {
+          let dy = yw - look.y; if (dy > Math.PI) dy -= Math.PI * 2; else if (dy < -Math.PI) dy += Math.PI * 2;
+          const f = 0.5 / 60 / dt, vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+          if (Math.abs(dy) < 0.8) u.uMotion.value.set(clamp((dy * f) / hf, -0.045, 0.045), clamp((-(pt - look.p) * f) / vf, -0.045, 0.045)); else u.uMotion.value.set(0, 0);
+        } else u.uMotion.value.set(0, 0);
+        look.y = yw; look.p = pt; look.on = true;
       } else renderer.toneMappingExposure = c.exposure * 0.9;
 
       // camera shake: applied for the draw only, then put back exactly

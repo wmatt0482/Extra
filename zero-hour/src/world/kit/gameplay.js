@@ -129,6 +129,25 @@ export function installGameplay(kit, core) {
   };
 
   // ---- terminals, caches, logs, shops ------------------------------------------------------------------
+  /** Dark ink over a terminal's lit panel, so it reads as an interface in amber as well as in green. c = centre, rt / up = unit axes. */
+  function screenArt(label, c, rt, up, w, h) {
+    const pw = 224, ph = Math.round((pw * h) / w), rect = core.own.signRect(pw, ph, (x, X, Y, W, H) => {
+      const u = W / 100, ink = 'rgba(5, 9, 12, 0.94)', r = core.rng('scr' + label), row = H - 40 * u > 22 * u ? 5 : 3;
+      x.clearRect(X, Y, W, H); x.fillStyle = ink; x.textBaseline = 'middle';
+      x.fillRect(X + 4 * u, Y + 4 * u, W - 8 * u, 10 * u);
+      x.globalCompositeOperation = 'destination-out'; x.font = `700 ${6.4 * u}px "Arial Narrow", Arial, sans-serif`; x.textAlign = 'left'; x.fillText('HELIX  LOCAL CONTROL', X + 7 * u, Y + 9.4 * u); x.globalCompositeOperation = 'source-over';
+      let fs = 11 * u; x.font = `700 ${fs}px "Arial Narrow", Arial, sans-serif`; const tw = x.measureText(label).width; if (tw > W - 10 * u) { fs *= (W - 10 * u) / tw; x.font = `700 ${fs}px "Arial Narrow", Arial, sans-serif`; }
+      x.fillText(label, X + 5 * u, Y + 22 * u);
+      for (let i = 0; i < row; i++) {                       // readings: a caption, a track and its level
+        const y = Y + (31 + i * 6.2) * u, k = 0.25 + r() * 0.6;
+        x.fillRect(X + 5 * u, y, (7 + r() * 9) * u, 2.4 * u); x.strokeStyle = ink; x.lineWidth = 0.6 * u; x.strokeRect(X + 24 * u, y - 0.4 * u, 42 * u, 3.2 * u); x.fillRect(X + 24 * u, y - 0.4 * u, 42 * u * k, 3.2 * u);
+      }
+      const gx = X + 71 * u, gy = Y + 30 * u, gh = row * 6.2 * u - 2 * u;       // a small load chart
+      for (let i = 0; i < 8; i++) { const b = gh * (0.25 + 0.7 * r()); x.fillRect(gx + i * 3 * u, gy + gh - b, 2 * u, b); }
+      x.fillRect(X + 4 * u, Y + H - 6 * u, W - 8 * u, 0.7 * u);
+    }, `screen|${label}|${ph}`), at = (i, j) => [c[0] + rt[0] * w * i + up[0] * h * j, c[1] + rt[1] * w * i + up[1] * h * j, c[2] + rt[2] * w * i + up[2] * h * j];
+    core.flags({ shadow: false }, () => core.quad(core.own.signMat(rect.page, null), at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5), { uv: rect.uv }));
+  }
   /**
    * Puzzle terminal. pos = floor point (pedestal) or the screen centre on the wall (mount:'wall').
    * puzzle: { type, ...params } is passed to G.puzzles.open with this id; solved state is flag terminal.<id>.
@@ -142,11 +161,13 @@ export function installGameplay(kit, core) {
       screen = core.indicator([0, 0.02, -0.006], [0.56, 0.38, 0.012], 0, COL.amber, 1.8); at = core.V3([0, 0, -0.1]); core.colBox(0, 0, 0.06, 0.7, 0.55, 0.14, 0, 'metal');
     } else {
       core.box(body, 0, 0.5, 0.05, 0.5, 1.0, 0.34, 0, F.NOBOTTOM); core.box(M('hazard_stripes'), 0, 0.06, -0.125, 0.5, 0.12, 0.008, 0, F.NZ, 0.4);
-      kit._strut(body, [0, 1.02, 0.18], [0, 1.22, -0.12], 0.62, 0.07); core.colBox(0, 0.6, 0.04, 0.62, 1.2, 0.4, 0, 'metal');
+      kit._strut(body, [0, 1.02, -0.12], [0, 1.22, 0.18], 0.62, 0.07); core.colBox(0, 0.6, 0.04, 0.62, 1.2, 0.4, 0, 'metal');
       const m = core.matrix().multiply(new THREE.Matrix4().compose(new THREE.Vector3(0, 1.165, 0.025), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.588, 0, 0)), new THREE.Vector3(0.52, 0.012, 0.27)));
       reg.indicators.push({ m, hex: COL.amber, k: 1.8 }); screen = reg.indicators.length - 1; at = core.V3([0, 1.15, 0]);
       for (let i = 0; i < 3; i++) core.box(M(DARK), -0.16 + i * 0.16, 0.75, -0.123, 0.1, 0.02, 0.006, 0, F.NZ);
     }
+    const art = String(o.label || 'TERMINAL').toUpperCase();
+    if (wall) screenArt(art, [0, 0.02, -0.0145], [-1, 0, 0], [0, 1, 0], 0.54, 0.36); else screenArt(art, [0, 1.1725, 0.0205], [-1, 0, 0], [0, 0.5547, 0.832], 0.5, 0.25);
     if (o.label) kit.sign({ text: o.label, pos: wall ? [0, 0.42, -0.002] : [0, 0.45, -0.125], facing: 0, style: 'plate', height: 0.1, width: 0.44 });
     kit.light?.({ kind: 'screen', pos: wall ? [0, 0, -0.3] : [0, 1.3, -0.25], always: true, fixture: false, color: COL.amber });
     core.pop();
@@ -212,7 +233,7 @@ export function installGameplay(kit, core) {
    * contains the player wins. ambience: street | interior | hall | underground | rooftop | waterfront | industrial.
    */
   kit.zone = (name, rect, o = {}) => {
-    const b = aabb([[rect[0], o.y0 ?? -1, rect[1]], [rect[2], o.y1 ?? 60, rect[3]], [rect[0], 0, rect[3]], [rect[2], 0, rect[1]]]);
+    const b = aabb([[rect[0], o.y0 ?? -1, rect[1]], [rect[2], o.y1 ?? 60, rect[3]], [rect[0], o.y0 ?? -1, rect[3]], [rect[2], o.y0 ?? -1, rect[1]]]);
     const z = { name, id: name, box: b, rect: [b.min.x, b.min.z, b.max.x, b.max.z], y0: b.min.y, y1: b.max.y, ambience: o.ambience || 'street', label: o.label || null, sector: core.sector,
       area: (b.max.x - b.min.x) * (b.max.z - b.min.z) * (b.max.y - b.min.y > 20 ? 4 : 1), power: o.power || core.zoneDefault(), interior: o.interior ?? (/interior|hall|underground/.test(o.ambience || '') ? 1 : 0) };
     reg.zones.push(z); if (z.label && o.mapLabel !== false) reg.map.labels.push({ text: z.label, x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, kind: o.labelKind || 'area' });

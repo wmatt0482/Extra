@@ -15,9 +15,11 @@ export default {
 
     async function start(m) {
       if (m.state === 'locked') return;
+      if (m.held) { ui.startSession({ mission: m.id }); return; }              // it was set aside: pick it up at its checkpoint
       if (m.state === 'active') { ui.startSession({ continue: true }); return; }
       if (G.session.active || (hasProgress(G) && m.state === 'done')) {
-        const ok = await ui.confirm(m.state === 'done' ? `Replay "${m.title}" from its start? Your campaign progress is kept.` : `Start "${m.title}" from the beginning?`, { title: 'Start mission', yes: 'Start' });
+        const cur = all.find((x) => x.state === 'active' && x.id !== m.id), kept = cur ? `"${cur.title}" waits at its last checkpoint, and you go back to it afterwards.` : m.state === 'done' ? 'Your campaign progress is kept.' : '';
+        const ok = await ui.confirm(`${m.state === 'done' ? 'Replay' : 'Start'} "${m.title}" from its start?${kept ? ' ' + kept : ''}`, { title: 'Start mission', yes: 'Start' });
         if (!ok) return;
       }
       ui.startSession({ mission: m.id });
