@@ -97,22 +97,12 @@ export function buildPlay(ctx) {
 
   // ---- what cannot be seen is not drawn ------------------------------------------------------------------------
   // Inside the tunnels (the stair shafts excepted) there is no line of sight to the surface, yet every building in the
-  // view direction would still be submitted. Meshes wholly above the pavement go onto no camera layer until the
-  // camera is back in a shaft; `visible` stays the kit's own business.
-  let above = null, hidden = false; const shafts = new Set(['ug.u1', 'ug.u2', 'ug.u3']);
-  const collect = () => {
-    above = [];
-    for (const m of core.root.children) {
-      if (!m.isMesh) continue;
-      if (m.isInstancedMesh ? !m.boundingBox : !m.geometry.boundingBox) (m.isInstancedMesh ? m : m.geometry).computeBoundingBox();
-      if (m.name !== 'kit:indicators' && (m.isInstancedMesh ? m : m.geometry).boundingBox.min.y + m.position.y > -0.75) above.push([m, m.layers.mask]);
-    }
-  };
+  // view direction would still be submitted. The kit's culler drops what stands above the pavement until the camera
+  // is back in a shaft.
+  const shafts = new Set(['ug.u1', 'ug.u2', 'ug.u3']);
   kit.onUpdate(() => {
-    const cam = G.camera.position, z = cam.y < -1.6 ? G.world.zoneAt(cam) : null, hide = !!z && z.name.startsWith('ug.') && !shafts.has(z.name);
-    if (hide === hidden) return;
-    if (!above) collect();
-    hidden = hide; for (const [m, mask] of above) m.layers.mask = hide ? 0 : mask;
+    const cam = G.camera.position, z = cam.y < -1.6 ? G.world.zoneAt(cam) : null;
+    core.cull?.setBelow(!!z && z.name.startsWith('ug.') && !shafts.has(z.name));
   });
   void control;
 }

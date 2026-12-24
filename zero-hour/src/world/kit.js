@@ -11,6 +11,7 @@ import { installDetail, LIGHT_KINDS, EMITTER_KINDS } from './kit/detail.js';
 import { installGameplay } from './kit/gameplay.js';
 import { installStreet, SIGNAL } from './kit/street.js';
 import { createFx } from './kit/fx.js';
+import { createCuller } from './kit/cull.js';
 
 const DETAIL_RANGE = { low: 45, medium: 65, high: 90, ultra: 130 };
 const _cam = new THREE.Vector3(), _fwd = new THREE.Vector3(), _to = new THREE.Vector3();
@@ -26,6 +27,7 @@ export function createKit(G) {
   };
   installSolids(kit, core); installBuildings(kit, core); installProps(kit, core); installDetail(kit, core); installGameplay(kit, core); installStreet(kit, core);
   const fx = createFx(core); kit.fx = fx;
+  const cull = kit.cull = createCuller(core, G);
   core.reg.powerZones = POWER_ZONES;
 
   // ---- frames and helpers for builders ---------------------------------------------------------------
@@ -69,6 +71,7 @@ export function createKit(G) {
     fx.build();
     for (const def of core.reg.interact) { if (def.auto) continue; if (G.interact?.add) def.handle = G.interact.add(def); else usePoll = true; }
     core.root.updateMatrixWorld(true);
+    if (!new URLSearchParams(location.search).has('nocull')) cull.build();      // dev: ?nocull draws everything in the frustum
     core.root.traverse((o) => { if (o.isMesh && o.userData.detail) detailMeshes.push(o); });
     (G.scene || G.gfx?.scene)?.add(core.root);
     core.syncFlags(true);
@@ -95,6 +98,7 @@ export function createKit(G) {
     core.updateDoors(dt, pp); core.updateCaches(dt);
     fx.update(dt, cam ? _cam : null);
     for (const fn of core.reg.updaters) fn(dt, G);
+    cull.update(dt);
     detailT -= dt;
     if (detailT <= 0 && cam) {
       detailT = 0.3; const range = DETAIL_RANGE[G.gfx?.quality] || DETAIL_RANGE.high;

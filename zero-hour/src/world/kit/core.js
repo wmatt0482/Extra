@@ -63,14 +63,15 @@ export function createCore(G) {
     if (M) { const e = M.elements; wx = e[0] * x + e[8] * z + e[12]; wz = e[2] * x + e[10] * z + e[14]; }
     const cx = Math.floor(wx / CHUNK), cz = Math.floor(wz / CHUNK);
     const fl = (state.shadow && !mr.noShadow ? 1 : 0) | (state.detail || mr.detail ? 2 : 0);
-    const map = cap || buckets, key = cap ? mr.id + '|' + fl : mr.id + '|' + cx + '|' + cz + '|' + fl + '|' + state.order;
-    _tint = mr.tint || null;
+    const map = cap || buckets, key = cap ? mr.id + '|' + fl : mr.id + '|' + cx + '|' + cz + '|' + fl + '|' + state.order + '|' + core.sector;
+    _tint = mr.tint || null; _rough = mr.rough ?? 1;
     let b = map.get(key);
-    if (!b) { b = { mr, cx, cz, fl, order: state.order, pos: [], nor: [], uv: [], col: mr.vertexColors ? [] : null, idx: [], n: 0 }; map.set(key, b); }
+    if (!b) { b = { mr, cx, cz, fl, order: state.order, sector: core.sector, pos: [], nor: [], uv: [], col: mr.vertexColors ? [] : null, idx: [], n: 0 }; map.set(key, b); }
     return b;
   }
   let _col = null;              // current vertex colour for vertex-coloured materials
   let _tint = null;             // tint of the material record being emitted (colour variants share one material)
+  let _rough = 1;               // its roughness factor (the fourth colour component; see kit/materials.js)
   const WHITE = [1, 1, 1];
   function vtx(b, x, y, z, nx, ny, nz, u, v) {
     if (M) {
@@ -81,7 +82,7 @@ export function createCore(G) {
       b.pos.push(px, py, pz); b.nor.push(qx, qy, qz);
     } else { b.pos.push(x, y, z); b.nor.push(nx, ny, nz); }
     b.uv.push(u, v);
-    if (b.col) { const c = _tint || _col || WHITE; b.col.push(c[0], c[1], c[2]); }
+    if (b.col) { const c = _tint || _col || WHITE; b.col.push(c[0], c[1], c[2], _rough); }
     return b.n++;
   }
   /** Set the vertex colour used by vertex-coloured materials (paint, emissive) for the next primitives. */
@@ -229,33 +230,96 @@ export function createCore(G) {
     let nv = 0, ni = 0; for (const b of list) { nv += b.n; ni += b.idx.length; }
     if (!ni) return null;
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
-    const b0 = list[0], colr = b0.col ? new Float32Array(nv * 3) : null, idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    const b0 = list[0], colr = b0.col ? new Float32Array(nv * 4) : null, idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
     let vo = 0, io = 0;
     for (const b of list) {
-      pos.set(b.pos, vo * 3); nor.set(b.nor, vo * 3); uv.set(b.uv, vo * 2); if (colr) colr.set(b.col, vo * 3);
+      pos.set(b.pos, vo * 3); nor.set(b.nor, vo * 3); uv.set(b.uv, vo * 2); if (colr) colr.set(b.col, vo * 4);
       const src = b.idx; for (let i = 0; i < src.length; i++) idx[io + i] = src[i] + vo;
       vo += b.n; io += src.length;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); if (colr) g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); if (colr) g.setAttribute('color', new THREE.BufferAttribute(colr, 4));
     g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingBox(); g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, b0.mr.mat);
     mesh.castShadow = !!(b0.fl & 1); mesh.receiveShadow = !b0.mr.noReceive; mesh.renderOrder = b0.order || b0.mr.order || 0;
     mesh.matrixAutoUpdate = false; mesh.name = 'kit:' + b0.mr.name;
     if (b0.fl & 2) mesh.userData.detail = true;
-    mesh.userData.tris = ni / 3;
+    mesh.userData.tris = ni / 3; mesh.userData.edge = longestEdge(g); if (b0.inside) mesh.userData.inside = true;
     return mesh;
+  }
+  /** A mesh that exists for the shadow map only: many materials' positions in one draw, nothing in the picture itself. */
+  function casterMesh({ side, list }) {
+    let nv = 0, ni = 0, vo = 0, io = 0; for (const b of list) { nv += b.n; ni += b.idx.length; }
+    const pos = new Float32Array(nv * 3), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    for (const b of list) { pos.set(b.pos, vo * 3); const s = b.idx; for (let i = 0; i < s.length; i++) idx[io + i] = s[i] + vo; vo += b.n; io += s.length; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingBox(); g.computeBoundingSphere();
+    const mat = (casterMats[side] ||= new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, shadowSide: side, name: 'kit:caster' }));
+    const mesh = new THREE.Mesh(g, mat); mesh.name = 'kit:caster'; mesh.castShadow = true; mesh.matrixAutoUpdate = false; mesh.userData.caster = true;
+    // three.js skips a draw whose range is negative; the shadow pass opens the range, the picture closes it again
+    mesh.onBeforeShadow = () => g.setDrawRange(0, Infinity); mesh.onBeforeRender = () => g.setDrawRange(1, -1);
+    return mesh;
+  }
+  const casterMats = {};
+  /** Indices of a bucket's triangles with an edge over 1.6 m. */
+  function largeTriangles(b) {
+    const p = b.pos, out = [], e = (i, j) => (p[i * 3] - p[j * 3]) ** 2 + (p[i * 3 + 1] - p[j * 3 + 1]) ** 2 + (p[i * 3 + 2] - p[j * 3 + 2]) ** 2;
+    for (let i = 0; i < b.idx.length; i += 3) { const a = b.idx[i], c = b.idx[i + 1], d = b.idx[i + 2]; if (Math.max(e(a, c), e(c, d), e(d, a)) > 2.56) out.push(a, c, d); }
+    return out;
+  }
+  /** Longest triangle edge in a geometry, metres: how far away its largest piece can still be seen. */
+  function longestEdge(g) {
+    const p = g.attributes.position.array, ix = g.index.array; let m = 0;
+    for (let i = 0; i < ix.length; i += 3) for (let k = 0; k < 2; k++) { const a = ix[i + k] * 3, b = ix[i + k + 1] * 3, d = (p[a] - p[b]) ** 2 + (p[a + 1] - p[b + 1]) ** 2 + (p[a + 2] - p[b + 2]) ** 2; if (d > m) m = d; }
+    return Math.sqrt(m);
+  }
+  /**
+   * Split a bucket into what lies inside a building (a zone with interior > 0) and the rest, so that rooms can be
+   * dropped at a distance while their shell stays. Whole primitives move: a triangle never splits.
+   */
+  function splitInside(b, rooms) {
+    const x0 = b.cx * CHUNK - 40, x1 = x0 + CHUNK + 80, z0 = b.cz * CHUNK - 40, z1 = z0 + CHUNK + 80, near = rooms.filter((r) => r.x0 < x1 && r.x1 > x0 && r.z0 < z1 && r.z1 > z0);
+    if (!near.length) return [b];
+    const inside = (i) => { const x = (b.pos[b.idx[i] * 3] + b.pos[b.idx[i + 1] * 3] + b.pos[b.idx[i + 2] * 3]) / 3, y = (b.pos[b.idx[i] * 3 + 1] + b.pos[b.idx[i + 1] * 3 + 1] + b.pos[b.idx[i + 2] * 3 + 1]) / 3, z = (b.pos[b.idx[i] * 3 + 2] + b.pos[b.idx[i + 1] * 3 + 2] + b.pos[b.idx[i + 2] * 3 + 2]) / 3;
+      for (const r of near) if (x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1 && y > r.y0 && y < r.y1) return true; return false; };
+    const out = [null, null], map = [new Int32Array(b.n).fill(-1), new Int32Array(b.n).fill(-1)];
+    for (let i = 0; i < b.idx.length; i += 3) {
+      const k = inside(i) ? 1 : 0, o = (out[k] ||= { ...b, inside: !!k, pos: [], nor: [], uv: [], col: b.col ? [] : null, idx: [], n: 0 });
+      for (let q = 0; q < 3; q++) {
+        const s = b.idx[i + q]; let t = map[k][s];
+        if (t < 0) { t = map[k][s] = o.n++; for (let c = 0; c < 3; c++) { o.pos.push(b.pos[s * 3 + c]); o.nor.push(b.nor[s * 3 + c]); } if (b.col) for (let c = 0; c < 4; c++) o.col.push(b.col[s * 4 + c]); o.uv.push(b.uv[s * 2], b.uv[s * 2 + 1]); }
+        o.idx.push(t);
+      }
+    }
+    return out.filter(Boolean);
   }
   /** Merge every bucket into meshes under core.root. Returns { meshes, triangles }. */
   core.finalizeMeshes = () => {
-    const groups = new Map();   // material + flags -> buckets
-    for (const b of buckets.values()) { if (!b.idx.length) continue; const k = b.mr.id + '|' + b.fl + '|' + b.order; let g = groups.get(k); if (!g) groups.set(k, (g = [])); g.push(b); }
+    const groups = new Map();   // material + flags (and, inside buildings, the sector) -> buckets
+    const casters = new Map();  // shadow side + 64 m cell -> buckets: the sun's shadow map needs positions only, so one mesh does for every material
+    const castInto = (b) => {
+      const m = b.mr.mat; if (m.transparent || m.alphaTest > 0 || m.alphaMap || m.displacementMap) return;
+      const side = m.shadowSide ?? (m.side === THREE.DoubleSide ? THREE.DoubleSide : m.side === THREE.BackSide ? THREE.FrontSide : THREE.BackSide), k = side + '|' + (b.cx >> 1) + '|' + (b.cz >> 1);
+      let c = casters.get(k); if (!c) casters.set(k, (c = { side, list: [] }));
+      if (!b.inside) { c.list.push(b); b.cast = true; return; }
+      const idx = largeTriangles(b); if (idx.length) c.list.push({ pos: b.pos, n: b.n, idx });      // indoors: walls, floors and ramps always; the culler lets furniture cast while the camera is in a room
+    };
+    const used = new Set(); for (const b of buckets.values()) used.add(b.mr.mat);
+    const twin = (mr) => (mr.twin && used.has(mr.twin.mat) ? mr.twin : null);
+    const rooms = core.reg.zones.filter((z) => z.interior > 0).map(({ box: r }) => ({ x0: r.min.x + 0.2, x1: r.max.x - 0.2, y0: r.min.y - 0.3, y1: r.max.y, z0: r.min.z + 0.2, z1: r.max.z - 0.2 }));
+    for (const whole of buckets.values()) {
+      if (!whole.idx.length) continue;
+      for (const b of whole.mr.global || !rooms.length ? [whole] : splitInside(whole, rooms)) {
+        const tw = !b.col && twin(b.mr); if (tw) { b.mr = tw; b.col = new Array(b.n * 4).fill(1); }      // a tinted version of this material exists: join it, in white
+        const k = b.mr.mat.uuid + '|' + (b.mr.noReceive ? 1 : 0) + '|' + b.fl + '|' + (b.order || b.mr.order || 0) + (!b.mr.global && b.inside ? '|' + b.sector : ''); let g = groups.get(k); if (!g) groups.set(k, (g = [])); g.push(b);
+        if (b.fl & 1) castInto(b);
+      }
+    }
     let meshes = 0, tris = 0;
     for (const list of groups.values()) {
       // bottom-up quadtree merge: sibling cells whose total stays small become one mesh
       let nodes = list.map((b) => ({ cx: b.cx, cz: b.cz, list: [b], tris: b.idx.length / 3, done: false }));
-      const detail = !!(list[0].fl & 2);
+      const detail = !!(list[0].fl & 2), cast = list.every((b) => b.cast);
       const limit = detail ? 5000 : MERGE_LIMIT;
       if (list[0].mr.global) nodes = [{ cx: 0, cz: 0, list, tris: 0, done: true }];
       for (let level = 1; level <= (detail ? 2 : 5); level++) {
@@ -269,13 +333,14 @@ export function createCore(G) {
         }
         nodes = next;
       }
-      // a material with very little geometry in the whole world is one mesh, always drawn (cheaper than four culled quadrants)
+      // a material with very little geometry in its sector is one mesh (cheaper than four culled quadrants)
       const total = nodes.reduce((a, n) => a + (n.tris || n.list.reduce((t, b) => t + b.idx.length / 3, 0)), 0);
       if (total <= SMALL_GROUP && nodes.length > 1) nodes = [{ list: nodes.flatMap((n) => n.list), whole: true }];
-      for (const n of nodes) { const m = toMesh(n.list); if (m) { if (n.whole) m.userData.detail = false; core.root.add(m); meshes++; tris += m.userData.tris; } }
+      for (const n of nodes) { const m = toMesh(n.list); if (m) { if (n.whole) m.userData.detail = false; if (cast) m.castShadow = false; core.root.add(m); meshes++; tris += m.userData.tris; } }
     }
+    for (const c of casters.values()) if (c.list.length) core.root.add(casterMesh(c));
     buckets.clear();
-    return { meshes, triangles: tris };
+    return { meshes, triangles: tris, casters: casters.size };
   };
 
   /**

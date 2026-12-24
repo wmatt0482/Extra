@@ -11,6 +11,12 @@ export function installMaterials(core) {
   let nextId = 1;
   const wrap = (mat, tile, surface, name, extra) => ({ id: nextId++, mat, tile: tile || 2, surface: surface || 'concrete', name, ...extra });
   const base = (name) => { let f = fallbacks.get(name); if (!f) { f = fallbackMaterial(name); fallbacks.set(name, f); disposables.push(f.mat); } return f; };
+  /** The fourth vertex colour component scales roughness, so one material serves matt and glossy paint alike. */
+  function vertexRoughness(m) {
+    const prev = m.onBeforeCompile, key = m.customProgramCacheKey?.() || '';
+    m.onBeforeCompile = (s, r) => { prev?.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\t#ifdef USE_COLOR_ALPHA\n\t\troughnessFactor = clamp( roughnessFactor * vColor.a, 0.03, 1.0 );\n\t#endif'); };
+    m.customProgramCacheKey = () => key + '.vr';
+  }
   const VAR_KEYS = ['color', 'emissive', 'emissiveIntensity', 'roughness', 'metalness', 'opacity'];
 
   /**
@@ -30,11 +36,11 @@ export function installMaterials(core) {
     // A colour on an opaque PBR material becomes a vertex tint on one shared material, so that fifty car and pole
     // colours do not become fifty draw calls. Pass noTint:true to force a separate material.
     if (opts && opts.color !== undefined && !opts.noTint && !name.startsWith('decal_')) {
-      const rest = { ...opts }; delete rest.color;
+      const rest = { ...opts }; delete rest.color; delete rest.roughness; delete rest.tile;      // roughness travels with the vertices too, tile with the UVs
       const skey = name + '#tint' + JSON.stringify(rest);
       let shared = cache.get(skey);
       if (shared === undefined) {
-        const v = {}; for (const k of VAR_KEYS) if (k !== 'color' && opts[k] !== undefined) v[k] = opts[k];
+        const v = {}; for (const k of VAR_KEYS) if (k !== 'color' && k !== 'roughness' && opts[k] !== undefined) v[k] = opts[k];
         let m, tile, surface;
         if (G.mats?.has?.(name)) { m = G.mats.variant(name, { ...v, kitTint: 1 }); tile = G.mats.tile?.(name); surface = G.mats.surface?.(name); }
         else {
@@ -42,12 +48,17 @@ export function installMaterials(core) {
           for (const k of ['emissiveIntensity', 'roughness', 'metalness']) if (v[k] !== undefined && k in m) m[k] = v[k];
         }
         if (m.isMeshStandardMaterial && !m.transparent && !m.alphaTest && v.opacity === undefined && v.emissive === undefined) {
-          m.vertexColors = true; m.needsUpdate = true;
+          m.vertexColors = true; vertexRoughness(m); m.needsUpdate = true;
           shared = wrap(m, rest.tile || tile, rest.surface || surface, name, { vertexColors: true });
         } else shared = null;
         cache.set(skey, shared);
       }
-      if (shared) { const c = new THREE.Color(opts.color); r = { ...shared, tint: [c.r, c.g, c.b] }; cache.set(key, r); return r; }
+      if (shared) {
+        const c = new THREE.Color(opts.color), q = opts.roughness; r = { ...shared, tint: [c.r, c.g, c.b], tile: opts.tile || shared.tile };
+        if (q !== undefined) r.rough = shared.mat.roughnessMap ? q : q / Math.max(0.02, shared.mat.roughness);
+        if (Object.keys(rest).length === 1) for (const o of cache.values()) if (o?.mat && !o.tint && o.name === name && o.plain) o.twin = shared;
+        cache.set(key, r); return r;
+      }
     }
     const vopts = {}; let hasVar = false;
     if (opts) for (const k of VAR_KEYS) if (opts[k] !== undefined) { vopts[k] = opts[k]; hasVar = true; }
@@ -68,6 +79,7 @@ export function installMaterials(core) {
     }
     r = wrap(mat, opts?.tile || tile, opts?.surface || surface, name, { noShadow: !!(mat.transparent && !mat.alphaTest), detail: name.startsWith('decal_') });
     if (name.startsWith('decal_')) { r.noShadow = true; r.order = 2; }
+    if (!hasVar && mat.isMeshStandardMaterial && !mat.transparent && !mat.alphaTest && !mat.emissiveMap) { r.plain = true; r.twin = cache.get(name + '#tint' + JSON.stringify({ name })) || null; }
     cache.set(key, r); return r;
   };
   /** Metres per texture repeat for a material spec. */
