@@ -92,7 +92,7 @@ export function installDetail(kit, core) {
       });
       if (st.worn) { x.globalCompositeOperation = 'destination-out'; const r = core.rng('w' + o.text); for (let i = 0; i < W * H / 60; i++) { x.fillStyle = `rgba(0,0,0,${r() * 0.9})`; x.fillRect(X + r() * W, Y + r() * H, 1 + r() * 3, 1 + r() * 2); } x.globalCompositeOperation = 'source-over'; }
       if (st.mono) { x.fillStyle = 'rgba(0,0,0,0.45)'; for (let i = 0; i < H; i += 3) x.fillRect(X, Y + i, W, 1); for (let i = 0; i < W; i += 3) x.fillRect(X + i, Y, 1, H); }
-    });
+    }, `${o.style}|${o.text}|${pw}x${ph}|${st.fg}|${st.bg}`);
     const mr = core.own.signMat(rect.page, zone), p = o.pos, yaw = yawOf(o.facing ?? 0) * DEG, lift = o.lift ?? 0.012;
     let n, rt, up;
     if (o.flat) { n = [0, 1, 0]; up = [-Math.sin(yaw), 0, -Math.cos(yaw)]; rt = [Math.cos(yaw), 0, -Math.sin(yaw)]; }

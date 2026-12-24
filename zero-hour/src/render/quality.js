@@ -8,6 +8,7 @@
 export const QUALITY_ORDER = ['low', 'medium', 'high', 'ultra'];
 
 /**
+ * texColor/texData: largest tiling texture in pixels, colour maps and normal / roughness maps (applies to textures loaded later).
  * maxPixelRatio caps devicePixelRatio for the canvas; renderScale multiplies the internal (3D) resolution.
  * msaa: samples on the HDR scene target. fxaa: post anti-aliasing after the grade.
  * ao: GTAO ('off' | 'half' | 'full' resolution). bloomMips: levels of the bloom pyramid.
@@ -18,25 +19,25 @@ export const PRESETS = {
     maxPixelRatio: 1, renderScale: 0.75, msaa: 0, fxaa: true, ao: 'off', aoSamples: 8, bloomMips: 4,
     shadowMap: 1024, shadowDist: 34, shadowEvery: 3, shadowSoft: false,
     points: 2, spots: 1, shadowSpots: 0, spotShadowMap: 512, viewLights: 1,
-    anisotropy: 2, stars: 700, skyBg: 2048, envSteps: 1,
+    texColor: 512, texData: 256, anisotropy: 2, stars: 700, skyBg: 2048, envSteps: 1,
   },
   medium: {
     maxPixelRatio: 1, renderScale: 1, msaa: 0, fxaa: true, ao: 'off', aoSamples: 8, bloomMips: 5,
     shadowMap: 2048, shadowDist: 46, shadowEvery: 2, shadowSoft: true,
     points: 3, spots: 2, shadowSpots: 0, spotShadowMap: 512, viewLights: 2,
-    anisotropy: 4, stars: 1200, skyBg: 4096, envSteps: 2,
+    texColor: 1024, texData: 512, anisotropy: 4, stars: 1200, skyBg: 4096, envSteps: 2,
   },
   high: {
     maxPixelRatio: 1.5, renderScale: 1, msaa: 4, fxaa: false, ao: 'half', aoSamples: 12, bloomMips: 6,
     shadowMap: 2048, shadowDist: 58, shadowEvery: 2, shadowSoft: true,
     points: 4, spots: 3, shadowSpots: 1, spotShadowMap: 1024, viewLights: 2,
-    anisotropy: 8, stars: 1800, skyBg: 4096, envSteps: 4,
+    texColor: 2048, texData: 2048, anisotropy: 8, stars: 1800, skyBg: 4096, envSteps: 4,
   },
   ultra: {
     maxPixelRatio: 2, renderScale: 1, msaa: 4, fxaa: true, ao: 'full', aoSamples: 16, bloomMips: 6,
     shadowMap: 4096, shadowDist: 72, shadowEvery: 1, shadowSoft: true,
     points: 6, spots: 4, shadowSpots: 2, spotShadowMap: 1024, viewLights: 2,
-    anisotropy: 16, stars: 2600, skyBg: 8192, envSteps: 6,
+    texColor: 4096, texData: 4096, anisotropy: 16, stars: 2600, skyBg: 8192, envSteps: 6,
   },
 };
 

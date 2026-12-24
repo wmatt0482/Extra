@@ -13,7 +13,7 @@ const T = { type: 'toggle' };
 /** [key, label, help, control spec]. Help text is shown in the side panel while the row has focus. */
 const TABS = [
   { id: 'graphics', label: 'Graphics', items: [
-    ['quality', 'Quality preset', 'Auto starts from a guess about your graphics card, then watches the frame rate and adjusts to hold 60 frames a second.', { type: 'seg', options: [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] }],
+    ['quality', 'Quality preset', 'Auto starts from a guess about your graphics card, then watches the frame rate and adjusts to hold 60 frames a second. Texture detail follows the preset the next time the game loads.', { type: 'seg', options: [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] }],
     ['resolutionScale', 'Render resolution', 'Draws the world at a lower resolution and scales it up. The first thing to lower if the game stutters. Menus and the HUD stay sharp.', { type: 'range', min: 0.5, max: 1, step: 0.05, fmt: P }],
     ['fov', 'Field of view', 'How wide the camera sees. Higher shows more to the sides and makes movement feel faster.', { type: 'range', min: 60, max: 100, step: 1, fmt: (v) => v + '\u00b0' }],
     ['shadows', 'Shadows', 'Shadows from the moon, street lights and muzzle flashes.', T],

@@ -70,6 +70,15 @@ Every third-party asset is CC0 or OFL and is listed with its source in `assets/a
 `assets/ATTRIBUTION.md` is the readable version. Textures, models and skies come from Poly Haven and ambientCG.
 Fonts come from Fontsource under the SIL Open Font License. All audio is synthesised by the code in `src/audio`.
 `node tools/assets/verify.mjs` checks that every file on disk has an attribution row and every row has a file.
+It needs four packages outside the project; point `ZH_ASSET_TOOLS` at the folder that holds them:
+
+```bash
+npm install --prefix /tmp/zh-asset-tools @gltf-transform/core @gltf-transform/extensions meshoptimizer sharp
+```
+
+```bash
+ZH_ASSET_TOOLS=/tmp/zh-asset-tools node tools/assets/verify.mjs
+```
 
 ## Testing
 

@@ -16,7 +16,7 @@ const out = {
     hdri: 'src: 1K Radiance .hdr (equirectangular, hot texels clamped). bg: tonemapped sRGB WebP. sunDir: unit vector towards the sun / moon in world space with no environment rotation (+X east, +Y up, +Z south).',
   },
   textures: {}, materials: {}, models: {}, hdri: {}, audio: old.audio || {}, fonts: {},
-  fragments: old.fragments || ['manifest.d/audio.json', 'manifest.d/world.json', 'manifest.d/characters.json', 'manifest.d/ui.json'],
+  fragments: old.fragments || ['manifest.d/audio.json', 'manifest.d/ui.json'],
 };
 const attribution = [];
 const parts = fs.existsSync(DATA) ? fs.readdirSync(DATA).filter((f) => f.endsWith('.json')).sort() : [];

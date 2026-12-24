@@ -85,6 +85,7 @@ export default {
       sky.setShadows({ enabled: shadows, map: P.shadowMap, dist: P.shadowDist, every: P.shadowEvery, soft: P.shadowSoft });
       sky.configure({ stars: P.stars, bgMax: P.skyBg, envSteps: P.envSteps });
       post?.configure({ msaa: P.msaa, fxaa: P.fxaa, ao: P.ao, aoSamples: P.aoSamples, aoOn: S.get('ao') !== false, bloomOn: S.get('bloom') !== false, bloomMips: P.bloomMips, aces: params.has('aces') });
+      G.assets?.setTextureCap?.(P.texColor, P.texData);
       try { G.assets?.setMaxAnisotropy?.(Math.min(P.anisotropy, renderer.capabilities.getMaxAnisotropy())); } catch { /* optional */ }
       resize(true);
     }

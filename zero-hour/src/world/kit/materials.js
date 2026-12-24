@@ -144,20 +144,28 @@ export function installMaterials(core) {
   };
 
   // ---- sign atlas ---------------------------------------------------------------------------------
-  const PAGE = 2048, pages = [];
-  function page() { const c = makeCanvas(PAGE); const p = { c, ctx: c.getContext('2d'), x: 0, y: 0, rowH: 0, tex: makeTexture(c, { repeat: false }), mats: new Map() }; pages.push(p); return p; }
+  // Signs share 2048 px pages (drawn at half size on the low preset). A sign goes on the shelf that fits it most closely,
+  // on any page, and two signs with the same key are one drawing.
+  const PAGE = 2048, pages = [], drawn = new Map();
+  function page() {
+    const k = G.gfx?.quality === 'low' ? 0.5 : 1, c = makeCanvas(PAGE * k), ctx = c.getContext('2d'); ctx.scale(k, k);
+    const p = { c, ctx, y: 0, shelves: [], tex: makeTexture(c, { repeat: false }), mats: new Map() }; pages.push(p); return p;
+  }
+  function place(w, h) {
+    let best = null; for (const p of pages) for (const s of p.shelves) if (s.h >= h && s.h <= h * 1.3 + 6 && s.x + w <= PAGE && (!best || s.h < best.s.h)) best = { p, s };
+    if (!best) { let p = pages.find((q) => q.y + h <= PAGE); if (!p) p = page(); const s = { y: p.y, h, x: 0 }; p.y += h; p.shelves.push(s); best = { p, s }; }
+    const at = { p: best.p, x: best.s.x, y: best.s.y }; best.s.x += w; return at;
+  }
   /**
    * Reserve w x h pixels in the sign atlas, draw with draw(ctx, x, y, w, h) and get back { uv, page }.
-   * uv = [u0, v0, u1, v1] with v up.
+   * uv = [u0, v0, u1, v1] with v up. `key` names the drawing: the same key again returns the same rectangle.
    */
-  own.signRect = (w, h, draw) => {
-    w = Math.min(PAGE, Math.ceil(w)); h = Math.min(PAGE, Math.ceil(h));
-    let p = pages[pages.length - 1] || page();
-    if (p.x + w + 2 > PAGE) { p.x = 0; p.y += p.rowH + 2; p.rowH = 0; }
-    if (p.y + h + 2 > PAGE) p = page();
-    const x = p.x + 1, y = p.y + 1; p.x += w + 2; p.rowH = Math.max(p.rowH, h);
+  own.signRect = (w, h, draw, key = null) => {
+    if (key && drawn.has(key)) return drawn.get(key);
+    w = Math.min(PAGE - 4, Math.ceil(w)); h = Math.min(PAGE - 4, Math.ceil(h));
+    const { p, x: px, y: py } = place(w + 4, h + 4), x = px + 2, y = py + 2;
     p.ctx.save(); p.ctx.beginPath(); p.ctx.rect(x, y, w, h); p.ctx.clip(); draw(p.ctx, x, y, w, h); p.ctx.restore(); p.tex.needsUpdate = true;
-    return { page: pages.indexOf(p), uv: [x / PAGE, 1 - (y + h) / PAGE, (x + w) / PAGE, 1 - y / PAGE] };
+    const r = { page: pages.indexOf(p), uv: [x / PAGE, 1 - (y + h) / PAGE, (x + w) / PAGE, 1 - y / PAGE] }; if (key) drawn.set(key, r); return r;
   };
   /** Material for a sign atlas page: lit (zone null) or self-illuminated and following a power zone. */
   own.signMat = (pageIndex, zone = null) => {

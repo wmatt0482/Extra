@@ -25,7 +25,7 @@ export function createAssets(base, bus) {
   const progress = { loaded: 0, total: 0 };
   const gltf = new GLTFLoader(); gltf.setMeshoptDecoder(MeshoptDecoder);
   const rgbe = new RGBELoader();
-  let maxAniso = 4;
+  let maxAniso = 4, capColor = Infinity, capData = Infinity;
   const url = (src) => (/^(https?:|data:|blob:|\/)/.test(src) ? src : base + src);
   const tick = () => bus.emit('assets:progress', { ...progress });
   const track = (p) => { progress.total++; tick(); return p.finally(() => { progress.loaded++; tick(); }); };
@@ -45,10 +45,25 @@ export function createAssets(base, bus) {
     });
   }
 
+  /** A copy of an image with its longer side at most `max` pixels, or the image itself. Alpha and colour stay unmixed, as in the file. */
+  async function shrink(img, max, flipY) {
+    const w = img.naturalWidth, h = img.naturalHeight, k = max / Math.max(w, h);
+    if (!(k < 1) || typeof createImageBitmap !== 'function') return img;
+    try {
+      const b = await createImageBitmap(img, { resizeWidth: Math.round(w * k), resizeHeight: Math.round(h * k), resizeQuality: 'medium', premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: flipY ? 'flipY' : 'none' });
+      return b.width < w ? b : img;            // WebGL ignores flipY for bitmaps, so the flip happens here
+    } catch { return img; }
+  }
+
   const api = {
     get manifest() { return manifest; },
     progress,
     setMaxAnisotropy(n) { maxAniso = n; for (const t of textures.values()) { if (t.userData.aniso !== false) { t.anisotropy = n; t.needsUpdate = true; } } },
+    /**
+     * Largest size in pixels for tiling textures loaded from now on: colour maps, and normal / roughness maps. A cap keeps
+     * the full set inside the memory of a small laptop. Decals and signs keep their size, and so does what is loaded already.
+     */
+    setTextureCap(color, data = color) { capColor = color; capData = data; },
     /** Load manifest.json plus any fragments it lists (missing fragments are skipped). */
     async init() {
       try {
@@ -81,7 +96,7 @@ export function createAssets(base, bus) {
       tex.needsUpdate = true;
       textures.set(key, tex);
       if (!def) { console.warn('[assets] unknown texture', key); return tex; }
-      texLoads.set(key, track(loadImage(def.src).then((img) => {
+      texLoads.set(key, track(loadImage(def.src).then((img) => (def.repeat === false ? img : shrink(img, def.srgb ? capColor : capData, tex.flipY))).then((img) => {
         tex.dispose();            // storage is immutable in WebGL2: drop the 2x2 before swapping sizes
         tex.image = img; tex.needsUpdate = true; tex.userData.loaded = true;
       }).catch((e) => console.warn('[assets]', e.message))));

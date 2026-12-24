@@ -122,6 +122,10 @@ Logical names: barrel, crate, pallet, cone, barrier, trash_can, hydrant, bench, 
 trash_bag, cardboard_box, bollard, mooring_bollard, mailbox, newsbox, planter, tree, weeds, container,
 cable_reel, tire_stack, parking_meter, bike_rack, ac_unit, generator, sandbags.
 
+Trees, shrubs and weeds come from `kit/trees.js`: every plant in the district is one batched mesh with three
+detail levels, and a crown that would reach into a wall turns or slims to clear it. Leaves and bark are drawn in
+`kit/leafatlas.js`. The towers beyond the district are `kit/skyline.js`; their windows light as power zones return.
+
 ### Detail (`kit/detail.js`)
 
 | Function | Use |
@@ -215,17 +219,31 @@ What to take from it:
 ## 5. Performance
 
 Budget on High at 1080p for the whole view: under 450 draw calls, 1.6 M triangles, 8 pooled dynamic lights.
-Measured for `streets` alone (headless, low preset, shadows on): 131 to 239 draw calls and 150 k to 530 k
-triangles depending on the view. A sector should add about 60 to 120 calls in its busiest view.
+Measured in the full district (High, all power on, shadow pass included, twelve street and quay views): 246 to 494
+draw calls at the peak, 227 to 462 on average, 0.4 to 1.0 M triangles. The shadow map is redrawn every second frame,
+so the peak is a frame with shadows and the average is what the machine carries. A sector should add about 60 to 120
+calls in its busiest view.
+
+What is drawn is decided in `kit/cull.js`, once the camera has moved a metre or turned five degrees:
+
+- Static geometry inside a zone with `interior` above 0 is drawn within 42 m of the camera, and its furniture casts
+  a sun shadow only while the camera is in a room. A room that is open to a long view should be a zone with
+  `interior: 0`.
+- Other static geometry is drawn up to 42 m per metre of its longest edge, doors and machinery up to 34 m per metre
+  of their size.
+- Placed models are culled one by one and share one instanced draw per part in the whole district.
+- Static shadow casters are merged into meshes named `kit:caster` that hold positions only. Setting `castShadow` on a
+  static kit mesh therefore has no effect.
+- The culler writes `layers.mask`. Leave that to it, and use `visible` for hiding of your own. A mesh with
+  `frustumCulled = false` is left alone. `?nocull` in the address turns the culler off.
 
 Do:
 
 - Build static things with kit functions. They merge by material into meshes of up to 14,000 triangles per
   map cell, and a material with under 2,500 triangles in the whole world becomes a single mesh.
 - Reuse materials. A new material name is at least one more draw call everywhere it is visible; a new colour
-  of an existing material costs nothing.
-- Use `kit.prop` for repeated objects (instanced per 128 m cell, hidden beyond the detail range) and
-  `kit.scatter` with a seed for clutter.
+  or roughness of an existing material costs nothing (both travel with the vertices).
+- Use `kit.prop` for repeated objects and `kit.scatter` with a seed for clutter.
 - Use `kit.light` for every lamp. You can place fifty; the graphics stream lights the eight nearest and the
   rest keep their glow and floor pool.
 - Use `kit.building` for anything the player cannot enter, and `kit.backdrop` for anything beyond the fence.

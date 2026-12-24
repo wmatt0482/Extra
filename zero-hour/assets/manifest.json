@@ -6259,8 +6259,6 @@
   },
   "fragments": [
     "manifest.d/audio.json",
-    "manifest.d/world.json",
-    "manifest.d/characters.json",
     "manifest.d/ui.json"
   ]
 }
