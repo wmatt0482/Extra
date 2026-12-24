@@ -153,18 +153,18 @@ function vehicles(kit) {
 function furniture(kit) {
   const rnd = kit.rng('streets.furniture'), k = WIDE + 0.55, put = (m, x, z, rot, o) => { if (clearOf(x, z, 0.6)) kit.prop(m, { pos: [x, L, z], rotY: rot ?? rnd() * 360, ...o }); };
   for (const zc of [-40, 40]) {
-    for (const x of [-104, -84, -52, -30, 30, 52, 92, 106]) { put('tree', x, zc - WIDE - 1.0, 0); if (x + 11 < 110) put('tree', x + 11, zc + WIDE + 1.0, 0); }
+    for (const x of [-104, -84, -52, -30, 30, 52, 92, 106]) { put('tree', x, zc - WIDE - 1.0, 0); const sx = zc > 0 && x === -30 ? -23 : zc > 0 && x === 30 ? 45 : x + 11; if (sx < 110) put('tree', sx, zc + WIDE + 1.0, 0); }      // two on Harbor Street stand clear of a lamp post and a shopfront
     for (const x of [-92, 14]) put('trash_can', x, zc - k - 0.1, 0);
     for (const x of [-12, 66]) put('trash_can', x, zc + k + 0.1, 0);
     put('hydrant', -46, zc - k, 0); put('hydrant', 48, zc + k, 0); put('mailbox', -11.5, zc - k - 0.2, zc < 0 ? 0 : 180); put('newsbox', 11.6, zc + k + 0.3, 180); put('newsbox', 12.4, zc + k + 0.3, 180);
     for (const x of [-98, -91.5, -85, 25, 31.5, 38, 92, 98.5]) put('parking_meter', x - 3.2, zc - WIDE - 0.45, 0);
     for (const x of [-103, -73, -27, 37, 75, 81.5]) put('parking_meter', x + 3.2, zc + WIDE + 0.45, 180);
-    put('bench', -80, zc - 8.3, 180); put('bench', 34, zc + 8.3, 0); put('bike_rack', -18, zc + 8.1, 90); put('planter', 16, zc - 8.2, 0); put('planter', -15.5, zc + 8.2, 0);
+    put('bench', -80, zc - 8.3, 0); put('bench', 34, zc + 8.3, 180); put('bike_rack', -18, zc + 8.1, 90); put('planter', 16, zc - 8.2, 0); put('planter', -15.5, zc + 8.2, 0);
   }
   for (const z of [-120, -100, -76, -56, 8, 24, 60, 90]) put('tree', -WIDE - 1.0, z, 0);
   for (const z of [-116, -104, -68, -56, -12, 12, 24, 70, 88]) put('tree', WIDE + 1.0, z, 0);
   for (const z of [-104, -60, 22, 68]) { if (z === -60 || z === 68) put('trash_can', -k - 0.1, z, 90); put('parking_meter', -WIDE - 0.45, z + 4, 90); put('parking_meter', WIDE + 0.45, z - 9, -90); }
-  put('hydrant', k, -58, 0); put('hydrant', -k, 30, 0); put('hydrant', -118 - NARROW - 0.5, -76, 0); put('hydrant', 118 + NARROW + 0.5, 12, 0); put('bench', -8.3, 58, -90);
+  put('hydrant', k, -58, 0); put('hydrant', -k, 30, 0); put('hydrant', -118 - NARROW - 0.5, -76, 0); put('hydrant', 118 + NARROW + 0.5, 12, 0); put('bench', -8.3, 58, 90);
   for (const s of [-1, 1]) for (const z of [-78, 14]) { put('trash_can', s * 118 + s * (NARROW + 0.6), z, 0); if (rnd() < 0.6) put('trash_bag', s * 118 + s * (NARROW + 1.5), z + 1.2); }
   kit.busStop({ pos: [-30, L, 46.5], facing: 'n', name: 'HARBOR ST', advert: 'BREAKWATER FERRY', zone: 'streets' });
   // street name blades at the main corners

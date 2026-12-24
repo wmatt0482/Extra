@@ -279,15 +279,20 @@ export function windowAtlas() {
   return { map: tex(c, { repeat: false }), emissiveMap: tex(e, { repeat: false }), roughnessMap: tex(rc, { repeat: false, srgb: false }) };
 }
 
-/** Distant-skyline texture: a dense grid of small windows, mostly lit. { map, emissiveMap }, tile 16 m. */
+/** Distant-skyline texture for kit.backdrop: storeys of 3.2 m, bays of 3.2 m, most windows dark. { map, emissiveMap }, tile 16 m. */
 export function skylineTexture(seed = 5) {
-  const n = 512, c = canvas(n), e = canvas(n), x = c.getContext('2d'), ex = e.getContext('2d'), r = mulberry32(seed);
-  x.fillStyle = '#15191f'; x.fillRect(0, 0, n, n); ex.fillStyle = '#000'; ex.fillRect(0, 0, n, n);
-  const cols = 16, rows = 20, cw = n / cols, ch = n / rows;
-  for (let j = 0; j < rows; j++) { const dark = r() < 0.15; for (let i = 0; i < cols; i++) {
-    x.fillStyle = '#0a0d11'; x.fillRect(i * cw + 3, j * ch + 5, cw - 6, ch - 11);
-    if (!dark && r() < 0.42) { const v = r(); ex.fillStyle = v < 0.6 ? '#ffd9a3' : v < 0.85 ? '#d6e6ff' : '#fff2d0'; ex.globalAlpha = 0.35 + r() * 0.65; ex.fillRect(i * cw + 3, j * ch + 5, cw - 6, ch - 11); ex.globalAlpha = 1; }
-  } }
+  const n = 512, c = canvas(n), e = canvas(n), x = c.getContext('2d'), ex = e.getContext('2d'), r = mulberry32(seed), k = 5, s = n / k;
+  const wall = ['#5b554d', '#4c463f', '#5d5148', '#474a4e'][Math.floor(r() * 4)];
+  x.fillStyle = wall; x.fillRect(0, 0, n, n); ex.fillStyle = '#000'; ex.fillRect(0, 0, n, n);
+  for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '200,190,170'},0.035)`; x.fillRect(r() * n, 0, 6 + r() * 30, n); }
+  for (let j = 0; j < k; j++) {
+    x.fillStyle = 'rgba(0,0,0,0.22)'; x.fillRect(0, j * s, n, 5);
+    for (let i = 0; i < k; i++) {
+      const wx = i * s + s * 0.26, wy = j * s + s * 0.22, ww = s * 0.48, wh = s * 0.54;
+      x.fillStyle = r() < 0.3 ? '#2b2a28' : '#12161b'; x.fillRect(wx, wy, ww, wh); x.fillStyle = 'rgba(150,170,190,0.10)'; x.fillRect(wx, wy + wh * 0.45, ww, wh * 0.55); x.fillStyle = wall; x.fillRect(wx + ww / 2 - 2, wy, 4, wh);
+      if (r() < 0.12) { ex.fillStyle = r() < 0.8 ? '#e8a860' : '#9fb8cc'; ex.globalAlpha = 0.4 + r() * 0.5; ex.fillRect(wx, wy, ww / 2 - 2, wh); ex.fillRect(wx + ww / 2 + 2, wy, ww / 2 - 2, wh); ex.globalAlpha = 1; }
+    }
+  }
   return { map: tex(c), emissiveMap: tex(e) };
 }
 export { canvas as makeCanvas, tex as makeTexture };

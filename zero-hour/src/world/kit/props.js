@@ -2,7 +2,7 @@
 // props when a model is not in the manifest, kit.scatter, and kit.vehicle.
 import * as THREE from 'three';
 import { F, yawOf } from './core.js';
-import { makeCanvas, makeTexture } from './textures.js';
+import { createTrees } from './trees.js';
 import { mulberry32 } from '../../core/util.js';
 
 const DEG = Math.PI / 180;
@@ -20,15 +20,7 @@ const CAR_COLORS = ['#3b4654', '#6e1f1c', '#1e2a3a', '#8a8d90', '#c9c7c0', '#2c3
 export function installProps(kit, core) {
   const M = (s) => core.mat(s), G = core.G, warned = new Set();
 
-  let foliage = null;
-  /** Leaf-card material (alpha-tested clusters), generated once. */
-  function foliageMat() {
-    if (foliage) return foliage;
-    const n = 256, c = makeCanvas(n), x = c.getContext('2d'), r = mulberry32(31);
-    for (let i = 0; i < 420; i++) { x.save(); x.translate(n * (0.08 + r() * 0.84), n * (0.08 + r() * 0.84)); x.rotate(r() * 7); const v = r(); x.fillStyle = `rgb(${50 + v * 90},${62 + v * 40},${24 + v * 18})`; x.beginPath(); x.ellipse(0, 0, n * 0.035, n * 0.016, 0, 0, 7); x.fill(); x.restore(); }
-    const mat = new THREE.MeshStandardMaterial({ map: makeTexture(c, { repeat: false }), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }); mat.name = 'kit:foliage';
-    return (foliage = core.mat(mat));
-  }
+  const plants = createTrees(core);
 
   // ---- stand-ins: each builds at the local origin (base centre, front at -Z) and returns collision boxes [[cx, cy, cz, sx, sy, sz, surface]] ----
   const S = {
@@ -109,21 +101,11 @@ export function installProps(kit, core) {
     newsbox(r) { const m = M(P('metal_painted', ['#a32b20', '#b8891c', '#2b5a8a'][Math.floor(r() * 3)])); core.box(M(DARK), 0, 0.3, 0, 0.08, 0.6, 0.08, 0, F.SIDES); core.box(m, 0, 0.9, 0, 0.45, 0.62, 0.4, 0, F.ALL); core.box(M('screen'), 0, 0.95, -0.203, 0.33, 0.38, 0.004, 0, F.NZ); return [[0, 0.6, 0, 0.45, 1.2, 0.4, 'metal']]; },
     planter(r) {
       core.box(M('concrete'), 0, 0.3, 0, 1.4, 0.6, 0.7, 0, F.NOBOTTOM); core.box(M('dirt'), 0, 0.56, 0, 1.24, 0.02, 0.54, 0, F.PY);
-      const fm = foliageMat(); for (let i = 0; i < 7; i++) { const x = -0.45 + r() * 0.9, a = r() * 3.14, s = 0.35 + r() * 0.25, c = Math.cos(a) * s, sn = Math.sin(a) * s; core.quad(fm, [x - c, 0.55, -sn], [x + c, 0.55, sn], [x + c, 0.55 + s * 1.6, sn], [x - c, 0.55 + s * 1.6, -sn], { uv: [0, 0, 1, 1], double: true }); }
+      plants.shrub(r, 0.55);
       return [[0, 0.3, 0, 1.4, 0.6, 0.7, 'concrete']];
     },
-    tree(r, o) {
-      const bark = M(P('wood_planks', '#3a3028', { roughness: 1 })), fm = foliageMat(), H = o.height || 6 + r() * 3;
-      const branch = (p, dir, len, rad, depth) => {
-        const q = [p[0] + dir[0] * len, p[1] + dir[1] * len, p[2] + dir[2] * len]; core.cyl(bark, p, q, rad, rad * 0.65, { segs: depth > 1 ? 6 : 4, caps: 0 });
-        if (depth <= 0) { if (o.leaves !== false) for (let i = 0; i < 2; i++) { const a = r() * 3.14, s = 0.7 + r() * 0.6, c = Math.cos(a) * s, sn = Math.sin(a) * s; core.flags({ shadow: false }, () => core.quad(fm, [q[0] - c, q[1] - s * 0.6, q[2] - sn], [q[0] + c, q[1] - s * 0.6, q[2] + sn], [q[0] + c, q[1] + s * 0.9, q[2] + sn], [q[0] - c, q[1] + s * 0.9, q[2] - sn], { uv: [0, 0, 1, 1], double: true })); } return; }
-        const n = depth > 2 ? 3 : 2; for (let i = 0; i < n; i++) { const a = r() * 6.28, sp = 0.45 + r() * 0.35; let d = [dir[0] + Math.cos(a) * sp, dir[1] + 0.25, dir[2] + Math.sin(a) * sp]; const l = Math.hypot(...d); d = d.map((v) => v / l); branch(q, d, len * (0.62 + r() * 0.15), rad * 0.62, depth - 1); }
-      };
-      branch([0, 0, 0], [0, 1, 0], H * 0.38, 0.16 + H * 0.012, 3);
-      if (o.grate !== false) { core.box(M(DARK), 0, 0.012, 0, 1.3, 0.024, 1.3, 0, F.NOBOTTOM); }
-      return [[0, H * 0.19, 0, 0.36, H * 0.38, 0.36, 'wood']];
-    },
-    weeds(r) { const fm = foliageMat(); for (let i = 0; i < 4; i++) { const x = (r() - 0.5) * 0.8, z = (r() - 0.5) * 0.4, a = r() * 3.14, s = 0.22 + r() * 0.2, c = Math.cos(a) * s, sn = Math.sin(a) * s; core.flags({ shadow: false, detail: true }, () => core.quad(fm, [x - c, 0, z - sn], [x + c, 0, z + sn], [x + c, s * 1.5, z + sn], [x - c, s * 1.5, z - sn], { uv: [0, 0, 0.5, 0.5], double: true })); } return []; },
+    tree(r, o) { const H = plants.tree(r, o); return [[0, H * 0.19, 0, 0.36, H * 0.38, 0.36, 'wood']]; },
+    weeds(r) { plants.weeds(r); return []; },
     container(r, o) {
       const m = M(P('corrugated_steel', o.color || ['#7a2e22', '#27506a', '#3d5a3a', '#8a6a1f', '#5a5e62'][Math.floor(r() * 5)], { roughness: 0.7, metalness: 0.3 })), fr = M(DARK), L = o.length || 6.06;
       core.box(m, 0, 1.295, 0, 2.44, 2.59, L, 0, F.ALL, 1.2); for (const [x, z] of [[-1.2, -L / 2 + 0.04], [1.2, -L / 2 + 0.04], [1.2, L / 2 - 0.04], [-1.2, L / 2 - 0.04]]) core.box(fr, x, 1.295, z, 0.1, 2.6, 0.1, 0, F.SIDES);
@@ -164,8 +146,8 @@ export function installProps(kit, core) {
     core.push({ pos, rotY, scale });
     let boxes = [];
     if (key) {
-      let list = core.reg.instances.get(key); if (!list) core.reg.instances.set(key, (list = []));
-      list.push(core.matrix()); const def = G.assets.manifest.models[key], sz = def.size;
+      const def = G.assets.manifest.models[key], sz = def.size;
+      if (!sz || !plants.model(key, r, sz)) { let list = core.reg.instances.get(key); if (!list) core.reg.instances.set(key, (list = [])); list.push(core.matrix()); }
       if (sz && def.collide !== 'none' && def.collide !== false) boxes = [[0, sz[1] / 2, 0, sz[0], sz[1], sz[2], def.surface || 'metal']];
     } else if (S[base]) boxes = S[base](r, o) || [];
     else { if (!warned.has(model)) { warned.add(model); console.warn(`[kit] no model or stand-in for prop "${model}"`); } core.box(M('wood_crate'), 0, 0.3, 0, 0.6, 0.6, 0.6, 0, F.NOBOTTOM); boxes = [[0, 0.3, 0, 0.6, 0.6, 0.6, 'wood']]; }

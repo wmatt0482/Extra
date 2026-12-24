@@ -65,6 +65,8 @@ class ScenePass extends Pass {
       if (!this.gtao) {
         this.gtao = new GTAOPass(this.scene, this.camera, 2, 2);
         this.gtao.output = GTAOPass.OUTPUT.Off;
+        // far away the depth buffer is too coarse for contact shadows: they would smear and crawl over the skyline
+        const gm = this.gtao.gtaoMaterial; gm.fragmentShader = gm.fragmentShader.replace('ao = pow(ao, scale);', 'ao = pow(ao, scale); ao = mix(ao, 1.0, smoothstep(60.0, 120.0, -viewPos.z));');
       }
       this.gtao.setGBuffer(this.target.depthTexture);
       this.gtao.gtaoMaterial.needsUpdate = true; this.gtao.pdMaterial.needsUpdate = true;
