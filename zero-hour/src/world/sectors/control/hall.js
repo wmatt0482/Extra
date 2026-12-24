@@ -66,7 +66,7 @@ function shell(kit) {
       if (i === 24) polar(kit, i * DA, R + DRUM_T / 2, 0, () => c.box(high, 0, G0 - 0.01, 0, w, 0.02, DRUM_T, 0, F.PY));
       seg(i, high, G1, TOP_IN, F.PZ | F.NY);
       polar(kit, i * DA, R + 0.18, 0, () => {
-        const gl = c.mat('glass'), h = w / 2 - 0.05;
+        const gl = c.mat({ name: 'glass', opacity: 0.1 }), h = w / 2 - 0.05;      // clear enough to see Dr. Venn from the floor of the hall
         c.quad(gl, [-h, G0, 0], [h, G0, 0], [h, G1, 0], [-h, G1, 0], { double: true }); c.colBox(0, (G0 + G1) / 2, 0, w, G1 - G0, 0.1, 0, 'glass');
         for (const x of [-h, h]) c.box(dark, x, (G0 + G1) / 2, 0, 0.12, G1 - G0, 0.2, 0, F.ALL);
         c.box(dark, 0, G0 + 0.04, 0, w, 0.08, 0.24, 0, F.ALL); c.box(dark, 0, G1 - 0.04, 0, w, 0.08, 0.24, 0, F.ALL);

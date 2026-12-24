@@ -40,7 +40,7 @@ export function bindEvents(G, A) {
   const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
 
   // --- small state ------------------------------------------------------------------------------------------
-  let lowHealth = null, charge = null, reload = null, voice = null, statics = null, voiceEnd = 0, speaking = false, sawShieldEvt = false, prevShield = -1;
+  let lowHealth = null, charge = null, reload = null, voice = null, statics = null, voiceEnd = 0, inPerson = false, speaking = false, sawShieldEvt = false, prevShield = -1;
   let lastSting = -9, lastStingRank = 0, lastPickup = -9, lastAnswer = -9, lastDoor = -9, aegisAlert = 0, enemyScan = 0, focusOn = false;
   const lastBoom = { t: -9, x: 0, z: 0 };
   const enemyLoops = new Map();          // enemy object -> loop handle
@@ -62,15 +62,15 @@ export function bindEvents(G, A) {
   function radioStop(tail) {
     voice = stopLoop(voice, 0.08); statics = stopLoop(statics, 0.1);
     if (speaking) { try { window.speechSynthesis.cancel(); } catch { /* not available */ } speaking = false; }
-    if (tail && voiceEnd !== 0) flat('radio_out', 0.7);
+    if (tail && voiceEnd !== 0 && !inPerson) flat('radio_out', 0.7);
     voiceEnd = 0;
   }
   function radio(e) {
     if (!e) return;
     const id = String(e.id || e.who || '').toLowerCase().replace(/^dr\.?\s*/, ''), pa = id === 'warden', dur = Math.max(0.6, +e.duration || 2.5);
     voice = stopLoop(voice, 0.05); statics = stopLoop(statics, 0.05);
-    flat(pa ? 'pa_chime' : 'radio_in', pa ? 0.8 : 0.75);
-    engine.duck(0.4, dur + 0.2);
+    inPerson = id === 'resident';                                  // somebody in the street, close enough to hear: no radio around the words
+    if (!inPerson) { flat(pa ? 'pa_chime' : 'radio_in', pa ? 0.8 : 0.75); engine.duck(0.4, dur + 0.2); }
     voiceEnd = dur + 0.05;
     const lead = pa ? 0.55 : 0.14;
     let spoken = false;
@@ -83,7 +83,7 @@ export function bindEvents(G, A) {
       } catch { spoken = false; }
     }
     if (!spoken) voice = engine.play(`radio_voice_${VOICES[id] || 'other'}`, optLoop(lead, 0.62));
-    statics = engine.play('radio_static', optLoop(0.05, pa ? 0.16 : 0.3));
+    if (!inPerson) statics = engine.play('radio_static', optLoop(0.05, pa ? 0.16 : 0.3));
   }
   function optLoop(delay, volume) { opt(null, volume); o.loop = true; o.delay = delay; o.offset = Math.random() * 4; return o; }
 

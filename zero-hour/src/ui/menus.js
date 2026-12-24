@@ -222,7 +222,7 @@ export default {
       if (mode === 'play' && stack.length && !resuming) clear();        // somebody else resumed the game
     });
     G.bus.on('session:start', (opts) => { titleCam.stop(); if (top()?.id === 'title') clear(); if (opts?.newGame) data.radioLog.length = 0; });
-    G.bus.on('radio', (p) => { if (p?.text) data.pushRadio(p.who, p.text, data.activeMission(G)?.clock); });
+    G.bus.on('radio', (p) => { if (p?.text && p.id !== 'resident') data.pushRadio(p.who, p.text, data.activeMission(G)?.clock); });
     G.bus.on('input:lock', ({ locked, error }) => {
       if (locked) { wasLocked = true; return; }
       if (wasLocked) lastUnlock = performance.now();

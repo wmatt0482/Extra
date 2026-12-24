@@ -44,7 +44,7 @@ export function createMissions(C) {
     if (ref && typeof ref === 'object' && !Array.isArray(ref)) {
       if (ref.enemy) { if (ref.enemy.alive === false) return null; return out.copy(ref.enemy.pos).setY(ref.enemy.pos.y + 1.2); }
       if (ref.interact) { const h = G.interact?.get(ref.interact); return h ? resolvePos(G, h.pos, out, h) : null; }
-      if (ref.terminal) { const id = ref.terminal, h = G.interact?.get(id) || G.interact?.get('terminal.' + id); if (h) return resolvePos(G, h.pos, out, h); const a = G.world?.anchor?.(id) || G.world?.anchors?.[id]; return a ? out.copy(a.pos) : null; }
+      if (ref.terminal) { const id = ref.terminal, h = G.interact?.get(id) || G.interact?.get('terminal:' + id) || G.interact?.get('terminal.' + id); if (h) return resolvePos(G, h.pos, out, h); const a = G.world?.anchor?.(id) || G.world?.anchors?.[id]; return a ? out.copy(a.pos) : null; }
     }
     return resolvePos(G, ref, out, run?.ctx);
   }
@@ -72,6 +72,8 @@ export function createMissions(C) {
       }
     } else if (!run && G.session?.active) {
       for (const def of registry.values()) if (def.trigger && !def.dev && api.state(def.id) === 'available') src.push({ ref: def.trigger.at, label: def.title, kind: 'mission', id: def.id });
+      const ev = G.life?.events?.current, p = ev && (ev.enemy?.pos || ev.at?.pos || ev.at);      // something is going on in the street nearby
+      if (p && playerPos(G, _q) && Math.hypot(p.x - _q.x, p.z - _q.z) < 70) src.push({ ref: { x: p.x, y: (p.y || 0) + 1.6, z: p.z }, label: '', kind: 'info', id: 'street.event' });
     }
     while (markers.length > src.length) markers.pop();
     for (let i = 0; i < src.length; i++) {
