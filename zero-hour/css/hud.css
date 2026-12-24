@@ -83,6 +83,8 @@
 .zh-hud-mini::before, .zh-hud-mini::after { content: ""; position: absolute; width: .7em; height: .7em; border: solid var(--zh-amber); border-width: 0; pointer-events: none; }
 .zh-hud-mini::before { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .zh-hud-mini::after { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
 .zh-hud-zone { position: absolute; left: 0; right: 0; bottom: 0; padding: .5em .6em .45em; display: flex; justify-content: space-between; gap: .6em; background: rgba(10, 13, 17, .78); white-space: nowrap; overflow: hidden; color: #fff; font-size: .625em !important; }
+.zh-hud-pace { position: absolute; left: 0; right: 0; top: 100%; height: 3px; margin-top: 3px; background: rgba(10, 13, 17, .7); } .zh-hud-pace[hidden] { display: none; }
+.zh-hud-pace i { display: block; height: 100%; background: var(--zh-amber); transform: scaleX(0); transform-origin: 0 50%; } .zh-hud-pace.due i { background: var(--zh-text); }
 .zh-hud-zone:empty { display: none; }
 .zh-hud-zone span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .zh-hud-zone small { flex: none; }
 .zh-hud-zone small { color: var(--zh-amber); font-size: 1em; }

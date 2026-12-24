@@ -678,7 +678,7 @@ for the title screen), `last` (`{ id, mission, at, step }`), `rebooting`, `reboo
   A log is found by the flag `log.<id>` or the event `log:found { id, title, text }`.
 - `G.achievements`: `list()` → `[{ id, title, desc, hidden, unlocked, at, progress, goal }]`, `has(id)`, `unlock(id)`,
   `progress(id)`, `count()` → `{ unlocked, total }`, `catalogue`.
-- `G.prefs`: the active profile's `prefs` slice: `{ combat: 'story' | 'standard' | 'veteran', mathGrade, mathAuto, skills }`.
+- `G.prefs`: the active profile's `prefs` slice: `{ combat: 'story' | 'standard' | 'veteran', mathGrade, mathAuto, mathDistance, skills }`.
 
 ### Events emitted by this stream
 

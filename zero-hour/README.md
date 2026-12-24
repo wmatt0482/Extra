@@ -45,6 +45,9 @@ Progress is saved in the browser's local storage.
 Every binding can be changed in Settings.
 Fullscreen is in Settings and in the pause menu.
 
+LINK also asks a problem by itself for every 300 m travelled on foot (a position check). It waits for a quiet moment, and
+Q puts it off for 60 m. Settings, Game, Position checks sets the distance to 150, 300 or 600 m, or turns it off.
+
 ## Folder layout
 
 | Path | Contents |
@@ -100,6 +103,9 @@ node tools/smoke.cjs --url "http://localhost:8700/play.html?dev=1&vlock=1&sector
 node tools/flow.cjs --base http://localhost:8700 --out /tmp/flow
 ```
 
+Test sessions (`?dev=1`) leave position checks out unless `&checks=1` is in the address. `ZH_CHECKS=1` in front of a
+scripted playthrough plays it with the checks on and answers each one.
+
 | Tool | What it checks |
 | --- | --- |
 | `tools/math-tests.mjs` | Every math skill: generated problems, answers, distractors, answer checking (no browser) |
@@ -108,6 +114,7 @@ node tools/flow.cjs --base http://localhost:8700 --out /tmp/flow
 | `tools/player-test.cjs`, `tools/ai-test.cjs`, `tools/puzzle-run.cjs`, `tools/campaign-*.cjs` | One system each, in depth |
 | `tools/*-play.cjs` | Scripted playthroughs: `oldtown` (Mission 1), `comms` (2), `warehouse` (3), `substation` (4), `control` (5), `waterfront` (the side jobs) |
 | `tools/campaign-links.cjs` | Every mission handing over to the next, the ending, and a save reloaded afterwards |
+| `tools/pacer-test.cjs` | Position checks: distance, quiet moments, answers, putting one off, the setting, reload |
 | `tools/life-check.cjs` | Residents, traffic, signals and street events (`--part all`) |
 | `tools/shot.cjs`, `tools/kit-shots.cjs` | Screenshots with draw-call and triangle counts |
 

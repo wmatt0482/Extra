@@ -47,7 +47,8 @@ export default {
     const top = el('div', { class: 'zh-hud-top' }, compass.root, state, boss);
 
     const zone = el('div', { class: 'zh-hud-zone cap shade' });
-    mini.root.append(zone);
+    const paceFill = el('i'), pace = el('div', { class: 'zh-hud-pace', hidden: '', 'aria-hidden': 'true' }, paceFill);   // distance to the next position check
+    mini.root.append(zone, pace);
     const objHead = el('div', { class: 'hd cap shade' }), objMain = el('div', { class: 'main shade' }), objList = el('ul', { class: 'shade' }), objMeter = el('div', { class: 'meter shade', hidden: '' });
     const obj = el('div', { class: 'zh-hud-obj', role: 'status', 'aria-live': 'polite', hidden: '' }, objHead, objMain, objList, objMeter);
     const tl = el('div', { class: 'zh-hud-tl' }, mini.root, obj);
@@ -336,6 +337,8 @@ export default {
       const z = G.world?.zoneAt ? G.world.zoneAt(pose) : null, zn = z ? zoneName(G, z) : '', clock = G.missions?.clock || '';
       const zsig = zn + '|' + clock;
       if (zsig !== S.zone) { S.zone = zsig; zone.replaceChildren(el('span', null, zn), clock ? el('small', { class: 'num' }, clock) : ''); }
+      const pc = G.pacer?.progress || null, pk = pc ? Math.round((pc.m / pc.every) * 60) : -1;
+      if (pk !== S.pace) { S.pace = pk; pace.hidden = !pc; if (pc) { paceFill.style.transform = `scaleX(${pk / 60})`; pace.classList.toggle('due', pc.due); } }
       // medkits, credits, cores, abilities
       const med = G.inventory?.count ? G.inventory.count('medkit') : G.inventory?.items?.medkit ?? -1;
       if (med !== S.med) { S.med = med; kitMed.hidden = med < 0; kitMed.querySelector('b').textContent = Math.max(0, med); kitMed.classList.toggle('none', med === 0); }

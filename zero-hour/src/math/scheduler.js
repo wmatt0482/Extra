@@ -5,8 +5,8 @@ import { clamp } from './num.js';
 import { SKILL, SKILLS, expectedSeconds, quickMax, parseId, stepProfile } from './catalog.js';
 import { mastery, recentAccuracy, expectedLevel, abilityOffset, effectiveGrade, dayStart, MASTERED } from './learner.js';
 
-/** Contexts that need a quick single-step problem (combat, in slow motion). */
-export const QUICK = new Set(['overcharge', 'decrypt']);
+/** Contexts that need a quick single-step problem (in slow motion: combat, and position checks on the move). */
+export const QUICK = new Set(['overcharge', 'decrypt', 'travel']);
 /** Contexts that may take a harder multi-step problem. */
 export const DEEP = new Set(['terminal']);
 /** Skill and strand preferences of a context when the caller names none. */

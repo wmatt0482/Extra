@@ -2,8 +2,10 @@
 // settling its exact shapes, so the screens and the HUD read through these normalisers instead of touching
 // G.missions, G.math, G.world and friends directly. Nothing here mutates another system's state except setPrefs.
 
-export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, skills: [] };
+export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 300, skills: [] };
 export const GRADES = [2, 3, 4, 5, 6, 7, 8];
+/** Metres on foot between LINK position checks (game/pacer.js). */
+export const DISTANCES = [[0, 'Off'], [150, '150 m'], [300, '300 m'], [600, '600 m']];
 export const COMBAT = [
   ['story', 'Story', 'Machines hit half as hard and go offline sooner. For players who are here for the city and the puzzles.'],
   ['standard', 'Standard', 'The intended fight. Cover matters, abilities matter.'],

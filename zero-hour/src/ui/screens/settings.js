@@ -3,7 +3,7 @@
 // src/core/settings.js are shown, so a control never points at nothing.
 import { el } from '../../core/util.js';
 import { frame, hints, caps, row, toggle, slider, segmented, tabs, button, fill, pct, empty } from '../dom.js';
-import { GRADES, COMBAT, PREF_DEFAULTS, prefs, setPrefs } from '../data.js';
+import { GRADES, DISTANCES, COMBAT, PREF_DEFAULTS, prefs, setPrefs } from '../data.js';
 import { resetBindings } from '../bindings.js';
 import { buildKeys } from './settings-keys.js';
 import { fullscreen } from '../fullscreen.js';
@@ -98,6 +98,8 @@ export default {
         'Where problems start. Grade 2 is adding within 100; grade 8 reaches linear equations.');
       add('Adapt automatically', toggle(() => pf.mathAuto, (v) => setPrefs(G, { mathAuto: v }), 'Adapt automatically'),
         'Each skill moves up after a run of right answers and eases off after misses, so problems stay just within reach.');
+      add('Position checks', segmented({ label: 'Position checks', options: DISTANCES, get: () => pf.mathDistance ?? PREF_DEFAULTS.mathDistance, set: (v) => setPrefs(G, { mathDistance: v }) }),
+        'How far you travel before LINK asks a problem by itself. It waits for a quiet moment: never in a fight or against a clock. 300 m is about a minute on the move.');
       const skills = Array.isArray(G.math?.skills) ? G.math.skills : [];
       if (skills.length) {
         const chosen = new Set(pf.skills || []);

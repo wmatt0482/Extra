@@ -311,10 +311,12 @@ intro algebra, ratios and proportions). Adaptive level per skill, mastery tracki
 (within the session and across days), parent-selected skills, accuracy tracked separately from combat. Slice: `math`.
 
 ### 5.11 Wrist computer, puzzles, shop (`src/puzzle/*`, `css/puzzle.css`), stream PUZZLES
-`G.wrist = { open({ type:'overcharge'|'decrypt'|'cache'|'deal'|'custom', enemy?, skill?, title?, onSolved, onCancel }), close(), isOpen }`.
+`G.wrist = { open({ type:'overcharge'|'decrypt'|'cache'|'deal'|'travel'|'custom', enemy?, skill?, title?, credits?, onSolved, onCancel }), close(), isOpen }`.
 Q opens it (decrypt when `G.enemies.shieldedTarget()` returns one, else overcharge). It draws on a canvas texture given to
 `G.viewmodel.setWristScreen`, raises the wrist, sets `G.time.setScale('wrist', 0.2)` and context `wrist`, takes typed answers
 (digits, `-`, `.`, `/`, Backspace, Enter). Correct overcharge answer: `G.charge.add(1)`. Misses show a hint and stay recoverable.
+`G.pacer` (`src/game/pacer.js`, owned by the campaign) opens it with type `travel` for every `prefs.mathDistance` metres on foot
+(0 = off), in quiet moments only. The answer pays one core and `credits`. `G.pacer.progress` is `{ m, every, due }` or null.
 `G.puzzles = { types, open(spec, { onSolved, onClose }), close(), isOpen }` with spec `{ id, type, title?, level?, seed?, ...params }`:
 full-screen DOM terminal UI, mode `terminal`, solved sets `terminal.<id>` and emits `terminal:solved`. Types: `keypad`,
 `load-balance`, `battery`, `flow-ratio`, `fraction-route`, `sequence`, `dish-angle`, `cable-measure`, `percent-load`,
@@ -344,7 +346,7 @@ Also the landing page `index.html` (links to `play.html`).
 `G.radio = { say(who, text, { duration, priority }), queue }`, `G.economy = { credits, add(n, reason), spend(n) -> bool }`,
 `G.inventory = { count(id), add(id, n), remove(id, n), items }`, `G.pickups = { spawn({ kind, pos, amount }) }`,
 `G.checkpoints = { save(id), load(), last }`, `G.achievements = { unlock(id), list() }`, `G.prefs` (`slice('prefs')`:
-`{ combat:'standard', mathGrade: 5, mathAuto: true, skills: [] }`). Mission definitions live in `src/game/missions/m<N>.js`
+`{ combat:'standard', mathGrade: 5, mathAuto: true, mathDistance: 300, skills: [] }`). Mission definitions live in `src/game/missions/m<N>.js`
 and use the DSL documented by CAMPAIGN in `docs/MISSIONS.md`.
 
 ## 6. Controls (defaults in `src/core/input.js`)

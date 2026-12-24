@@ -123,17 +123,35 @@ async function launch({ width = 960, height = 540 } = {}) {
     if (/Failed to load resource/.test(m.text()) && !mine(url)) { peer.push(url.replace(/^.*localhost:\d+\//, '')); return; }
     errors.push(`[console] ${m.text()} ${url}`);
   });
+  if (process.env.ZH_CHECKS) page.on('console', (m) => { if (/^\[check \d+\]/.test(m.text())) console.log('   ' + m.text()); });
   page.on('pageerror', (e) => errors.push('[pageerror] ' + e.message));
   page.on('requestfailed', (r) => { if (mine(r.url())) errors.push('[requestfailed] ' + r.url()); });
   page.on('response', (r) => { if (r.status() >= 400 && mine(r.url())) errors.push(`[http ${r.status()}] ${r.url()}`); });
   async function open(query) {
-    await page.goto(`${BASE}?${query}`, { waitUntil: 'load', timeout: 120000 });
+    await page.goto(`${BASE}?${query}${process.env.ZH_CHECKS ? '&checks=1' : ''}`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => window.__ZH && window.__ZH.ready, null, { timeout: 180000 });
     await page.evaluate(() => { window.__ZH.loop.stop(); });           // from here on only G.advance() moves time
     await page.evaluate(helpers);
+    if (process.env.ZH_CHECKS) await page.evaluate(answerChecks);
   }
   async function shot(path) { await page.evaluate(() => { const G = window.__ZH; G.gfx?.render?.(0.016); G.gfx?.render?.(0.016); }); await page.screenshot({ path }); }
   return { browser, context, page, errors, peer, open, shot, close: () => browser.close() };
+}
+
+/**
+ * ZH_CHECKS=1: play with the LINK position checks on (src/game/pacer.js), as a real game has them. Each one is answered
+ * with real key events the moment it opens, and counted on the console.
+ */
+function answerChecks() {
+  const G = window.__ZH; if (!G.pacer) return;
+  if (G.missions.active?.id !== 'm1') G.save.slice('campaign.dev').pace = { m: 0, ready: true, told: true };
+  const key = (k) => { for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key: k, code: k === 'Enter' ? 'Enter' : 'Test', bubbles: true, cancelable: true })); };
+  let n = 0;
+  G.bus.on('wrist:open', (e) => {
+    if (e.context !== 'travel') return;
+    const a = G.missions.active; console.log(`[check ${++n}] ${a ? a.id + '/' + a.stepId : 'roam'} at ${G.time.now.toFixed(0)} s, ${G.player.stats.distance.toFixed(0)} m walked`);
+    for (const ch of String(G.wrist.current.problem.answer)) key(ch); key('Enter');
+  });
 }
 
 /** Tiny assertion collector. */

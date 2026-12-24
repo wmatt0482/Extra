@@ -67,7 +67,7 @@ of plain text using `×`, `÷`, `a/b`, `^`, `²`, `³`, `π`, `°`.
 
 | context | behaviour |
 |---|---|
-| `overcharge`, `decrypt` | quick: single-step templates only, level capped so the expected time stays under 18 s |
+| `overcharge`, `decrypt`, `travel` | quick: single-step templates only, level capped so the expected time stays under 18 s |
 | `terminal` | deep: favours skills and templates with two steps; answer time does not move the level |
 | `deal`, `shop` | leans toward percentages, decimals and ratios |
 | `cache`, `custom`, anything else | plain adaptive choice |

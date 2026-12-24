@@ -1,6 +1,6 @@
 // Stream PUZZLES. The LINK wrist computer (G.wrist, contract 5.11).
 // Q raises the wrist, the world slows, and the player types answers to earn charge cores (overcharge),
-// drop an encrypted shield (decrypt) or open a lock (cache, deal, custom). The display is a canvas handed
+// drop an encrypted shield (decrypt), confirm where they are (travel, see game/pacer.js) or open a lock (cache, deal, custom). The display is a canvas handed
 // to G.viewmodel.setWristScreen; without a viewmodel the same canvas is shown in a DOM panel, lower left.
 import { mathFor, hashStr } from './mathlite.js';
 import { createWristScreen, THEMES } from './wrist-screen.js';
@@ -12,7 +12,7 @@ const DEEP_AFTER = 3, DEEP_RAMP = 3;
 const DECRYPT_SECONDS = 12;
 const STREAK_BONUS_EVERY = 3;
 const HOLD_RIGHT = 0.6, HOLD_DONE = 0.85;
-const LABELS = { overcharge: 'OVERCHARGE', decrypt: 'DECRYPT', cache: 'CACHE LOCK', deal: 'DEAL CHECK', custom: 'LINK' };
+const LABELS = { overcharge: 'OVERCHARGE', decrypt: 'DECRYPT', cache: 'CACHE LOCK', deal: 'DEAL CHECK', travel: 'POSITION CHECK', custom: 'LINK' };
 
 /** "AEGIS-07" from an enemy record: its unit number if it has one, else digits from its id. */
 function unitName(enemy) {
@@ -35,6 +35,7 @@ export default {
     const pending = {};              // an unanswered problem per context survives closing the wrist
     let S = null;                    // the open session
     let texture = null, textureWanted = false, panel = null, live = null;
+    let toCheck = null;              // metres to the next position check, in steps of 50 (idle display), or null
     let streak = 0, closedFrame = -9, dirty = true, caretOn = true, pop = null, lastPct = -1;
 
     if (!document.querySelector('link[data-zp]')) {
@@ -109,6 +110,15 @@ export default {
         after(HOLD_DONE, () => { close(false); s.onSolved?.({ enemy: s.enemy }); });
         return;
       }
+      if (s.type === 'travel') {
+        const before = G.charge.cores, gained = G.charge.add(1);
+        if (gained > 0) pop = { from: before, to: before + gained, at: G.time.real };
+        if (s.credits) G.economy?.add?.(s.credits, 'position');
+        s.fb.text = 'POSITION SET'; s.finished = true;
+        setHint([gained > 0 && '1 charge core', s.credits && `${s.credits} credits`].filter(Boolean).join(' and ') + ' stored.', 'info');
+        after(HOLD_DONE + 0.35, () => { close(false); s.onSolved?.({ misses: s.totalMisses }); });
+        return;
+      }
       s.done++;
       if (s.done >= s.count) {
         s.fb.text = s.type === 'cache' ? 'UNLOCKED' : s.type === 'deal' ? 'DEAL' : 'DONE'; s.finished = true; setHint(null);
@@ -179,8 +189,8 @@ export default {
 
     /**
      * Open the wrist computer.
-     * @param {{ type?: 'overcharge'|'decrypt'|'cache'|'deal'|'custom', enemy?: object, skill?: string, strand?: string, title?: string,
-     *   sub?: string, count?: number, problem?: object, onSolved?: Function, onCancel?: Function }} opts
+     * @param {{ type?: 'overcharge'|'decrypt'|'cache'|'deal'|'travel'|'custom', enemy?: object, skill?: string, strand?: string, title?: string,
+     *   sub?: string, count?: number, credits?: number, problem?: object, onSolved?: Function, onCancel?: Function }} opts
      *   `count` problems must be solved for cache / deal / custom (default 2 for cache, else 1); `problem` supplies the first one.
      * @returns {boolean} false when it cannot open (not in play)
      */
@@ -189,7 +199,7 @@ export default {
       if (S) close(true);
       const type = LABELS[opts.type] ? opts.type : 'overcharge';
       S = {
-        type, key: type + (opts.id ? ':' + opts.id : opts.title ? ':' + opts.title : ''), enemy: opts.enemy || null, title: opts.title || null, sub: opts.sub || null,
+        type, key: type + (opts.id ? ':' + opts.id : opts.title ? ':' + opts.title : ''), enemy: opts.enemy || null, title: opts.title || null, sub: opts.sub || null, credits: opts.credits || 0,
         skill: opts.skill, strand: opts.strand, count: type === 'overcharge' ? Infinity : type === 'decrypt' ? 1 : Math.max(1, opts.count ?? (type === 'cache' ? 2 : 1)),
         done: 0, totalMisses: 0, onSolved: opts.onSolved, onCancel: opts.onCancel, finished: false,
         problem: null, input: '', phase: 'ask', fb: null, after: null, afterAt: 0, scale: BASE_SCALE,
@@ -234,6 +244,7 @@ export default {
         d.view = 'ask'; d.label = S.title ? String(S.title).toUpperCase() : LABELS[S.type];
         d.sub = S.sub ? String(S.sub).toUpperCase()
           : S.type === 'decrypt' ? `${unitName(S.enemy).replace('-', ' UNIT ')} · SHIELD ENCRYPTED`
+          : S.type === 'travel' ? 'SOLVE TO CONFIRM WHERE YOU ARE'
           : S.type === 'overcharge' ? (G.charge.cores >= G.charge.max && S.phase === 'ask' ? 'CORES FULL · PRACTICE ROUND' : 'SOLVE TO STORE A CHARGE CORE')
           : S.count > 1 ? `${S.type === 'cache' ? 'TUMBLER' : 'CHECK'} ${Math.min(S.done + 1, S.count)} OF ${S.count}` : S.type === 'deal' ? 'WORK OUT THE PRICE' : 'SOLVE TO CONTINUE';
         d.prompt = S.problem?.prompt || ''; d.unit = S.problem?.unit || ''; d.visual = S.problem?.visual || null;
@@ -246,7 +257,7 @@ export default {
         const full = G.charge.cores >= G.charge.max;
         d.idleTitle = full ? 'CHARGED' : 'READY';
         d.idleLine = `${d.closeKey}  ·  ${full ? 'CORES FULL' : 'OVERCHARGE'}`;
-        d.idleSub = 'SOLVE TO STORE CHARGE CORES';
+        d.idleSub = toCheck == null ? 'SOLVE TO STORE CHARGE CORES' : toCheck > 0 ? `POSITION CHECK IN ${toCheck} M` : 'POSITION CHECK DUE';
       }
       screen.draw(d);
       if (texture) texture.needsUpdate = true;
@@ -297,6 +308,7 @@ export default {
       if (!S) {
         if (G.state.mode === 'play' && G.time.frame > closedFrame + 1 && G.input.pressed('wrist')) openFromKey();
         if (pop && now - pop.at > 0.7) { pop = null; dirty = true; }
+        if (G.time.frame % 30 === 0) { const pc = G.pacer?.progress, left = pc ? Math.ceil((pc.every - pc.m) / 50) * 50 : null; if (left !== toCheck) { toCheck = left; dirty = true; } }
         if (!S) { if (dirty || pop) { ensureOutput(); redraw(); } return; }
       }
       if (G.input.context !== 'wrist') { close(true); return; }   // another screen took the keyboard

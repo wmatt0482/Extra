@@ -14,7 +14,7 @@ import { buildReport } from './report.js';
 
 /** New problems asked between two reviews, so reviews never take more than a third of the questions. */
 const REVIEW_GAP = 2;
-const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, skills: [] };
+const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 300, skills: [] };
 /** Ids other streams guessed before the catalogue existed, mapped to the real skill. */
 const ALIASES = {
   'mul.facts': 'mul.mixed', 'mul.tables': 'mul.mixed', 'mul.multi': 'mul.multidigit', 'add.multi': 'add.3digit', 'add.column': 'add.3digit', 'sub.multi': 'sub.3digit',
