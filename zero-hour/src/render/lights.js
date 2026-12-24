@@ -39,6 +39,7 @@ export function flickerLevel(f, t, seed) {
  * @param {object} G @param {THREE.Scene} scene @param {THREE.Scene} viewScene @param {THREE.Camera} camera
  */
 export function createLights(G, scene, viewScene, camera) {
+  const WEAPON_AT = new THREE.Vector3(0.16, -0.16, -0.5), VIEW_MAX = 6;      // where the weapon is held in camera space; strongest lamp light on it
   const virtuals = [];
   const group = new THREE.Group(); group.name = 'zh.lightPool'; scene.add(group);
   let points = [], spots = [], shadowSpots = [], viewPts = [];
@@ -194,10 +195,13 @@ export function createLights(G, scene, viewScene, camera) {
       for (let k = 0; k < viewPts.length; k++) {
         const vp = viewPts[k], l = vp.light;
         if (!vp.src) { l.intensity *= Math.exp(-dt * 10); if (l.intensity < 1e-3) l.intensity = 0; continue; }
-        tmp.copy(vp.src.position).applyMatrix4(camInv);
-        if (l.intensity === 0) l.position.copy(tmp); else l.position.lerp(tmp, clamp(dt * 12, 0, 1));
-        l.color.lerp(vp.src.color, clamp(dt * 12, 0, 1));
-        l.intensity += (vp.src.intensity - l.intensity) * clamp(dt * 12, 0, 1); l.distance = vp.src.distance;
+        // held at least 1.2 m from the weapon and dimmed to at most about twice the sun, so that no lamp burns it out;
+        // a new lamp fades in at its own place (sliding over from the old one would pass right through the weapon)
+        tmp.copy(vp.src.position).applyMatrix4(camInv).sub(WEAPON_AT);
+        const d = Math.max(0.01, tmp.length()), far = Math.max(1.2, d), want = Math.min(vp.src.intensity, VIEW_MAX * far * far);
+        l.position.copy(tmp).multiplyScalar(far / d).add(WEAPON_AT);
+        if (vp.shown !== vp.src) { vp.shown = vp.src; l.intensity = 0; }
+        l.color.copy(vp.src.color); l.intensity += (want - l.intensity) * clamp(dt * 9, 0, 1); l.distance = vp.src.distance + 1.2;
       }
     }
   }
