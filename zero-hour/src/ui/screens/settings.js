@@ -99,7 +99,7 @@ export default {
       add('Adapt automatically', toggle(() => pf.mathAuto, (v) => setPrefs(G, { mathAuto: v }), 'Adapt automatically'),
         'Each skill moves up after a run of right answers and eases off after misses, so problems stay just within reach.');
       add('Position checks', segmented({ label: 'Position checks', options: DISTANCES, get: () => pf.mathDistance ?? PREF_DEFAULTS.mathDistance, set: (v) => setPrefs(G, { mathDistance: v }) }),
-        'How far you travel before LINK asks a problem by itself. It waits for a quiet moment: never in a fight or against a clock. 300 m is about a minute on the move.');
+        'How far you travel before LINK asks a problem by itself. It waits for a quiet moment: never in a fight or against a clock. 200 m is about 45 seconds of walking.');
       const skills = Array.isArray(G.math?.skills) ? G.math.skills : [];
       if (skills.length) {
         const chosen = new Set(pf.skills || []);

@@ -40,16 +40,16 @@ const URL = 'dev=1&vlock=1&checks=1&sectors=streets&power=all&q=' + (args.shots 
   r = await ev(() => { const P = window.__P, G = window.__ZH; P.settle(); const m = P.walk(360, P.open); return { m, open: P.open(), progress: G.pacer.progress }; });
   t('no check before LINK has been introduced', !r.open && r.progress === null && r.m >= 359, r);
 
-  t.section('2. a check after 300 m');
+  t.section('2. the first check, 40 m after the lesson');
   r = await ev(() => {
     const P = window.__P, G = window.__ZH;
     G.input.tap('wrist'); G.advance(0.1); P.answer(G.wrist.current.problem.answer); G.advance(1.5); if (G.wrist.isOpen) G.wrist.close(); P.settle();
-    const c = G.charge.cores, m1 = P.walk(200, P.open), early = P.open(), prog = G.pacer.progress.m, m2 = P.walk(200, P.open);
+    const c = G.charge.cores, m1 = P.walk(25, P.open), early = P.open(), prog = G.pacer.progress, m2 = P.walk(200, P.open);
     return { early, prog, total: m1 + m2, open: P.open(), toast: P.toasts.at(-1), prompt: G.wrist.current?.problem.prompt, skill: G.wrist.current?.problem.skill, scale: G.time.scale, ctx: G.input.context, cores: c };
   });
   console.log('   ' + JSON.stringify(r));
-  t('nothing at 200 m, and the distance is counted', !r.early && Math.abs(r.prog - 200) < 6, r.prog);
-  t('opens by itself just past 300 m', r.open && r.total >= 299 && r.total < 335, r.total);
+  t('nothing at 25 m, and the distance is counted', !r.early && r.prog.every === 200 && Math.abs(r.prog.m - 185) < 4, r.prog);
+  t('opens by itself just past 40 m', r.open && r.total >= 39 && r.total < 70, r.total);
   t('it is announced first, and explained the first time', /Positioning went down/.test(r.toast || ''), r.toast);
   t('time slows and keys go to the answer', r.scale <= 0.21 && r.ctx === 'wrist', r);
   await ev(() => __ZH.advance(1)); await shot('check');
@@ -68,24 +68,25 @@ const URL = 'dev=1&vlock=1&checks=1&sectors=streets&power=all&q=' + (args.shots 
   t('LINK lowers itself, play goes on and the count starts over', !r.open && r.ctx === 'game' && r.scale === 1 && r.moved > 1 && r.m < 10, r);
   await shot('hud');
 
-  t.section('4. putting it off');
+  t.section('4. every 200 m from then on, and putting one off');
   r = await ev(() => {
-    const P = window.__P, G = window.__ZH; P.settle(); P.walk(340, P.open); const first = G.wrist.current?.problem.prompt; G.advance(0.2); P.key('q'); G.advance(0.3);
-    const shut = !G.wrist.isOpen, back = P.walk(120, P.open); return { first, shut, back, again: G.wrist.current?.problem.prompt, toast: P.toasts.at(-1) };
+    const P = window.__P, G = window.__ZH; P.settle(); const d = P.walk(340, P.open), first = G.wrist.current?.problem.prompt; G.advance(0.2); P.key('q'); G.advance(0.3);
+    const shut = !G.wrist.isOpen, back = P.walk(120, P.open); return { d, first, shut, back, again: G.wrist.current?.problem.prompt, toast: P.toasts.at(-1) };
   });
   console.log('   ' + JSON.stringify(r));
+  t('the next one comes about 200 m later', r.d > 185 && r.d < 225, r.d);
   t('the LINK key puts it off, and the same problem returns about 60 m on', r.shut && r.first && r.again === r.first && r.back > 55 && r.back < 90, r);
   t('later checks are announced briefly', r.toast === 'LINK needs a position check.', r.toast);
   await ev(() => { const P = window.__P, G = window.__ZH; P.answer(G.wrist.current.problem.answer); G.advance(2.5); P.settle(); });
 
   }
   if (PART.includes('b')) {
-  if (PART === 'b') await ev(() => { const P = window.__P, G = window.__ZH; P.settle(); G.input.tap('wrist'); G.advance(0.1); P.answer(G.wrist.current.problem.answer); G.advance(1.5); if (G.wrist.isOpen) G.wrist.close(); P.settle(); });
+  if (PART === 'b') await ev(() => { const P = window.__P, G = window.__ZH; P.settle(); G.input.tap('wrist'); G.advance(0.1); P.answer(G.wrist.current.problem.answer); G.advance(1.5); if (G.wrist.isOpen) G.wrist.close(); P.settle(); P.walk(160, P.open); P.answer(G.wrist.current.problem.answer); G.advance(2.5); P.settle(); });
   t.section('5. waits for a quiet moment');
   r = await ev(() => {
     const P = window.__P, G = window.__ZH, out = {};
     const tryIt = (name) => { P.walk(8, P.open); out[name] = { open: P.open(), waiting: G.pacer.waiting }; };
-    P.walk(290, P.open); out.before = P.open();
+    P.walk(190, P.open); out.before = P.open();
     G.bus.emit('combat:state', { state: 'combat', hostiles: 2 }); P.walk(25, P.open); tryIt('fight'); G.bus.emit('combat:state', { state: 'calm', hostiles: 0 });
     G.bus.emit('player:damage', { amount: 1 }); tryIt('hurt');
     G.input.setVirtual('ads', true); G.advance(6); tryIt('aiming'); G.input.setVirtual('ads', false); G.advance(0.4);
@@ -102,16 +103,16 @@ const URL = 'dev=1&vlock=1&checks=1&sectors=streets&power=all&q=' + (args.shots 
   r = await ev(async () => {
     const P = window.__P, G = window.__ZH, { setPrefs } = await import('/src/ui/data.js');
     setPrefs(G, { mathDistance: 0 }); const off = P.walk(400, P.open), offOpen = P.open(), offProg = G.pacer.progress;
-    setPrefs(G, { mathDistance: 150 }); G.advance(0.5); const m = P.walk(220, P.open); return { off, offOpen, offProg, m, open: P.open() };
+    setPrefs(G, { mathDistance: 100 }); G.advance(0.5); const m = P.walk(160, P.open); return { off, offOpen, offProg, m, open: P.open() };
   });
   console.log('   ' + JSON.stringify(r));
   t('Off means none', !r.offOpen && r.offProg === null, r);
-  t('150 m asks sooner', r.open && r.m < 190, r);
-  r = await ev(() => { const P = window.__P, G = window.__ZH; P.answer(G.wrist.current.problem.answer); G.advance(2.5); P.settle(); P.walk(100, P.open); G.save.commit(); G.save.flush?.(); return G.pacer.progress; });
+  t('100 m asks sooner', r.open && r.m < 135, r);
+  r = await ev(() => { const P = window.__P, G = window.__ZH; P.answer(G.wrist.current.problem.answer); G.advance(2.5); P.settle(); P.walk(70, P.open); G.save.commit(); G.save.flush?.(); return G.pacer.progress; });
   await shot('line');
   await b.open(URL + '&continue=1'); await helpers();
   const r2 = await ev(() => window.__ZH.pacer.progress);
-  t('the distance survives a reload', r2 && r2.every === 150 && Math.abs(r2.m - r.m) < 3, { before: r, after: r2 });
+  t('the distance survives a reload', r2 && r2.every === 100 && Math.abs(r2.m - r.m) < 3, { before: r, after: r2 });
   }
   t('no console errors', !b.errors.length, b.errors.slice(0, 4));
   await b.close(); process.exit(t.summary() ? 1 : 0);

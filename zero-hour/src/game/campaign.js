@@ -16,7 +16,7 @@ import { createCheckpoints } from './checkpoints.js';
 import { createAmbient } from './ambient.js';
 
 const CAMPAIGN_DEFAULTS = { v: 1, missions: {}, active: null, checkpoint: null, start: null, roam: null, held: null };
-export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 300, skills: [] };
+export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 200, skills: [] };
 // One file per mission in ./missions/. Each default-exports a definition (or an array of them).
 const MISSION_FILES = ['m0_arena', 'm1', 'm2', 'm3', 'm4', 'm5', 'side'];
 

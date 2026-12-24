@@ -45,8 +45,8 @@ Progress is saved in the browser's local storage.
 Every binding can be changed in Settings.
 Fullscreen is in Settings and in the pause menu.
 
-LINK also asks a problem by itself for every 300 m travelled on foot (a position check). It waits for a quiet moment, and
-Q puts it off for 60 m. Settings, Game, Position checks sets the distance to 150, 300 or 600 m, or turns it off.
+LINK also asks a problem by itself for every 200 m travelled on foot (a position check). It waits for a quiet moment, and
+Q puts it off for 60 m. Settings, Game, Position checks sets the distance to 100, 200 or 400 m, or turns it off.
 
 ## Folder layout
 

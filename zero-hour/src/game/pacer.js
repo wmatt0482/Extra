@@ -3,8 +3,9 @@
 // The distance is a per-profile option (prefs.mathDistance, metres; 0 turns the checks off).
 // Rules: never before the LINK lesson in Mission 1; never in a fight, on a clock, in a scene, off the ground or in the
 // middle of an action: a check that falls due then waits for a quiet moment. Lowering the wrist puts the check off, and
-// the same problem comes back RETRY metres later.
-export const PACER = { every: 300, retry: 60, credits: 20, tick: 0.25, lead: 1.1, firstLead: 3.4, afterHurt: 5, afterMath: 15, settle: 6, radioWait: 20 };
+// the same problem comes back `retry` metres later. The first check ever comes `first` metres after the lesson, so that it
+// is met, and explained, within Mission 1 (which has under 100 m of walking left by then).
+export const PACER = { every: 200, first: 40, retry: 60, credits: 20, tick: 0.25, lead: 1.1, firstLead: 3.4, afterHurt: 5, afterMath: 15, settle: 6, radioWait: 20 };
 
 export function createPacer(C) {
   const G = C.G;
@@ -14,7 +15,7 @@ export function createPacer(C) {
   const stats = { asked: 0, solved: 0, skipped: 0 };
 
   G.bus.on('player:damage', () => { hurtAt = G.time.now; });
-  G.bus.on('player:respawn', () => { startAt = G.time.now; });
+  for (const ev of ['player:respawn', 'mission:start', 'mission:complete']) G.bus.on(ev, () => { startAt = G.time.now; });   // let the card be read first
   G.bus.on('terminal:solved', () => { mathAt = G.time.now; });
   G.bus.on('math:answered', (e) => { mathAt = G.time.now; if (e?.correct && e.context !== 'travel') { const p = state(); if (p) p.ready = true; } });
 
@@ -61,6 +62,7 @@ export function createPacer(C) {
       const d = G.player?.stats?.distance ?? 0, step = last == null ? 0 : Math.max(0, d - last); last = d;
       const n = enabled && G.session.active ? every() : 0, p = n ? state() : null;
       if (!p || !ready(p)) { dueAt = null; lead = null; return; }
+      if (!p.told && !p.primed) { p.primed = true; p.m = Math.max(p.m, n - PACER.first); }
       p.m = Math.min(n, (Number(p.m) || 0) + step);
       if (p.m < n) { dueAt = null; lead = null; waiting = null; return; }
       if (dueAt == null) dueAt = G.time.real;

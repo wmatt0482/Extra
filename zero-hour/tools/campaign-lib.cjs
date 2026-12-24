@@ -123,7 +123,7 @@ async function launch({ width = 960, height = 540 } = {}) {
     if (/Failed to load resource/.test(m.text()) && !mine(url)) { peer.push(url.replace(/^.*localhost:\d+\//, '')); return; }
     errors.push(`[console] ${m.text()} ${url}`);
   });
-  if (process.env.ZH_CHECKS) page.on('console', (m) => { if (/^\[check \d+\]/.test(m.text())) console.log('   ' + m.text()); });
+  if (process.env.ZH_CHECKS) page.on('console', (m) => { if (/^\[(check \d+|pace)\]/.test(m.text())) console.log('   ' + m.text()); });
   page.on('pageerror', (e) => errors.push('[pageerror] ' + e.message));
   page.on('requestfailed', (r) => { if (mine(r.url())) errors.push('[requestfailed] ' + r.url()); });
   page.on('response', (r) => { if (r.status() >= 400 && mine(r.url())) errors.push(`[http ${r.status()}] ${r.url()}`); });
@@ -147,6 +147,8 @@ function answerChecks() {
   if (G.missions.active?.id !== 'm1') G.save.slice('campaign.dev').pace = { m: 0, ready: true, told: true };
   const key = (k) => { for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key: k, code: k === 'Enter' ? 'Enter' : 'Test', bubbles: true, cancelable: true })); };
   let n = 0;
+  const pace = () => { const p = G.pacer.progress; return `${G.player.stats.distance.toFixed(0)} m walked, ` + (p ? `${p.m.toFixed(0)} of ${p.every} m to the next` + (p.due ? `, waiting: ${G.pacer.waiting}` : '') : 'checks not started'); };
+  for (const ev of ['mission:step', 'mission:complete']) G.bus.on(ev, (e) => console.log(`[pace] ${ev.slice(8)} ${e?.id || ''} ${G.missions.active?.stepId || ''}: ${pace()}`));
   G.bus.on('wrist:open', (e) => {
     if (e.context !== 'travel') return;
     const a = G.missions.active; console.log(`[check ${++n}] ${a ? a.id + '/' + a.stepId : 'roam'} at ${G.time.now.toFixed(0)} s, ${G.player.stats.distance.toFixed(0)} m walked`);

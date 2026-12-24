@@ -346,7 +346,7 @@ Also the landing page `index.html` (links to `play.html`).
 `G.radio = { say(who, text, { duration, priority }), queue }`, `G.economy = { credits, add(n, reason), spend(n) -> bool }`,
 `G.inventory = { count(id), add(id, n), remove(id, n), items }`, `G.pickups = { spawn({ kind, pos, amount }) }`,
 `G.checkpoints = { save(id), load(), last }`, `G.achievements = { unlock(id), list() }`, `G.prefs` (`slice('prefs')`:
-`{ combat:'standard', mathGrade: 5, mathAuto: true, mathDistance: 300, skills: [] }`). Mission definitions live in `src/game/missions/m<N>.js`
+`{ combat:'standard', mathGrade: 5, mathAuto: true, mathDistance: 200, skills: [] }`). Mission definitions live in `src/game/missions/m<N>.js`
 and use the DSL documented by CAMPAIGN in `docs/MISSIONS.md`.
 
 ## 6. Controls (defaults in `src/core/input.js`)
