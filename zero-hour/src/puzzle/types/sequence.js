@@ -54,7 +54,7 @@ export default {
     const size = L <= 3 ? 30 : 60;
     for (const p of [A, B]) p.terms = p.terms.filter((x) => x >= 1 && x <= size);
     const part = (p, name) => ({
-      label: `Pattern ${name}`, go: 'CLOSE BREAKERS', answer: p.terms.slice(p.shown).join(','), answerType: 'text',
+      label: `Pattern ${name}`, go: 'CLOSE BREAKERS', answer: p.terms.slice(p.shown).join(','), answerText: p.terms.slice(p.shown).join(', '), answerType: 'text',
       prompt: `Bank ${name} closed breakers ${p.terms.slice(0, p.shown).join(', ')} in that order. Close the next ${p.terms.length - p.shown === 1 ? 'one' : p.terms.length - p.shown} in the pattern.`,
       hints: p.hints, explain: p.explain,
     });

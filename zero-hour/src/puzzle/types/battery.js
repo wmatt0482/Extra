@@ -76,7 +76,7 @@ export default {
     }
     const cellText = cells.map((c) => `${c.count} × ${c.size}`).join(' + ');
     steps.push({
-      label: 'Build the bank', skill: 'div.facts', go: 'TEST BANK', answer: cells.map((c) => `${c.count}x${c.size}`).join(' '), answerType: 'text',
+      label: 'Build the bank', skill: 'div.facts', go: 'TEST BANK', answer: cells.map((c) => `${c.count}x${c.size}`).join(' '), answerText: cells.filter((c) => c.count).map((c) => `${c.count} \u00d7 ${c.size}`).join(' + '), answerType: 'text',
       prompt: `Rack up cells to make exactly ${fmt(bank)} Ah. ${cells.length > 1 ? `You have ${cells[0].size} Ah and ${cells[1].size} Ah cells.` : `Every cell holds ${cells[0].size} Ah.`}`,
       hints: cells.length > 1
         ? [`Use the big ${cells[0].size} Ah cells first, then top up with ${cells[1].size} Ah cells.`, `How many ${cells[0].size}s fit inside ${fmt(bank)} without going over?`, `${cells[0].count} × ${cells[0].size} = ${cells[0].count * cells[0].size}. The rest is ${fmt(bank - cells[0].count * cells[0].size)} Ah.`]

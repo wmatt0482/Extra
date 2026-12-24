@@ -109,7 +109,7 @@ export class Terminal {
     const st = this.model.steps[i];
     const skill = (st.skill && this.M.skill([st.skill])) || this.skill;
     // `level` is the engine's level for that skill, so a missed step comes back later as a wrist review at the player's own level
-    return { id: `terminal:${this.type}:${this.seed}:${this.level}:${i}`, skill: skill || `terminal.${this.type}`, level: this.M.skillLevel(skill) ?? this.level, prompt: st.prompt, answer: String(st.answer ?? ''), answerType: st.answerType || 'int', hints: st.hints || [], explain: (st.explain || []).join('. '), source: 'terminal', terminal: this.type };
+    return { id: `terminal:${this.type}:${this.seed}:${this.level}:${i}`, skill: skill || `terminal.${this.type}`, level: this.M.skillLevel(skill) ?? this.level, prompt: st.prompt, answer: String(st.answer ?? ''), answerText: st.answerText || '', answerType: st.answerType || 'int', hints: st.hints || [], explain: (st.explain || []).join('. '), source: 'terminal', terminal: this.type };
   }
 
   enter(i) {

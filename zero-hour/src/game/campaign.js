@@ -19,6 +19,18 @@ export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true,
 // One file per mission in ./missions/. Each default-exports a definition (or an array of them).
 const MISSION_FILES = ['m0_arena', 'm1', 'm2', 'm3', 'm4', 'm5', 'side'];
 
+let teachT = 0;
+/** The first time a machine gets within arm's reach, say that it can be shoved back. Once per profile. */
+function teachShove(dt, G) {
+  if ((teachT -= dt) > 0) return;
+  teachT = 0.4; const P = G.player, s = C.slice();
+  if (s.shoveKnown || C.cinematic || G.state.mode !== 'play' || !P?.alive || G.wrist?.isOpen) return;
+  for (const e of G.enemies?.list || []) {
+    if (e.type === 'turret' || e.type === 'drone' || !(e.hp > 0) || !e.pos || e.pos.distanceToSquared(P.pos) > 6.8) continue;
+    s.shoveKnown = true; G.bus.emit('ui:toast', { text: `Too close? Press ${G.input.label('melee') || 'T'} to shove a machine back.`, kind: 'info' }); return;
+  }
+}
+
 /** Campaign internals shared by the modules of this stream. Not a public API: other streams use G.*. */
 const C = { G: null, tod: 'dusk', combat: 'calm', cinematic: null, mods: [] };
 
@@ -84,6 +96,7 @@ export default {
     // per-profile options: always the active profile's slice
     Object.defineProperty(G, 'prefs', { configurable: true, get: () => G.save.slice('prefs', PREF_DEFAULTS) });
 
+    G.bus.on('weapon:shove', () => { C.slice().shoveKnown = true; });
     G.bus.on('combat:state', (e) => { C.combat = e?.state || 'calm'; });
     // Medkits: the 'heal' action when the input map has one, H otherwise.
     C.healKey = false;
@@ -140,6 +153,7 @@ export default {
     C.ambient.update(dt);
     C.pickups.update(dt);
     C.porter.update(dt, !!C.cinematic);
+    teachShove(dt, G);
     if (C.healKey || G.input.pressed('heal')) { C.healKey = false; if (G.state.mode === 'play' && G.input.context === 'game') C.inventory.use('medkit'); }
   },
 

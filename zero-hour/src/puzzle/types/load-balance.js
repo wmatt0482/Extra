@@ -49,7 +49,7 @@ export default {
     const T = P * F, grpText = (f, inc) => loads.filter((l) => l.home === f && (inc || !l.late)).map((l) => fmt(l.amps)).join(' + ');
     const pct = Math.round((P / C) * 100);
     const steps = [{
-      label: 'Connect the loads', go: 'ENERGIZE', answer: early.map((l) => `${l.name}:${LETTERS[l.home]}`).join(' '), answerType: 'text',
+      label: 'Connect the loads', go: 'ENERGIZE', answer: early.map((l) => `${l.name}:${LETTERS[l.home]}`).join(' '), answerText: early.map((l) => `${l.name} on ${LETTERS[l.home]}`).join(', '), answerType: 'text',
       prompt: `Connect every load to a feeder. No feeder may carry more than its ${C} A limit.`,
       hints: [`Add up the loads on each feeder as you place them. Each total must stay at or under ${C} A.`,
         `Place the biggest loads first, on different feeders. Then fit the small ones around them.`,

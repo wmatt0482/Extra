@@ -238,6 +238,12 @@ export default {
     });
     // closing the tab in the middle of play (Ctrl + W, a stray click) asks first; saves are written on the way out
     addEventListener('beforeunload', (e) => { if (G.session.active && !G.dev && !params.has('vlock')) { G.save.flush?.(); e.preventDefault(); e.returnValue = ''; } });
+    // the graphics driver took the picture away (a crash, a laptop waking up): pause and say so instead of leaving a black screen
+    G.bus.on('gfx:contextlost', () => {
+      if (G.state.mode === 'play' && !stack.length) pushScreen('pause');
+      G.bus.emit('ui:toast', { text: 'The graphics card dropped the picture. It should return in a moment. If it does not, reload the page: your progress is saved.', kind: 'warn', ms: 12000 });
+    });
+    G.bus.on('gfx:contextrestored', () => G.bus.emit('ui:toast', { text: 'The picture is back.', kind: 'good' }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && G.state.mode === 'play' && !stack.length && !G.dev) pushScreen('pause'); });
     G.bus.on('input:action', ({ action }) => {
       if (action === 'pause') {

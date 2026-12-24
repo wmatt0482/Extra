@@ -198,7 +198,7 @@ export function logDay(S, now, { first, correct, ms, hints }) {
 /** Remember a missed problem and what was typed, for the "most missed" list. */
 export function logMiss(S, problem, wrong, now) {
   const key = `${problem.skill}|${problem.prompt}`;
-  const m = (S.missed[key] ||= { skill: problem.skill, prompt: problem.prompt, answer: String(problem.answer), unit: problem.unit || '', n: 0, wrong: [], last: 0 });
+  const m = (S.missed[key] ||= { skill: problem.skill, prompt: problem.prompt, answer: String(problem.answerText || problem.answer), unit: problem.unit || '', n: 0, wrong: [], last: 0 });
   m.n++; m.last = now;
   for (const w of wrong || []) { const t = String(w).trim().slice(0, 16); if (t && !m.wrong.includes(t)) m.wrong.push(t); }
   if (m.wrong.length > 6) m.wrong = m.wrong.slice(-6);
