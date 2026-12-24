@@ -7,8 +7,9 @@ import * as THREE from 'three';
 export default function gallery(G, L) {
   const out = { vehicles: [], people: [] }, kinds = ['sedan', 'hatchback', 'suv', 'pickup', 'van', 'truck', 'utility', 'shuttle', 'bus'];
   const y = (x, z) => G.physics?.groundAt?.(x, z, 6, 12)?.y ?? 0;
+  const mode = new URLSearchParams(location.search).get('lifegallery') || '1', only = mode === 'people', at = only ? [-9, 34] : [-72, -14];
   let x = -100;
-  kinds.forEach((kind, i) => {
+  if (!only) kinds.forEach((kind, i) => {
     const v = L.vehicles.build(kind, { seed: i, livery: kind === 'van' ? 'HARBOR LINEN' : undefined });
     const len = v.dims.L, z = -22 - (i % 2) * 0.0;
     x += len / 2 + 1.2;
@@ -18,13 +19,13 @@ export default function gallery(G, L) {
     x += len / 2 + 1.2;
   });
   if (L.people?.build) {
-    for (let i = 0; i < 14; i++) {
-      const p = L.people.build({ seed: 100 + i * 7, role: i === 12 ? 'dock' : i === 13 ? 'dock' : undefined });
-      const px = -72 + i * 1.5, pz = -14;
-      p.place(px, y(px, pz), pz, Math.PI);             // facing south, towards the camera
-      p.setAnim(['idle', 'talk', 'wave', 'walk', 'lean', 'sit', 'sweep', 'carry', 'hurry', 'idle', 'talk', 'walk', 'idle', 'wave'][i]);
-      L.root.add(p.group); out.people.push(p);
-    }
+    // [action, options, build options]: every action, and every special role
+    const cast = [['idle'], ['talk', { speaking: true }], ['wave'], ['walk'], ['lean'], ['sit'], ['sweep', {}, { role: 'sweeper' }], ['carry', {}, { role: 'porter' }], ['hurry'], ['idle', { idle: 'crossed' }], ['idle', { idle: 'pockets' }], ['idle', { idle: 'phone' }, { prop: 'phone' }],
+      ['idle', { idle: 'clipboard' }, { role: 'dock', prop: 'clipboard' }], ['idle', { idle: 'mug' }, { role: 'dock', prop: 'mug', vest: '#c9c21f', hat: null }], ['counter', {}, { role: 'tess' }], ['glass', {}, { role: 'venn' }], ['duck'], ['knock']];
+    cast.forEach(([name, opt, who], i) => {
+      const p = L.people.build({ seed: 100 + i * 7, ...who }), px = at[0] + i * 1.35, pz = at[1];
+      p.place(px, y(px, pz), pz, Math.PI); p.setAnim(name, opt || {}); L.root.add(p.group); out.people.push(p);   // facing south, towards the camera
+    });
   }
   /** Per frame from life.update. */
   out.update = (dt, now) => {
