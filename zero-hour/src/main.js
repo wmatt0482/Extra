@@ -46,7 +46,7 @@ const boot = {
 };
 
 const G = (window.__ZH = {
-  version: '0.1.0', dev: DEV, params, ready: false,
+  version: '1.0.0', dev: DEV, params, ready: false,
   state: { mode: 'boot' },
   canvas: document.getElementById('gl'),
   uiRoot: document.getElementById('ui'),

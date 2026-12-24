@@ -29,8 +29,8 @@
   /* hero */
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate;
     background: linear-gradient(180deg, #0a0d11 0%, #10161d 38%, #1d1c1c 62%, #3b2a1c 82%, #6a4420 100%); }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/ui/skyline.svg") center bottom / cover no-repeat; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 17, .9) 0%, rgba(10, 13, 17, .55) 45%, rgba(10, 13, 17, 0) 75%), linear-gradient(0deg, rgba(10, 13, 17, .75), transparent 30%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/ui/shots/quay.webp") 70% 60% / cover no-repeat, url("assets/ui/skyline.svg") center bottom / cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 17, .86) 0%, rgba(10, 13, 17, .6) 38%, rgba(10, 13, 17, .08) 68%), linear-gradient(0deg, rgba(10, 13, 17, .88), transparent 34%), linear-gradient(180deg, rgba(10, 13, 17, .55), transparent 22%); }
   .bar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--pad) 22px; }
   .bar .rec { display: inline-flex; align-items: center; gap: 12px; }
   .bar .rec i { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; animation: rec 2.4s ease-in-out infinite; }
@@ -74,6 +74,11 @@
   .three .n { font: 500 13px/1 var(--mono); color: var(--amber); }
   h3 { font: 600 20px/1.2 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #fff; }
   .three p { color: var(--dim); font-size: 16px; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: 12px; }
+  .shots figure { margin: 0; } .shots figure:first-child { grid-column: 1 / -1; }
+  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); background: var(--panel); }
+  .shots figcaption { margin-top: 12px; color: var(--dim); font-size: 15.5px; line-height: 1.45; max-width: 40em; }
+  .shots b { color: var(--text); font-weight: 600; }
   .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 40px; margin-top: 8px; }
   .keys li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: 15.5px; }
   .keys span.k { display: inline-flex; gap: 6px; flex: none; }
@@ -95,6 +100,7 @@
   @media (max-width: 860px) {
     .cols, .facts { grid-template-columns: 1fr; }
     .three { grid-template-columns: 1fr; } .three article { border-left: 0; border-top: 1px solid var(--line); } .three article:first-child { border-top: 0; }
+    .shots { grid-template-columns: 1fr; }
     .hero::after { background: linear-gradient(0deg, rgba(10, 13, 17, .8), rgba(10, 13, 17, .45) 60%, rgba(10, 13, 17, .75)); }
     .bar .wide { display: none; }
     h1 { letter-spacing: .14em; }
@@ -152,6 +158,20 @@
         <li><b>TESS</b><span>Runs Okafor Salvage &amp; Supply in Old Town. Open all night, tonight especially.</span></li>
         <li class="hostile"><b>WARDEN</b><span>The grid&rsquo;s controller. Calm, polite, literal, and wrong. It believes its numbers.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <p class="caps amber">From the game</p>
+    <h2>Tonight in Port Calder</h2>
+    <div class="shots">
+      <figure><img src="assets/ui/shots/guardian.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A red-lit circular hall with a glowing column in the middle. Below the railing stands a large machine inside a bright shield."><figcaption><b>The core guardian.</b> WARDEN Prime stands between you and the grid controls, behind a shield held up by three couplers.</figcaption></figure>
+      <figure><img src="assets/ui/shots/aegis.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A dark street at night. A machine inside a patterned blue shield, and a beam of orange light from a second machine."><figcaption><b>An encrypted shield.</b> Shots glance off an Aegis until your LINK cracks the code.</figcaption></figure>
+      <figure><img src="assets/ui/shots/link.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A wrist computer raised in front of the player, showing the problem: if x equals 6, what is x plus 2."><figcaption><b>The LINK.</b> One quick problem, answered in the middle of the fight.</figcaption></figure>
+      <figure><img src="assets/ui/shots/substation.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A substation yard under steel gantries at night, with two upright machines and two beams of light."><figcaption><b>Breakwater Substation.</b> Three bays to bring back, and WARDEN sends a response team for each one.</figcaption></figure>
+      <figure><img src="assets/ui/shots/works.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A quay at night under a crane, with a crate on its hook, boats with lights, and wet paving."><figcaption><b>Breakwater Works.</b> The harbor crew has side jobs for anyone who does not mind climbing a crane.</figcaption></figure>
     </div>
   </div>
 </section>

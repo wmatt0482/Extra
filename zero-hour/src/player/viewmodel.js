@@ -77,6 +77,7 @@ export default {
 
     // ---- state ------------------------------------------------------------------------------------------
     let shown = null, clk = 0, lastYaw = 0, lastPitch = 0, hidden = 1, sprintW = 0, lowerW = 0, wr = 0, vyLag = 0, swayX = 0, swayY = 0, moveX = 0;
+    const BEAM = 85;      // flashlight, candela
     let slideT = 0, pumpT = -1, fireGlow = 0, lightOn = false, lightHandle = null;
     const kick = { z: new Spring(300, 24), r: new Spring(240, 20), roll: new Spring(200, 16), y: new Spring(260, 22), side: new Spring(200, 18) };
     const land = new Spring(170, 17), flinchR = new Spring(150, 14), flinchP = new Spring(150, 14);
@@ -92,7 +93,7 @@ export default {
     function setLight(on) {
       if (on === lightOn) return;
       lightOn = on;
-      if (on && !lightHandle && G.gfx?.lights?.add) lightHandle = G.gfx.lights.add({ type: 'spot', pos: [0, 0, 0], dir: [0, 0, -1], angle: 0.46, penumbra: 0.7, color: 0xe6efff, intensity: 85, range: 34, priority: 4, castShadow: true });
+      if (on && !lightHandle && G.gfx?.lights?.add) lightHandle = G.gfx.lights.add({ type: 'spot', pos: [0, 0, 0], dir: [0, 0, -1], angle: 0.46, penumbra: 0.7, color: 0xe6efff, intensity: BEAM, range: 34, priority: 4, castShadow: true });
       if (lightHandle) lightHandle.enabled = on;
       bus.emit('player:flashlight', { on });
     }
@@ -150,6 +151,9 @@ export default {
         _x.crossVectors(P.forward, _y.set(0, 1, 0)).normalize();
         lightPos.copy(P.eye).addScaledVector(_x, 0.14).addScaledVector(lightDir, 0.1); lightPos.y -= 0.12;
         lightHandle.pos.copy(lightPos); lightHandle.dir.copy(lightDir);
+        // the beam eases off close to a wall, the way eyes adapt, so that pale walls and panels keep their detail
+        const wall = G.physics?.ready ? G.physics.raycast(lightPos, lightDir, 5, { staticOnly: true }) : null, want = BEAM * clamp(Math.pow((wall ? wall.distance : 5) / 5, 1.3), 0.09, 1);
+        lightHandle.intensity += (want - lightHandle.intensity) * clamp(udt * 9, 0, 1);
       }
 
       // weights
