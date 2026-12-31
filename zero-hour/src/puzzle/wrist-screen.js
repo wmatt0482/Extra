@@ -1,6 +1,7 @@
 // Stream PUZZLES. The LINK wrist computer's display: a 1024 x 768 canvas drawn from a plain state object.
 // wrist.js owns the state and decides when to redraw; this file only knows how the device looks.
 import { fitMath, drawMath } from './mathtext.js';
+import { pictureSpot, pictureUpFront, drawPicture } from './wrist-pictures.js';
 
 export const SCREEN_W = 1024, SCREEN_H = 768;
 
@@ -114,32 +115,18 @@ export function createWristScreen(fonts) {
     ctx.fillStyle = T.ink; ctx.fillRect(56, 218, 64, 5);
   }
 
-  function numberline(v, cx, cy, w) {
-    if (!v || !Number.isFinite(v.min) || !Number.isFinite(v.max) || v.max <= v.min) return false;
-    const x0 = cx - w / 2, X = (n) => x0 + ((n - v.min) / (v.max - v.min)) * w;
-    ctx.strokeStyle = T.dim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 + w, cy); ctx.stroke();
-    const span = v.max - v.min, step = span <= 20 ? 1 : span <= 50 ? 5 : span <= 200 ? 10 : Math.ceil(span / 20 / 10) * 10;
-    ctx.font = mono(20); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = T.dim;
-    for (let n = Math.ceil(v.min / step) * step, i = 0; n <= v.max + 1e-9 && i < 60; n += step, i++) {
-      const major = Math.round(n / step) % (step === 1 ? 5 : 2) === 0 || span <= 12;
-      ctx.beginPath(); ctx.moveTo(X(n), cy - (major ? 11 : 6)); ctx.lineTo(X(n), cy + (major ? 11 : 6)); ctx.stroke();
-      if (major) ctx.fillText(String(n), X(n), cy + 15);
-    }
-    const dot = (n, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(n), cy, 9, 0, Math.PI * 2); ctx.fill(); };
-    if (Number.isFinite(v.start)) dot(v.start, T.hot);
-    if (Number.isFinite(v.target)) { ctx.strokeStyle = T.hot; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X(v.target), cy, 12, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    return true;
-  }
-
+  let pictureError = false;
   function ask(s) {
     const fb = s.fb, right = fb?.kind === 'right', wrong = fb?.kind === 'wrong', close = fb?.kind === 'close';
     // problem
-    const hasLine = s.visual?.type === 'numberline';
-    const areaH = hasLine ? 150 : 216, areaCy = hasLine ? 306 : 340;
-    const lay = fitMath(ctx, s.prompt || '', [136, 116, 100, 86, 74, 64, 56, 48, 42, 36], 872, areaH, big);
-    drawMath(ctx, lay, 512, areaCy, big, right ? T.good : T.hot);
-    if (hasLine) numberline(s.visual, 512, 412, 780);
+    const spot = s.visual && (s.helped || pictureUpFront(s.visual)) ? pictureSpot(s.visual) : null;
+    const areaH = spot === 'under' ? 106 : 216, areaCy = spot === 'under' ? 286 : 340;
+    const lay = fitMath(ctx, s.prompt || '', [136, 116, 100, 86, 74, 64, 56, 48, 42, 36], spot === 'side' ? 480 : 872, areaH, big);
+    drawMath(ctx, lay, spot === 'side' ? 300 : 512, areaCy, big, right ? T.good : T.hot);
+    if (spot) {
+      const box = spot === 'side' ? { x: 566, y: 234, w: 402, h: 218 } : { x: 76, y: 348, w: 872, h: 106 };
+      try { drawPicture(ctx, s.visual, box, T, disp, !!s.helped); } catch (e) { if (!pictureError) { pictureError = true; console.warn('[wrist] picture', e); } }
+    }
 
     // answer line
     const shake = wrong ? Math.sin(fb.age * 46) * 16 * Math.max(0, 1 - fb.age / 0.42) : 0;
@@ -190,7 +177,7 @@ export function createWristScreen(fonts) {
 
     // footer
     ctx.textBaseline = 'alphabetic'; ctx.font = mono(20); space(2.5); ctx.fillStyle = T.dim;
-    ctx.fillText(`ENTER SEND    BKSP ERASE    ${s.closeKey || 'Q'} CLOSE`, 56, 728);
+    ctx.fillText(s.footer || `ENTER SEND    ${s.closeKey || 'Q'} CLOSE`, 56, 728);
     ctx.textAlign = 'right';
     const bits = [];
     if (s.streak >= 2) bits.push(`STREAK ${s.streak}`);
@@ -217,8 +204,8 @@ export function createWristScreen(fonts) {
     /** Switch the display theme ('amber' | 'tide' | 'signal' | 'frost'). */
     setTheme(id) { if (THEMES[id]) { T = THEMES[id]; themeId = id; } },
     /**
-     * Redraw from state: { view: 'ask'|'idle', label, sub, brand, cores, max, pop, prompt, unit, visual, input, caret,
-     * hint, hintKind, hintAge, fb: { kind, age, text }, streak, scale, closeKey, idleTitle, idleLine, idleSub }.
+     * Redraw from state: { view: 'ask'|'idle', label, sub, brand, cores, max, pop, prompt, unit, visual, helped, input, caret,
+     * footer, hint, hintKind, hintAge, fb: { kind, age, text }, streak, scale, closeKey, idleTitle, idleLine, idleSub }.
      */
     draw(s) {
       background();

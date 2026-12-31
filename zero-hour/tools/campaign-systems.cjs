@@ -319,7 +319,7 @@ const URL = 'dev=1&arena=1&vlock=1&standins=1&no=enemies';
   t('at least 20 achievements with id, title, desc, unlocked', s.ach.n >= 20 && s.ach.shape, s.ach);
   t('unlock is idempotent and emits once', s.unlock[1] === false && s.unlock[2] === true && s.unlock[3] === 1, s.unlock);
   t.eq('counted achievements advance from events', [s.progress, s.goal], [1, 100]);
-  t('prefs: defaults and writes go to the profile slice', s.prefs.combat === 'standard' && s.prefs.mathGrade === 5 && s.prefSaved === 'story', s.prefs);
+  t('prefs: defaults and writes go to the profile slice', s.prefs.combat === 'standard' && s.prefs.mathGrade === 4 && s.prefSaved === 'story', s.prefs);
   t('checkpoints.hasSave / summary / last describe the save', s.save.has && s.save.summary && s.save.last === 'roam', s.save);
   const story = s.list.filter((m) => /^m[1-5]$/.test(m.id));
   t('the five story missions are listed in order with titles, clocks and rewards, locked until scripted', story.map((m) => m.id).join() === 'm1,m2,m3,m4,m5' && story.every((m) => m.state === 'locked' && !m.ready && m.title && /^\d\d:\d\d$/.test(m.clock)) && story.map((m) => m.reward).join() === '400,500,600,700,1000', story);

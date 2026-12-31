@@ -1,7 +1,7 @@
 // Mission select (stream UI): G.missions.list() with states. Locked missions are listed but cannot start.
 import { el } from '../../core/util.js';
 import { frame, hints, caps, button, icon, fill, empty } from '../dom.js';
-import { missions, hasProgress, missionNo } from '../data.js';
+import { clock12, missions, hasProgress, missionNo } from '../data.js';
 
 const STATE = { done: ['Complete', 'check'], active: ['In progress', 'objective'], available: ['Ready', 'chevron'], locked: ['Locked', 'lock'] };
 
@@ -32,7 +32,7 @@ export default {
         el('div', { class: 'big zh-num', 'aria-hidden': 'true' }, missionNo(m)),
         el('div', { class: 'zh-state ' + m.state }, icon(ic), label),
         el('h2', { class: 'zh-h2' }, m.state === 'locked' ? 'Classified' : m.title),
-        el('dl', { class: 'zh-kv' }, m.clock ? [el('dt', null, 'Time'), el('dd', { class: 'zh-num' }, m.clock)] : null, m.location && m.state !== 'locked' ? [el('dt', null, 'Location'), el('dd', null, m.location)] : null),
+        el('dl', { class: 'zh-kv' }, m.clock ? [el('dt', null, 'Time'), el('dd', { class: 'zh-num' }, clock12(m.clock))] : null, m.location && m.state !== 'locked' ? [el('dt', null, 'Location'), el('dd', null, m.location)] : null),
         el('p', { class: 'zh-p' }, m.state === 'locked' ? 'Finish the mission before it to open this one.' : m.brief || ''),
         m.state !== 'locked' && m.optional.length ? el('ul', { class: 'zh-objlist' }, m.optional.map((o) => el('li', { class: 'opt' + (o.done ? ' done' : '') }, el('span', null, o.text, el('small', null, o.done ? 'Optional, done' : 'Optional'))))) : null,
         m.state === 'locked' ? null : el('div', { style: { marginTop: '.6em' } }, button(m.state === 'done' ? 'Replay mission' : m.state === 'active' ? 'Continue' : 'Start mission', () => start(m), 'primary')));
@@ -44,7 +44,7 @@ export default {
         const [label, ic] = STATE[m.state];
         const b = el('button', { class: 'zh-item zh-follow' + (m.state === 'locked' ? ' locked' : ''), type: 'button', role: 'option', 'aria-selected': String(m.id === selected), 'data-id': m.id },
           el('span', { class: 'idx' }, missionNo(m)),
-          el('span', null, el('span', { class: 'name' }, m.state === 'locked' ? 'Classified' : m.title), el('span', { class: 'meta' }, [m.clock, m.state === 'locked' ? '' : m.location || m.subtitle].filter(Boolean).join(' \u00b7 '))),
+          el('span', null, el('span', { class: 'name' }, m.state === 'locked' ? 'Classified' : m.title), el('span', { class: 'meta' }, [clock12(m.clock), m.state === 'locked' ? '' : m.location || m.subtitle].filter(Boolean).join(' \u00b7 '))),
           el('span', { class: 'zh-state ' + m.state }, icon(ic), label));
         b.addEventListener('focus', () => { if (selected !== m.id) { selected = m.id; for (const r of list.children) r.setAttribute?.('aria-selected', r.dataset.id === m.id); paintSide(); } });
         b.addEventListener('click', () => start(m));

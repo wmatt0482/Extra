@@ -2,7 +2,7 @@
 // "press any key" (which also unlocks audio); after that the main menu. Entries whose system is missing are hidden.
 import { el } from '../../core/util.js';
 import { navItem, hints, key } from '../dom.js';
-import { hasProgress, continueInfo, missions, prefs, MISSION_CLOCK } from '../data.js';
+import { clock12, hasProgress, continueInfo, missions, prefs, MISSION_CLOCK } from '../data.js';
 
 /** Minutes from a "HH:MM" story clock to midnight, as "4 h 20 min". */
 function toZeroHour(clock) {
@@ -49,7 +49,7 @@ export default {
       items.push(navItem('Credits', () => ui.open('credits'), { id: 'credits' }));
       nav.replaceChildren(...items);
       const c = next?.clock || MISSION_CLOCK[0];
-      clock.textContent = `${c} \u00a0/\u00a0 Zero hour in ${toZeroHour(c)}`;
+      clock.textContent = `${clock12(c)} \u00a0/\u00a0 Zero hour in ${toZeroHour(c)}`;
       chip.replaceChildren(...(profile
         ? [el('span', null, /^operative$/i.test(profile.name) ? 'Callsign ' : 'Operative ', el('b', null, profile.name)), el('i', { class: 'sep' }), el('span', null, `Grade ${pf.mathGrade}${pf.mathAuto ? ' \u00b7 Adaptive' : ''}`), el('i', { class: 'sep' }), el('span', null, pf.combat), el('i', { class: 'sep' })]
         : []), el('span', { class: 'zh-num' }, 'v' + (G.version || '0')));

@@ -5,6 +5,8 @@
 import { mathFor, hashStr } from './mathlite.js';
 import { createWristScreen, THEMES } from './wrist-screen.js';
 import { params } from '../core/util.js';
+import { pictureSpot, pictureUpFront } from './wrist-pictures.js';
+import { spoken, canSpeak, say as speak, hush } from '../core/speech.js';
 
 const BASE_SCALE = 0.2;      // time scale while the wrist is up (contract)
 const DEEP_SCALE = 0.05;     // after a few seconds of thinking the dilation deepens, so slow thinkers are not punished
@@ -12,6 +14,7 @@ const DEEP_AFTER = 3, DEEP_RAMP = 3;
 const DECRYPT_SECONDS = 12;
 const STREAK_BONUS_EVERY = 3;
 const HOLD_RIGHT = 0.6, HOLD_DONE = 0.85;
+const OFFER_HELP_AFTER = 9;     // seconds of thinking before the display points out the hint key
 const LABELS = { overcharge: 'OVERCHARGE', decrypt: 'DECRYPT', cache: 'CACHE LOCK', deal: 'DEAL CHECK', travel: 'POSITION CHECK', custom: 'LINK' };
 
 /** "AEGIS-07" from an enemy record: its unit number if it has one, else digits from its id. */
@@ -68,12 +71,28 @@ export default {
 
     function setHint(text, kind = 'hint') { if (!S) return; S.hint = text || null; S.hintKind = kind; S.hintAt = G.time.real; dirty = true; if (text) say(text); }
 
+    // --- help the player can ask for: H is a hint (with a picture where there is one), R reads the problem aloud ---
+    const lettersFree = () => S?.problem?.answerType !== 'text';       // a few problems are answered in letters: there H and R are typed
+    const hintCount = (p) => (p.hints?.length || (p.local ? 1 : 0));
+    function readAloud(text) { return speak(text, { volume: (G.settings?.get('volMaster') ?? 1) * (G.settings?.get('volVoice') ?? 1) }); }
+    function giveHint() {
+      const s = S, p = s.problem, n = s.hintN;
+      s.hints++; s.helped = true; s.offered = true;
+      if (n < hintCount(p)) { s.hintN++; setHint(M.hint(p, n) || 'Take it one step at a time.', 'hint'); }
+      else if (p.explain) setHint(String(p.explain), 'explain');
+      else setHint(M.hint(p, Math.max(0, n - 1)) || 'Take it one step at a time.', 'hint');
+      G.bus.emit('wrist:hint', { context: s.type, n: s.hintN });
+      if (G.settings?.get('readMath')) readAloud(spoken(s.hint));
+    }
+
     function ask(problem, kept) {
       S.problem = problem; S.input = ''; S.phase = 'ask'; S.fb = null;
       S.misses = kept?.misses || 0; S.hints = kept?.hints || 0; S.spent = kept?.spent || 0; S.shownAt = performance.now();
       S.hint = kept?.hint || null; S.hintKind = kept?.hintKind || 'hint'; S.hintAt = -9;
+      S.hintN = kept?.hintN || 0; S.helped = !!kept?.helped; S.offered = S.hints > 0;
       if (!kept) { if (!M.live || problem.local) G.bus.emit('math:asked', { problem, context: S.type }); }
       say(`${LABELS[S.type]}. ${problem.prompt}`);
+      if (G.settings?.get('readMath')) readAloud(spoken(problem.prompt));
       dirty = true;
     }
     function nextProblem(given) {
@@ -145,12 +164,13 @@ export default {
         return;
       }
       M.record(p, { correct: false, ms, hints: s.hints, context: s.type, input: s.input });
-      s.misses++; s.totalMisses++; s.hints++; if (s.type === 'overcharge') streak = 0;
+      s.misses++; s.totalMisses++; s.hints++; s.helped = true; s.offered = true; if (s.type === 'overcharge') streak = 0;
       s.fb = { kind: 'wrong', at: G.time.real }; s.input = '';
       G.bus.emit('wrist:answer', { correct: false, context: s.type });
       if (s.misses >= 3) setHint(`${p.explain ? p.explain + '. ' : ''}The answer is ${res.canonical ?? p.answer}. Type it to carry on.`, 'explain');
       else if (s.misses === 2 && p.explain) setHint(String(p.explain), 'explain');
-      else setHint([res.nudge, M.hint(p, s.misses - 1)].filter(Boolean).join(' ') || 'Not quite. Check it once more.', 'hint');
+      else setHint([res.nudge, M.hint(p, s.hintN++)].filter(Boolean).join(' ') || 'Not quite. Check it once more.', 'hint');
+      if (G.settings?.get('readMath')) readAloud(spoken(s.hint));
     }
 
     function type(ch) {
@@ -181,6 +201,8 @@ export default {
       if (k === 'Backspace') { e.preventDefault(); if (S.input) { S.input = S.input.slice(0, -1); dirty = true; G.bus.emit('wrist:key', { key: 'erase' }); } return; }
       if (k === 'Delete') { e.preventDefault(); S.input = ''; dirty = true; return; }
       if (e.repeat || k.length !== 1) return;
+      if (k === '?' || (lettersFree() && (k === 'h' || k === 'H'))) { e.preventDefault(); giveHint(); return; }
+      if (lettersFree() && (k === 'r' || k === 'R')) { e.preventDefault(); if (!readAloud(spoken(S.hint && S.hintKind !== 'info' ? `${S.problem.prompt} . ${S.hint}` : S.problem.prompt))) setHint('This browser has no voice to read with.', 'info'); return; }
       if (type(k)) { e.preventDefault(); dirty = true; caretOn = true; G.bus.emit('wrist:key', { key: k }); }
     }
     G.input.onKey(onKey);
@@ -218,11 +240,12 @@ export default {
     function close(cancel = true) {
       if (!S) return;
       const s = S; S = null;
-      if (!s.finished && s.phase === 'ask' && s.problem) pending[s.key] = { problem: s.problem, misses: s.misses, hints: s.hints, spent: s.spent + (performance.now() - s.shownAt), hint: s.hint, hintKind: s.hintKind };
+      if (!s.finished && s.phase === 'ask' && s.problem) pending[s.key] = { problem: s.problem, misses: s.misses, hints: s.hints, spent: s.spent + (performance.now() - s.shownAt), hint: s.hint, hintKind: s.hintKind, hintN: s.hintN, helped: s.helped };
       G.time.clearScale('wrist');
       try { G.viewmodel?.setWristRaised?.(false); } catch { /* optional */ }
       if (G.input.context === 'wrist') G.input.setContext('game');
       closedFrame = G.time.frame; dirty = true; lastPct = -1;
+      hush();
       panel?.classList.remove('open');
       say('');
       G.bus.emit('wrist:close', { context: s.type });
@@ -247,7 +270,8 @@ export default {
           : S.type === 'travel' ? 'SOLVE TO CONFIRM WHERE YOU ARE'
           : S.type === 'overcharge' ? (G.charge.cores >= G.charge.max && S.phase === 'ask' ? 'CORES FULL · PRACTICE ROUND' : 'SOLVE TO STORE A CHARGE CORE')
           : S.count > 1 ? `${S.type === 'cache' ? 'TUMBLER' : 'CHECK'} ${Math.min(S.done + 1, S.count)} OF ${S.count}` : S.type === 'deal' ? 'WORK OUT THE PRICE' : 'SOLVE TO CONTINUE';
-        d.prompt = S.problem?.prompt || ''; d.unit = S.problem?.unit || ''; d.visual = S.problem?.visual || null;
+        d.prompt = S.problem?.prompt || ''; d.unit = S.problem?.unit || ''; d.visual = S.problem?.visual || null; d.helped = S.helped;
+        d.footer = `ENTER SEND    ${lettersFree() ? 'H' : '?'} HINT    ${lettersFree() && canSpeak() ? 'R READ    ' : ''}${d.closeKey} CLOSE`;
         d.input = S.input; d.caret = caretOn && S.phase === 'ask';
         d.hint = S.hint; d.hintKind = S.hintKind; d.hintAge = now - S.hintAt;
         d.fb = S.fb ? { kind: S.fb.kind, age: now - S.fb.at, text: S.fb.text } : null;
@@ -321,6 +345,10 @@ export default {
       if (S.phase === 'ask' && !G.settings?.get('mathTimePressure')) {
         const think = (performance.now() - S.shownAt) / 1000;
         if (think > DEEP_AFTER) scale = BASE_SCALE + (DEEP_SCALE - BASE_SCALE) * Math.min(1, (think - DEEP_AFTER) / DEEP_RAMP);
+      }
+      if (S.phase === 'ask' && !S.offered && !S.hint && performance.now() - S.shownAt > OFFER_HELP_AFTER * 1000) {
+        S.offered = true; const v = S.problem?.visual, pic = v && !pictureUpFront(v) && pictureSpot(v);
+        setHint(`Stuck? Press ${lettersFree() ? 'H' : '?'} for a hint${pic ? ' and a picture' : ''}.`, 'info');
       }
       if (Math.abs(scale - S.scale) > 1e-4) { S.scale = scale; G.time.setScale('wrist', scale); const pct = Math.round(scale * 100); if (pct !== lastPct) { lastPct = pct; dirty = true; } }
       const blink = Math.floor(now * 2) % 2 === 0;

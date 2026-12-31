@@ -29,7 +29,7 @@ export function buildSite(kit, G) {
     glow(kit, 'always', 0xbfe6ff, (em) => c.box(em, 9.08, L + 0.5, (z0 + z1) / 2, 0.03, 0.05, z1 - z0 - 0.3, 0, F.ALL));
     kit.light({ kind: 'sign', pos: [8.6, L + 1.2, (z0 + z1) / 2], always: true, color: 0xbfe6ff, intensity: 8, range: 6, fixture: false, pool: 2.4 });
     kit.sign({ text: s < 0 ? 'HELIX' : 'CONTROL', pos: [9.085, L + 2.35, (z0 + z1) / 2], facing: 'w', style: 'neon', color: '#7f9fb4', height: 0.62, width: 2.0, zone: 'always', light: false });
-    kit.sign({ text: s < 0 ? 'PORT CALDER GRID AUTHORITY' : 'DISTRICT OPERATIONS CENTRE', pos: [9.085, L + 1.5, (z0 + z1) / 2], facing: 'w', style: 'plate', height: 0.16, width: 1.9 });
+    kit.sign({ text: s < 0 ? 'PORT CALDER GRID AUTHORITY' : 'DISTRICT OPERATIONS CENTER', pos: [9.085, L + 1.5, (z0 + z1) / 2], facing: 'w', style: 'plate', height: 0.16, width: 1.9 });
   }
   // bollards across the plaza mouth (people walk through, vehicles do not)
   for (let z = -96.5; z <= -83.4; z += 2.6) { if (Math.abs(z + 90) < 1.4) continue; kit.cylinder({ pos: [9.6, L, z], radius: 0.14, height: 0.9, mat: MAT.dark, segs: 8 }); glow(kit, 'always', AMBER, (em) => c.cyl(em, [9.6, L + 0.74, z], [9.6, L + 0.8, z], 0.146, 0.146, { segs: 8, caps: 0 })); }

@@ -55,8 +55,8 @@ function spawns(kit) {
 
 function logs(kit) {
   kit.log({ id: 'oldtown.alley', pos: [-58.42, L + 0.52, 28.6], title: 'Pell: about the shutter',
-    text: 'To whoever keeps leaving crates under my shutter: thank you. When the power went at six it came down like a dropped piano and stopped on your eggs. The whole alley has been ducking under it since. I have counted 31 neighbours out so far, and one very offended cat. If you are the last one through, bring the lantern in. P. Pell, No. 3' });
-  kit.log({ id: 'oldtown.pell', pos: [-45.1, L + 0.81, 15.2], facing: 'w', title: 'Workshop book, 18:04',
+    text: 'To whoever keeps leaving crates under my shutter: thank you. When the power went at six it came down like a dropped piano and stopped on your eggs. The whole alley has been ducking under it since. I have counted 31 neighbors out so far, and one very offended cat. If you are the last one through, bring the lantern in. P. Pell, No. 3' });
+  kit.log({ id: 'oldtown.pell', pos: [-45.1, L + 0.81, 15.2], facing: 'w', title: 'Workshop book, 6:04 PM',
     text: 'A machine from the Castellan depot rolled in at closing time and asked, very politely, to be charged. I said the power was off. It said it knew, and that it had been asked to switch it off, and that it was for everybody\'s safety. Then it sat down between the bicycles and pointed its light at the door. I have gone out the back. If you read this, do not argue with it. It is patient.' });
 }
 

@@ -82,7 +82,7 @@ export function createRadio(G, hooks = {}) {
     say(who, text, o = {}) {
       const speaker = speakerOf(who);
       const pr = typeof o.priority === 'string' ? PRIORITY[o.priority] ?? 1 : o.priority ?? 1;
-      const line = { n: serial++, who: speaker.name, speaker, text: String(text), duration: o.duration || lineDuration(text), priority: pr, tag: o.tag || null,
+      const line = { n: serial++, who: speaker.name, speaker, text: String(text), duration: o.duration || Math.round(lineDuration(text) * (G.assist?.reading ?? 1) * 10) / 10, priority: pr, tag: o.tag || null,
         onStart: o.onStart || null, onEnd: o.onEnd || null, state: 'queued',
         /** Drop this line if it has not finished. */
         cancel() { if (line.state === 'queued') { const i = queue.indexOf(line); if (i >= 0) queue.splice(i, 1); finish(line, 'dropped'); } else if (line.state === 'playing') finish(line, 'cut'); } };

@@ -317,6 +317,11 @@ Q opens it (decrypt when `G.enemies.shieldedTarget()` returns one, else overchar
 (digits, `-`, `.`, `/`, Backspace, Enter). Correct overcharge answer: `G.charge.add(1)`. Misses show a hint and stay recoverable.
 `G.pacer` (`src/game/pacer.js`, owned by the campaign) opens it with type `travel` for every `prefs.mathDistance` metres on foot
 (0 = off), in quiet moments only. The answer pays one core and `credits`. `G.pacer.progress` is `{ m, every, due }` or null.
+While a problem is up, H (or `?`) shows the next hint and the picture (`wrist-pictures.js` draws `problem.visual`), emits
+`wrist:hint`, and keeps the reward; R reads the problem aloud (`src/core/speech.js`: `spoken(text)`, `say`, `hush`).
+`G.assist` (`src/game/assist.js`, owned by the campaign) is extra help for younger players: `{ on, aim(setting), damage, reading,
+downs, trail }`. On when `prefs.assist` is true, or `'auto'` with `prefs.mathGrade` 4 or below. Weapons read `aim`, the player
+`damage`, the radio `reading`. `trail.state` is `'on' | 'part way' | 'no route' | 'near' | 'off'`.
 `G.puzzles = { types, open(spec, { onSolved, onClose }), close(), isOpen }` with spec `{ id, type, title?, level?, seed?, ...params }`:
 full-screen DOM terminal UI, mode `terminal`, solved sets `terminal.<id>` and emits `terminal:solved`. Types: `keypad`,
 `load-balance`, `battery`, `flow-ratio`, `fraction-route`, `sequence`, `dish-angle`, `cable-measure`, `percent-load`,

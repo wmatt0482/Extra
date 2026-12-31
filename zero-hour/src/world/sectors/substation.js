@@ -102,7 +102,7 @@ function perimeter(kit, G, P) {
   kit.sign({ text: 'BREAKWATER SUBSTATION\nCALDER GRID  33 kV', pos: [70, L + 2.2, 31.014], facing: 's', style: 'info', height: 0.9, width: 4.4 });
   kit.sign({ text: 'SECURED BY CASTELLAN', pos: [96.2, L + 2.3, 31.014], facing: 's', style: 'castellan', height: 0.34, width: 2.6 });
   kit.sign({ text: 'DANGER\nHIGH VOLTAGE', pos: [80.65, L + 2.0, 31.012], facing: 's', style: 'danger', height: 0.5, width: 0.62 });
-  kit.sign({ text: 'NO ENTRY\nAUTHORISED STAFF', pos: [87.35, L + 2.0, 31.012], facing: 's', style: 'warning', height: 0.5, width: 0.62 });
+  kit.sign({ text: 'NO ENTRY\nAUTHORIZED STAFF', pos: [87.35, L + 2.0, 31.012], facing: 's', style: 'warning', height: 0.5, width: 0.62 });
   for (const x of [62, 100, 108]) kit.sign({ text: 'DANGER\nHIGH VOLTAGE', pos: [x, L + 1.9, 31.014], facing: 's', style: 'danger', height: 0.5, width: 0.9 });
   for (const x of [64, 78, 92, 106]) kit.sign({ text: 'DANGER\nHIGH VOLTAGE', pos: [x, L + 1.9, -31.014], facing: 'n', style: 'danger', height: 0.5, width: 0.9 });
   for (const z of [-22, -2, 20]) kit.sign({ text: 'DANGER\nHIGH VOLTAGE', pos: [112.014, L + 1.9, z], facing: 'e', style: 'danger', height: 0.5, width: 0.9 });

@@ -37,7 +37,7 @@ function patternB(L, r) {
     const t = [1, 3, 6, 10, 15, 21, 28]; return custom(t, 4, 'triangle numbers: the jump grows by 1 each time', ['Write down each jump.', 'The jumps go 2, 3, 4. What comes next?', '10 + 5 = ?']);
   }
   const k = r.int(0, 2);
-  if (k === 0) { const a = r.pick([1, 2]); const t = [a, a + 1]; while (t.length < 8) t.push(t[t.length - 1] + t[t.length - 2]); const u = t.filter((x) => x <= 60); return custom(u, u.length - 3, 'each number is the sum of the two before it', ['Adding the same number does not work here.', 'Try adding two neighbours together.', `${u[u.length - 5]} + ${u[u.length - 4]} = ?`]); }
+  if (k === 0) { const a = r.pick([1, 2]); const t = [a, a + 1]; while (t.length < 8) t.push(t[t.length - 1] + t[t.length - 2]); const u = t.filter((x) => x <= 60); return custom(u, u.length - 3, 'each number is the sum of the two before it', ['Adding the same number does not work here.', 'Try adding two neighbors together.', `${u[u.length - 5]} + ${u[u.length - 4]} = ?`]); }
   if (k === 1) { const t = [2, 5, 10, 17, 26, 37, 50]; return custom(t, 4, 'square the position, then add 1', ['Write down each jump: they grow by the same amount.', 'The jumps go 3, 5, 7. What comes next?', 'Or: 1×1 + 1, 2×2 + 1, 3×3 + 1 ...']); }
   const a = r.int(3, 6); const t = [a]; for (let i = 1; i < 8; i++) t.push(t[i - 1] + (i % 2 ? 5 : -2));
   return custom(t, 5, 'add 5, then subtract 2, and repeat', ['Two different moves take turns here.', `Up ${t[1] - t[0]}, down ${t[1] - t[2]}, up ${t[3] - t[2]} ...`, 'The next move is up 5.']);

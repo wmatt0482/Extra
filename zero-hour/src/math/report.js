@@ -103,7 +103,7 @@ function summarise({ totals, streaks, strands, strengths, next, working, grade, 
   const ranked = strands.filter((s) => s.attempts >= 5).sort((a, b) => b.accuracy - a.accuracy);
   if (strengths.length) out.push(`Strongest: ${list(strengths.slice(0, 3).map((s) => lower(s.name)))}.`);
   else if (ranked.length >= 2 && ranked[0].accuracy - ranked[ranked.length - 1].accuracy >= 0.08) out.push(`Strongest area so far: ${lower(ranked[0].name)} (${pct(ranked[0].accuracy)} right).`);
-  if (next.length) out.push(`Practise next: ${list(next.slice(0, 3).map((s) => lower(s.name)))}.`);
+  if (next.length) out.push(`Practice next: ${list(next.slice(0, 3).map((s) => lower(s.name)))}.`);
   if (totals.fixed) out.push(`${plural(totals.fixed, 'missed problem')} ${totals.fixed === 1 ? 'was' : 'were'} corrected on a second try.`);
   if (dueNow) out.push(`${plural(dueNow, 'missed problem')} ${dueNow === 1 ? 'is' : 'are'} lined up to be asked again.`);
   if (streaks.days >= 2) out.push(`Played ${streaks.days} days in a row.`);

@@ -48,7 +48,7 @@ export default {
           ['Gameplay', 'Movement, weapons, abilities, AI'], ['Learning design', 'The adaptive math engine and LINK puzzles'], ['Audio', 'Score, ambience and effects'], ['Interface', 'Menus, HUD and this page'], ['Quality', 'Playtesting and performance']]
           .flatMap(([a, b]) => [el('dt', null, a), el('dd', null, b)]))),
       el('section', null, caps('Built with', 'amber'),
-        el('dl', null, el('dt', null, 'three.js'), el('dd', null, 'MIT licence \u00a0\u00b7\u00a0 three.js authors'), el('dt', null, 'three-mesh-bvh'), el('dd', null, 'MIT licence \u00a0\u00b7\u00a0 Garrett Johnson'))),
+        el('dl', null, el('dt', null, 'three.js'), el('dd', null, 'MIT license \u00a0\u00b7\u00a0 three.js authors'), el('dt', null, 'three-mesh-bvh'), el('dd', null, 'MIT license \u00a0\u00b7\u00a0 Garrett Johnson'))),
       third,
       el('section', null, caps('For the player', 'amber'), el('p', { class: 'zh-p' }, 'Thank you for bringing the lights back.')));
     const box = el('div', { class: 'zh-scroll', tabindex: '0', 'aria-label': 'Credits', style: { display: 'grid' } }, roll);
@@ -59,7 +59,7 @@ export default {
     loadAttribution(G).then((rows) => {
       if (!rows.length) { fill(third, caps('Assets', 'amber'), el('p', { class: 'zh-p' }, 'Third-party asset credits are listed in assets/attribution.json with the build.')); return; }
       fill(third, caps('Third-party assets', 'amber'),
-        el('p', { class: 'zh-p' }, 'Used under their licences, with thanks to the people who share their work.'),
+        el('p', { class: 'zh-p' }, 'Used under their licenses, with thanks to the people who share their work.'),
         el('ul', { class: 'zh-attr' }, rows.map((r) => el('li', null, el('b', null, r.title), el('span', null, byline(r)), el('em', null, r.license)))));
     });
 

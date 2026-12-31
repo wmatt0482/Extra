@@ -87,8 +87,8 @@ function touchOnly() {
   boot.fail('');
   boot.error.classList.add('note');
   const p = document.createElement('p'), back = document.createElement('a'), go = document.createElement('button');
-  p.textContent = 'ZERO HOUR is played with a keyboard and a mouse. Open this page on a desktop or laptop computer.';
-  back.href = './'; back.textContent = 'About the game'; go.type = 'button'; go.textContent = 'I have both connected';
+  p.textContent = 'ZERO HOUR is played with a keyboard, and a mouse or a trackpad. Open this page on a desktop or laptop computer.';
+  back.href = './'; back.textContent = 'About the game'; go.type = 'button'; go.textContent = 'I have them connected';
   boot.error.append(p, back, go);
   return new Promise((resolve) => go.addEventListener('click', () => { boot.error.hidden = true; boot.error.replaceChildren(); resolve(); }));
 }

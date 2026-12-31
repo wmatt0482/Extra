@@ -7,6 +7,7 @@ import { createCameraRig, stepLength } from './camera.js';
 import projectiles from './projectiles.js';
 
 const LOOK = 0.0022;                   // radians per mouse count at sensitivity 1
+const TURN = { slow: 0.7, fast: 2.5, ramp: 0.45, pitch: 0.55 };   // arrow-key turning: rad/s at the first touch, rad/s once held for `ramp` seconds, and the up/down share
 const PITCH_MAX = 1.553;               // 89 degrees
 export const VITALS = {
   health: 100, shield: 100, overShield: 60,
@@ -23,6 +24,7 @@ export default {
   /** @param {object} G */
   init(G) {
     const bus = G.bus;
+    const _turn = { x: 0, y: 0 }; let turnT = 0;
     const _look = { dx: 0, dy: 0 }, _mv = { x: 0, y: 0 }, _p = new THREE.Vector3(), _q = new THREE.Vector3();
     const evPos = new THREE.Vector3();
     const stepEvt = { pos: evPos, surface: 'concrete', speed: 0, crouched: false };
@@ -89,6 +91,7 @@ export default {
        */
       damage(amount, opts = {}) {
         if (!player.alive || player.invulnerable || !(amount > 0)) return 0;
+        if (opts.kind !== 'fall') amount *= G.assist?.damage ?? 1;
         const soak = Math.min(player.shield, amount), hadShield = player.shield > 0;
         player.shield -= soak; player.health = Math.max(0, player.health - (amount - soak));
         lastDamage = G.time.now; shieldWasFull = false; player.stats.damageTaken += amount;
@@ -222,6 +225,16 @@ export default {
         player.yaw -= _look.dx * k;
         player.pitch = clamp(player.pitch - _look.dy * k * (set.get('invertY') ? -1 : 1), -PITCH_MAX, PITCH_MAX);
         if (player.yaw > Math.PI) player.yaw -= Math.PI * 2; else if (player.yaw < -Math.PI) player.yaw += Math.PI * 2;
+      }
+      if (live && input.turn) {
+        input.turn(_turn);
+        turnT = _turn.x || _turn.y ? turnT + time.unscaledDt : 0;
+        if (turnT > 0) {
+          const w = (TURN.slow + (TURN.fast - TURN.slow) * Math.min(1, turnT / TURN.ramp)) * (set.get('sensitivity') ?? 1) * (1 - 0.55 * player.ads) * (G.weapons?.lookScale ?? 1) * Math.min(0.05, time.unscaledDt);
+          player.yaw -= _turn.x * w;
+          player.pitch = clamp(player.pitch - _turn.y * w * TURN.pitch * (set.get('invertY') ? -1 : 1), -PITCH_MAX, PITCH_MAX);
+          if (player.yaw > Math.PI) player.yaw -= Math.PI * 2; else if (player.yaw < -Math.PI) player.yaw += Math.PI * 2;
+        }
       }
       inp.mx = inp.my = 0; inp.jumpPressed = inp.jumpHeld = inp.crouchPressed = false;
       if (live) {

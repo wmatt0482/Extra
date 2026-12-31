@@ -45,13 +45,13 @@ const highTide = {
   time: 'night',
   clock: '20:25',
   start: 'waterfront.gate.street',
-  trigger: { at: 'waterfront.gate.call', radius: 2.4, prompt: 'Call the harbour watch' },
+  trigger: { at: 'waterfront.gate.call', radius: 2.4, prompt: 'Call the harbor watch' },
   reward: { credits: 250 },
   ensure: { weapons: ['sidearm'] },
 
   setup: hour,
   optional: [
-    { id: 'logs', text: 'Find both harbour logs', done: { flag: ['log.waterfront.log.office', 'log.waterfront.log.pumps'] }, marker: null, reward: { credits: 40 } },
+    { id: 'logs', text: 'Find both harbor logs', done: { flag: ['log.waterfront.log.office', 'log.waterfront.log.pumps'] }, marker: null, reward: { credits: 40 } },
     { id: 'lookout', text: 'Climb Crane 2 and open the lookout cache', done: { flag: 'cache.waterfront.crane' }, marker: null, reward: { credits: 40 } },
   ],
 
@@ -69,7 +69,7 @@ const highTide = {
         tripFeeder(ctx);
         if (ctx.restored) return;
         ctx.radioSeq([
-          ['NELL', 'Harbour watch, Nell speaking, up in the cab of Crane 2. Tell me you are a real person.'],
+          ['NELL', 'Harbor watch, Nell speaking, up in the cab of Crane 2. Tell me you are a real person.'],
           ['JUNO', 'A real person, Nell. Relay is Grid Response. What have you got?'],
           ctx.vars.tripped
             ? ['NELL', 'The lights came back, then the flood got into the yard feeder and tripped it. The pumps are out too.']
@@ -99,7 +99,7 @@ const highTide = {
     {
       // 3. The pump mix valves: three ratios.
       id: 'pumps',
-      text: 'Restart the harbour pumps',
+      text: 'Restart the harbor pumps',
       checkpoint: true,
       music: 'explore',
       done: { terminal: 'side.pumps' },
@@ -144,10 +144,10 @@ const highTide = {
       interact: { id: 'hightide.feeder', at: FEEDER, prompt: 'Throw the yard feeder', hold: 1.2, radius: 2.4, los: false },
       markerLabel: 'Yard feeder',
       radio: [
-        ['NELL', 'Clear sky, clear water. One job left, and it is my favourite.'],
-        ['NELL', 'Yard feeder. Grey cabinet, stripes on top, street wall of the pump house. Give the handle a proper pull.'],
+        ['NELL', 'Clear sky, clear water. One job left, and it is my favorite.'],
+        ['NELL', 'Yard feeder. Gray cabinet, stripes on top, street wall of the pump house. Give the handle a proper pull.'],
       ],
-      hint: 'The yard feeder is the tall grey cabinet on the north wall of the pump house, near the pump controls.',
+      hint: 'The yard feeder is the tall gray cabinet on the north wall of the pump house, near the pump controls.',
       hintAfter: 60,
       at: 'waterfront.pump.floor',
     },
@@ -197,7 +197,7 @@ const highTide = {
 
   onComplete(ctx) {
     ctx.radioSeq([
-      ['NELL', 'There you are. Best view in Port Calder, and the harbour board pays you to stand in it.'],
+      ['NELL', 'There you are. Best view in Port Calder, and the harbor board pays you to stand in it.'],
       ['NELL', 'There are people up in the net loft who missed their supper. Give them a knock, will you?'],
     ]);
   },
@@ -372,7 +372,7 @@ const lightsHome = {
     {
       // 3. The dish: a missing angle in each diagram.
       id: 'dish',
-      text: 'Aim the harbour dish',
+      text: 'Aim the harbor dish',
       checkpoint: true,
       music: 'explore',
       done: { terminal: 'side.dish' },
@@ -393,10 +393,10 @@ const lightsHome = {
       text: 'Call the fleet home',
       checkpoint: true,
       interact: { id: 'lights.call', at: { anchor: 'waterfront.pier.vhf', offset: [0, 1.25, 0.84] }, prompt: 'Call the fleet', hold: 1, radius: 2.6, los: false },
-      markerLabel: 'Harbour radio',
+      markerLabel: 'Harbor radio',
       radio: [['NELL', 'Dish is on, and so is the light. Handset is in the yellow box on the tower. Channel fourteen.']],
       sets: { 'story.lights.called': true },
-      hint: 'The harbour radio is in the yellow box on the light tower, on the side that faces the town.',
+      hint: 'The harbor radio is in the yellow box on the light tower, on the side that faces the town.',
       hintAfter: 45,
       at: 'waterfront.pier.head',
     },

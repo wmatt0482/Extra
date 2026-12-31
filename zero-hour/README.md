@@ -43,10 +43,30 @@ Progress is saved in the browser's local storage.
 | Pause | Esc or P |
 
 Every binding can be changed in Settings.
+
+Without a mouse: New Game, Playing with, Laptop trackpad (or Settings, Controls: "Arrow keys look around" and "Fire by itself").
+W A S D walk, the arrow keys turn the view, and the weapon fires whenever the crosshair is on a machine it can hurt.
+
+On the LINK screen, H shows a hint and a picture before any answer is given, and R reads the problem aloud in the
+browser's own voice. Neither costs anything.
 Fullscreen is in Settings and in the pause menu.
 
 LINK also asks a problem by itself for every 200 m travelled on foot (a position check). It waits for a quiet moment, and
 Q puts it off for 60 m. Settings, Game, Position checks sets the distance to 100, 200 or 400 m, or turns it off.
+
+## Playing in grades 2 to 4
+
+New Game starts at grade 4. Picking grade 4 or below also picks Story combat and turns Extra help on; both can be changed
+there or later in Settings, Game. Extra help (`src/game/assist.js`) does five things and leaves the missions, the math and the
+rewards alone:
+
+- a trail of lights on the ground leads to the current objective, outside fights;
+- shots that pass near a machine bend onto it from further out;
+- a medkit is used by itself when health runs low;
+- each time the player goes down in the same place, machines there hit softer, until the next checkpoint;
+- radio lines and their subtitles stay up a third longer.
+
+Terminals that use a skill from a later grade (percent, ratio) start one level lower for each grade the player is short of it.
 
 ## Folder layout
 
@@ -104,7 +124,8 @@ node tools/flow.cjs --base http://localhost:8700 --out /tmp/flow
 ```
 
 Test sessions (`?dev=1`) leave position checks out unless `&checks=1` is in the address. `ZH_CHECKS=1` in front of a
-scripted playthrough plays it with the checks on and answers each one.
+scripted playthrough plays it with the checks on and answers each one. They leave extra help out as well, unless `&assist=1` is
+there; `ZH_ASSIST=1` in front of a playthrough turns it on and prints how the guide trail did at every step.
 
 | Tool | What it checks |
 | --- | --- |
@@ -114,6 +135,7 @@ scripted playthrough plays it with the checks on and answers each one.
 | `tools/player-test.cjs`, `tools/ai-test.cjs`, `tools/puzzle-run.cjs`, `tools/campaign-*.cjs` | One system each, in depth |
 | `tools/*-play.cjs` | Scripted playthroughs: `oldtown` (Mission 1), `comms` (2), `warehouse` (3), `substation` (4), `control` (5), `waterfront` (the side jobs) |
 | `tools/campaign-links.cjs` | Every mission handing over to the next, the ending, and a save reloaded afterwards |
+| `tools/assist-test.cjs` | Extra help, the guide trail, the LINK hint key, arrow-key turning, fire by itself |
 | `tools/pacer-test.cjs` | Position checks: distance, quiet moments, answers, putting one off, the setting, reload |
 | `tools/life-check.cjs` | Residents, traffic, signals and street events (`--part all`) |
 | `tools/shot.cjs`, `tools/kit-shots.cjs` | Screenshots with draw-call and triangle counts |

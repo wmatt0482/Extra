@@ -31,13 +31,17 @@ export function splitWord(w) {
   return parts;
 }
 
-/** Words of a prompt, each a list of parts. Line breaks in the text become `{ br: true }` entries. */
+// words that must not start a line: "= ?", and the unit after a number
+const STICKS = /^(=|\?|(m|cm|mm|km|kg|g|L|mL|h|min|s|AM|PM|kW|A)[²³]?)[.,?:;]?$/;
+
+/** Words of a prompt, each a list of parts. Line breaks in the text become `{ br: true }` entries; `stick` words stay with the word before. */
 export function mathWords(str) {
   const out = [];
   const lines = String(str ?? '').split(/\n/);
   lines.forEach((line, li) => {
     if (li) out.push({ br: true });
-    for (const w of line.split(/\s+/)) if (w) out.push({ parts: splitWord(w) });
+    let prev = '';
+    for (const w of line.split(/\s+/)) if (w) { out.push({ parts: splitWord(w), stick: !!prev && (prev === '=' || (STICKS.test(w) && (/^[=?]/.test(w) || /\d$/.test(prev)))) }); prev = w; }
   });
   return out;
 }
@@ -75,11 +79,14 @@ export function layoutMath(ctx, str, px, maxW, font) {
   const lines = [];
   let cur = { words: [], w: 0, tall: false };
   const flush = () => { if (cur.words.length) lines.push(cur); cur = { words: [], w: 0, tall: false }; };
-  for (const word of words) {
+  for (const word of words) if (!word.br) measureWord(ctx, word, px, font);
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
     if (word.br) { flush(); continue; }
-    measureWord(ctx, word, px, font);
     const add = (cur.words.length ? space : 0) + word.w;
-    if (cur.words.length && cur.w + add > maxW) flush();
+    let group = word.w;                    // this word and the ones that stick to it: they move to the next line together
+    if (!word.stick) for (let j = i + 1; words[j]?.stick; j++) group += space + words[j].w;
+    if (cur.words.length && (cur.w + add > maxW || (group <= maxW && cur.w + space + group > maxW))) flush();
     word.gap = cur.words.length ? space : 0;
     cur.w += word.gap + word.w; cur.words.push(word); cur.tall = cur.tall || word.tall;
   }

@@ -16,7 +16,7 @@ export function buildYard(kit, G, { A, B, GATEHOUSE }) {
   kit.fence({ path: [[-9.7, A[3]], [-9.7, 95.8]], height: 2.6, barbed: true });
   kit.sign({ text: 'PIER 9', pos: [-71, L + 2.3, 49.99], facing: 'n', style: 'stencil', height: 0.9, color: '#d9d5c8' });
   kit.sign({ text: 'CALDER PORT AUTHORITY\nWAREHOUSES A · B', pos: [-71, L + 1.35, 49.99], facing: 'n', style: 'stencil', height: 0.62, color: '#b9b5a8' });
-  kit.sign({ text: 'AUTHORISED VEHICLES ONLY\nALL DRIVERS REPORT TO GATEHOUSE', pos: [-51.2, L + 1.9, 49.99], facing: 'n', style: 'warning', height: 0.62 });
+  kit.sign({ text: 'AUTHORIZED VEHICLES ONLY\nALL DRIVERS REPORT TO GATEHOUSE', pos: [-51.2, L + 1.9, 49.99], facing: 'n', style: 'warning', height: 0.62 });
   kit.sign({ text: 'SITE SECURED BY\nCASTELLAN AUTOMATION', pos: [-48.3, L + 1.0, 49.99], facing: 'n', style: 'castellan', height: 0.46 });
   kit.light({ kind: 'wall', pos: [-62.2, L + 3.0, 49.95], facing: 'n', zone: 'warehouse', color: SODIUM, intensity: 30, range: 12 });
   kit.light({ kind: 'emergency', pos: [-57.4, L + 3.05, 49.96] });
@@ -36,7 +36,7 @@ export function buildYard(kit, G, { A, B, GATEHOUSE }) {
   kit.prop('table_wood_01', { pos: [gx0 + 0.75, L, gz0 + 1.3], rotY: 90 }); kit.prop('locker_01', { pos: [gx1 - 0.5, L, gz0 + 0.6], rotY: 180 }); kit.prop('locker_01', { pos: [gx1 - 0.5, L, gz0 + 1.55], rotY: 90 });
   kit.box({ size: [0.5, 0.34, 0.08], pos: [gx0 + 0.55, L + 0.8, gz0 + 1.1], rotY: 60, mat: C.dark, collide: false }); kit.light({ kind: 'screen', pos: [gx0 + 0.9, L + 1.05, gz0 + 1.2], always: true, fixture: false });
   kit.log({ id: 'warehouse.gate', pos: [gx0 + 0.75, L + 0.8, gz0 + 1.75], title: 'Gatehouse log, Pier 9',
-    text: '18:20. Power went at eight minutes to six. The Castellan units did not stop with it.\n\nThey walked the yard twice, then one of them set a sentry down in the lane like it was placing a cone. Nobody told them to. I rang the Port Authority and got the hold tone.\n\nHale has the night crew up in the office over Warehouse A. I am locking the book in the desk and joining them. If you are reading this, the staff door code for B is on the foreman, not in here.' });
+    text: '6:20 PM. Power went at eight minutes to six. The Castellan units did not stop with it.\n\nThey walked the yard twice, then one of them set a sentry down in the lane like it was placing a cone. Nobody told them to. I rang the Port Authority and got the hold tone.\n\nHale has the night crew up in the office over Warehouse A. I am locking the book in the desk and joining them. If you are reading this, the staff door code for B is on the foreman, not in here.' });
   kit.light({ kind: 'emergency', pos: [gx0 + 2, L + 2.5, gz0 + 2] });
   kit.sign({ text: 'GATEHOUSE', pos: [gx0 - 0.005, L + 2.35, gz0 + 2.9], facing: 'w', style: 'plate', height: 0.2 });
 
@@ -78,7 +78,7 @@ export function buildYard(kit, G, { A, B, GATEHOUSE }) {
   const SZ = A[3] + 1.36;
   container(kit, -32.0, SZ, 0, 'x', 3); container(kit, -25.9, SZ, 0, 'x', 0); container(kit, -25.9, SZ, 1, 'x', 5); container(kit, -19.8, SZ, 0, 'x', 2); container(kit, -19.8, SZ, 1, 'x', 1); container(kit, -19.8, SZ, 2, 'x', 4);
   step(kit, -35.75, L, SZ + 0.3, 1.0, 5); step(kit, -29.65, L + 2.59, SZ - 0.2, 1.0, -6); step(kit, -23.55, L + 5.18, SZ + 0.1, 1.0, 9); step(kit, -18.4, L + 7.77, SZ - 0.72, 0.6, 0);
-  kit.sign({ text: 'ROOF ACCESS\nAUTHORISED STAFF', pos: [-33.8, L + 1.7, SZ + 1.24], facing: 's', style: 'warning', height: 0.5 });
+  kit.sign({ text: 'ROOF ACCESS\nAUTHORIZED STAFF', pos: [-33.8, L + 1.7, SZ + 1.24], facing: 's', style: 'warning', height: 0.5 });
   kit.anchor('m3.roof', [-37.4, L, SZ + 1.6]); kit.anchor('m3.rooftop', [-19.8, 8.4, A[3] - 2.2]);
   // maze south of Warehouse B: long rows with gaps, stacked one to three high
   const rows = [[B[3] + 3.6, [-104.6, -98.5, -88.4, -82.3]], [B[3] + 8.4, [-101.2, -95.1, -85.0, -78.9, -72.8]]];

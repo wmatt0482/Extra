@@ -2,17 +2,19 @@
 // settling its exact shapes, so the screens and the HUD read through these normalisers instead of touching
 // G.missions, G.math, G.world and friends directly. Nothing here mutates another system's state except setPrefs.
 
-export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 200, skills: [] };
+export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 4, mathAuto: true, mathDistance: 200, assist: 'auto', skills: [] };
 export const GRADES = [2, 3, 4, 5, 6, 7, 8];
 /** Metres on foot between LINK position checks (game/pacer.js). */
 export const DISTANCES = [[0, 'Off'], [100, '100 m'], [200, '200 m'], [400, '400 m']];
 export const COMBAT = [
-  ['story', 'Story', 'Machines hit half as hard and go offline sooner. For players who are here for the city and the puzzles.'],
+  ['story', 'Story', 'Machines hit half as hard and go offline sooner. The best place to start for grades 2 to 4.'],
   ['standard', 'Standard', 'The intended fight. Cover matters, abilities matter.'],
   ['veteran', 'Veteran', 'Machines hit harder and take more to disable. For players who know their way around a shooter.'],
 ];
 /** Story clock per mission, from the story bible. */
 export const MISSION_CLOCK = ['19:40', '20:50', '22:00', '23:00', '23:40'];
+/** "19:40" as it is shown to players: "7:40 PM". Anything else comes back unchanged. */
+export function clock12(c) { const m = /^(\d\d?):(\d\d)$/.exec(c || ''); return m ? `${m[1] % 12 || 12}:${m[2]} ${m[1] % 24 < 12 ? 'AM' : 'PM'}` : c || ''; }
 
 const arr = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : []);
 const call = (v) => (typeof v === 'function' ? v() : v);
@@ -195,7 +197,7 @@ const ABILITY_INFO = {
   overcharge: ['Overcharge', 'Double damage for 10 seconds.', 'abilityOvercharge', 1],
   shield: ['Shield', 'Restores 60 points of shield at once.', 'abilityShield', 1],
   focus: ['Focus', 'Slows time for 6 seconds. You still move at full speed.', 'abilityFocus', 2],
-  nova: ['Nova', 'A 9 metre pulse: stuns machines and drops encrypted shields.', 'abilityNova', 2],
+  nova: ['Nova', 'A 9 meter pulse: stuns machines and drops encrypted shields.', 'abilityNova', 2],
 };
 export const ABILITY_ORDER = ['overcharge', 'shield', 'focus', 'nova'];
 /** [{ id, name, desc, action, cost, ready, active, remaining }] */

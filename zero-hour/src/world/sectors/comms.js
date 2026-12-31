@@ -102,7 +102,7 @@ function buildPerimeter(kit, G, L) {
   kit.light({ kind: 'hazard', pos: [-64.1, L + 2.75, -53.5] }); kit.light({ kind: 'hazard', pos: [-56.0, L + 2.95, -53.5] });
   kit.roadLine({ from: [-63.6, -53.0], to: [-56.4, -53.0], width: 0.3, color: 'white', y: L });
   kit.box({ size: [7.4, 0.012, 2.6], pos: [-60, L, -51.3], mat: 'hazard_stripes', collide: false });
-  kit.sign({ text: 'MERIDIAN RELAY STATION\nHELIX GRID  ·  GATE 4\nAUTHORISED VEHICLES ONLY', pos: [-69.2, L + 1.5, Sz + 0.06], facing: 's', style: 'billboard', height: 1.3, width: 4.6, backing: true });
+  kit.sign({ text: 'MERIDIAN RELAY STATION\nHELIX GRID  ·  GATE 4\nAUTHORIZED VEHICLES ONLY', pos: [-69.2, L + 1.5, Sz + 0.06], facing: 's', style: 'billboard', height: 1.3, width: 4.6, backing: true });
   kit.sign({ text: 'GATE 4', pos: [-64.07, L + 1.7, -51.4], facing: 'e', style: 'street', height: 0.4, width: 1.3, backing: true });
   kit.sign({ text: 'CASTELLAN AUTOMATION\nSITE UNDER AUTOMATED GUARD', pos: [-76.5, L + 1.5, Sz + 0.06], facing: 's', style: 'castellan', height: 0.7, width: 2.6, backing: true });
   kit.sign({ text: 'DANGER\nHIGH POWER RADIO\nKEEP OUT', pos: [-40, L + 1.5, Sz + 0.06], facing: 's', style: 'danger', height: 0.8, width: 1.5, backing: true });
@@ -130,7 +130,7 @@ function buildPerimeter(kit, G, L) {
   kit.light({ kind: 'emergency', pos: [-54.1, L + 2.55, -51.5] }); kit.light({ kind: 'wall', pos: [-56.02, L + 2.3, -52.2], facing: 'w', color: COOL });
   kit.light({ kind: 'emergency', pos: [-56.25, L + 2.75, -49.8] });
   kit.log({ id: 'comms.gatelog', pos: [-55.5, L + 0.8, -50.9], facing: 'e', title: 'Gate log, Meridian Relay',
-    text: 'Guard post log book, last page.\n\n"17:40  Castellan service truck in. Two technicians, here to patch the yard sentry.\n17:52  Lights dipped across the whole street. Came back. Went again.\n17:58  The sentry in the yard has turned round. It is tracking the technicians.\n18:01  WARDEN on the loudspeaker: STAND CLEAR, LOAD EMERGENCY. Nothing here is overloaded, half the building is dark.\n18:04  Technicians ran for it and left their truck against the Tanner Row fence. I am locking the gate and going after them. The code is where it always is."' });
+    text: 'Guard post log book, last page.\n\n"5:40 PM  Castellan service truck in. Two technicians, here to patch the yard sentry.\n17:52  Lights dipped across the whole street. Came back. Went again.\n17:58  The sentry in the yard has turned round. It is tracking the technicians.\n18:01  WARDEN on the loudspeaker: STAND CLEAR, LOAD EMERGENCY. Nothing here is overloaded, half the building is dark.\n18:04  Technicians ran for it and left their truck against the Tanner Row fence. I am locking the gate and going after them. The code is where it always is."' });
 
   // ---- Kessler side gate: opens from inside, stays open -------------------------------------------------------------
   kit.door({ id: 'comms.side', pos: [E, L, -90], facing: 'e', type: 'gate', width: 3.0, height: 2.4, locked: true, prompt: 'Open side gate' });

@@ -9,7 +9,7 @@ export const GROUPS = [
   { id: 'weapons', name: 'Weapons', blurb: 'Salvaged, rebuilt and test-fired out the back.' },
   { id: 'supplies', name: 'Supplies', blurb: 'Cells, shells and patches. Cases cost less per pack.' },
   { id: 'upgrades', name: 'Gear', blurb: 'A helper drone and suit upgrades. Each one has two stages.' },
-  { id: 'link', name: 'LINK displays', blurb: 'New colours for the wrist screen. Looks only.' },
+  { id: 'link', name: 'LINK displays', blurb: 'New colors for the wrist screen. Looks only.' },
 ];
 
 /**
@@ -47,7 +47,7 @@ export const STOCK = [
   { id: 'scanner', group: 'upgrades', kind: 'upgrade', upgrade: 'scanner', name: 'Salvage scanner', desc: 'Machines drop 25% more credits.', prices: [250, 450], deal: 'discount', icon: 'credits' },
 
   { id: 'theme.amber', group: 'link', kind: 'theme', theme: 'amber', name: 'Calder Amber', desc: 'The standard issue LINK display.', price: 0, icon: 'screen' },
-  { id: 'theme.tide', group: 'link', kind: 'theme', theme: 'tide', name: 'Tidewater', desc: 'LINK display in harbour green.', price: 120, deal: 'discount', icon: 'screen' },
+  { id: 'theme.tide', group: 'link', kind: 'theme', theme: 'tide', name: 'Tidewater', desc: 'LINK display in harbor green.', price: 120, deal: 'discount', icon: 'screen' },
   { id: 'theme.signal', group: 'link', kind: 'theme', theme: 'signal', name: 'Signal Red', desc: 'LINK display in warning-lamp red.', price: 120, deal: 'discount', icon: 'screen' },
   { id: 'theme.frost', group: 'link', kind: 'theme', theme: 'frost', name: 'Harbor Frost', desc: 'LINK display in cold dock-light blue.', price: 160, deal: 'discount', icon: 'screen' },
 ];

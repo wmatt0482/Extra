@@ -208,9 +208,26 @@ export default {
       return 0;
     }
 
+    /** "Fire by itself" (settings.autoFire): true while a machine that can be hurt is under the crosshair or close to it, checked ten times a second. */
+    let autoT = 0, autoOn = false, autoFor = 0;
+    function autoAim(dt, def) {
+      autoT -= dt; if (autoOn) autoFor += dt; else autoFor = 0;
+      if (autoT > 0) return autoOn && autoFor > 0.12;
+      autoT = 0.1; autoOn = false;
+      const P = G.player, o = P.eye; if (!G.enemies?.raycast) return false;
+      _aim.copy(P.forward); _right.crossVectors(_aim, UPV).normalize(); _up.crossVectors(_right, _aim);
+      let e = G.enemies.raycast(o, _aim, Math.min(def.range, 60));
+      if (!e?.enemy && magnet(o, _aim, def, _dir)) e = G.enemies.raycast(o, _dir, Math.min(def.range, 60));
+      const en = e?.enemy; if (!en || en.friendly || en.shielded || en.alive === false) return false;
+      _dir.copy(e.point).sub(o); const d = _dir.length(); _dir.divideScalar(d || 1);
+      autoOn = !G.physics?.raycast?.(o, _dir, d - 0.05);
+      return autoOn && autoFor > 0.12;
+    }
+    /** Aim assist strength: the player's setting, or more when extra help is on. */
+    const aimHelp = () => { const own = G.settings.get('aimAssist') ?? 0; return G.assist ? G.assist.aim(own) : own; };
     /** Bullet magnetism: if the aim line passes close to a machine, bend the shot onto it. */
     function magnet(origin, aim, def, out) {
-      const assist = G.settings.get('aimAssist') ?? 0;
+      const assist = aimHelp();
       if (!(assist > 0) || !G.enemies?.raycast || def.pellets) return false;
       const theta = Math.min(5, 1.9 * (assist / 0.35)) * (adsT > 0.5 ? (def.scoped ? 0.45 : 0.7) : 1) * RAD;
       let best = Infinity, found = false;
@@ -348,7 +365,8 @@ export default {
       weapons.spread = (sp.ads + (sp.hip - sp.ads) * (1 - P.ads)) * (P.crouched ? sp.crouch : 1) + sp.move * moveK * (1 - 0.6 * P.ads) + (P.grounded || P.climbing ? 0 : sp.air) + bloom * (1 - 0.35 * P.ads) + heat * 0.5;
 
       // fire
-      const fireDown = live && input.down('fire'), firePressed = live && input.pressed('fire');
+      const self = live && set.get('autoFire') && autoAim(pdt, def);
+      const fireDown = live && (input.down('fire') || (self && !(def.mode === 'charge' && charge >= 1))), firePressed = live && (input.pressed('fire') || (self && cooldown <= 0 && def.mode === 'semi'));
       const canFire = live && !busy && reloadT < 0 && shoveT < 0 && !blocked;
       if (def.mode === 'charge') {
         if (canFire && s.ammo > 0 && cooldown <= 0) {
@@ -373,7 +391,7 @@ export default {
         if (e && e.enemy) { const d = e.distance, en = e.enemy; const w = G.physics?.raycast?.(P.eye, P.forward, d); if (!w) tgt = en; }
       }
       weapons.target = tgt;
-      const assist = set.get('aimAssist') ?? 0;
+      const assist = aimHelp();
       weapons.lookScale = tgt ? 1 - Math.min(0.4, 0.3 * (assist / 0.35)) * (0.55 + 0.45 * P.ads) : 1;
       weapons.moveScale = (1 + (def.adsMove - 1) * P.ads) * (charging ? 0.86 : 1) * (sprintBlock > 0 || fireDown ? 0.89 : 1);
 

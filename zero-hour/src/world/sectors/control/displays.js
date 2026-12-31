@@ -43,7 +43,7 @@ export function drawVideoWall(x, W, H, state) {
   const pad = 14, w1 = W * 0.36, w2 = W * 0.3, w3 = W - w1 - w2 - pad * 4;
   // left: district status
   panel(x, pad, pad, w1, H - pad * 2, line, calm ? '#0f181b' : '#1c0606');
-  text(x, 'WARDEN   GRID DEFENCE', pad * 3, pad + 44, 40, dim);
+  text(x, 'WARDEN   GRID DEFENSE', pad * 3, pad + 44, 40, dim);
   text(x, calm ? 'THREAT LEVEL: NONE' : 'THREAT LEVEL: CRITICAL', pad * 3, pad + 128, 64, ink);
   text(x, calm ? 'ALL UNITS STANDING DOWN' : 'ALL UNITS: PROTECT THE GRID', pad * 3, pad + 212, 38, ink, { weight: 600 });
   text(x, calm ? 'CAUSE OF ALARM: ONE DECIMAL POINT. CORRECTED BY OPERATOR.' : 'CAUSE: DEMAND IS TEN TIMES SUPPLY. HOSTILE LOAD ASSUMED.', pad * 3, H - pad - 76, 25, dim, { weight: 600 });

@@ -9,6 +9,7 @@ import { createInventory } from './inventory.js';
 import { createPickups } from './pickups.js';
 import { createPorter } from './porter.js';
 import { createPacer } from './pacer.js';
+import { createAssist } from './assist.js';
 import { createJournal } from './journal.js';
 import { createAchievements } from './achievements.js';
 import { createMissions } from './missions.js';
@@ -16,7 +17,7 @@ import { createCheckpoints } from './checkpoints.js';
 import { createAmbient } from './ambient.js';
 
 const CAMPAIGN_DEFAULTS = { v: 1, missions: {}, active: null, checkpoint: null, start: null, roam: null, held: null };
-export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 5, mathAuto: true, mathDistance: 200, skills: [] };
+export const PREF_DEFAULTS = { combat: 'standard', mathGrade: 4, mathAuto: true, mathDistance: 200, assist: 'auto', skills: [] };
 // One file per mission in ./missions/. Each default-exports a definition (or an array of them).
 const MISSION_FILES = ['m0_arena', 'm1', 'm2', 'm3', 'm4', 'm5', 'side'];
 
@@ -81,6 +82,7 @@ export default {
     C.checkpoints = createCheckpoints(C);
     C.ambient = createAmbient(C);
     C.pacer = createPacer(C);
+    C.assist = createAssist(C);
     /** Time of day goes through here so saves know it. */
     C.setTimeOfDay = (name, o) => { if (!name) return; C.tod = name; G.gfx?.setTimeOfDay?.(name, o); };
     /** Spare ammunition for a weapon: a number, Infinity for a recharging cell, or null when the weapons system does not say. */
@@ -94,7 +96,7 @@ export default {
     };
 
     G.radio = C.radio; G.economy = C.economy; G.inventory = C.inventory; G.pickups = C.pickups; G.porter = C.porter; G.journal = C.journal;
-    G.achievements = C.achievements; G.missions = C.missions; G.checkpoints = C.checkpoints; G.ambient = C.ambient; G.pacer = C.pacer;
+    G.achievements = C.achievements; G.missions = C.missions; G.checkpoints = C.checkpoints; G.ambient = C.ambient; G.pacer = C.pacer; G.assist = C.assist;
     // per-profile options: always the active profile's slice
     Object.defineProperty(G, 'prefs', { configurable: true, get: () => G.save.slice('prefs', PREF_DEFAULTS) });
 
@@ -122,7 +124,7 @@ export default {
   },
 
   start(G, opts = {}) {
-    C.timers.clear(); C.radio.clear(); C.missions.reset(); C.pickups.reset(); C.checkpoints.reset(); C.ambient.reset(); C.pacer.reset();
+    C.timers.clear(); C.radio.clear(); C.missions.reset(); C.pickups.reset(); C.checkpoints.reset(); C.ambient.reset(); C.pacer.reset(); C.assist.reset();
     C.combat = 'calm'; C.cinematic = null; C.healKey = false;
     C.pickups.seed(0x5eed + Object.keys(C.slice().missions).length);
     let mode = opts.newGame ? 'new' : opts.continue ? 'continue' : opts.mission ? 'mission' : 'roam';
@@ -142,7 +144,7 @@ export default {
   reset(G) {
     if (!C.missions._run() && G.player?.alive !== false && !C.checkpoints.rebooting && C.slice().roam) C.checkpoints.saveRoam('quit');
     C.cinematic?.stop(true);
-    C.missions.reset(); C.porter.reset(); C.pickups.reset(); C.radio.clear(); C.timers.clear(); C.checkpoints.reset(); C.ambient.clear(); C.ambient.reset();
+    C.missions.reset(); C.porter.reset(); C.pickups.reset(); C.radio.clear(); C.timers.clear(); C.checkpoints.reset(); C.ambient.clear(); C.ambient.reset(); C.assist.trail.clear();
     G.save.flush();
   },
 
@@ -157,6 +159,7 @@ export default {
     C.porter.update(dt, !!C.cinematic);
     teachShove(dt, G);
     C.pacer.update(dt);
+    C.assist.update(dt);
     if (C.healKey || G.input.pressed('heal')) { C.healKey = false; if (G.state.mode === 'play' && G.input.context === 'game') C.inventory.use('medkit'); }
   },
 

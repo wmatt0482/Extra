@@ -10,9 +10,10 @@ export const SETTING_DEFAULTS = {
   shadows: true, bloom: true, ao: true, filmGrain: true, motionBlur: false,
   // audio (0 .. 1)
   volMaster: 0.8, volMusic: 0.55, volSfx: 0.9, volVoice: 0.9, volAmbience: 0.8,
-  subtitles: true, radioVoice: false,
+  subtitles: true, radioVoice: false, readMath: false,
   // controls
   sensitivity: 1, adsSensitivity: 0.7, invertY: false, toggleCrouch: false, toggleAds: false, toggleSprint: false,
+  arrowLook: false, autoFire: false,
   // accessibility
   headBob: 1, screenShake: 1, reduceFlashes: false, colorblind: 'off', hudScale: 1, largeText: false,
   highContrast: false, aimAssist: 0.35, mathTimePressure: false, holdToInteract: false,

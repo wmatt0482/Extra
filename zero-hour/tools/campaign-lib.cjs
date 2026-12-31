@@ -103,6 +103,20 @@ function helpers() {
   window.__T = T;
   return true;
 }
+/** ZH_ASSIST=1: play with extra help on and print, for every mission step, how much of the time the guide trail had a route. */
+function trailLog() {
+  const G = window.__ZH, adv = G.advance, st = G.assist.trail.stats; let step = '', n = {}, worst = 0, len = 0, ends = new Map();
+  const flush = () => { if (step && Object.keys(n).length) console.log(`[trail] ${step.padEnd(22)} ${Object.entries(n).map(([k, v]) => `${k} ${v}`).join(', ')}; longest ${Math.round(len)} m, worst search ${worst.toFixed(0)} ms`); for (const [k, e] of ends) if (e.d > 3) console.log(`[trail]    part way to ${k}: the player never came closer than ${e.d.toFixed(1)} m (goal ${e.goal})`); n = {}; worst = 0; len = 0; ends = new Map(); };
+  G.advance = (s) => {
+    const r = adv.call(G, s), a = G.missions.active, id = a ? `${a.id}:${a.stepId}` : ''; if (id !== step) { flush(); step = id; }
+    if (a && G.state.mode === 'play') { const k = G.assist.trail.state; n[k] = (n[k] || 0) + 1; len = Math.max(len, G.assist.trail.length); worst = Math.max(worst, st.worst); st.worst = 0;
+      const p = G.player.pos, end = G.assist.trail.end;
+      if (k === 'part way' && end) { const id = `${end.x.toFixed(0)},${end.y.toFixed(1)},${end.z.toFixed(0)}`; if (!ends.has(id)) { const g = G.missions.markers.filter((m) => m.visible && m.kind === 'objective').sort((a, b) => a.distance - b.distance)[0]; ends.set(id, { p: end.clone(), d: 1e9, goal: g && g.pos.toArray().map((v) => v.toFixed(0)).join(',') + ' from ' + p.toArray().map((v) => v.toFixed(0)).join(',') }); } }
+      for (const e of ends.values()) e.d = Math.min(e.d, e.p.distanceTo(p)); }
+    return r;
+  };
+  G.bus.on('mission:complete', flush);
+}
 /* eslint-enable no-undef */
 
 /**
@@ -123,16 +137,18 @@ async function launch({ width = 960, height = 540 } = {}) {
     if (/Failed to load resource/.test(m.text()) && !mine(url)) { peer.push(url.replace(/^.*localhost:\d+\//, '')); return; }
     errors.push(`[console] ${m.text()} ${url}`);
   });
+  if (process.env.ZH_ASSIST) page.on('console', (m) => { if (/^\[trail\]/.test(m.text())) console.log('   ' + m.text()); });
   if (process.env.ZH_CHECKS) page.on('console', (m) => { if (/^\[(check \d+|pace)\]/.test(m.text())) console.log('   ' + m.text()); });
   page.on('pageerror', (e) => errors.push('[pageerror] ' + e.message));
   page.on('requestfailed', (r) => { if (mine(r.url())) errors.push('[requestfailed] ' + r.url()); });
   page.on('response', (r) => { if (r.status() >= 400 && mine(r.url())) errors.push(`[http ${r.status()}] ${r.url()}`); });
   async function open(query) {
-    await page.goto(`${BASE}?${query}${process.env.ZH_CHECKS ? '&checks=1' : ''}`, { waitUntil: 'load', timeout: 120000 });
+    await page.goto(`${BASE}?${query}${process.env.ZH_CHECKS ? '&checks=1' : ''}${process.env.ZH_ASSIST ? '&assist=1' : ''}`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => window.__ZH && window.__ZH.ready, null, { timeout: 180000 });
     await page.evaluate(() => { window.__ZH.loop.stop(); });           // from here on only G.advance() moves time
     await page.evaluate(helpers);
     if (process.env.ZH_CHECKS) await page.evaluate(answerChecks);
+    if (process.env.ZH_ASSIST) await page.evaluate(trailLog);
   }
   async function shot(path) { await page.evaluate(() => { const G = window.__ZH; G.gfx?.render?.(0.016); G.gfx?.render?.(0.016); }); await page.screenshot({ path }); }
   return { browser, context, page, errors, peer, open, shot, close: () => browser.close() };

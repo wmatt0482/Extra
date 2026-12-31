@@ -93,7 +93,7 @@ export function buildA(kit, G, RECT) {
   kit.log({ id: 'warehouse.shift', pos: [-13.5, L + 0.8, 69.5], title: 'Shift note, Warehouse A',
     text: 'Night crew, four of us on: me, Priya, Otto and Beck.\n\nThe lights went and the yard units kept moving. Otto waved at one, the way he always does. It turned and looked at him for a long time, and it did not wave back.\n\nWe have the crew room upstairs, the emergency stores and one lantern. The stores are locked to a fair-share count, Port Authority rules, and none of us can make the dispenser agree with our sums in the dark.\n\nIf someone comes: the couplers Dr. Venn keeps asking after are in B, in the cage.\n\nI. Hale, foreman' });
   for (const z of [74.3, 75.22]) kit.prop('locker_01', { pos: [-18.45, L, z], rotY: -90 });
-  kit.box({ size: [1.6, 1.1, 0.05], pos: [-15.5, L + 1.1, 68.24], mat: 'plywood', collide: false }); kit.sign({ text: 'BAY 1  CALDER FREIGHT  21:40\nBAY 2  HELD\nBAY 3  HELD', pos: [-15.5, L + 1.65, 68.28], facing: 's', style: 'info', height: 0.5 });
+  kit.box({ size: [1.6, 1.1, 0.05], pos: [-15.5, L + 1.1, 68.24], mat: 'plywood', collide: false }); kit.sign({ text: 'BAY 1  CALDER FREIGHT  9:40 PM\nBAY 2  HELD\nBAY 3  HELD', pos: [-15.5, L + 1.65, 68.28], facing: 's', style: 'info', height: 0.5 });
   kit.light({ kind: 'interior', pos: [-14.6, DECK - 0.36, 72], zone: 'warehouse' }); kit.light({ kind: 'emergency', pos: [-11, L + 2.5, 72.9] });
   battery(kit, [-15, L + 2.6, 75.88], 'n', 0.3); battery(kit, [ix1 - 0.07, L + 2.6, 81.8], 'w', 0.3);
   // break room, with the inside stairs up to the crew room

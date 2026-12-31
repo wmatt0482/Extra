@@ -42,7 +42,7 @@ function gate(kit) {
   kit.box({ size: [9.3, 1.05, 0.1], pos: [60, L + 4.55, z], mat: green, collide: false });
   for (const [f, dz] of [['n', -0.056], ['s', 0.056]]) {
     kit.sign({ text: 'BREAKWATER WORKS', pos: [60, L + 5.2, z + dz], facing: f, style: 'shop', height: 0.56, width: 8.2, color: '#e6dcc0', bg: '#20382f' });
-    kit.sign({ text: 'PORT CALDER HARBOUR BOARD   ·   PUMP HOUSE No. 2   ·   CRANE No. 2   ·   WORKS PIER', pos: [60, L + 4.74, z + dz], facing: f, style: 'shop', height: 0.2, width: 8.6, color: '#c9bf9f', bg: '#20382f' });
+    kit.sign({ text: 'PORT CALDER HARBOR BOARD   ·   PUMP HOUSE No. 2   ·   CRANE No. 2   ·   WORKS PIER', pos: [60, L + 4.74, z + dz], facing: f, style: 'shop', height: 0.2, width: 8.6, color: '#c9bf9f', bg: '#20382f' });
   }
   // two lamps on brackets over the name board (yard power)
   for (const x of [57.6, 62.4]) {
@@ -55,18 +55,18 @@ function gate(kit) {
   kit.fence({ path: [[46.9, z + 0.5], [55.1, z + 0.5]], height: 2.3, type: 'chainlink' });
   kit.box({ size: [17.6, 0.03, 0.08], pos: [55.6, L, z + 0.5], mat: PAL.rust, collide: false });
   for (const x of [47.4, 54.6]) kit.cylinder({ pos: [x, L + 0.02, z + 0.5], radius: 0.09, height: 0.07, axis: 'z', mat: PAL.steel, segs: 8, collide: false });
-  kit.sign({ text: 'ALL VISITORS REPORT\nTO THE HARBOUR OFFICE', pos: [51, L + 1.5, z + 0.44], facing: 'n', style: 'info', height: 0.5, width: 1.9 });
+  kit.sign({ text: 'ALL VISITORS REPORT\nTO THE HARBOR OFFICE', pos: [51, L + 1.5, z + 0.44], facing: 'n', style: 'info', height: 0.5, width: 1.9 });
   kit.sign({ text: '5', pos: [57.2, L + 2.2, z - 0.4], facing: 'n', style: 'warning', height: 0.5, width: 0.5 });
   // notice board and the harbour watch call box, on the street side of the east pier
   kit.box({ size: [1.7, 1.25, 0.06], pos: [66.5, L + 0.95, z - 0.14], mat: { name: 'wood_planks', color: '#3a3128' }, collide: false });
   for (const x of [65.75, 67.25]) kit.box({ size: [0.08, 2.3, 0.08], pos: [x, L, z - 0.14], mat: PAL.tar, collide: false });
   kit.box({ size: [1.86, 0.05, 0.22], pos: [66.5, L + 2.22, z - 0.16], mat: PAL.tar, collide: false });
-  kit.sign({ text: 'HARBOUR BOARD NOTICE\nPUMPS OUT  ·  LOW YARD FLOODING\nHANDS WANTED: CALL THE WATCH', pos: [66.5, L + 1.78, z - 0.175], facing: 'n', style: 'info', height: 0.66, width: 1.56 });
+  kit.sign({ text: 'HARBOR BOARD NOTICE\nPUMPS OUT  ·  LOW YARD FLOODING\nHANDS WANTED: CALL THE WATCH', pos: [66.5, L + 1.78, z - 0.175], facing: 'n', style: 'info', height: 0.66, width: 1.56 });
   kit.sign({ text: 'MACHINES ON CRANE 2\nKEEP OFF THE QUAY', pos: [66.14, L + 1.2, z - 0.175], facing: 'n', style: 'danger', height: 0.36, width: 0.84 });
-  kit.sign({ text: 'TIDE TONIGHT\nHW 23:40  5.9 m', pos: [67.0, L + 1.2, z - 0.175], facing: 'n', style: 'plate', height: 0.3, width: 0.66 });
+  kit.sign({ text: 'TIDE TONIGHT\nHW 11:40 PM  5.9 m', pos: [67.0, L + 1.2, z - 0.175], facing: 'n', style: 'plate', height: 0.3, width: 0.66 });
   kit.box({ size: [0.34, 0.46, 0.16], pos: [64.45, L + 1.0, z - 0.455], mat: { name: 'metal_painted', color: '#c9a21f', roughness: 0.6 }, collide: false });
   kit.box({ size: [0.07, 0.24, 0.06], pos: [64.36, L + 1.1, z - 0.56], mat: PAL.rubber, collide: false });
-  kit.sign({ text: 'HARBOUR WATCH', pos: [64.45, L + 1.58, z - 0.385], facing: 'n', style: 'plate', height: 0.1, width: 0.5 });
+  kit.sign({ text: 'HARBOR WATCH', pos: [64.45, L + 1.58, z - 0.385], facing: 'n', style: 'plate', height: 0.1, width: 0.5 });
   lens(kit, 'always', 0x38e07a, [64.56, L + 1.36, z - 0.54], [0.035, 0.035, 0.012]);
   kit.light({ kind: 'wall', pos: [65.3, L + 2.38, z - 0.3], facing: 'n', always: true, color: 0xcfe2ff, intensity: 7, range: 5.5, flicker: 'buzz' });
   kit.anchor('waterfront.gate', [60, L, 52.5], 180);
@@ -84,9 +84,9 @@ function office(kit) {
   kit.roof({ rect: OFFICE, y: L + H, type: 'gable', height: 1.15, axis: 'x', mat: 'corrugated_steel', gable: paint, overhang: 0.45 });
   kit.box({ size: [9.5, 0.16, 7.0], pos: [(x0 + x1) / 2, L - 0.02, (z0 + z1) / 2], mat: 'concrete', collide: false, faces: kit.F.SIDES });   // the slab it stands on
   // outside
-  kit.sign({ text: 'HARBOUR OFFICE', pos: [72.6, L + 2.31, z1 + 0.012], facing: 's', style: 'shop', height: 0.27, width: 2.6, color: '#e6dcc0', bg: '#2a3d39' });
+  kit.sign({ text: 'HARBOR OFFICE', pos: [72.6, L + 2.31, z1 + 0.012], facing: 's', style: 'shop', height: 0.27, width: 2.6, color: '#e6dcc0', bg: '#2a3d39' });
   kit.light({ kind: 'wall', pos: [70.2, L + 2.42, z1 + 0.08], facing: 's', always: true, color: 0xffc98a, intensity: 16, range: 9 });
-  kit.sign({ text: 'TIDES AT PORT CALDER\nHIGH WATER  23:40   5.9 m\nLOW WATER   05:55   0.8 m', pos: [75.9, L + 1.5, z1 + 0.012], facing: 's', style: 'info', height: 0.6, width: 1.5 });
+  kit.sign({ text: 'TIDES AT PORT CALDER\nHIGH WATER  11:40 PM   5.9 m\nLOW WATER   5:55 AM   0.8 m', pos: [75.9, L + 1.5, z1 + 0.012], facing: 's', style: 'info', height: 0.6, width: 1.5 });
   kit.prop('bench', { pos: [74, L, z1 + 0.5], rotY: 180 });
   lifebuoy(kit, [x0 - 0.1, L + 1.6, 54.1], 'x');
   kit.cylinder({ pos: [x1 - 0.5, L + H + 0.6, z0 + 0.7], radius: 0.09, height: 1.5, mat: PAL.galv, segs: 6, collide: false });          // stove flue
@@ -103,8 +103,8 @@ function office(kit) {
   lens(kit, 'always', 0x38e07a, [72.3, L + 0.95, dz + 0.055], [0.2, 0.05, 0.01]); lens(kit, 'always', 0xff3524, [72.47, L + 0.87, dz + 0.055], [0.025, 0.025, 0.01]);
   kit.sign({ text: 'VHF 14', pos: [72.14, L + 0.86, dz + 0.056], facing: 's', style: 'plate', height: 0.06, width: 0.2 });
   kit.cylinder({ pos: [70.75, L + 0.79, dz + 0.1], radius: 0.045, height: 0.1, mat: 'ceramic', segs: 8, collide: false });
-  kit.log({ id: 'waterfront.log.office', pos: [71.4, L + 0.79, dz + 0.08], facing: 180, title: 'Harbour watch log',
-    text: 'Watch log, Works Pier. 17:52 shore power and the leading light both lost. 18:10 radio dish on the pier head is off its bearing, so the fleet cannot raise us: six boats standing off the breakwater with nowhere to come in. 18:25 Mattie off the Petrel left three crates of stores on the quay and went up to the net loft with Sol and the Lunds. 19:00 Nell says she is staying in the cab of Crane 2 and will not be told otherwise. Somebody steady those boats before the ebb.' });
+  kit.log({ id: 'waterfront.log.office', pos: [71.4, L + 0.79, dz + 0.08], facing: 180, title: 'Harbor watch log',
+    text: 'Watch log, Works Pier. 5:52 PM shore power and the leading light both lost. 6:10 PM radio dish on the pier head is off its bearing, so the fleet cannot raise us: six boats standing off the breakwater with nowhere to come in. 6:25 PM Mattie off the Petrel left three crates of stores on the quay and went up to the net loft with Sol and the Lunds. 7:00 PM Nell says she is staying in the cab of Crane 2 and will not be told otherwise. Somebody steady those boats before the ebb.' });
   kit.pickup('cell', { id: 'waterfront.office.cell', pos: [70.9, L + 0.84, dz - 0.12], amount: 8 });
   kit.box({ size: [0.44, 0.44, 0.44], pos: [71.6, L, dz + 0.9], mat: { name: 'wood_planks', color: '#4a3a2c' }, collide: false });                  // chair
   kit.box({ size: [0.44, 0.5, 0.05], pos: [71.6, L + 0.44, dz + 1.1], mat: { name: 'wood_planks', color: '#4a3a2c' }, collide: false });
@@ -113,7 +113,7 @@ function office(kit) {
   lens(kit, 'always', 0xb84a14, [x1 - 0.5, L + 0.42, z0 + 0.99], [0.16, 0.12, 0.012]);
   kit.light({ kind: 'fire', pos: [x1 - 0.55, L + 0.6, z0 + 1.25], intensity: 16, range: 7, fixture: false });
   kit.cylinder({ pos: [x1 - 0.5, L + 0.86, z0 + 0.62], radius: 0.1, height: 0.16, mat: PAL.galv, segs: 8, collide: false });                         // kettle
-  kit.sign({ text: 'TIDES   PORT CALDER\nHW 23:40   5.9 m\nLW 05:55   0.8 m\nSPRINGS · WIND SW 4', pos: [x0 + 0.145, L + 1.6, 53.3], facing: 'e', style: 'info', height: 0.72, width: 1.3 });
+  kit.sign({ text: 'TIDES   PORT CALDER\nHW 11:40 PM   5.9 m\nLW 5:55 AM   0.8 m\nSPRINGS · WIND SW 4', pos: [x0 + 0.145, L + 1.6, 53.3], facing: 'e', style: 'info', height: 0.72, width: 1.3 });
   kit.box({ size: [0.5, 1.3, 0.6], pos: [x1 - 0.45, L, z1 - 0.6], mat: { name: 'metal_painted', color: '#59616a' } });                              // filing cabinet
   kit.box({ size: [0.05, 0.6, 0.9], pos: [x1 - 0.17, L + 1.05, 56.7], mat: { name: 'wood_planks', color: '#3a3128' }, collide: false });            // key board
   for (let i = 0; i < 5; i++) kit.box({ size: [0.02, 0.09, 0.03], pos: [x1 - 0.21, L + 1.25 + (i % 2) * 0.14, 56.36 + i * 0.17], mat: { name: 'copper', roughness: 0.4 }, collide: false });
@@ -123,7 +123,7 @@ function office(kit) {
   kit.anchor('waterfront.office', [70.2, L, z1 + 1.6], 0);
   kit.anchor('waterfront.office.desk', [71.5, L, dz + 1.6], 0);
   kit.anchor('waterfront.office.vhf', [72.3, L - 0.18, dz + 0.02], 0);
-  kit.zone('waterfront.office', OFFICE, { ambience: 'interior', label: 'Harbour Office', power: 'waterfront', y1: L + H, mapLabel: false });      // up to the eaves (see the pump house)
+  kit.zone('waterfront.office', OFFICE, { ambience: 'interior', label: 'Harbor Office', power: 'waterfront', y1: L + H, mapLabel: false });      // up to the eaves (see the pump house)
 }
 
 function containers(kit) {
@@ -178,7 +178,7 @@ function fuelDock(kit) {
   kit.puddle({ pos: [98, L, 67.9], size: [5, 2.2], rot: 5 }); kit.decal('oil', { pos: [104, L + 0.006, 68], size: 3 }); kit.decal('stain', { pos: [96, L + 0.006, 73], size: 3 });
   kit.sign({ text: 'DANGER\nHIGHLY FLAMMABLE\nNO NAKED LIGHTS', pos: [x0 - 0.012, L + 1.9, 64.5], facing: 'w', style: 'danger', height: 0.75, width: 1.5, backing: true });
   for (const z of [63.9, 65.1]) kit.box({ size: [0.07, 1.6, 0.07], pos: [x0 + 0.03, L + bh, z], mat: PAL.galv, collide: false });
-  kit.sign({ text: 'FUEL DOCK\nAUTHORISED HANDS ONLY', pos: [x0 - 0.5, L + 1.5, 69.5], facing: 'w', style: 'warning', height: 0.44, width: 1.5, backing: true });
+  kit.sign({ text: 'FUEL DOCK\nAUTHORIZED HANDS ONLY', pos: [x0 - 0.5, L + 1.5, 69.5], facing: 'w', style: 'warning', height: 0.44, width: 1.5, backing: true });
   kit.box({ size: [0.07, 1.3, 0.07], pos: [x0 - 0.48, L, 69.5], mat: PAL.galv, collide: false });
   kit.box({ size: [0.5, 0.7, 0.36], pos: [x0 - 0.5, L, 66.6], mat: { name: 'metal_painted', color: '#a3231a' } });              // fire point: sand bucket box and extinguisher
   kit.sign({ text: 'FIRE POINT', pos: [x0 - 0.69, L + 0.5, 66.6], facing: 'w', style: 'danger', height: 0.12, width: 0.44 });

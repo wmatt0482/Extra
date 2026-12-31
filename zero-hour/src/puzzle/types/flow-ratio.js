@@ -82,7 +82,7 @@ export default {
       steps.push({
         label: 'Time the fill', skill: 'ratio.unitrate', go: 'SET TIMER', answer: String(mins), answerType: 'int',
         prompt: `The header tank holds ${V} L. At ${T} L/min, how many minutes until it is full?`,
-        hints: ['Minutes = litres ÷ litres per minute.', `${V} ÷ ${T} = ?`],
+        hints: ['Minutes = liters ÷ liters per minute.', `${V} ÷ ${T} = ?`],
         explain: [`${V} L ÷ ${T} L/min = ${mins} min`],
       });
     }

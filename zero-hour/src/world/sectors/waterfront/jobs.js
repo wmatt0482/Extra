@@ -13,9 +13,9 @@ export const NELL = { pos: [62.6, 0.15, 101.9], yawDeg: 170 };
 // ---- rules on the consoles ---------------------------------------------------------------------------------------
 /** Which job and which of its steps a console answers to, and what it says before that. */
 const RULES = {
-  'side.pumps': { job: 'hightide', step: 'pumps', call: 'Call the harbour watch at the gate first', wait: 'Clear the crane first' },
+  'side.pumps': { job: 'hightide', step: 'pumps', call: 'Call the harbor watch at the gate first', wait: 'Clear the crane first' },
   'side.scale': { job: 'shares', step: 'split', call: 'Knock on the net loft first', wait: 'Put the stores on the scale first' },
-  'side.dish': { job: 'lights', step: 'dish', call: 'Answer the harbour office radio first', wait: 'Clear the pier head first' },
+  'side.dish': { job: 'lights', step: 'dish', call: 'Answer the harbor office radio first', wait: 'Clear the pier head first' },
 };
 function lockConsoles(G) {
   for (const [id, r] of Object.entries(RULES)) {

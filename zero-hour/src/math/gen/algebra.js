@@ -45,10 +45,10 @@ def('ratio.unitrate', 'Unit rates', 'ratio', 6, { tip: 'Find the amount for one,
   const n = r.int(at(L, [2, 3, 2, 3, 3, 3, 4]), at(L, [6, 12, 6, 9, 12, 9, 12])), u = r.int(at(L, [2, 3, 2, 3, 6, 3, 5]), at(L, [9, 15, 9, 12, 25, 12, 30])), total = n * u;
   if (k === 'scale') {
     const n2 = r.other(2, L >= 7 ? 20 : 12, n);
-    const prompt = L >= 7 ? `A pump moves ${total} L in ${n} min. Litres in ${n2} min?` : `${n} ${things[0]} ${things[2]} ${total} ${things[1]}. ${n2} ${things[0]}?`;
+    const prompt = L >= 7 ? `A pump moves ${total} L in ${n} min. Liters in ${n2} min?` : `${n} ${things[0]} ${things[2]} ${total} ${things[1]}. ${n2} ${things[0]}?`;
     return { prompt, unit: L >= 7 ? 'L' : things[1], answer: u * n2, hints: [`Find the amount for one first: ${total} ÷ ${n}.`, `One is ${u}. Multiply by ${n2}.`], explain: `${total} ÷ ${n} = ${u}, and ${u} × ${n2} = ${u * n2}`, visual: { type: 'table', rows: [[n, total], [1, '?'], [n2, '?']] } };
   }
-  const f = F(r, 0.5, `${n} ${things[0]} ${things[2]} ${total} ${things[1]}. For one?`, [[`${total} km in ${n} hours. Speed in km/h?`, 'km/h'], [`${total} L pumped in ${n} min. Litres per min?`, 'L/min'], [`${total} kWh used in ${n} hours. kW?`, 'kW']], things[1]);
+  const f = F(r, 0.5, `${n} ${things[0]} ${things[2]} ${total} ${things[1]}. For one?`, [[`${total} km in ${n} hours. Speed in km/h?`, 'km/h'], [`${total} L pumped in ${n} min. Liters per min?`, 'L/min'], [`${total} kWh used in ${n} hours. kW?`, 'kW']], things[1]);
   return { ...f, answer: u, hints: ['A unit rate is the amount for one.', `Share ${total} equally among ${n}.`], explain: `${total} ÷ ${n} = ${u}` };
 });
 

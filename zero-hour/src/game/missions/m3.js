@@ -14,7 +14,7 @@
 // `m3.handoff`, a marker by the Pier 9 gate, so the mission can always be finished.
 
 const CREW = ['civ.warehouse.hale', 'civ.warehouse.priya', 'civ.warehouse.otto', 'civ.warehouse.beck'];
-const COUPLER = { name: 'Phase coupler', desc: 'Grey case, orange stripe. Dr. Venn needs three to bridge the substation.', kind: 'quest', max: 3 };
+const COUPLER = { name: 'Phase coupler', desc: 'Gray case, orange stripe. Dr. Venn needs three to bridge the substation.', kind: 'quest', max: 3 };
 const A_IN = [-45.7, 50.3, -10.3, 83.7], B_IN = [-110.7, 50.3, -78.3, 81.7];      // inside faces of the two warehouses
 const inside = (r, y1) => (ctx) => { const p = ctx.playerPos(); return !!p && p.x > r[0] && p.x < r[2] && p.z > r[1] && p.z < r[3] && p.y < y1; };
 const YARD = ['m3.yard1', 'm3.yard2'], CALM = new Set(['idle', 'patrol', 'suspicious', 'investigate', 'return']);
@@ -150,7 +150,7 @@ export default {
       text: 'Go into Warehouse B',
       radio: [
         ['JUNO', 'Four dock workers on the move. I will talk them in to Tess. Warehouse B is yours.', { at: 9 }],
-        ['VENN', 'Phase couplers. Grey cases with an orange stripe. I need three to bridge the substation safely.', { at: 15 }],
+        ['VENN', 'Phase couplers. Gray cases with an orange stripe. I need three to bridge the substation safely.', { at: 15 }],
       ],
       marker: 'm3.b.door',
       markerLabel: 'Warehouse B',

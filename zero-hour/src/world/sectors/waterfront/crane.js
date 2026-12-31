@@ -93,8 +93,8 @@ export function buildCrane(kit, G) {
   kit.box({ size: [0.9, 2.0, 0.06], pos: [C.x, C.deck, 72.22], mat: PAL.steel, collide: false });
   kit.box({ size: [0.06, 0.14, 0.05], pos: [C.x + 0.32, C.deck + 1.0, 72.27], mat: 'chrome', collide: false });
   kit.sign({ text: 'WINCH HOUSE', pos: [C.x, C.deck + 2.25, 72.215], facing: 's', style: 'plate', height: 0.16 });
-  kit.sign({ text: 'HARBOUR BOARD  No. 2', pos: [C.x - 2.06, C.deck + 1.7, 69.95], facing: 'w', style: 'stencil', height: 0.5, width: 3.6, color: '#d8d2bf' });
-  kit.sign({ text: 'HARBOUR BOARD  No. 2', pos: [C.x + 2.06, C.deck + 1.7, 69.95], facing: 'e', style: 'stencil', height: 0.5, width: 3.6, color: '#d8d2bf' });
+  kit.sign({ text: 'HARBOR BOARD  No. 2', pos: [C.x - 2.06, C.deck + 1.7, 69.95], facing: 'w', style: 'stencil', height: 0.5, width: 3.6, color: '#d8d2bf' });
+  kit.sign({ text: 'HARBOR BOARD  No. 2', pos: [C.x + 2.06, C.deck + 1.7, 69.95], facing: 'e', style: 'stencil', height: 0.5, width: 3.6, color: '#d8d2bf' });
   for (const x of [C.x - 1.2, C.x + 1.2]) for (let k = 0; k < 4; k++) kit.box({ size: [0.9, 0.03, 0.04], pos: [x, C.deck + 0.5 + k * 0.12, 67.68], mat: PAL.steel, collide: false });
   kit.box({ size: [4.0, 1.6, 3.0], pos: [C.x, 10.95, 69.2], mat: { name: 'concrete', color: '#5d5b55' } });
   for (const x of C.trussX) for (const z of [68.0, 70.4]) S([x, botY, z], [x, 12.5, z], 0.14, 0.14, dark);
@@ -103,7 +103,7 @@ export function buildCrane(kit, G) {
   // ---- ladder, landing, walkway, tip lookout -----------------------------------------------------------
   kit.ladder({ id: 'waterfront.crane.ladder', pos: [C.xW, L, C.zN - 0.4], height: C.deck - L, facing: 'n', cage: true });
   kit.box({ size: [1.0, 0.03, 0.9], pos: [C.xW, L, C.zN - 0.95], mat: 'diamond_plate', collide: false });
-  kit.sign({ text: 'CRANE 2\nAUTHORISED CLIMB ONLY', pos: [C.xW + 0.75, L + 1.7, C.zN - 0.415], facing: 'n', style: 'warning', height: 0.3, width: 0.62 });
+  kit.sign({ text: 'CRANE 2\nAUTHORIZED CLIMB ONLY', pos: [C.xW + 0.75, L + 1.7, C.zN - 0.415], facing: 'n', style: 'warning', height: 0.3, width: 0.62 });
   const lx0 = C.xW - 0.7, lx1 = C.x - 0.75, lz0 = C.zN - 0.4, lz1 = C.zN + 1.4, D = C.deck;
   kit.slab({ rect: [lx0, lz0, lx1, lz1], y: D, thick: 0.06, mat: 'metal_grate', surface: 'grate', faces: F.PY | F.NY, shadow: true });
   for (const z of [lz0 + 0.05, lz1 - 0.05]) S([lx0, D - 0.12, z], [lx1, D - 0.12, z], 0.06, 0.18, steel);

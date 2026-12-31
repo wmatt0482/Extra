@@ -159,7 +159,7 @@ function buildBreak(kit, L) {
   kit.prop('trash_can', { pos: [-81.3, L, -83.1], scale: 0.8 });
   lamp(kit, 'break', [-78, L + 2.9, -86]); standby(kit, [-74.14, L + 2.6, -88.6]);
   kit.log({ id: 'comms.breaklog', pos: [-78.9, L + 0.8, -86.3], facing: 's', title: 'Night shift handover',
-    text: 'Dev left this for the night crew at 18:10.\n\n"Uplink to Helix Control dropped a little after six. The roof dish has drifted off its bearing and I cannot hold a carrier.\n\nWARDEN keeps announcing an overload on the public address. Our meters read normal. Nobody upstairs can explain it.\n\nThe security machines just walked out of their charging bays on their own. I am taking the stairs, not the yard. If you read this: the UPS will carry the hall for hours, but somebody has to balance the battery strings first."' });
+    text: 'Dev left this for the night crew at 6:10 PM.\n\n"Uplink to Helix Control dropped a little after six. The roof dish has drifted off its bearing and I cannot hold a carrier.\n\nWARDEN keeps announcing an overload on the public address. Our meters read normal. Nobody upstairs can explain it.\n\nThe security machines just walked out of their charging bays on their own. I am taking the stairs, not the yard. If you read this: the UPS will carry the hall for hours, but somebody has to balance the battery strings first."' });
 }
 
 function buildSecurity(kit, L) {
@@ -182,7 +182,7 @@ function buildOffices(kit, L) {
   kit.box({ size: [1.7, 1.15, 0.05], pos: [-50, L, -84.95], mat: C.blue, collide: false }); kit.box({ size: [1.7, 1.15, 0.05], pos: [-45.4, L, -84.95], mat: C.blue, collide: false });
   table(kit, -40.6, L, -87.6, 90, 2.0, 1.0, C.wood); for (const [x, z, r] of [[-41.5, -87, 80], [-41.5, -88.2, 100], [-39.7, -87.2, -95], [-39.7, -88.3, -80]]) chair(kit, x, L, z, r);
   cabinets(kit, -53.6, L, -86.4, 90, 6, { drawers: 4 }); cabinets(kit, -38.75, L, -84.2, -90, 3, { drawers: 3, h: 1.0, mat: C.cream });
-  kit.sign({ text: 'RELAY SCHEDULE   WEEK 41\nMON  tower climb, beacon lamps\nTUE  dish bearing check\nWED  UPS battery test\nTHU  firmware window  17:30\nFRI  —', pos: [-46, L + 1.65, -89.89], facing: 's', style: 'info', height: 1.0, width: 2.4 });
+  kit.sign({ text: 'RELAY SCHEDULE   WEEK 41\nMON  tower climb, beacon lamps\nTUE  dish bearing check\nWED  UPS battery test\nTHU  firmware window  5:30 PM\nFRI  —', pos: [-46, L + 1.65, -89.89], facing: 's', style: 'info', height: 1.0, width: 2.4 });
   kit.prop('planter', { pos: [-52.6, L, -89.2], scale: 0.7 }); kit.prop('trash_can', { pos: [-47.7, L, -86.9], scale: 0.6 }); kit.prop('cardboard_box', { pos: [-39, L, -89.3], rotY: 20 }); kit.prop('cardboard_box', { pos: [-39.1, L + 0.5, -89.25], rotY: -10, scale: 0.8 });
   kit.box({ size: [0.5, 1.1, 0.5], pos: [-43.4, L, -89.55], mat: C.white }); kit.cylinder({ pos: [-43.4, L + 1.1, -89.55], radius: 0.14, height: 0.4, mat: { name: 'plastic', color: '#7fb6d9', roughness: 0.6 }, segs: 10, collide: false });
   lamp(kit, 'office', [-50, L + 2.9, -86], { intensity: 38 }); lamp(kit, 'office', [-42.5, L + 2.9, -86], { intensity: 38 }); standby(kit, [-46, L + 2.6, -89.86]);
@@ -193,7 +193,7 @@ function buildCorridor(kit, L) {
   for (const [text, x] of [['BREAK ROOM', -78], ['OFFICES', -50.5]]) kit.sign({ text, pos: [x, L + 2.5, -90.11], facing: 'n', style: 'plate', height: 0.2 });
   kit.sign({ text: 'LOBBY', pos: [-60, L + 2.66, -90.13], facing: 'n', style: 'plate', height: 0.2, backing: true });
   kit.sign({ text: 'UPS ROOM', pos: [-76, L + 2.45, -92.89], facing: 's', style: 'plate', height: 0.22 });
-  kit.sign({ text: 'DANGER\nBATTERY ROOM\nAUTHORISED STAFF ONLY', pos: [-74.4, L + 1.55, -92.89], facing: 's', style: 'danger', height: 0.55, width: 1.0 });
+  kit.sign({ text: 'DANGER\nBATTERY ROOM\nAUTHORIZED STAFF ONLY', pos: [-74.4, L + 1.55, -92.89], facing: 's', style: 'danger', height: 0.55, width: 1.0 });
   kit.sign({ text: 'SERVER HALL', pos: [-54, L + 2.62, -92.89], facing: 's', style: 'plate', height: 0.24 });
   kit.sign({ text: 'DOOR HELD BY UPS POWER', pos: [-51.8, L + 1.5, -92.89], facing: 's', style: 'warning', height: 0.18 });
   kit.sign({ text: 'EXIT  ➜', pos: [-39.6, L + 2.5, -92.89], facing: 's', style: 'street', height: 0.22 });
@@ -276,7 +276,7 @@ function buildUpper(kit, F1, RF, S) {
   lamp(kit, 'control', [-66, RF - 0.33, -86], { intensity: 38, range: 13 }); lamp(kit, 'control', [-56, RF - 0.33, -86], { intensity: 38, range: 13 });
   standby(kit, [-61, F1 + 2.5, -89.86]);
   kit.log({ id: 'comms.controllog', pos: [-56.2, F1 + 0.8, -83.3], facing: 'n', title: 'Control room console note',
-    text: 'Typed into the duty log by the relay supervisor, 18:02.\n\n"Helix pushed a firmware update at 17:52. Two minutes later WARDEN declared the whole Breakwater an overload zone and started shedding feeders.\n\nI rang Dr. Venn at Helix Control. She said the numbers WARDEN is quoting are impossible, far too big for this district, and then the line dropped.\n\nThe Castellan units took the building at 18:00. They are not hurting anyone. They are just very sure we should not be here. We are leaving by the Kessler door."' });
+    text: 'Typed into the duty log by the relay supervisor, 6:02 PM.\n\n"Helix pushed a firmware update at 5:52 PM. Two minutes later WARDEN declared the whole Breakwater an overload zone and started shedding feeders.\n\nI rang Dr. Venn at Helix Control. She said the numbers WARDEN is quoting are impossible, far too big for this district, and then the line dropped.\n\nThe Castellan units took the building at 6:00 PM. They are not hurting anyone. They are just very sure we should not be here. We are leaving by the Kessler door."' });
 }
 
 function buildRoof(kit, G, RF, S) {

@@ -20,7 +20,7 @@ export const ACHIEVEMENTS = [
   { id: 'terminals_10', title: 'Field Technician', desc: 'Repair 10 terminals.', goal: 10 },
   { id: 'logs_5', title: 'Paper Trail', desc: 'Find 5 data logs.', goal: 5 },
   { id: 'caches_5', title: 'Finders Keepers', desc: 'Open 5 equipment caches.', goal: 5 },
-  { id: 'rescuer', title: 'Good Neighbour', desc: 'Get a stranded resident to safety.' },
+  { id: 'rescuer', title: 'Good Neighbor', desc: 'Get a stranded resident to safety.' },
   { id: 'spender', title: 'Valued Customer', desc: 'Spend 1,000 credits at Okafor Salvage & Supply.', goal: 1000 },
   { id: 'abilities', title: 'Full Kit', desc: 'Use all four LINK abilities.', goal: 4 },
   { id: 'untouchable', title: 'Not a Scratch', desc: 'Complete a mission without going down.' },

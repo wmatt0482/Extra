@@ -442,7 +442,7 @@ section('engine API', () => {
   ok(m.next({ strand: 'fractions', review: false }).strandId === 'fractions' && m.next({ strand: 'Negative numbers', review: false }).strandId === 'negatives', 'api: next({ strand }) honours the strand by id or name');
   ok(m.next({ context: 'cache', skill: 'no.such.skill' }).prompt.length > 0, 'api: an unknown skill falls back to the normal draw');
   // prefs live in the prefs slice
-  ok(m.prefs().grade === 5 && m.prefs().auto === true && m.prefs().skills.length === 0, 'prefs: defaults (grade 5, auto, no selection)');
+  ok(m.prefs().grade === 4 && m.prefs().auto === true && m.prefs().skills.length === 0, 'prefs: defaults (grade 4, auto, no selection)');
   m.setPrefs({ grade: 3, auto: false, skills: ['mul.t7', 'mul.t8', 'bogus'] });
   const ps = save.slice('prefs', {});
   ok(ps.mathGrade === 3 && ps.mathAuto === false && ps.skills.join() === 'mul.t7,mul.t8' && ps.combat === 'standard', 'prefs: setPrefs writes mathGrade, mathAuto, skills to the prefs slice');
@@ -474,9 +474,9 @@ section('persistence', () => {
   ok(rep2.totals.attempts === 40 && rep2.totals.correct === rep.totals.correct && JSON.stringify(rep2.skills) === JSON.stringify(rep.skills) && rep2.due.length === rep.due.length && rep.due.length > 0, 'save: progress survives a reload through JSON');
   ok(seen.every((id) => w2.m.levelFor(id) === w.m.levelFor(id)), 'save: levels survive a reload');
   copy.select('p2');
-  ok(w2.m.report().totals.attempts === 0 && w2.m.prefs().grade === 5, 'save: another profile starts clean');
+  ok(w2.m.report().totals.attempts === 0 && w2.m.prefs().grade === 4, 'save: another profile starts clean');
   copy.select('p1'); ok(w2.m.report().totals.attempts === 40, 'save: switching back restores the first profile');
-  w2.m.reset(); ok(w2.m.report().totals.attempts === 0 && w2.m.report().due.length === 0 && copy.slice('prefs', {}).mathGrade === 5, 'reset: clears the learning record, keeps preferences');
+  w2.m.reset(); ok(w2.m.report().totals.attempts === 0 && w2.m.report().due.length === 0 && copy.slice('prefs', {}).mathGrade === 4, 'reset: clears the learning record, keeps preferences');
   save.block(true);
   const p = w.m.next({ context: 'overcharge' });
   ok(p.prompt && w.m.record(p, { correct: true, ms: 3000 }).first && w.m.report().totals.attempts === 1, 'save: blocked storage falls back to memory');

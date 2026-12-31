@@ -121,7 +121,7 @@ export function buildHut(kit, G, P) {
   C.box(M({ name: 'metal_painted', color: '#e8e8e2', roughness: 0.6 }), x0 + 0.33, L + 1.5, z0 + 6.3, 0.16, 0.5, 0.6, 0, F.ALL);
   kit.sign({ text: '+', pos: [x0 + 0.415, L + 1.5, z0 + 6.3], facing: 'e', style: 'info', height: 0.3, width: 0.3, color: '#1f8a4c', bg: '#e8e8e2' });
   kit.pickup('medkit', { pos: [x0 + 0.7, L + 0.3, z0 + 6.3], id: 'sub.hut.medkit' });
-  kit.sign({ text: 'B SHIFT   21:14\nBAY 1   TRIPPED\nBAY 2   TRIPPED\nBAY 3   TRIPPED\nHELIX SAYS: NORMAL', pos: [x0 + 6.7, L + 1.65, z0 + 0.262], facing: 's', style: 'info', height: 1.1, width: 1.7 });
+  kit.sign({ text: 'B SHIFT   9:14 PM\nBAY 1   TRIPPED\nBAY 2   TRIPPED\nBAY 3   TRIPPED\nHELIX SAYS: NORMAL', pos: [x0 + 6.7, L + 1.65, z0 + 0.262], facing: 's', style: 'info', height: 1.1, width: 1.7 });
   C.box(DESK, x0 + 2.2, L + 0.45, z1 - 3.4, 1.6, 0.05, 0.45, 0, F.ALL); for (const dx of [-0.7, 0.7]) C.box(DARK, x0 + 2.2 + dx, L + 0.22, z1 - 3.4, 0.05, 0.44, 0.4, 0, F.SIDES);
   C.cyl(RED, [x0 + 0.42, L + 0.1, z0 + 2.6], [x0 + 0.42, L + 0.62, z0 + 2.6], 0.08, 0.08, { segs: 8 }); C.cyl(DARK, [x0 + 0.42, L + 0.62, z0 + 2.6], [x0 + 0.42, L + 0.72, z0 + 2.6], 0.03, 0.03, { segs: 6 });
   kit.prop('cardboard_box', { pos: [x1 - 1.0, L, z0 + 1.0], rotY: 20 }); kit.prop('cardboard_box', { pos: [x1 - 1.1, L, z0 + 1.8], rotY: -10 });

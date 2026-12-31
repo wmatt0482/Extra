@@ -88,7 +88,7 @@ export default {
       dress.stencil(c, far, U.at(U.d1 + 0.7), U.yLand - FLOOR + 1.55, `CONDUIT 7\n${street} ACCESS ${name}`, { h: 0.2 });
       dress.stencil(lob, endSide, (lz0 + lz1) / 2, 1.95, 'CONDUIT 7', { h: 0.34 });
       dress.stencil(lob, endSide, (lz0 + lz1) / 2, 1.58, `${U.lin.code}-LINE · ACCESS ${name}`, { h: 0.17 });
-      dress.plate(lob, endSide, (lz0 + lz1) / 2, 1.08, 'HELIX GRID · AUTHORISED CREWS ONLY\nCARRY A LAMP · WATCH FOR STANDING WATER', { h: 0.1, style: 'warning' });
+      dress.plate(lob, endSide, (lz0 + lz1) / 2, 1.08, 'HELIX GRID · AUTHORIZED CREWS ONLY\nCARRY A LAMP · WATCH FOR STANDING WATER', { h: 0.1, style: 'warning' });
       dress.jbox(lob, far, mid(U.lobby) + U.dir * 0.4, { label: false, top: 3 });
       kit.decal('leak', { pos: lw.P(U.at(U.d3 - 1.2), 2.6, 0), normal: far === 's' ? [0, 0, -1] : [0, 0, 1], size: [1.1, 2.6], opacity: 0.8 });
       kit.puddle({ pos: [mid(U.lobby) + U.dir * 0.7, FLOOR, (lz0 + lz1) / 2 + 0.3], size: [1.5, 1.0] });

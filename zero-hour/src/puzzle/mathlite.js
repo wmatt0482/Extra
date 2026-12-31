@@ -150,7 +150,8 @@ export function mathFor(G) {
     /**
      * Terminal level 1..10 for a skill (or candidate list). A terminal's ten levels climb through grades 2 to 8, so
      * the level starts from the grade the player is working at and is then nudged by the engine's level for the
-     * skill: one down when the player is behind where that grade normally starts, up to two up when ahead.
+     * skill: one down when the player is behind where that grade normally starts, up to two up when ahead. A skill
+     * that school teaches in a later grade (percent or ratio for a 4th grader) starts one level lower for each grade.
      */
     level(candidates, dflt) {
       const id = Array.isArray(candidates) ? api.skill(candidates) : candidates;
@@ -162,7 +163,8 @@ export function mathFor(G) {
         let bias = 0;
         const def = id ? (G.math.skills || []).find((s) => s.id === id) : null;
         if (lv != null && Number.isFinite(def?.grade)) bias = clamp(Math.round((lv - clamp(3 + 2 * (prefs.grade - def.grade), 1, 8)) / 2), -1, 2);
-        return clamp(levelOfGrade(grade) + bias, 1, 10);
+        const early = Number.isFinite(def?.grade) ? Math.max(0, def.grade - Math.max(grade, prefs.grade ?? 0)) : 0;
+        return clamp(levelOfGrade(grade) + bias - early, 1, 10);
       }
       if (lv != null) return lv;
       return dflt ?? (G.math ? 4 : local.level);

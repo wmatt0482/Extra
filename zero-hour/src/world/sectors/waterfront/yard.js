@@ -150,7 +150,7 @@ export function yardProps(kit) {
   // vehicles: the watch pickup by the office, a crew van at the pump house
   kit.vehicle('pickup', { pos: [67.9, L, 64.7], rotY: 180, color: '#2f4d47' });
   kit.vehicle('van', { pos: [47.4, L, 55.2], rotY: 90, color: '#c6c1ae' });
-  kit.sign({ text: 'PORT CALDER HARBOUR BOARD', pos: [48.5, L + 1.42, 56.26], facing: 's', style: 'stencil', height: 0.17, width: 2.0, color: '#20382f' });
+  kit.sign({ text: 'PORT CALDER HARBOR BOARD', pos: [48.5, L + 1.42, 56.26], facing: 's', style: 'stencil', height: 0.17, width: 2.0, color: '#20382f' });
   kit.prop('cone', { pos: [45.6, L, 57.4] }); kit.prop('cone', { pos: [49.8, L, 57.2] }); kit.prop('cone', { pos: [66.2, L, 68.6] });
   kit.cover([49.3, L, 68.8]); kit.cover([73.6, L, 75.1]); kit.cover([80.6, L, 72.8]); kit.cover([66.5, L, 64.4]);
 }

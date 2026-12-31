@@ -153,7 +153,7 @@ def('dec.multiply', 'Multiplying decimals', 'decimals', 5, { tip: 'Multiply as w
   else { a = [r.pick([125, 225, 325, 175, 275, 375, 425]), 2]; b = [nz(12, 48), 1]; }
   if (L === 7 && b[1] === 2 && b[0] < 10) b = [b[0] * 10 + 5, 2];
   const kk = a[1] + b[1], p = a[0] * b[0], A = dstr(a[0], a[1]), B = dstr(b[0], b[1]);
-  const f = F(r, 0.35, `${A} × ${B} = ?`, b[1] === 0 ? [[`${B} cells at ${A} kg each. Total kg?`, 'kg'], [`${B} runs of ${A} m cable. Total m?`, 'm']] : [[`${A} kW for ${B} hours. Energy in kWh?`, 'kWh'], [`${A} m at ${B} kg per metre. kg?`, 'kg']]);
+  const f = F(r, 0.35, `${A} × ${B} = ?`, b[1] === 0 ? [[`${B} cells at ${A} kg each. Total kg?`, 'kg'], [`${B} runs of ${A} m cable. Total m?`, 'm']] : [[`${A} kW for ${B} hours. Energy in kWh?`, 'kWh'], [`${A} m at ${B} kg per meter. kg?`, 'kg']]);
   const hints = L === 3 ? [`Multiplying by ${B} moves every digit ${B === '10' ? 'one place' : 'two places'} to the left.`, 'The decimal point seems to jump to the right.']
     : [`Ignore the points for a moment: work out ${a[0]} × ${b[0]}.`, `${a[0]} × ${b[0]} = ${p}. The factors have ${kk} decimal place${kk === 1 ? '' : 's'} in total, so the answer needs ${kk} too.`];
   if (L !== 3 && a[0] >= P10[a[1]] && b[0] >= P10[b[1]]) hints.push(`Estimate to check: about ${Math.round(a[0] / P10[a[1]])} × ${Math.round(b[0] / P10[b[1]])}.`);
@@ -238,7 +238,7 @@ def('pct.ofquantity', 'Percent of a quantity', 'percent', 6, { tip: 'Find ten pe
   const [p, b] = L === 1 ? [r.pick([50, 10]), r.int(2, 20) * 10] : L === 2 ? pctPair(r, [10, 25, 50], 20, 200, 4) : L === 3 ? pctPair(r, [20, 5, 75], 20, 200, 20) : L === 4 ? pctPair(r, [30, 40, 60, 70, 80, 90], 20, 200, 10)
     : L === 5 ? pctPair(r, [5, 15, 35, 45], 20, 400, 20) : L === 6 ? pctPair(r, [1, 15, 35, 45, 55, 65, 85, 95], 40, 600, 20) : L === 7 ? pctPair(r, [150, 120, 125, 15, 35, 45], 10, 90, 2, true) : pctPair(r, [12, 8, 4, 16, 24, 2.5, 17.5, 32], 50, 800, 50, L >= 10);
   const ans = dstr(Math.round(p * b * 10), 3);
-  const f = F(r, 0.45, `${p}% of ${b} = ?`, [[`Grid at ${p}% of ${b} kW. kW?`, 'kW'], [`Battery at ${p}% of ${b} Ah. Ah?`, 'Ah'], [`${p}% of ${b} drones are offline. How many?`, 'drones'], [`${p}% of ${b} m of cable is used. Metres?`, 'm']]);
+  const f = F(r, 0.45, `${p}% of ${b} = ?`, [[`Grid at ${p}% of ${b} kW. kW?`, 'kW'], [`Battery at ${p}% of ${b} Ah. Ah?`, 'Ah'], [`${p}% of ${b} drones are offline. How many?`, 'drones'], [`${p}% of ${b} m of cable is used. Meters?`, 'm']]);
   return { ...f, answer: ans, hints: ['Percent means "out of a hundred". Break it into easy pieces.', Number.isInteger(p) ? pctRoute(p, b) : `Ten percent of ${b} is ${dstr(b, 1)}. Build ${p}% from tens, fives and halves.`], explain: `${p}% of ${b} = ${p} ÷ 100 × ${b} = ${ans}`, visual: { type: 'percentbar', percent: p, whole: b } };
 });
 

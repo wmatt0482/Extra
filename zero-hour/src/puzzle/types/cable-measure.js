@@ -15,20 +15,20 @@ function rectModel(r, L, place) {
   const P = 2 * (w + hh), A = w * hh;
   const asks = [
     { key: 'perim', label: 'Measure the run', unit: 'm', answer: P, skill: 'geo.perimeter', path: 'outline',
-      prompt: `The cable has to run all the way around the wall of ${place}. How many metres is that?`,
+      prompt: `The cable has to run all the way around the wall of ${place}. How many meters is that?`,
       hints: ['Perimeter is the distance all the way round. Add every wall.', `There are two walls of ${w} m and two walls of ${hh} m.`, `${w} + ${hh} + ${w} + ${hh} = ?`],
       explain: [`${w} + ${hh} + ${w} + ${hh} = ${P} m`, `Or 2 × (${w} + ${hh}) = 2 × ${w + hh} = ${P} m`],
       wrong: (v) => (v === A ? `${fmt(v)} is the floor area. The cable only follows the walls.` : v === w + hh ? `${fmt(v)} m covers only two walls. Go all the way round.` : null) },
     { key: 'area', label: 'Measure the floor', unit: 'm²', answer: A, skill: 'geo.area.rect', path: 'fill',
-      prompt: `Anti-static tiles cover the whole floor, one tile per square metre. How many square metres?`,
-      hints: [L <= 2 ? 'Count the squares on the plan: each one is 1 square metre.' : 'Area of a rectangle = length × width.', `There are ${hh} rows with ${w} squares in each row.`, `${w} × ${hh} = ?`],
+      prompt: `Anti-static tiles cover the whole floor, one tile per square meter. How many square meters?`,
+      hints: [L <= 2 ? 'Count the squares on the plan: each one is 1 square meter.' : 'Area of a rectangle = length × width.', `There are ${hh} rows with ${w} squares in each row.`, `${w} × ${hh} = ?`],
       explain: [`${hh} rows of ${w} squares`, `${w} × ${hh} = ${A} m²`],
       wrong: (v) => (v === P ? `${fmt(v)} is the distance around the walls. Area counts the squares inside.` : v === w + hh ? 'Multiply the two sides for area. Adding them gives a length.' : null) },
   ];
   if (L >= 2) {
     const reel = Math.ceil((P + r.int(4, 18)) / 5) * 5;
     asks.push({ key: 'reel', label: 'Check the reel', unit: 'm', answer: reel - P, skill: 'sub.2digit', path: null,
-      prompt: `The cable reel holds ${reel} m. After the ${P} m run, how many metres stay on the reel?`,
+      prompt: `The cable reel holds ${reel} m. After the ${P} m run, how many meters stay on the reel?`,
       hints: ['Take the length you use away from the length on the reel.', `${reel} − ${P} = ?`], explain: [`${reel} − ${P} = ${reel - P} m`],
       wrong: (v) => (v === reel + P ? 'You used cable, so the reel gets shorter. Subtract.' : null) });
   }
@@ -45,21 +45,21 @@ function ellModel(r, L, place) {
   const dims = [[0, `${fmt(a)} m`], [1, `${fmt(b)} m`], [2, known ? `${fmt(W - a)} m` : '?'], [3, known ? `${fmt(H - b)} m` : '?'], [4, `${W} m`], [5, `${H} m`]];
   const asks = [
     { key: 'perim', label: 'Measure the run', unit: 'm', answer: P, skill: 'geo.perimeter', path: 'outline',
-      prompt: `The cable has to run all the way around the wall of ${place}. ${known ? '' : 'Two walls are not marked: work them out first. '}How many metres is the full run?`,
+      prompt: `The cable has to run all the way around the wall of ${place}. ${known ? '' : 'Two walls are not marked: work them out first. '}How many meters is the full run?`,
       hints: known ? ['Add all six walls, one at a time.', `${fmt(a)} + ${fmt(b)} + ${fmt(W - a)} + ${fmt(H - b)} + ${W} + ${H} = ?`]
         : [`The two short top walls together are as long as the bottom wall: ${fmt(a)} + ? = ${W}.`, `The two right-hand walls together match the left wall: ${fmt(b)} + ? = ${H}.`, `Missing walls: ${fmt(W - a)} m and ${fmt(H - b)} m. Now add all six.`],
       explain: [`Missing walls: ${W} − ${fmt(a)} = ${fmt(W - a)} m and ${H} − ${fmt(b)} = ${fmt(H - b)} m`, `${fmt(a)} + ${fmt(b)} + ${fmt(W - a)} + ${fmt(H - b)} + ${W} + ${H} = ${P} m`],
       wrong: (v) => (Math.abs(v - (a + b + W + H)) < 1e-9 ? 'You added only the four marked walls. There are six walls.' : Math.abs(v - A) < 1e-9 ? 'That is the floor area. The cable only follows the walls.' : null) },
     { key: 'area', label: 'Measure the floor', unit: 'm²', answer: A, skill: 'geo.area.rect', path: 'fill',
-      prompt: 'Tiles cover the whole floor. How many square metres? Splitting the L into two rectangles helps.',
+      prompt: 'Tiles cover the whole floor. How many square meters? Splitting the L into two rectangles helps.',
       hints: ['Cut the L into two rectangles, find each area, then add them.', `One way: a ${fmt(a)} by ${H} block on the left, and a ${fmt(W - a)} by ${fmt(H - b)} block on the right.`, `${fmt(a)} × ${H} = ${fmt(a * H)} and ${fmt(W - a)} × ${fmt(H - b)} = ${fmt((W - a) * (H - b))}.`],
       explain: [`Left block: ${fmt(a)} × ${H} = ${fmt(a * H)} m²`, `Right block: ${fmt(W - a)} × ${fmt(H - b)} = ${fmt((W - a) * (H - b))} m²`, `${fmt(a * H)} + ${fmt((W - a) * (H - b))} = ${fmt(A)} m²`],
       wrong: (v) => (v === W * H ? `${W} × ${H} is the whole rectangle. Take away the missing corner.` : v === P ? 'That is the distance around the walls. Area counts the squares inside.' : null) },
   ];
   const cost = r.pick(L >= 6 ? [2.5, 3.5, 4.5] : [3, 4, 6]);
   asks.push({ key: 'cost', label: 'Price the cable', unit: 'cr', answer: P * cost, skill: half ? 'dec.multiply' : 'mul.multidigit', path: null,
-    prompt: `Armoured cable costs ${fmt(cost)} credits a metre. What does the ${P} m run cost?`,
-    hints: ['Cost = metres × credits per metre.', `${P} × ${fmt(cost)} = ?`, half ? `${P} × ${Math.floor(cost)} = ${P * Math.floor(cost)}, plus half of ${P}.` : `Split ${P} into tens and ones.`],
+    prompt: `Armored cable costs ${fmt(cost)} credits a meter. What does the ${P} m run cost?`,
+    hints: ['Cost = meters × credits per meter.', `${P} × ${fmt(cost)} = ?`, half ? `${P} × ${Math.floor(cost)} = ${P * Math.floor(cost)}, plus half of ${P}.` : `Split ${P} into tens and ones.`],
     explain: half ? [`${P} × ${Math.floor(cost)} = ${P * Math.floor(cost)}`, `${P} × 0.5 = ${fmt(P / 2)}`, `${P * Math.floor(cost)} + ${fmt(P / 2)} = ${fmt(P * cost)} credits`] : [`${P} × ${cost} = ${P * cost} credits`], wrong: () => null });
   return { shape: 'ell', pts: [[0, 0], [a, 0], [a, b], [W, b], [W, H], [0, H]], dims, W, H, asks, grid: !half, area: A };
 }
@@ -83,10 +83,10 @@ function triModel(r, L, place) {
         explain: [`${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}`, `√${c * c} = ${c} m`],
         wrong: (v) => (v === a + b ? `${fmt(v)} m is the long way, along both walls. The straight run is shorter.` : v === c * c ? `${fmt(v)} is the run squared. Take the square root.` : null) },
     { key: 'perim', label: 'Measure the loop', unit: 'm', answer: P, skill: 'geo.perimeter', path: 'outline',
-      prompt: 'A sensor loop runs around all three sides. How many metres is the loop?',
+      prompt: 'A sensor loop runs around all three sides. How many meters is the loop?',
       hints: ['Add the three sides.', `${a} + ${b} + ${c} = ?`], explain: [`${a} + ${b} + ${c} = ${P} m`], wrong: () => null },
     { key: 'area', label: 'Measure the floor', unit: 'm²', answer: A, skill: 'geo.area.triangle', path: 'fill',
-      prompt: 'How many square metres of floor does the triangle cover?',
+      prompt: 'How many square meters of floor does the triangle cover?',
       hints: ['A right-angled triangle is half of a rectangle.', `The rectangle would be ${a} × ${b} = ${a * b}.`, `Half of ${a * b} = ?`], explain: [`${a} × ${b} = ${a * b}`, `${a * b} ÷ 2 = ${fmt(A)} m²`],
       wrong: (v) => (v === a * b ? `${a} × ${b} is the whole rectangle. The triangle is half of it.` : null) },
   ];
@@ -102,9 +102,9 @@ function trapModel(r, place) {
       hints: [`The triangle's base is the difference between the long and short sides: ${W} − ${top} = ${dx} m.`, `Its height is ${hgt} m. Now use a² + b² = c².`, `${dx}² + ${hgt}² = ${dx * dx + hgt * hgt}. Take the square root.`],
       explain: [`Base of the triangle: ${W} − ${top} = ${dx} m`, `${dx}² + ${hgt}² = ${dx * dx} + ${hgt * hgt} = ${c * c}`, `√${c * c} = ${c} m`], wrong: (v) => (v === hgt ? 'The slanted wall is longer than the straight height.' : null) },
     { key: 'perim', label: 'Measure the run', unit: 'm', answer: P, skill: 'geo.perimeter', path: 'outline',
-      prompt: 'The cable runs around all four walls. How many metres?', hints: ['Add the four walls, including the slanted one you just found.', `${top} + ${c} + ${W} + ${hgt} = ?`], explain: [`${top} + ${c} + ${W} + ${hgt} = ${P} m`], wrong: () => null },
+      prompt: 'The cable runs around all four walls. How many meters?', hints: ['Add the four walls, including the slanted one you just found.', `${top} + ${c} + ${W} + ${hgt} = ?`], explain: [`${top} + ${c} + ${W} + ${hgt} = ${P} m`], wrong: () => null },
     { key: 'area', label: 'Measure the floor', unit: 'm²', answer: A, skill: 'geo.area.triangle', path: 'fill',
-      prompt: 'How many square metres of floor? Split the shape into a rectangle and a triangle.',
+      prompt: 'How many square meters of floor? Split the shape into a rectangle and a triangle.',
       hints: [`Rectangle: ${top} × ${hgt}. Triangle: half of ${dx} × ${hgt}.`, `${top} × ${hgt} = ${top * hgt} and ${dx} × ${hgt} ÷ 2 = ${(dx * hgt) / 2}.`],
       explain: [`Rectangle: ${top} × ${hgt} = ${top * hgt} m²`, `Triangle: ${dx} × ${hgt} ÷ 2 = ${(dx * hgt) / 2} m²`, `${top * hgt} + ${(dx * hgt) / 2} = ${fmt(A)} m²`],
       wrong: (v) => (v === W * hgt ? `${W} × ${hgt} is the full rectangle. The slanted corner is missing.` : null) },

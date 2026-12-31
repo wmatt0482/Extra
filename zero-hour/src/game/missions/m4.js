@@ -276,7 +276,7 @@ export default {
       radio: [
         ['WARDEN', 'THREE BAYS ARE THREE TOO MANY. HEAVY UNITS WILL NOW ASSIST YOU TO THE EXIT.', { priority: 2 }],
         ['JUNO', 'Aegis at the main gate, with hounds. Face it and press {wrist}: solve it and the shield drops.', { priority: 2 }],
-        ['VENN', 'Surrounded? {abilityNova} knocks out every shield within nine metres. {abilityFocus} buys you time to aim.', { at: 14 }],
+        ['VENN', 'Surrounded? {abilityNova} knocks out every shield within nine meters. {abilityFocus} buys you time to aim.', { at: 14 }],
       ],
       waves: {
         waves: [

@@ -63,7 +63,7 @@ function theLantern(kit) {
   c.cyl(iron, [x, y + 5.72, z], [x, y + 6.1, z], 0.42, 0.06, { segs: 6, caps: 1 }); c.cyl(iron, [x, y + 6.1, z], [x, y + 6.4, z], 0.03, 0.01, { segs: 5, caps: 0 });
   kit.collider({ size: [0.3, 5, 0.3], pos: [x, y + 0.5, z], surface: 'metal' });
   kit.light({ kind: 'street', pos: [x, y + 5.3, z], color: 0xffc070, intensity: 230, range: 26, fixture: false, glow: 2.4, pool: 10, priority: 3 });
-  kit.sign({ text: 'LANTERN COURT\nLIT BY ITS NEIGHBOURS SINCE 1911', style: 'plate', pos: [x, y + 1.0, z - 0.165], facing: 'n', height: 0.26, width: 0.3 });
+  kit.sign({ text: 'LANTERN COURT\nLIT BY ITS NEIGHBORS SINCE 1911', style: 'plate', pos: [x, y + 1.0, z - 0.165], facing: 'n', height: 0.26, width: 0.3 });
   kit.cover([x, y, z + 1.6]); kit.cover([x, y, z - 1.6]);
   return [x, y + 4.55, z];
 }

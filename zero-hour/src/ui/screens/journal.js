@@ -1,7 +1,7 @@
 // Journal tab of the LINK hub (stream UI): current objectives, the radio log and the data logs found so far.
 import { el } from '../../core/util.js';
 import { caps, fill, empty } from '../dom.js';
-import { journal, objectives, activeMission, missions, missionTag, missionNo } from '../data.js';
+import { clock12, journal, objectives, activeMission, missions, missionTag, missionNo } from '../data.js';
 
 const whoClass = (who) => (/warden/i.test(who) ? 'warden' : /venn/i.test(who) ? 'venn' : /tess/i.test(who) ? 'tess' : '');
 
@@ -16,13 +16,13 @@ export function journalPanel({ G }) {
     const m = activeMission(G), obj = objectives(G), all = G.missions?.list ? missions(G) : [];
     fill(pane,
       el('div', { style: { display: 'grid', gap: '1.2em', maxWidth: '46em' } },
-        caps(m ? `${missionTag(m)}${m.clock ? ' \u00a0/\u00a0 ' + m.clock : ''}` : 'Free roam', 'amber'),
+        caps(m ? `${missionTag(m)}${m.clock ? ' \u00a0/\u00a0 ' + clock12(m.clock) : ''}` : 'Free roam', 'amber'),
         el('h2', { class: 'zh-h2' }, m ? m.title : 'The Breakwater'),
         obj.length ? el('ul', { class: 'zh-objlist' }, obj.map((o) => el('li', { class: (o.done ? 'done ' : '') + (o.optional ? 'opt' : o.task ? 'task' : '') + (o.failed ? ' failed' : '') }, el('span', null, o.text, o.optional ? el('small', null, 'Optional') : null, o.detail ? el('small', null, o.detail) : null))))
           : el('p', { class: 'zh-p' }, 'Nothing on the list. The district is yours to look around.'),
         all.length ? el('div', { style: { marginTop: '1.4em', display: 'grid', gap: '.9em' } }, caps('Campaign'),
           el('ul', { class: 'zh-objlist' }, all.map((x) => el('li', { class: x.state === 'done' ? 'done' : x.state === 'active' ? '' : 'opt' },
-            el('span', { style: x.state === 'locked' ? { color: 'var(--zh-faint)' } : null }, `${missionNo(x)}  ${x.state === 'locked' ? 'Classified' : x.title}`, el('small', null, x.clock + (x.state === 'done' ? ' \u00b7 complete' : x.state === 'active' ? ' \u00b7 in progress' : ''))))))) : null));
+            el('span', { style: x.state === 'locked' ? { color: 'var(--zh-faint)' } : null }, `${missionNo(x)}  ${x.state === 'locked' ? 'Classified' : x.title}`, el('small', null, clock12(x.clock) + (x.state === 'done' ? ' \u00b7 complete' : x.state === 'active' ? ' \u00b7 in progress' : ''))))))) : null));
   }
   function showRadio() {
     const lines = journal(G).radio;

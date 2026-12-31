@@ -99,7 +99,7 @@ const BRIEF = {
   ],
   3: [
     ['WARDEN', 'YOU ARE BEING VERY LOUD. MIDNIGHT IS IN SIX MINUTES. PLEASE WAIT QUIETLY.', { priority: 2 }],
-    ['VENN', 'Its core is open. Keep your distance and aim for the bright centre.'],
+    ['VENN', 'Its core is open. Keep your distance and aim for the bright center.'],
   ],
 };
 function briefing(ctx, stage) { ctx.radioSeq(BRIEF[stage] || []); }
@@ -122,7 +122,7 @@ function peace(ctx) {
 export default {
   id: 'm5',
   title: 'Zero Hour',
-  brief: "It is 23:40. Get into Helix Control, reach the core hall and correct WARDEN's demand table before the midnight restart.",
+  brief: "It is 11:40 PM. Get into Helix Control, reach the core hall and correct WARDEN's demand table before the midnight restart.",
   order: 5,
   sector: 'control',
   time: 'night',
@@ -221,7 +221,7 @@ export default {
       at: 'm5.coredoor',
       radio: [
         ['JUNO', 'All three are green. Core door is in the concourse, right behind the lobby.'],
-        ['VENN', 'Cooling, then routing, then access. In that order. I labelled the lamps myself.'],
+        ['VENN', 'Cooling, then routing, then access. In that order. I labeled the lamps myself.'],
       ],
       marker: 'm5.keypad',
       markerLabel: 'Core door keypad',

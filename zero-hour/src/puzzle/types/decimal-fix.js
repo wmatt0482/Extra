@@ -109,7 +109,7 @@ export default {
     const totalVal = h('span', { class: 'zp-df-val' }, h('b', null, grp(m.wrong)), h('em', null, m.unit));
     const totalRow = h('div', { class: 'zp-df-row zp-df-total', data: { state: 'suspect' } }, h('span', { class: 'zp-df-mark' }), h('span', { class: 'zp-df-name' }, 'TOTAL DEMAND'), h('span', { class: 'zp-df-sum' }, h('i', null, 'sum of lines =')), totalVal);
     const errBox = h('div', { class: 'zp-df-err', hidden: true }, fErr.el);
-    const stamp = h('div', { class: 'zp-df-stamp' }, m.final ? 'HELIX CONTROL · FIRMWARE 17:52 · DEMAND TABLE' : 'LOAD FORECAST · DEMAND TABLE');
+    const stamp = h('div', { class: 'zp-df-stamp' }, m.final ? 'HELIX CONTROL · FIRMWARE 5:52 PM · DEMAND TABLE' : 'LOAD FORECAST · DEMAND TABLE');
     host.append(h('div', { class: 'zp-df' + (m.final ? ' final' : '') }, stamp,
       h('div', { class: 'zp-df-head' }, h('span'), h('span', null, m.final ? 'ZONE' : 'LINE'), h('span', null, m.whole ? 'UNITS × WATTS EACH' : 'CALCULATION'), h('span', null, `TABLE SAYS (${m.unit})`)),
       h('div', { class: 'zp-df-rows', role: 'radiogroup', 'aria-label': 'table lines' }, rowEls), totalRow, errBox));

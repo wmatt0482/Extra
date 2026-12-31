@@ -122,7 +122,7 @@ function dashboard(r, name) {
       : el('p', { class: 'zh-p' }, 'Nothing has been missed more than once.'));
   const fallback = r.skills.filter((k) => k.status === 'practice').slice(0, 4).map((k) => ({ name: k.name, reason: `${pct(k.accuracy)} right over ${k.attempts} tries.` }));
   const nextList = r.next.length ? r.next : fallback;
-  const next = el('section', { class: 'zh-card2' }, el('h3', null, 'What to practise next'), el('p', { class: 'sub' }, 'Ten quiet minutes on one of these will show up in the game.'),
+  const next = el('section', { class: 'zh-card2' }, el('h3', null, 'What to practice next'), el('p', { class: 'sub' }, 'Ten quiet minutes on one of these will show up in the game.'),
     nextList.length ? el('ol', { class: 'zh-next' }, nextList.slice(0, 5).map((n, i) => el('li', null, el('span', { class: 'i' }, String(i + 1)), el('div', null, el('b', null, n.name), n.reason ? el('span', null, n.reason) : null))))
       : el('p', { class: 'zh-p' }, 'Nothing stands out yet. Keep playing and this list will fill in.'));
   out.push(el('div', { class: 'zh-two' }, missed, next));

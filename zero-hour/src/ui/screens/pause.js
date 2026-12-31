@@ -3,7 +3,7 @@
 import { el } from '../../core/util.js';
 import { navItem, hints, caps } from '../dom.js';
 import { fullscreen } from '../fullscreen.js';
-import { activeMission, objectives, zoneName, missionTag } from '../data.js';
+import { clock12, activeMission, objectives, zoneName, missionTag } from '../data.js';
 
 export default {
   id: 'pause',
@@ -42,7 +42,7 @@ export default {
       const m = activeMission(G), obj = objectives(G);
       const zone = G.world?.zoneAt && G.player?.pos ? zoneName(G, G.world.zoneAt(G.player.pos)) : '';
       card.replaceChildren(
-        caps(m ? `${missionTag(m)}${m.clock ? ' \u00a0/\u00a0 ' + m.clock : ''}` : 'Free roam', 'amber'),
+        caps(m ? `${missionTag(m)}${m.clock ? ' \u00a0/\u00a0 ' + clock12(m.clock) : ''}` : 'Free roam', 'amber'),
         el('h2', { class: 'zh-h2' }, m ? m.title : 'The Breakwater'),
         obj.length ? el('ul', { class: 'zh-objlist' }, obj.map((o) => el('li', { class: (o.done ? 'done ' : '') + (o.optional ? 'opt' : o.task ? 'task' : '') + (o.failed ? ' failed' : '') }, el('span', null, o.text, o.optional ? el('small', null, 'Optional') : null)))) : el('p', { class: 'zh-p' }, 'No active objective.'),
         zone ? el('dl', { class: 'zh-kv', style: { marginTop: '.6em' } }, el('dt', null, 'Location'), el('dd', null, zone), el('dt', null, 'Operative'), el('dd', null, G.save.active()?.name || 'Relay')) : null);

@@ -114,7 +114,7 @@ export function buildPumpHouse(kit, G) {
   kit.cylinder({ pos: [bx - 0.6, L + 0.79, 58.75], radius: 0.045, height: 0.1, mat: 'ceramic', segs: 8, collide: false });                           // mug
   lantern(kit, [bx - 0.62, L + 0.79, 59.0], { intensity: 7, range: 10, glow: 0.3 });                                                               // Sol's lamp, still burning
   kit.log({ id: 'waterfront.log.pumps', pos: [bx - 0.55, L + 0.79, 58.25], facing: 100, title: 'Pump house night book',
-    text: 'Night book, Pump House No. 2. 17:40 all three sets running sweet, sump at one third. 17:52 lights gone, sets tripped, every panel on the HELIX box asking me for a ratio I do not set. Low yard takes the tide through the old culvert when we are not pumping, so it will be over the stocks by ten. Machines on the crane. I have gone to sit with the Lunds in the net loft. If you can read this and you can do sums, prime 1 to 3 and throw the yard feeder. Sol.' });
+    text: 'Night book, Pump House No. 2. 5:40 PM all three sets running sweet, sump at one third. 5:52 PM lights gone, sets tripped, every panel on the HELIX box asking me for a ratio I do not set. Low yard takes the tide through the old culvert when we are not pumping, so it will be over the stocks by ten. Machines on the crane. I have gone to sit with the Lunds in the net loft. If you can read this and you can do sums, prime 1 to 3 and throw the yard feeder. Sol.' });
   // yard feeder breaker on the north wall
   kit.box({ size: [1.3, 2.1, 0.42], pos: [31, L, z0 + 0.52], mat: { name: 'metal_painted', color: '#59616a', roughness: 0.6 } });
   kit.box({ size: [1.32, 0.22, 0.44], pos: [31, L + 1.85, z0 + 0.52], mat: 'hazard_stripes', collide: false, faces: F.SIDES });
@@ -139,7 +139,7 @@ export function buildPumpHouse(kit, G) {
   kit.light({ kind: 'emergency', pos: [14.2, L + 3.3, 66.6], always: true });
   kit.light({ kind: 'wall', pos: [x1 + 0.06, L + 2.75, 61], facing: 'e', color: 0xff9a33, intensity: 16, range: 9 });
   kit.sign({ text: 'PUMP HOUSE No. 2', pos: [x1 + 0.02, L + 3.3, 61], facing: 'e', style: 'plate', height: 0.3, width: 3.0 });
-  kit.sign({ text: 'PORT CALDER HARBOUR BOARD', pos: [x1 + 0.02, L + 3.0, 61], facing: 'e', style: 'plate', height: 0.14, width: 3.0 });
+  kit.sign({ text: 'PORT CALDER HARBOR BOARD', pos: [x1 + 0.02, L + 3.0, 61], facing: 'e', style: 'plate', height: 0.14, width: 3.0 });
   kit.sign({ text: 'DANGER\nMOVING MACHINERY', pos: [x1 + 0.02, L + 1.6, 62.2], facing: 'e', style: 'danger', height: 0.4, width: 0.8 });
 
   // ---- outside: the discharge main down the west side to the quay outfall, the suction main to the low yard --

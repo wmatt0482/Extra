@@ -169,7 +169,7 @@ def('frac.multiply', 'Multiplying fractions', 5, { tip: 'Multiply the numerators
   else if (L === 5) [a, b] = tryFor(() => [proper(r, 3, 8), proper(r, 3, 8)], ([x, y]) => gcd(x[0] * y[0], x[1] * y[1]) > 1);
   else [a, b] = tryFor(() => [proper(r, 5, 12), proper(r, 5, 12)], ([x, y]) => gcd(x[0] * y[0], x[1] * y[1]) > 2);
   const n = a[0] * b[0], d = a[1] * b[1];
-  const f = F(r, 0.2, `${a[0]}/${a[1]} × ${b[0]}/${b[1]} = ?`, [[`${a[0]}/${a[1]} of a ${b[0]}/${b[1]} full tank is?`, 'tank'], [`${a[0]}/${a[1]} of ${b[0]}/${b[1]} m of cable. Metres?`, 'm']]);
+  const f = F(r, 0.2, `${a[0]}/${a[1]} × ${b[0]}/${b[1]} = ?`, [[`${a[0]}/${a[1]} of a ${b[0]}/${b[1]} full tank is?`, 'tank'], [`${a[0]}/${a[1]} of ${b[0]}/${b[1]} m of cable. Meters?`, 'm']]);
   return { ...f, answer: fracS(n, d), type: 'fraction', hints: ['Multiply the numerators together, then the denominators together.', `Tops: ${a[0]} × ${b[0]}. Bottoms: ${a[1]} × ${b[1]}.`, gcd(n, d) > 1 ? 'Then simplify: the top and bottom share a factor.' : 'This one is already in simplest form.'], explain: `${a[0]} × ${b[0]} = ${n} and ${a[1]} × ${b[1]} = ${d}, so ${n}/${d}${gcd(n, d) > 1 ? ` = ${fracS(n, d)}` : ''}` };
 });
 
@@ -214,7 +214,7 @@ def('frac.ofquantity', 'Fraction of a quantity', 4, { tip: 'Divide by the denomi
     return { prompt: `${n}/${d} of ? = ${val}`, answer: whole, hints: n === 1 ? [`${val} is one of ${d} equal parts.`, `Multiply ${val} by ${d} to rebuild the whole.`] : [`${val} is ${n} parts. Find one part first.`, `${val} ÷ ${n} = ${part}. The whole has ${d} parts.`], explain: `One part is ${part}, and ${d} parts make ${whole}`, visual: { type: 'fractionbar', bars: [bar(d, n)], label: val } };
   }
   if (k === 'left') {
-    const [n, d] = proper(r, 3, 8), part = r.int(5, 40), whole = d * part, used = n * part, f = r.pick([[`Battery ${whole} Ah. ${n}/${d} used. Ah left?`, 'Ah'], [`${whole} m of cable. ${n}/${d} used. Metres left?`, 'm'], [`${whole} crates. ${n}/${d} shipped. Left?`, 'crates']]);
+    const [n, d] = proper(r, 3, 8), part = r.int(5, 40), whole = d * part, used = n * part, f = r.pick([[`Battery ${whole} Ah. ${n}/${d} used. Ah left?`, 'Ah'], [`${whole} m of cable. ${n}/${d} used. Meters left?`, 'm'], [`${whole} crates. ${n}/${d} shipped. Left?`, 'crates']]);
     return { prompt: f[0], unit: f[1], answer: whole - used, hints: [`First find ${n}/${d} of ${whole}, or go straight to the fraction that is left.`, `What is left is ${d - n}/${d} of ${whole}.`, `One part is ${whole} ÷ ${d} = ${part}.`], explain: `${d - n}/${d} of ${whole}: ${part} × ${d - n} = ${whole - used}`, visual: { type: 'fractionbar', bars: [bar(d, n)], label: whole } };
   }
   if (k === 'chain') {
@@ -229,7 +229,7 @@ def('frac.ofquantity', 'Fraction of a quantity', 4, { tip: 'Divide by the denomi
   else if (L === 5) { [n, d] = tryFor(() => proper(r, 4, 9), (v) => v[0] > 1); part = r.int(4, 12); }
   else { [n, d] = tryFor(() => proper(r, 4, 12), (v) => v[0] > 1); part = r.int(8, 40); }
   const whole = d * part, ans = n * part;
-  const f = F(r, L >= 2 ? 0.45 : 0.2, `${n}/${d} of ${whole} = ?`, [[`${n}/${d} of a ${whole} Ah battery. Ah?`, 'Ah'], [`${n}/${d} of ${whole} crates shipped. How many?`, 'crates'], [`${n}/${d} of ${whole} m of cable. Metres?`, 'm'], [`Grid at ${n}/${d} of ${whole} kW. kW?`, 'kW']]);
+  const f = F(r, L >= 2 ? 0.45 : 0.2, `${n}/${d} of ${whole} = ?`, [[`${n}/${d} of a ${whole} Ah battery. Ah?`, 'Ah'], [`${n}/${d} of ${whole} crates shipped. How many?`, 'crates'], [`${n}/${d} of ${whole} m of cable. Meters?`, 'm'], [`Grid at ${n}/${d} of ${whole} kW. kW?`, 'kW']]);
   const hints = n === 1 ? [`Split ${whole} into ${d} equal parts.`, `That is ${whole} ÷ ${d}.`] : [`Find one part first: ${whole} ÷ ${d}.`, `One part is ${part}. You need ${n} parts.`];
   return { ...f, answer: ans, hints, explain: n === 1 ? `${whole} ÷ ${d} = ${ans}` : `${whole} ÷ ${d} = ${part}, and ${part} × ${n} = ${ans}`, visual: { type: 'fractionbar', bars: [bar(d, n)], label: whole } };
 });

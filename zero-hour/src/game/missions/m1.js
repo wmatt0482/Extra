@@ -58,7 +58,7 @@ function breakLock(ctx) {
 export default {
   id: 'm1',
   title: 'Blackout',
-  brief: 'The power is out across Old Town and the security machines have stopped taking orders. Reach Lantern Court and bring the neighbourhood transformer back.',
+  brief: 'The power is out across Old Town and the security machines have stopped taking orders. Reach Lantern Court and bring the neighborhood transformer back.',
   order: 1,
   sector: 'oldtown',
   time: 'dusk',

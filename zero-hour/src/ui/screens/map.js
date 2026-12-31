@@ -14,7 +14,7 @@ export function mapPanel({ G }) {
   const coord = el('div', { class: 'zh-map-coord' });
   const zoomIn = el('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.35) }, '+');
   const zoomOut = el('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.35) }, '\u2212');
-  const recentre = el('button', { type: 'button', 'aria-label': 'Centre on your position', title: 'Centre on your position', onclick: () => centre() }, '\u25ce');
+  const recentre = el('button', { type: 'button', 'aria-label': 'Center on your position', title: 'Center on your position', onclick: () => centre() }, '\u25ce');
   const view = el('div', { class: 'zh-map-view' }, canvas, coord, el('div', { class: 'zh-map-zoom' }, zoomIn, zoomOut, recentre));
   const side = el('aside', { class: 'zh-map-side zh-scroll' });
   const root = el('div', { class: 'zh-map' }, view, side);
@@ -181,7 +181,7 @@ export function mapPanel({ G }) {
 
   return {
     root,
-    hints: [['Drag', 'Pan'], ['Wheel', 'Zoom'], ['C', 'Centre']],
+    hints: [['Drag', 'Pan'], ['Wheel', 'Zoom'], ['C', 'Center']],
     focus: () => null,
     onShow() { paintSide(); fitted = false; },
     update(dt) {

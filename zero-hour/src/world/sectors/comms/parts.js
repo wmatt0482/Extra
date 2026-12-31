@@ -246,7 +246,7 @@ function drawWall(state) {
   for (let i = 0; i <= mw; i += 2) { const u = i / mw, e = live ? Math.sin(u * Math.PI) * (0.35 + 0.65 * Math.abs(Math.sin(u * 17) * Math.sin(u * 5.3))) : 0.05, y = 170 + Math.sin(i * 0.42) * e * 88 + (live ? 0 : Math.sin(i * 1.7) * 4); if (i) g.lineTo(mx + i, y); else g.moveTo(mx, y); } g.stroke();
   text(live ? 'VOICE LINK OPEN' : 'NO CARRIER', mx + mw / 2, 322, 46, hot, 'center');
   // right: who is on the line, and the clock everyone is watching
-  const rx = cw * 4 + 24; text(live ? 'ON THE LINE' : 'LAST CONTACT', rx, 36, 24); text(live ? 'DR. AMARA VENN' : '17:52', rx, 98, 52, live ? '#e6f6ff' : ink); text(live ? 'LEAD ENGINEER, HELIX CONTROL' : 'FIRMWARE UPDATE RECEIVED', rx, 132, 22, dim);
+  const rx = cw * 4 + 24; text(live ? 'ON THE LINE' : 'LAST CONTACT', rx, 36, 24); text(live ? 'DR. AMARA VENN' : '5:52 PM', rx, 98, 52, live ? '#e6f6ff' : ink); text(live ? 'LEAD ENGINEER, HELIX CONTROL' : 'FIRMWARE UPDATE RECEIVED', rx, 132, 22, dim);
   text('GRID RESTART', rx, 210, 24); text('00:00', rx, 288, 84, '#ffb224'); text('SCHEDULED BY WARDEN', rx, 322, 20, '#ffb224');
   g.fillStyle = '#05080b'; for (let i = 1; i < 6; i++) g.fillRect(i * cw - 3, 0, 6, H); g.fillRect(0, H / 2 - 3, W, 6);   // panel joints
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;

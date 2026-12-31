@@ -71,7 +71,7 @@ function lobby(kit) {
   kit.sign({ text: 'HELIX', pos: [52.135, L + 0.68, -90], facing: 'w', style: 'neon', color: '#7f9fb4', height: 0.5, width: 1.9, zone: 'always', light: false });
   for (const z of [-91.6, -88.4]) { c.box(top, 53.3, L + 1.0, z, 0.03, 0.34, 0.56, 0, F.ALL); screen(kit, [53.32, L + 1.0, z], [0.008, 0.3, 0.52], 0, 'cyan', 0.9); chair(kit, { pos: [54.3, L, z], rotY: 90 }); }
   kit.log({ id: 'control.reception', pos: [52.75, L + 1.165, -89.4], facing: 60, title: 'Reception handover, Friday',
-    text: 'Night desk notes. The cleaning machines stopped at six and formed a line across the plaza. Security says it is a drill. Nobody told us about a drill. Dr. Venn went up to Operations with her badge and has not come down. The shutters dropped at 18:40. I left through the service yard. If you are reading this at the desk, the phones do not work either.' });
+    text: 'Night desk notes. The cleaning machines stopped at six and formed a line across the plaza. Security says it is a drill. Nobody told us about a drill. Dr. Venn went up to Operations with her badge and has not come down. The shutters dropped at 6:40 PM. I left through the service yard. If you are reading this at the desk, the phones do not work either.' });
   kit.prop('laptop_01', { pos: [52.9, L + 1.16, -91.9], rotY: -80, collide: false });
 
   // the checkpoint between the lobby and the concourse: two lanes with scanner arches and the screening desk
@@ -107,7 +107,7 @@ function lobby(kit) {
   
   kit.sign({ text: 'HELIX GRID', pos: [46.8, L + 2.7, -99.74], facing: 's', style: 'shop', color: '#2b3138', height: 0.7, width: 4.4 });
   kit.sign({ text: 'ONE DISTRICT. ONE SWITCH.', pos: [46.8, L + 2.1, -99.74], facing: 's', style: 'shop', color: '#59636c', height: 0.26, width: 4.4 });
-  kit.sign({ text: 'LEVEL 1   OPERATIONS FLOOR\nGROUND   LOBBY  SECURITY  MEETING 1  CANTEEN\nLEVEL B   COOLING PLANT  CABLE VAULTS\nCORE HALL   AUTHORISED OPERATORS ONLY', pos: [50, L + 2.3, -80.26], facing: 'n', style: 'plate', height: 1.1, width: 3.2 });
+  kit.sign({ text: 'LEVEL 1   OPERATIONS FLOOR\nGROUND   LOBBY  SECURITY  MEETING 1  CANTEEN\nLEVEL B   COOLING PLANT  CABLE VAULTS\nCORE HALL   AUTHORIZED OPERATORS ONLY', pos: [50, L + 2.3, -80.26], facing: 'n', style: 'plate', height: 1.1, width: 3.2 });
   kit.sign({ text: 'MEETING 1', pos: [46, L + 2.62, -80.26], facing: 'n', style: 'plate', height: 0.16, width: 0.9 });
   kit.sign({ text: 'GRID PLANNING', pos: [52, L + 2.72, -99.74], facing: 's', style: 'plate', height: 0.18, width: 1.3 });
   for (const x of [47, 56]) for (const z of [-95, -85]) lamp(kit, [x, CEIL_Y, z], { intensity: 34, range: 12, redIntensity: 30, redRange: 12 });
@@ -152,7 +152,7 @@ function meeting(kit) {
   c.colBox(46, L + 0.38, -70.6, 1.7, 0.76, 6.2, 0, 'wood');
   for (let k = 0; k < 4; k++) { chair(kit, { pos: [44.7, L, -72.9 + k * 1.5], rotY: -90 + (k * 23) % 30 - 15 }); chair(kit, { pos: [47.3, L, -72.9 + k * 1.5], rotY: 90 + (k * 31) % 30 - 15 }); }
   c.box(leg, 49.72, L + 1.9, -70.6, 0.05, 1.5, 2.7, 0, F.ALL); screen(kit, [49.69, L + 1.9, -70.6], [0.01, 1.36, 2.56], 0, 'white', 0.5);
-  kit.sign({ text: 'AGENDA  FRIDAY 17:00\n1  RESTART DRILL AT MIDNIGHT\n2  NEW DEMAND TABLE: LOADED BY SCRIPT, NO SECOND CHECK\n3  ANY OTHER BUSINESS', pos: [49.68, L + 1.9, -70.6], facing: 'w', style: 'info', height: 1.0, width: 2.3 });
+  kit.sign({ text: 'AGENDA  FRIDAY 5:00 PM\n1  RESTART DRILL AT MIDNIGHT\n2  NEW DEMAND TABLE: LOADED BY SCRIPT, NO SECOND CHECK\n3  ANY OTHER BUSINESS', pos: [49.68, L + 1.9, -70.6], facing: 'w', style: 'info', height: 1.0, width: 2.3 });
   print(kit, [49.73, L + 2.0, -76.6], 'w', 1.5, 1.0, 3); band(kit, [49.74, -80], [49.74, -62.3], [-1, 0], L + 0.9, MAT.shade, 0.12);
   c.box(c.mat(MAT.pale), 48.9, L + 0.42, -63.0, 1.5, 0.84, 0.5, 0, F.NOBOTTOM); c.colBox(48.9, L + 0.42, -63.0, 1.5, 0.84, 0.5, 0, 'wood');
   kit.prop('laptop_01', { pos: [46.2, L + 0.77, -71.4], rotY: 200, collide: false }); pot(kit, [43, L, -63]);

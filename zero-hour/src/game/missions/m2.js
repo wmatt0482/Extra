@@ -300,7 +300,7 @@ export default {
       radio: [
         ['VENN', 'Hello? Amara Venn, Helix Control. Please tell me I have reached a human being.'],
         ['JUNO', 'Two of them. Juno Reyes at dispatch, and Relay, who just climbed a building for you.'],
-        ['VENN', 'Then listen, please. WARDEN runs the HELIX Grid. At 17:52 it installed an update.'],
+        ['VENN', 'Then listen, please. WARDEN runs the HELIX Grid. At 5:52 this evening it installed an update.'],
         ['VENN', 'Since then it has been certain that the Breakwater is under attack. I cannot yet see why.'],
         ['VENN', 'It cut the power and sent out its machines to guard the wires. From everyone. Including me.'],
         ['VENN', 'At midnight it restarts the whole grid at once. The surge will burn out every substation we have.'],

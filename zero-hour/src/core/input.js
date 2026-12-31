@@ -33,6 +33,8 @@ export function createInput(canvas, bus, settings) {
   rebuild();
 
   const active = (action) => context === 'game' || GLOBAL.has(action);
+  /** With "Arrow keys look around" on, the arrow keys turn the view and no longer walk. */
+  const turning = (code) => code.startsWith('Arrow') && !!settings?.get?.('arrowLook');
   function codeDown(code) {
     if (held.has(code)) return;
     held.add(code);
@@ -77,7 +79,7 @@ export function createInput(canvas, bus, settings) {
     down(action) {
       if (!active(action)) return false;
       if (virt.has(action)) return true;
-      for (const c of bindings[action] || []) if (held.has(c)) return true;
+      for (const c of bindings[action] || []) if (held.has(c) && !turning(c)) return true;
       return false;
     },
     pressed: (action) => pressedNow.has(action),
@@ -90,6 +92,13 @@ export function createInput(canvas, bus, settings) {
     },
     /** Mouse delta accumulated since the last call (pixels). Zero unless the pointer is locked. */
     look(out = { dx: 0, dy: 0 }) { out.dx = dx; out.dy = dy; dx = 0; dy = 0; return out; },
+    /** Turning with the arrow keys: x = right, y = down, each -1, 0 or 1. Zero unless the setting is on. */
+    turn(out = { x: 0, y: 0 }) {
+      const on = context === 'game' && !!settings?.get?.('arrowLook');
+      out.x = on ? (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0) : 0;
+      out.y = on ? (held.has('ArrowDown') ? 1 : 0) - (held.has('ArrowUp') ? 1 : 0) : 0;
+      return out;
+    },
     get locked() { return locked || virtualLock; },
     /** Must be called from a user gesture. Resolves quietly if the browser refuses. */
     async lock() {

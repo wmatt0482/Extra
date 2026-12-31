@@ -11,7 +11,7 @@ import { el, loadCss, params } from '../core/util.js';
 import { icon } from './dom.js';
 import { initA11y, noFlash } from './a11y.js';
 import { initToasts } from './toasts.js';
-import { playerPose, zoneName, activeMission, missionTag } from './data.js';
+import { clock12, playerPose, zoneName, activeMission, missionTag } from './data.js';
 import { createCompass } from './hud/compass.js';
 import { createCrosshair } from './hud/crosshair.js';
 import { createMarkers } from './hud/markers.js';
@@ -187,7 +187,7 @@ export default {
     bus.on('mission:start', (e) => {
       if (e?.resumed) return;
       const m = activeMission(G);
-      showCard(m ? missionTag(m) + (m.clock ? ' \u00a0/\u00a0 ' + m.clock : '') : 'Mission', e?.title || m?.title || '', '', 4.6);
+      showCard(m ? missionTag(m) + (m.clock ? ' \u00a0/\u00a0 ' + clock12(m.clock) : '') : 'Mission', e?.title || m?.title || '', '', 4.6);
     });
     bus.on('mission:complete', (e) => {
       const bits = [];
@@ -334,7 +334,7 @@ export default {
         }
       }
       // zone name under the minimap
-      const z = G.world?.zoneAt ? G.world.zoneAt(pose) : null, zn = z ? zoneName(G, z) : '', clock = G.missions?.clock || '';
+      const z = G.world?.zoneAt ? G.world.zoneAt(pose) : null, zn = z ? zoneName(G, z) : '', clock = clock12(G.missions?.clock);
       const zsig = zn + '|' + clock;
       if (zsig !== S.zone) { S.zone = zsig; zone.replaceChildren(el('span', null, zn), clock ? el('small', { class: 'num' }, clock) : ''); }
       const pc = G.pacer?.progress || null, pk = pc ? Math.round((pc.m / pc.every) * 60) : -1;

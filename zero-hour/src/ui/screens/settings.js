@@ -31,12 +31,15 @@ const TABS = [
     ['volVoice', 'Radio and voices', 'Juno, Dr. Venn, Tess and WARDEN.', { type: 'range', min: 0, max: 1, step: 0.05, fmt: P }],
     ['volAmbience', 'Ambience', 'Wind, water, the hum of the grid.', { type: 'range', min: 0, max: 1, step: 0.05, fmt: P }],
     ['subtitles', 'Subtitles', 'Shows every radio line on screen with the speaker\u2019s name.', T],
+    ['readMath', 'Read math aloud', 'LINK says each problem and hint in your browser\u2019s built-in voice. R on the LINK screen reads one problem at any time.', T],
     ['radioVoice', 'Spoken radio lines', 'Reads radio lines aloud with your browser\u2019s built-in voice, where one is available.', T],
   ] },
   { id: 'controls', label: 'Controls', items: [
     ['sensitivity', 'Mouse sensitivity', 'How far the view turns for a given mouse movement.', { type: 'range', min: 0.2, max: 3, step: 0.05, fmt: X }],
     ['adsSensitivity', 'Sensitivity while aiming', 'A multiplier on top of mouse sensitivity while you hold aim.', { type: 'range', min: 0.2, max: 2, step: 0.05, fmt: X }],
     ['invertY', 'Invert vertical look', 'Push the mouse forward to look down.', T],
+    ['arrowLook', 'Arrow keys look around', 'For a laptop without a mouse: the arrow keys turn the view and W A S D walk. Off: the arrow keys walk too.', T],
+    ['autoFire', 'Fire by itself', 'Your weapon fires whenever the crosshair is on a machine you can hurt. It never fires at a shielded one: decrypt that first.', T],
     ['toggleCrouch', 'Crouch: press to toggle', 'Off: hold the key to stay crouched.', T],
     ['toggleAds', 'Aim: press to toggle', 'Off: hold the button to keep aiming.', T],
     ['toggleSprint', 'Sprint: press to toggle', 'Off: hold the key to keep sprinting.', T],
@@ -46,7 +49,7 @@ const TABS = [
     ['largeText', 'Large text', 'Makes menu, HUD and puzzle text about a fifth larger.', T],
     ['highContrast', 'High contrast', 'Brighter text and lines, darker panels, and backing plates behind HUD text.', T],
     ['hudScale', 'HUD size', 'Scales the whole in-game display.', { type: 'range', min: 0.8, max: 1.4, step: 0.05, fmt: P }],
-    ['colorblind', 'Colour vision', 'Changes the hostile and success colours so they stay distinct. Shapes and labels always back colour up.', { type: 'seg', options: [['off', 'Off'], ['protanopia', 'Protan'], ['deuteranopia', 'Deutan'], ['tritanopia', 'Tritan']] }],
+    ['colorblind', 'Color vision', 'Changes the hostile and success colors so they stay distinct. Shapes and labels always back color up.', { type: 'seg', options: [['off', 'Off'], ['protanopia', 'Protan'], ['deuteranopia', 'Deutan'], ['tritanopia', 'Tritan']] }],
     ['reduceFlashes', 'Reduce flashes', 'Removes full-screen flashes and pulsing warnings and softens muzzle flashes and explosions.', T],
     ['screenShake', 'Screen shake', 'How much the camera shakes on impacts and explosions.', { type: 'range', min: 0, max: 1, step: 0.05, fmt: P }],
     ['headBob', 'Head bob', 'How much the view sways while you walk and run.', { type: 'range', min: 0, max: 1, step: 0.05, fmt: P }],
@@ -100,6 +103,8 @@ export default {
         'Each skill moves up after a run of right answers and eases off after misses, so problems stay just within reach.');
       add('Position checks', segmented({ label: 'Position checks', options: DISTANCES, get: () => pf.mathDistance ?? PREF_DEFAULTS.mathDistance, set: (v) => setPrefs(G, { mathDistance: v }) }),
         'How far you travel before LINK asks a problem by itself. It waits for a quiet moment: never in a fight or against a clock. 200 m is about 45 seconds of walking.');
+      add('Extra help', segmented({ label: 'Extra help', options: [['auto', 'Auto'], [true, 'On'], [false, 'Off']], get: () => pf.assist ?? 'auto', set: (v) => setPrefs(G, { assist: v }) }),
+        'Lights on the ground lead to the next goal, aiming is easier, a medkit is used by itself when health runs low, machines hit softer each time you go down in the same place, and radio lines stay up longer. Auto turns it on for grades 2 to 4.');
       const skills = Array.isArray(G.math?.skills) ? G.math.skills : [];
       if (skills.length) {
         const chosen = new Set(pf.skills || []);
@@ -107,7 +112,7 @@ export default {
         const chips = [];
         const paint = () => { count.textContent = chosen.size ? `${chosen.size} of ${skills.length} chosen` : 'All skills for the grade'; for (const c of chips) c.setAttribute('aria-checked', chosen.has(c.dataset.skill)); };
         const flip = (id) => { if (chosen.has(id)) chosen.delete(id); else chosen.add(id); setPrefs(G, { skills: [...chosen] }); paint(); };
-        out.push(el('div', { class: 'zh-group-title' }, caps('Skills to practise'), count));
+        out.push(el('div', { class: 'zh-group-title' }, caps('Skills to practice'), count));
         const strands = [...new Set(skills.map((s) => s.strand || 'Other'))];
         for (const strand of strands) {
           const box = el('div', { class: 'zh-strand', 'data-help': 'Pick skills to focus on, or leave everything unticked to let the grade decide. Ticked skills come up no matter which grade is set.', 'data-label': strand }, caps(strand),

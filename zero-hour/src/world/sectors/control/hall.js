@@ -90,7 +90,7 @@ function shell(kit) {
   lightRing(kit, ZA, RED, RO - 0.06, 9.28, 9.36); lightRing(kit, 'control', WARM, RO - 0.06, 9.4, 9.48);
   // the name of the place, cut large into the north and south walls
   for (const i of [2, 14]) polar(kit, i * DA, R - 0.02, 0, () => { kit.sign({ text: 'HELIX', pos: [0, 5.6, 0], facing: 180, style: 'shop', color: '#2b3138', height: 1.1, width: 3.0 }); kit.sign({ text: 'CORE 01', pos: [0, 4.7, 0], facing: 180, style: 'shop', color: '#59636c', height: 0.42, width: 3.0 }); });
-  for (const i of [5, 11, 18, 30]) polar(kit, i * DA, R - 0.02, 0, () => kit.sign({ text: 'AUTHORISED OPERATORS ONLY\nREADY THE TABLE BEFORE EVERY RESTART', pos: [0, 2.0, 0], facing: 180, style: 'info', height: 0.42, width: 1.8 }));
+  for (const i of [5, 11, 18, 30]) polar(kit, i * DA, R - 0.02, 0, () => kit.sign({ text: 'AUTHORIZED OPERATORS ONLY\nREADY THE TABLE BEFORE EVERY RESTART', pos: [0, 2.0, 0], facing: 180, style: 'info', height: 0.42, width: 1.8 }));
 }
 
 // ---- the floor of the pit ---------------------------------------------------------------------------------------------

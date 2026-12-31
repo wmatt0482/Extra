@@ -242,7 +242,7 @@ function drawLabels() {
   { const [x, y, w, h] = cell('stripe'); c.fillStyle = ORANGE; c.fillRect(x, y, w, h); c.fillStyle = INK; c.fillRect(x + w * 0.62, y, 10, h); c.fillRect(x + w * 0.66, y, 4, h); }
   { const [x, y, , h] = cell('dots'); for (let i = 0; i < 6; i++) { c.fillStyle = i < 4 ? PAPER : ORANGE; c.beginPath(); c.arc(x + 20 + i * 40, y + h / 2, 11, 0, 7); c.fill(); } }
   { const [x, y, w] = cell('cgrMark'); c.strokeStyle = ORANGE; c.lineWidth = 10; c.beginPath(); c.arc(x + w / 2, y + w / 2, w / 2 - 10, 0.5, 5.8); c.stroke(); c.beginPath(); c.moveTo(x + 30, y + w - 34); c.lineTo(x + w / 2, y + 30); c.lineTo(x + w - 30, y + w - 34); c.stroke(); }
-  { const [x, y, , h] = cell('class3'); text('CLASS 3 DIRECTED ENERGY TOOL', x + 2, y + h * 0.3, 21, INK, 800, 1); text('AUTHORISED GRID OPERATIVES ONLY', x + 2, y + h * 0.74, 17, INK, 600, 1); }
+  { const [x, y, , h] = cell('class3'); text('CLASS 3 DIRECTED ENERGY TOOL', x + 2, y + h * 0.3, 21, INK, 800, 1); text('AUTHORIZED GRID OPERATIVES ONLY', x + 2, y + h * 0.74, 17, INK, 600, 1); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }

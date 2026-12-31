@@ -105,7 +105,7 @@ export function createCheckpoints(C) {
       C.missions._freeze(false);
     }
     G.bus.emit('player:respawn', { pos: playerPos(G, _p), kind });
-    if (kind === 'down') C.radio.say('JUNO', QUIPS[quip++ % QUIPS.length], { priority: 1 });
+    if (kind === 'down') C.radio.say('JUNO', C.assist?.respawnLine() || QUIPS[quip++ % QUIPS.length], { priority: 1 });
   }
 
   const api = {

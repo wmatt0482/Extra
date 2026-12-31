@@ -22,7 +22,7 @@ export function initBoot(G) {
   const note = el('div', { class: 'boot-note' });
   const put = () => { const [h, t] = NOTES[i % NOTES.length]; note.replaceChildren(el('b', null, h), t); };
   put();
-  root.append(el('div', { class: 'boot-clock' }, el('i', null, 'REC'), 'PORT CALDER  19:40'), el('div', { class: 'boot-build' }, 'Build ' + (G.version || '')), note);
+  root.append(el('div', { class: 'boot-clock' }, el('i', null, 'REC'), 'PORT CALDER  7:40 PM'), el('div', { class: 'boot-build' }, 'Build ' + (G.version || '')), note);
   const timer = setInterval(() => { note.classList.add('swap'); setTimeout(() => { i++; put(); note.classList.remove('swap'); }, 520); }, 5200);
   const off = G.bus.on('boot:progress', ({ p }) => { if (status) status.dataset.pct = String(Math.round(Math.max(0, Math.min(1, p || 0)) * 100)).padStart(3, '0') + ' %'; });
   G.bus.once('boot:ready', () => { clearInterval(timer); off(); });

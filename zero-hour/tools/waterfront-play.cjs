@@ -83,10 +83,10 @@ const EVENTS = ['mission:start', 'mission:step', 'mission:complete', 'mission:un
   if (jobs.includes('hightide')) {
     t.section('2. High Tide');
     r = await ev(() => { const S = window.__S, G = window.__ZH, T = window.__T, h = G.interact.get('terminal:side.pumps'); return { locked: ['side.pumps', 'side.scale', 'side.dish'].map((id) => G.interact.get('terminal:' + id).locked()), power: !!G.flags.get('power.waterfront') }; });
-    t.eq('the three consoles name the way in while their job is not running', r.locked, ['Call the harbour watch at the gate first', 'Knock on the net loft first', 'WARDEN lockout']);
+    t.eq('the three consoles name the way in while their job is not running', r.locked, ['Call the harbor watch at the gate first', 'Knock on the net loft first', 'WARDEN lockout']);
     r = await begin('hightide', [64.45, 0.15, 47.5]);
     console.log('   begin', JSON.stringify(r)); times.hightide = r.t; const c0 = r.credits;
-    t('the job has a marker and starts from the call box where the player stands', r.marker && r.prompt === 'Call the harbour watch' && r.active === 'hightide' && r.step === 'gate' && Math.hypot(r.at[0] - 64.45, r.at[2] - 47.5) < 1, r);
+    t('the job has a marker and starts from the call box where the player stands', r.marker && r.prompt === 'Call the harbor watch' && r.active === 'hightide' && r.step === 'gate' && Math.hypot(r.at[0] - 64.45, r.at[2] - 47.5) < 1, r);
     await shot('01-gate');
     r = await ev(() => { const S = window.__S, T = window.__T; const ok = S.go('waterfront.yard', { timeout: 60, until: () => S.step() === 'nest' }); T.adv(0.8); return { ok, step: S.step(), at: S.at(), foes: window.__ZH.enemies.alive(), cp: T.last('checkpoint'), radio: window.__ZH.radio.current?.text }; });
     t('walked in by the gate; four Wasps on the crane', r.ok && r.step === 'nest' && r.foes === 4, r);

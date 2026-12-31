@@ -238,8 +238,8 @@ export function buildPier(kit, G) {
   core.cyl(kit.mat(PAL.galv), dA, dB, 0.56, 0.6, { segs: 14, caps: 1 });
   core.cyl(kit.mat({ name: 'plastic', color: '#d8d6cc', roughness: 0.8 }), dB, [lx - 0.375, D + 3.605, lz + 0.755], 0.6, 0.52, { segs: 14, caps: 2 });
   lens(kit, 'always', 0xff3524, [lx - 0.05, D + 3.2, lz + 0.28], [0.04, 0.04, 0.04]);
-  kit.terminal({ id: 'side.dish', pos: [lx - 1.7, D, lz + 0.35], facing: 'n', label: 'HARBOUR RADIO', prompt: 'Use dish control',
-    puzzle: { type: 'dish-angle', title: 'Harbour Radio Dish', briefing: 'The harbour dish was knocked off its bearing, so the boats outside hear nothing. Each diagram gives you one angle to work out. Dial it in and lock it.' } });
+  kit.terminal({ id: 'side.dish', pos: [lx - 1.7, D, lz + 0.35], facing: 'n', label: 'HARBOR RADIO', prompt: 'Use dish control',
+    puzzle: { type: 'dish-angle', title: 'Harbor Radio Dish', briefing: 'The harbor dish was knocked off its bearing, so the boats outside hear nothing. Each diagram gives you one angle to work out. Dial it in and lock it.' } });
   kit.box({ size: [0.24, 0.34, 0.12], pos: [lx - 0.5, D + 1.1, lz - 0.46], mat: { name: 'metal_painted', color: '#c9a21f', roughness: 0.6 }, collide: false });      // harbour VHF handset box
   lens(kit, 'always', 0x38e07a, [lx - 0.5, D + 1.38, lz - 0.525], [0.03, 0.03, 0.01]);
   kit.sign({ text: 'VHF 14', pos: [lx - 0.5, D + 1.52, lz - 0.52], facing: 'n', style: 'plate', height: 0.08 });

@@ -6,6 +6,7 @@
 import { h, math } from '../parts.js';
 import { ord, resultDigit } from '../mathlite.js';
 
+const an = (w) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 const POLY = { 3: 'triangle', 4: 'rectangle', 5: 'pentagon', 6: 'hexagon', 8: 'octagon' };
 
 /** Clue makers per grade band. Each takes (digit, rng) and returns [clue, hint1, hint2, worked] or null when it cannot make that digit. */
@@ -25,7 +26,7 @@ const BANDS = [
     (d, r) => { const pairs = []; for (let a = 2; a <= 9; a++) for (let b = a; b <= 9; b++) if ((a * b) % 10 === d && a * b >= 10) pairs.push([a, b]); if (!pairs.length) return null; const [a, b] = r.pick(pairs); return [`the ones digit of ${a} × ${b}`, `Work out ${a} × ${b} first.`, 'The ones digit is the last digit of the product.', `${a} × ${b} = ${a * b}, ones digit ${d}`]; },
     (d, r) => { const a = r.int(4, 9), b = r.int(3, 9), c = a + b - d; return c > 0 ? [`${a} + ${b} − ${c}`, 'Work from left to right.', `${a} + ${b} = ${a + b}. Now take away ${c}.`, `${a} + ${b} = ${a + b}, then ${a + b} − ${c} = ${d}`] : null; },
     (d, r) => { const pairs = []; for (let a = 3; a <= 9; a++) for (let b = a; b <= 9; b++) if (Math.floor((a * b) / 10) === d) pairs.push([a, b]); if (!pairs.length) return null; const [a, b] = r.pick(pairs); return [`the tens digit of ${a} × ${b}`, `Work out ${a} × ${b} first.`, 'The tens digit is the first digit of a two-digit product.', `${a} × ${b} = ${a * b}, tens digit ${d}`]; },
-    (d) => (POLY[d] ? [`the number of sides on a ${POLY[d]}`, `Picture a ${POLY[d]} and count its edges.`, d === 4 ? 'A door is a rectangle.' : d === 8 ? 'A stop sign is an octagon.' : d === 6 ? 'A honeycomb cell is a hexagon.' : d === 5 ? 'Penta means five.' : 'Tri means three.', `A ${POLY[d]} has ${d} sides`] : null),
+    (d) => (POLY[d] ? [`the number of sides on ${an(POLY[d])}`, `Picture ${an(POLY[d])} and count its edges.`, d === 4 ? 'A door is a rectangle.' : d === 8 ? 'A stop sign is an octagon.' : d === 6 ? 'A honeycomb cell is a hexagon.' : d === 5 ? 'Penta means five.' : 'Tri means three.', `A ${POLY[d]} has ${d} sides`] : null),
   ],
   // grades 4 and 5
   [
