@@ -175,6 +175,26 @@ int main() {
     CHECK(!w.d.running() && w.d.runningSeconds() == 0);
   }
 
+  printf("acknowledging a finished load cancels the reminder\n");
+  {
+    Trace d(DRYER_CYCLE);
+    CHECK(!d.d.acknowledge());            // nothing to acknowledge while idle
+    d.run(45 * MIN, true);
+    CHECK(!d.d.acknowledge());            // nor while running
+    CHECK(d.d.running());
+    d.run(DRYER_CYCLE.quietSeconds, false);
+    CHECK(d.d.awaitingUnload());
+    d.run(10 * MIN, false);
+    CHECK(d.d.acknowledge());
+    CHECK(!d.d.awaitingUnload());
+    CHECK(!d.d.acknowledge());            // second tap does nothing
+    d.run(3 * 3600, false);
+    CHECK(d.count(CycleEvent::Reminder) == 0);
+    d.run(45 * MIN, true);                // and the next load works as usual
+    d.run(DRYER_CYCLE.quietSeconds, false);
+    CHECK(d.count(CycleEvent::Done) == 2);
+  }
+
   printf(failures ? "\n%d check(s) FAILED\n" : "\nall checks passed\n", failures);
   return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }

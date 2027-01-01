@@ -52,6 +52,7 @@ struct Push {
   String title;
   String body;
   String tag;
+  String ackKey;  // machine to offer a "Mark unloaded" button for, or empty
   uint8_t attempts;
 };
 static const size_t QUEUE_SIZE = 6;
@@ -60,12 +61,13 @@ static Push queue[QUEUE_SIZE];
 static size_t queueLen = 0;
 static uint32_t nextSendMs = 0;
 
-static void enqueue(const String &title, const String &body, const char *tag) {
+static void enqueue(const String &title, const String &body, const char *tag,
+                    const String &ackKey = "") {
   if (queueLen == QUEUE_SIZE) {  // drop the oldest
     for (size_t i = 1; i < QUEUE_SIZE; i++) queue[i - 1] = queue[i];
     queueLen--;
   }
-  queue[queueLen++] = {title, body, String(tag), 0};
+  queue[queueLen++] = {title, body, String(tag), ackKey, 0};
   nextSendMs = millis();
 }
 
@@ -83,6 +85,12 @@ static bool sendPush(const Push &p) {
   if (!http.begin(client, url)) return false;
   http.addHeader("Title", p.title);
   http.addHeader("Tags", p.tag);
+  if (p.ackKey.length()) {
+    // A button on the notification itself. The phone calls the board
+    // directly, so it only works while the phone is on the home WiFi.
+    http.addHeader("Actions", "http, Mark unloaded, http://" + WiFi.localIP().toString() +
+                                  "/ack?m=" + p.ackKey + ", method=POST, clear=true");
+  }
   int code = http.POST(p.body);
   http.end();
   Serial.printf("[push] \"%s\" -> HTTP %d\n", p.title.c_str(), code);
@@ -139,6 +147,12 @@ static String minutesText(uint32_t seconds) {
   return String(minutes) + " min";
 }
 
+static String keyOf(const Machine &m) {
+  String k = m.name;
+  k.toLowerCase();
+  return k;
+}
+
 static void handleEvent(Machine &m, CycleEvent ev) {
   switch (ev) {
     case CycleEvent::Started:
@@ -150,7 +164,7 @@ static void handleEvent(Machine &m, CycleEvent ev) {
       m.hasFinished = true;
       enqueue(m.doneTitle,
               "Ran for about " + minutesText(m.detector.lastRunSeconds()) + ".",
-              m.tag);
+              m.tag, m.detector.awaitingUnload() ? keyOf(m) : String(""));
       break;
     case CycleEvent::Reminder:
       Serial.printf("[%s] reminder\n", m.name);
@@ -199,9 +213,11 @@ static String statusLine(Machine &m) {
     if (m.detector.quietSeconds() >= 60) s += " (quiet now, may be finishing)";
     return s;
   }
+  if (m.detector.awaitingUnload()) {
+    return "Done " + minutesText((millis() - m.doneAtMs) / 1000) + " ago, waiting to be unloaded";
+  }
   if (m.hasFinished) {
-    return "Finished " + minutesText((millis() - m.doneAtMs) / 1000) +
-           " ago, ran " + minutesText(m.detector.lastRunSeconds());
+    return "Last load finished " + minutesText((millis() - m.doneAtMs) / 1000) + " ago";
   }
   return "Idle";
 }
@@ -217,13 +233,23 @@ static void handleRoot() {
       "border-left:8px solid #c5c9d0}"
       ".on{border-left-color:#2f9e5b}.n{font-size:14px;color:#6b7280;margin:0 0 4px}"
       ".s{font-size:22px;font-weight:600;margin:0}"
+      ".w{border-left-color:#d9822b}"
+      "button{font:600 17px system-ui,sans-serif;margin:14px 0 0;padding:12px 18px;border:0;"
+      "border-radius:10px;background:#2f6fde;color:#fff;width:100%}"
       "@media(prefers-color-scheme:dark){body{background:#15171a;color:#e8eaed}"
       ".c{background:#22252a}.n{color:#9aa0a6}}"
       "</style></head><body><h1>Laundry Ping</h1>");
   for (size_t i = 0; i < MACHINE_COUNT; i++) {
     Machine &m = machines[i];
-    h += m.detector.running() ? F("<div class='c on'>") : F("<div class=c>");
-    h += "<p class=n>" + String(m.name) + "</p><p class=s>" + statusLine(m) + "</p></div>";
+    bool waiting = m.detector.awaitingUnload();
+    h += m.detector.running() ? F("<div class='c on'>")
+                              : waiting ? F("<div class='c w'>") : F("<div class=c>");
+    h += "<p class=n>" + String(m.name) + "</p><p class=s>" + statusLine(m) + "</p>";
+    if (waiting) {
+      h += "<form method=post action='/ack?m=" + keyOf(m) +
+           "'><button>Mark unloaded</button></form>";
+    }
+    h += F("</div>");
   }
   h += F("</body></html>");
   server.send(200, "text/html", h);
@@ -233,16 +259,39 @@ static void handleJson() {
   String j = "{";
   for (size_t i = 0; i < MACHINE_COUNT; i++) {
     Machine &m = machines[i];
-    String key = m.name;
-    key.toLowerCase();
+    String key = keyOf(m);
     if (i) j += ",";
     j += "\"" + key + "\":{\"running\":" + (m.detector.running() ? "true" : "false") +
          ",\"running_minutes\":" + String((m.detector.runningSeconds() + 30) / 60) +
+         ",\"awaiting_unload\":" + (m.detector.awaitingUnload() ? "true" : "false") +
          ",\"level_mg\":" + String(m.level, 1) +
          ",\"sensor_ok\":" + (m.sensorOk ? "true" : "false") + "}";
   }
   j += "}";
   server.send(200, "application/json", j);
+}
+
+// POST /ack?m=washer or /ack?m=dryer: the load has been dealt with, so drop
+// the pending reminder. Used by the page's button, the button on the "done"
+// notification, and anything else on the home network.
+static void handleAck() {
+  String want = server.arg("m");
+  for (size_t i = 0; i < MACHINE_COUNT; i++) {
+    Machine &m = machines[i];
+    if (keyOf(m) != want) continue;
+    bool wasWaiting = m.detector.acknowledge();
+    Serial.printf("[%s] acknowledged%s\n", m.name, wasWaiting ? "" : " (nothing was waiting)");
+    // Browsers posting the page's form get sent back to the page.
+    if (server.header("Accept").indexOf("text/html") >= 0) {
+      server.sendHeader("Location", "/");
+      server.send(303, "text/plain", "");
+    } else {
+      server.send(200, "application/json",
+                  String("{\"ok\":true,\"was_waiting\":") + (wasWaiting ? "true" : "false") + "}");
+    }
+    return;
+  }
+  server.send(400, "application/json", "{\"ok\":false,\"error\":\"m must be washer or dryer\"}");
 }
 
 // Starts the page the first time WiFi is up, and announces where it lives.
@@ -251,6 +300,9 @@ static void serviceStatusPage() {
     if (WiFi.status() != WL_CONNECTED) return;
     server.on("/", handleRoot);
     server.on("/status.json", handleJson);
+    server.on("/ack", HTTP_POST, handleAck);
+    static const char *wanted[] = {"Accept"};
+    server.collectHeaders(wanted, 1);
     server.begin();
     MDNS.begin(STATUS_HOSTNAME);
     MDNS.addService("http", "tcp", 80);

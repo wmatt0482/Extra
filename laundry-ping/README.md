@@ -53,6 +53,16 @@ While it is on your WiFi, the board serves a small page at `http://laundry-ping.
 - Running time counts from the start of the cycle and straight through pauses. After a machine stops, the page keeps saying "Running" (with "quiet now, may be finishing") until the quiet window confirms the cycle is over.
 - `http://laundry-ping.local/status.json` gives the same data plus the live shake level, which is handy while tuning.
 
+## Marking a load as unloaded
+
+The board reads a jolt after the cycle as the door opening. When it misses that, you can tell it yourself, which cancels the pending reminder:
+
+- **On the notification:** the "done" push has a "Mark unloaded" button.
+- **On the status page:** a finished machine shows "Done 12 min ago, waiting to be unloaded" with a "Mark unloaded" button.
+- **From anything else on the home network:** `POST http://laundry-ping.local/ack?m=washer` (or `m=dryer`). It answers `{"ok":true,"was_waiting":true}`. `status.json` reports `awaiting_unload` per machine.
+
+All three talk to the board directly, so they only work while the phone is on the home WiFi.
+
 ## Tuning
 
 Open the serial monitor at 115200. Once a second it prints a shake level for each machine:

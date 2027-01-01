@@ -92,6 +92,17 @@ class CycleDetector {
   }
 
   bool running() const { return state_ == State::Running; }
+  // True from "done" until the door is opened, the load is acknowledged,
+  // or the reminder has been sent.
+  bool awaitingUnload() const { return state_ == State::AwaitUnload; }
+  // Someone says the load has been dealt with: cancel the pending reminder.
+  // Returns false if there was nothing waiting.
+  bool acknowledge() {
+    if (state_ != State::AwaitUnload) return false;
+    state_ = State::Idle;
+    score_ = 0;
+    return true;
+  }
   // Seconds since the current cycle began (0 when not running). Counts
   // straight through mid-cycle pauses.
   uint32_t runningSeconds() const { return running() ? runSeconds_ : 0; }
